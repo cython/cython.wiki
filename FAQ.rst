@@ -25,3 +25,20 @@ Cython FAQ
       So I think the current status is: if you need (or want to benefit from) any of the features in cython, use it. Otherwise, stay with Pyrex for now, to make it easier for your users to build your software. Pyrex is available on many platforms and is easily installed with easy_install.
 
       If you want to provide a public C-API for your Pyrex modules, you currently need the lxml fork of Pyrex, but things will get going quickly here, so that cython will soon support it, too.
+
+QUESTION: *Why does ** on int literals not work (as it seems to do in Pyrex)?*
+
+The fact that a binary operation on two integer types returned a
+float was counter-intuitive (both compared to every other kind of
+binary op in C, and the "expected" behavior from python). We
+discovered it because it was causing errors (e.g. in functions that
+were expecting an integer value but getting a float) and after much
+discussion decided that disabling this behavior was better than
+letting it go. Also a**b will (silently) overflow as an int/be
+inexact as a double except for very small values of b. If one *wants*
+the old behavior, one can always do, e.g, 3.0**5, where it is much
+clearer what's going on. One would have to do <int>(3**5) in pyrex
+anyway, which looks kind of strange.
+
+This is the only case I can think of that valid Pyrex is not valid
+Cython.
