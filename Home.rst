@@ -2,9 +2,6 @@
 Cython Wiki
 ^^^^^^^^^^^
 
-This is a wiki for anything related to the Cython or Pyrex projects.
+This is a wiki for anything related to the [http://www.cython.org Cython] or [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex] projects.
 
- * [http://www.cython.org Cython]
- * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex]
-
-[:FAQ: The Cython FAQ]
+ * [:FAQ: The Cython FAQ]
