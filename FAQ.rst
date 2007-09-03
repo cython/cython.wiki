@@ -3,12 +3,12 @@ Cython FAQ
 ^^^^^^^^^^
 
  QUESTION:
-       My understanding is/was that SageX is a fork of Pyrex.  I also see mention
+       *My understanding is/was that SageX is a fork of Pyrex.  I also see mention
        of something called lxml-Pyrex which is different in some ways as well,
        though how, I couldn't tell from the couple posts I saw that referenced it.
        All these forks make it confusing.  Do I install Pyrex?  SageX?  lxml-Pyrex?
        What do I gain/give up with each one?  I'm investigating this for adoption
-       at work.  I can hardly recommend one over the others at this point.
+       at work.  I can hardly recommend one over the others at this point.*
 
          * lxml's Pyrex version has mainly two advantages over the standard Pyrex distribution: it supports Python 2.5 on 64-bit machines and a module API at the C level, i.e. external Pyrex modules can call into other modules through fast C function calls.
 
