@@ -10,16 +10,16 @@ Cython FAQ
        What do I gain/give up with each one?  I'm investigating this for adoption
        at work.  I can hardly recommend one over the others at this point.
 
-      lxml's Pyrex version has mainly two advantages over the standard Pyrex distribution: it supports Python 2.5 on 64-bit machines and a module API at the C level, i.e. external Pyrex modules can call into other modules through fast C function calls.
+         * lxml's Pyrex version has mainly two advantages over the standard Pyrex distribution: it supports Python 2.5 on 64-bit machines and a module API at the C level, i.e. external Pyrex modules can call into other modules through fast C function calls.
 
-      Cython has support for Python 2.5 already and there is an intention to merge the C-API code into cython, so that the lxml fork of Pyrex can go away.
+         * Cython has support for Python 2.5 already and there is an intention to merge the C-API code into cython, so that the lxml fork of Pyrex can go away.
 
-      Currently, cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
-         1. Conditional expressions (a if blah else b)
-         2. List comprehensions
-         3. Optimized looping (for blah in blah: is much faster in Cython)
-         4. Better support for module imports: import a.b.cython_module
-         5. 64-bit Python 2.5 support (thanks to Stefan Behnel)
+         * Currently, cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
+           1. Conditional expressions (a if blah else b)
+           2. List comprehensions
+           3. Optimized looping (for blah in blah: is much faster in Cython)
+           4. Better support for module imports: import a.b.cython_module
+           5. 64-bit Python 2.5 support (thanks to Stefan Behnel)
       Some of these may be GCC specific, however, so work needs to be done to make it a) more portable and b) more compatible again, so that people can use it as a drop-in replacement for their existing Pyrex code.
 
       So I think the current status is: if you need (or want to benefit from) any of the features in cython, use it. Otherwise, stay with Pyrex for now, to make it easier for your users to build your software. Pyrex is available on many platforms and is easily installed with easy_install.
