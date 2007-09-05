@@ -38,8 +38,8 @@ were expecting an integer value but getting a float) and after much
 discussion decided that disabling this behavior was better than
 letting it go. Also a**b will (silently) overflow as an int/be
 inexact as a double except for very small values of b. If one *wants*
-the old behavior, one can always do, e.g, 3.0**5, where it is much
-clearer what's going on. One would have to do <int>(3**5) in pyrex
+the old behavior, one can always do, e.g, 13.0**5, where it is much
+clearer what's going on. One would have to do <int>(13**5) in pyrex
 anyway, which looks kind of strange.
 
 This is the only case I can think of that valid Pyrex is not valid
