@@ -26,6 +26,8 @@ Cython FAQ
 
       If you want to provide a public C-API for your Pyrex modules, you currently need the lxml fork of Pyrex, but things will get going quickly here, so that cython will soon support it, too.
 
+*Update* lxml's and SageX have been merged into Cython, and all gcc-specific code has been removed.
+
 QUESTION: *Why does ** on int literals not work (as it seems to do in Pyrex)?*
 
 The fact that a binary operation on two integer types returned a
