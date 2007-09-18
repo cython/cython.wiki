@@ -2,6 +2,17 @@
 Cython FAQ
 ^^^^^^^^^^
 
+QUESTION: Can I place the output (some bindings for another library in my case) under the BSD licence, or does it have to be the python-licence as well?
+
+ANSWER:
+The Python License is different from the GPL used for GCC, for example. GCC requires a special exception clause for its output as it is *linked* against the library part of GCC, i.e. against GPL software, which triggers the GPL restrictions.
+
+Pyrex doesn't do anything similar, and linking against Python is not restricted by the Python License, so the output belongs to the User, no other rights or restrictions involved.
+
+Also, all of the copyright holders of Pyrex/Cython stated in mailing list that people are allowed to use the output of Pyrex/Cython however they would like.
+
+-------------------------------------------------------------------------
+
 QUESTION:
        *My understanding is/was that SageX is a fork of Pyrex.  I also see mention
        of something called lxml-Pyrex which is different in some ways as well,
@@ -28,19 +39,11 @@ QUESTION:
 
   **Update** lxml and SageX have been merged into Cython, and all gcc-specific code has been removed.
 
+-------------------------------------------------------------------------
+
 QUESTION: *Why does ** on int literals not work (as it seems to do in Pyrex)?*
 
-The fact that a binary operation on two integer types returned a
-float was counter-intuitive (both compared to every other kind of
-binary op in C, and the "expected" behavior from python). We
-discovered it because it was causing errors (e.g. in functions that
-were expecting an integer value but getting a float) and after much
-discussion decided that disabling this behavior was better than
-letting it go. Also a**b will (silently) overflow as an int/be
-inexact as a double except for very small values of b. If one *wants*
-the old behavior, one can always do, e.g, 13.0**5, where it is much
-clearer what's going on. One would have to do <int>(13**5) in pyrex
-anyway, which looks kind of strange.
+The fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much
+discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
 
-This is the only case I can think of that valid Pyrex is not valid
-Cython.
+This is the only case I can think of that valid Pyrex is not valid Cython.
