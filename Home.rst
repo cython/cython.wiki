@@ -1,8 +1,57 @@
 
-Cython Wiki
-^^^^^^^^^^^
+Cython: C-Extensions for Python, Wiki
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is a wiki for anything related to the [http://www.cython.org Cython] or [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex] projects.
 
+**[http://www.cython.org Cython]** is a language that makes writing C extensions for the Python language as easy as Python itself.
+
+**Cython** is based on the well-known [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex], but supports more cutting edge functionality and optimizations.
+
+Development of Cython is mainly motivated by the needs of [http://www.sagemath.org SAGE].
+
+----
+
+Quick Links
+^^^^^^^^^^^
+
  * [:FAQ: The Cython FAQ]
- * [:MemLeaks: A major cause and fix of Pyrex/Cython memory leaks]
+ * RecentChanges to this wiki
+ * [http://www.cython.org/cython-0.9.6.6.tgz Download Cython 0.9.6.6] (released 2007-08-29; Python Software Foundation License)
+ * [https://launchpad.net/cython Bug and Feature Tracker]
+ * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
+ * **Cython Installers**
+  * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
+
+People
+^^^^^^
+
+[http://www.behnel.de Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], and [http://wstein.org William Stein].
+
+Mailing Lists
+^^^^^^^^^^^^^
+
+We often use the [http://lists.copyleft.no/mailman/listinfo/pyrex Pyrex] mailing list.
+
+We also have a [http://groups.google.com/group/cython Google group], which we will soon phase out in favor of [https://lists.berlios.de/mailman/listinfo/cython-dev the berliOS list].
+
+Project Goals
+^^^^^^^^^^^^^
+
+ * Fully supported easy-to-use test suite: (see [http://www.cython.org/auttest.html this post]).
+ * EasyInstall support
+ * Put all the official Pyrex documentation into a latex document, clean it up, and augment it with discussion of all Cython-specific extensions.  Make sure the examples are plentify and can be automatically tested.
+ * Make Cython part of the standard distribution of Python (like ctypes).
+ * Cython should be able to compile all Python code except for some obvious exclusions, which will be worked out by developers.
+ * Very fast when the user explicitly declares types (but we're not going to do too much with type inference).  Precise benchmarks.
+
+Documentation
+^^^^^^^^^^^^^
+
+ * Official Pyrex [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/overview.html Language Overview] (note the [http://www.cython.org/hg/cython changes] though).
+  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/extension_types.html Extension Types]
+  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/sharing.html Sharing Declarations Between Pyrex Modules]
+  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/FAQ.html FAQ]
+  * [http://ldots.org/pyrex-guide/ Quick Guide to Pyrex] from Michael JasonSmith.
+ * CategoryCythonDoc lists pages that are related to Cython documentation.
+ * SAGE Days 4 talk highlighting some of the [http://cython.org/talks/SageX.pdf differences between Pyrex and SageX] (the predecessor of Cython).
