@@ -51,3 +51,4 @@ This is the only case I can think of that valid Pyrex is not valid Cython.
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
+ * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
