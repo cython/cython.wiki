@@ -123,8 +123,8 @@ if type(self) has a __dict__:
          return foo(args)
 [cdef method body]
 
- To detect whether or not a type has a dictionary, it just checks the
- ``tp_dictoffset`` slot, which is NULL (by default) for extension types, but non-
+ To detect whether or not a type has a dictionary, it just checks
+ the ``tp_dictoffset`` slot, which is NULL (by default) for extension types, but non-
  null for instance classes. If the dictionary exists, it does a single
  attribute lookup and can tell (by comparing pointers) whether or not
  the returned result is actually a new function. If, and only if, it
