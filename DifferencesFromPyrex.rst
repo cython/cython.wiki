@@ -102,4 +102,44 @@ Many optimizations (e.g. list indexing, tuple unpacking, caching of builtin name
 
  (please elaborate)
 
-Some stuff that used to be new is now incorporated into Pyrex (e.g. using fast c/api functions rather than builtins for stuff like len, and importing c functions across modules.
+ Some stuff that used to be new is now incorporated into Pyrex (e.g. using fast c/api functions rather than builtins for stuff like len, and importing c functions across modules.
+
+cpdef functions
+^^^^^^^^^^^^^^^
+
+ Cython adds a third function type on top of the usual ``def`` and ``cdef``. If a function is declared ``cpdef`` it can be called from and overridden by both extension and normal python subclasses.
+
+ You can essentially think of a cpdef method as a cdef method + some
+ extras. (That's how it's implemented at least.) First, it creates a
+ def method that does nothing but call the underlying cdef method (and
+ does argument unpacking/coercion if needed). At the top of the cdef
+ method a little bit of code is added to check to see if it's
+ overridden. Specifically, in pseudocode
+
+ {{{
+if type(self) has a __dict__:
+     foo = self.getattr('foo')
+     if foo is not wrapper_foo:
+         return foo(args)
+[cdef method body]
+
+ To detect whether or not a type has a dictionary, it just checks the
+ ``tp_dictoffset`` slot, which is NULL (by default) for extension types, but non-
+ null for instance classes. If the dictionary exists, it does a single
+ attribute lookup and can tell (by comparing pointers) whether or not
+ the returned result is actually a new function. If, and only if, it
+ is a new function, then the arguments packed into a tuple and the
+ method called. This is all very fast.
+
+ A flag is set so this lookup does not occur if one
+ calls the method on the class directly, e.g.
+
+ {{{
+cdef class A:
+   cpdef foo(self):
+      pass
+
+x = A()
+x.foo()  # will check to see if overridden
+A.foo(x) # will call A's implementation whether overridden or not
+
