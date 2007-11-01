@@ -7,7 +7,7 @@ List Comprehensions
 
  ``[expr(x) for x in A]`` is now available, implementing the full specification at http://www.python.org/dev/peps/pep-0202/ .
 
-Looping is optimized if A is a list. Also, use the for ... from syntax too, e.g.
+ Looping is optimized if A is a list. Also, use the for ... from syntax too, e.g.
  ``[i*i for i from 0 <= i < 10]``
 
 In-place operators
@@ -79,7 +79,18 @@ Assignment on declaration (e.g. "cdef int spam = 5")
 Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boolean)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- In c, ints are used for truth values. In python, any object can be used as a truth value (using the ``__nonzero__`` method, but the canonical choices are the two boolean objects True and False. The ``bint`` of "boolean int" object is compiled to a c int, but get coerced to and from Cython as booleans.
+ In c, ints are used for truth values. In python, any object can be used as a truth value (using the ``__nonzero__`` method, but the canonical choices are the two boolean objects True and False. The ``bint`` of "boolean int" object is compiled to a c int, but get coerced to and from Cython as booleans. The return type of comparisons and several builtins is a bint as well. This allows one to avoid having to wrap things in bool().
+ For example, one can write
+ {{{
+ def is_equal(x):
+     return x == y
+ }}}
+ which would return 1 or 0 in Pyrex, but returns True or False in python. One can declare variables and return values for functions to be of the bint type. For example
+ {{{
+ cdef int i = x
+ cdef bint b = x
+ }}}
+ The first conversion would happen via x.__int__() wheras the second would happen via x.__nonzero__(). (Actually, if x is the value True or False then no method call is made.)
 
 Improved error reporting (e.g. syntax error on non-existant builtin)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
