@@ -23,6 +23,8 @@ Quick Links
  * **Cython Installers**
   * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
+ * Tips and Tricks
+  * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
 
 People
 ^^^^^^
