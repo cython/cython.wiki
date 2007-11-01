@@ -5,37 +5,81 @@ Differences between Cython and Pyrex
 List Comprehensions
 ^^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ ``[expr(x) for x in A]`` is now available, implementing the full specification at http://www.python.org/dev/peps/pep-0202/ .
+
+Looping is optimized if A is a list. Also, use the for ... from syntax too, e.g.
+ ``[i*i for i from 0 <= i < 10]``
 
 In-place operators
 ^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ The following is now legal
+ {{{
+ x += 10
+ }}}
+ for all single-character operators, for both python and cdef variables. Side effects behave properly, i.e. for
+ {{{
+ L[foo()] += bar()
+ }}}
+ foo is called exactly once, before bar.
 
 Conditional expressions "x if b else y" (python 2.5)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ Conditional expressions as described in http://www.python.org/dev/peps/pep-0308/
+ {{{
+ X if C else Y
+ }}}
+ Only one of X and Y is evaluated, (depending on the value of C).
 
 cdef inline
 ^^^^^^^^^^^
 
- (please elaborate)
+ Module level functions can now be declared inline, with the inline keyword passed on to the compiler. These can be as fast as macros.
+ {{{
+ cdef inline int something_fast(int a, int b):
+    return a*a+b
+ }}}
 
 Assignment on declaration (e.g. "cdef int spam = 5")
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ In Pyrex, one must write
+ {{{
+ cdef int i, j, k
+ i = 2
+ j = 5
+ k = 7
+ }}}
+ Now, with cython, one can write
+ {{{
+ cdef int i = 2, j = 5, k = 7
+ }}}
+ The expression on the right hand side can be arbitrarily complicated, e.g.
+ {{{
+ cdef int n = python_call(foo(x,y), a+b+c) - 32
+ }}}
 
 'by' expression in for loop (e.g. "for i from 0 <= i < 10 by 2")
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ {{{
+ for i from 0 <= i < 10 by 2:
+     print i
+ }}}
+ yields
+ {{{
+ 0
+ 2
+ 4
+ 6
+ 8
+ }}}
 
 Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boolean)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- (please elaborate)
+ In c, ints are used for truth values. In python, any object can be used as a truth value (using the ``__nonzero__`` method, but the canonical choices are the two boolean objects True and False. The ``bint`` of "boolean int" object is compiled to a c int, but get coerced to and from Cython as booleans.
 
 Improved error reporting (e.g. syntax error on non-existant builtin)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
