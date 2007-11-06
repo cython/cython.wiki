@@ -11,8 +11,8 @@ These days, though, Pyrex offers an adequate bare minimum of C++ support, which 
 Procedure Overview
 ^^^^^^^^^^^^^^^^^^
 
- * Specify C++ language in setup.py script
- * Create cdef extern from blocks and declare classes as ctypedef struct blocks
+ * Specify C++ language in ``setup.py`` script
+ * Create ``cdef extern from`` blocks and declare classes as ``ctypedef struct`` blocks
  * Create constructors and destructors
  * Add class methods as function pointers
  * Create Pyrex wrapper class
