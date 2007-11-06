@@ -25,6 +25,7 @@ Quick Links
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
  * Tips and Tricks
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
+  * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
 
 People
 ^^^^^^
