@@ -73,7 +73,8 @@ Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy
 ::
 
     cdef extern from "Rectangle.h":
-        ctypedef struct c_Rectangle "Rectangle":  # known in Pyrex/Cython namespace as 'c_Rectangle' but in C++ as 'Rectangle'
+        # known in Pyrex/Cython namespace as 'c_Rectangle' but in C++ as 'Rectangle'
+        ctypedef struct c_Rectangle "Rectangle":
             int x0, y0, x1, y1
 
 We don't have any way of accessing the constructor/destructor or methods, but we'll cover this now.
