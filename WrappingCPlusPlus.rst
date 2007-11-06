@@ -1,6 +1,6 @@
 
-Recipes for Wrapping C++ Clases
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Wrapping C++ Clases in Pyrex/Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This page aims to get you quickly up to speed so you can wrap C++ interfaces with a minimum of pain and 'surprises'.
 In the past, Pyrex only supported wrapping of C APIs, and not C++. To wrap C++, one had to write a pure-C shim, containing functions for constructors/destructors and method invocations. Object pointers were passed around as opaque void pointers, and cast to/from object pointers as needed.
