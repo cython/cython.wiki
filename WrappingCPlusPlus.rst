@@ -170,8 +170,8 @@ In this document, we have discussed a relatively straightforward way of wrapping
 The major limitations I'm most immediately aware of (and there will be many more) include:
  * **Overloading** - not easy to overload methods or constructors, but there may be a workaround if you try some creative C name specifications
  * **Access to C-only functions** - whenever generating C++ code, Pyrex/Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Pyrex/Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
- ** includes the needed C headers in an ``extern "C"`` block
- ** contains minimal forwarding functions in C++, each of which calls the respective pure-C function
+  * includes the needed C headers in an ``extern "C"`` block
+  * contains minimal forwarding functions in C++, each of which calls the respective pure-C function
  * Advanced C++ features - eg templates
 
 In conclusion, though, a great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module.
