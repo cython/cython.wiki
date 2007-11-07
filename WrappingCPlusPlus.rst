@@ -2,6 +2,8 @@
 Wrapping C++ Clases in Pyrex/Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+----
+
 Overview
 ^^^^^^^^
 
@@ -21,6 +23,8 @@ Procedure Overview
  * Create constructors and destructors
  * Add class methods as function pointers
  * Create Pyrex wrapper class
+
+----
 
 An example C++ API
 ^^^^^^^^^^^^^^^^^^
@@ -42,6 +46,8 @@ Here is a tiny C++ API which we will use as an example throughout this document.
 
 This is pretty dumb, but should suffice to demonstrate the steps involved.
 
+----
+
 Specify C++ language in setup.py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -60,6 +66,8 @@ In Pyrex/Cython ``setup.py`` scripts, one normally instantiates an ``Extension``
         )
 
 With the ``language="c++"`` keyword, Pyrex/Cython distutils will generate a C++ file.
+
+----
 
 Create cdef extern from block
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -127,6 +135,8 @@ So if we convert each of these to function pointers and stick them in our extern
 
 Here, we have each of the methods declared as a function pointer, which will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
 
+----
+
 Create Pyrex wrapper class
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -159,6 +169,8 @@ And there we have it. From a Python perspective, this extension type will look a
             def __get__(self): return self.thisptr.x0
             def __set__(self, x0): self.thisptr.x0 = x0
         ...
+
+----
 
 Caveats and Limitations
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -201,6 +213,8 @@ Advanced C++ features
 ^^^^^^^^^^^^^^^^^^^^^
 
 For example, C++ templates
+
+----
 
 Conclusion
 ^^^^^^^^^^
