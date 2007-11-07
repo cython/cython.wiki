@@ -8,3 +8,20 @@ from module import *
 ^^^^^^^^^^^^^^^^^^^^
 
 This relies on at-runtime insertion of objects into the current namespace and probably will be one of the few features never implemented (as any implementation would be very slow). However, there is the ``--pre-import`` option with treats all un-declared names as coming from the specified module, which has the same effect as putting "from module import *" at the top-level of the code. Note: the one difference is that builtins cannot be overriden in this way, as the 'pre-import' scope is even higher than the builtin scope.
+
+Nested def statements
+^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+    def make_func():
+        def f(x):
+            return x*x
+        return f
+
+(work in progress) This relies on functional closures
+
+Generators
+^^^^^^^^^^
+
+Using the ``yield`` keywords. (work in progress) This relies on functional closures
