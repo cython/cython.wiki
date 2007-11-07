@@ -23,7 +23,7 @@ Quick Links
  * **Cython Installers**
   * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
- * [:Unsupported: Unsupported Python features]
+ * [:Unsupported: Unsupported Python features] (aka TODO list)
  * Tips and Tricks
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
