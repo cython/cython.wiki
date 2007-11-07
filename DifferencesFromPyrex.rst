@@ -148,3 +148,4 @@ x = A()
 x.foo()  # will check to see if overridden
 A.foo(x) # will call A's implementation whether overridden or not
 
+ See [:EarlyBindingForSpeed] for explanation and usage tips.
