@@ -40,7 +40,7 @@ Conditional expressions "x if b else y" (python 2.5)
 cdef inline
 ^^^^^^^^^^^
 
- Module level functions can now be declared inline, with the inline keyword passed on to the compiler. These can be as fast as macros.
+ Module level functions can now be declared inline, with the inline keyword passed on to the c compiler. These can be as fast as macros.
  {{{
  cdef inline int something_fast(int a, int b):
     return a*a+b
