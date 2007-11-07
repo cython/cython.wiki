@@ -95,7 +95,7 @@ Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boo
  cdef int i = x
  cdef bint b = x
  }}}
- The first conversion would happen via x.__int__() wheras the second would happen via x.__nonzero__(). (Actually, if x is the value True or False then no method call is made.)
+ The first conversion would happen via ``x.__int__()`` wheras the second would happen via ``x.__nonzero__()``. (Actually, if x is the python object True or False then no method call is made.)
 
 Improved error reporting (e.g. syntax error on non-existant builtin)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
