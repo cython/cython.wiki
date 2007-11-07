@@ -2,11 +2,16 @@
 Wrapping C++ Clases in Pyrex/Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Overview
+^^^^^^^^
+
 This page aims to get you quickly up to speed so you can wrap C++ interfaces with a minimum of pain and 'surprises'.
 
 In the past, Pyrex only supported wrapping of C APIs, and not C++. To wrap C++, one had to write a pure-C shim, containing functions for constructors/destructors and method invocations. Object pointers were passed around as opaque void pointers, and cast to/from object pointers as needed. This approach did work, but it got awfully messy and error-prone when trying to wrap APIs with large class hierarchies and lots of inheritance.
 
 These days, though, Pyrex offers an adequate bare minimum of C++ support, which Cython has inherited. The approach described in this document will help you wrap a lot of C++ code with only moderate effort. There are some limitations, which we will discuss at the end of the document.
+
+----
 
 Procedure Overview
 ^^^^^^^^^^^^^^^^^^
@@ -22,16 +27,18 @@ An example C++ API
 
 Here is a tiny C++ API which we will use as an example throughout this document. Let's assume it will be in a header file called ``Rectangle.h``:
 
-{{{class Rectangle {
-public:
-  int x0, y0, x1, y1;
-  Rectangle(int x0, int y0, int x1, int y1);
-  ~Rectangle();
-  int getLength();
-  int getHeight();
-  int getArea();
-  void move(int dx, int dy);
-};
+::
+
+    class Rectangle {
+    public:
+      int x0, y0, x1, y1;
+      Rectangle(int x0, int y0, int x1, int y1);
+      ~Rectangle();
+      int getLength();
+      int getHeight();
+      int getArea();
+      void move(int dx, int dy);
+    };
 
 This is pretty dumb, but should suffice to demonstrate the steps involved.
 
@@ -89,7 +96,6 @@ We now need to expose a constructor and destructor into the Pyrex/Cython namespa
     cdef extern from "Rectangle.h":
         ctypedef struct c_Rectangle "Rectangle":
             int x0, y0, x1, y1
-    
         c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
         void del_Rectagle "delete" (c_Rectangle *rect)
 
@@ -116,7 +122,6 @@ So if we convert each of these to function pointers and stick them in our extern
             int (*getHeight)()
             int (*getArea)()
             void (*move)(int dx, int dy)
-    
         c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
         void del_Rectagle "delete" (c_Rectangle *rect)
 
@@ -132,24 +137,17 @@ Common programming practice is to create a Pyrex/Cython extension type which hol
 ::
 
     cdef class Rectangle:
-    
         c_Rectangle *thisptr      # hold a C++ instance which we're wrapping
-    
         def __cinit__(self, int x0, int y0, int x1, int y1):
             self.thisptr = new_Rectangle(x0, y0, x1, y1)
-    
         def __dealloc__(self):
             del_Rectangle(self.thisptr)
-    
         def getLength(self):
             return self.thisptr.getLength()
-    
         def getHeight(self):
             return self.thisptr.getHeight()
-    
         def getArea(self):
             return self.thisptr.getArea()
-    
         def move(self, dx, dy):
             self.thisptr.move(dx, dy)
 
@@ -178,6 +176,7 @@ Access to C-only functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Whenever generating C++ code, Pyrex/Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Pyrex/Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
+
  * includes the needed C headers in an ``extern "C"`` block
  * contains minimal forwarding functions in C++, each of which calls the respective pure-C function
 
@@ -194,7 +193,6 @@ If you have a class ``Foo`` with a child class ``Bar``, and ``Foo`` has a method
             def myfunc(self):
                 ...
                 b.fred()   # wrong, won't work
-    
                 (<Foo *>(self.b)).fred() # should work, Pyrex now thinks it's a 'Foo'
 
 It might take some experimenting by others (you?) to find the most elegant ways of handling this issue.
@@ -207,7 +205,6 @@ For example, C++ templates
 Conclusion
 ^^^^^^^^^^
 
-A great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module.
-There's a bit of manual work involved, and an annoying maintenance burden if the C++ library you're wrapping is frequently changing, but this recipe should hopefully keep the discomfort to a minimum.
+A great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module. There's a bit of manual work involved, and an annoying maintenance burden if the C++ library you're wrapping is frequently changing, but this recipe should hopefully keep the discomfort to a minimum.
 
 If you do have any problems, I'd be happy to hear from you: rebirth_REMOVETHISPART@orcon.net.nz
