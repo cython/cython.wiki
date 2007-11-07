@@ -168,10 +168,46 @@ Caveats and Limitations
 In this document, we have discussed a relatively straightforward way of wrapping C++ classes with Pyrex/Cython. However, there are some limitations in this approach, some of which could be overcome with clever workarounds (anyone here want to share some?), but some of which will require new features in Pyrex/Cython.
 
 The major limitations I'm most immediately aware of (and there will be many more) include:
- * **Overloading** - not easy to overload methods or constructors, but there may be a workaround if you try some creative C name specifications
- * **Access to C-only functions** - whenever generating C++ code, Pyrex/Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Pyrex/Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
-  * includes the needed C headers in an ``extern "C"`` block
-  * contains minimal forwarding functions in C++, each of which calls the respective pure-C function
- * Advanced C++ features - eg templates
 
-In conclusion, though, a great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module.
+Overloading
+^^^^^^^^^^^
+
+Presently, it's not easy to overload methods or constructors, but there may be a workaround if you try some creative C name specifications
+
+Access to C-only functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Whenever generating C++ code, Pyrex/Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Pyrex/Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
+ * includes the needed C headers in an ``extern "C"`` block
+ * contains minimal forwarding functions in C++, each of which calls the respective pure-C function
+
+Inherited C++ methods
+^^^^^^^^^^^^^^^^^^^^^
+
+If you have a class ``Foo`` with a child class ``Bar``, and ``Foo`` has a method ``fred``, then you'll have to cast to access this method from ``Bar`` objects. For example:
+
+::
+
+        class MyClass:
+            Bar *b
+            ...
+            def myfunc(self):
+                ...
+                b.fred()   # wrong, won't work
+    
+                (<Foo *>(self.b)).fred() # should work, Pyrex now thinks it's a 'Foo'
+
+It might take some experimenting by others (you?) to find the most elegant ways of handling this issue.
+
+Advanced C++ features
+^^^^^^^^^^^^^^^^^^^^^
+
+For example, C++ templates
+
+Conclusion
+^^^^^^^^^^
+
+A great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module.
+There's a bit of manual work involved, and an annoying maintenance burden if the C++ library you're wrapping is frequently changing, but this recipe should hopefully keep the discomfort to a minimum.
+
+If you do have any problems, I'd be happy to hear from you: rebirth_REMOVETHISPART@orcon.net.nz
