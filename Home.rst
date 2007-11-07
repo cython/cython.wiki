@@ -26,6 +26,7 @@ Quick Links
  * Tips and Tricks
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
+  * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
 
 People
 ^^^^^^
