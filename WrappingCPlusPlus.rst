@@ -212,7 +212,52 @@ It might take some experimenting by others (you?) to find the most elegant ways 
 Advanced C++ features
 ^^^^^^^^^^^^^^^^^^^^^
 
-For example, C++ templates
+Templates
+^^^^^^^^^
+
+Cython does not natively understand C++ templates but we can put them to use in some way. As an example consider an STL vector of C ints:
+
+::
+
+    cdef extern from "some .h file which includes <vector>":
+        ctypedef struct intvec "std::vector<unsigned int>":
+            void (* push_back)(int elem)
+    
+        intvec intvec_factory "std::vector<unsigned int>"(int len)
+
+now we can use the vector like this:
+
+::
+
+    cdef intvec v = intvec_factory(2)
+    v.push_back(2)
+
+Overloading
+^^^^^^^^^^^
+
+To support function overloading simply add different alias to each signature, so if you have e.g.
+
+::
+
+    int foo(int a);
+    int foo(int a, int b);
+
+in your C++ header then interface it like this in your
+
+::
+
+    int fooi "foo"(int)
+    int fooii "foo"(int, int)
+
+Operators
+^^^^^^^^^
+
+Some operators (e.g. +,-,...) can be accessed from Cython like this:
+
+::
+
+    ctypedef struct c_Rectangle "Rectangle":
+       c_Rectangle (*add) "operator+"(c_Rectangle right)
 
 ----
 
