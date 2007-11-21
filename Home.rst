@@ -28,6 +28,7 @@ Quick Links
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
   * [:WrappingNumpy: Helpful notes for accessing numpy arrays from C]
+  * [:RangeFromConverting: Automatically convert range(...) to from .. <= .. < ..]
   * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
 
 People
