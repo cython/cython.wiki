@@ -68,34 +68,35 @@ Here is a script which does that:
     for_statement = Literal("for").suppress() + ident + Literal("in").suppress() + Literal("range").suppress() + Suppress("(") + delimitedList(Combine(term)) + Suppress(")") + Suppress(":")
     for_statement.setParseAction(processfor)
     
-    test_data = """
-    a = 0
-    for i in range(1, dim):
-        a += i
-    for i in range(2, dim - 1):
-        a *= i
-    for i in range(x, dim):
-        a -= i
-    for i in range(dim):
-        a -= i
-    for i in range(5):
-        a -= i
-    for i in range(dim - 1):
-        a -= i
-    for i in range(2*dim - 1):
-        a -= i
-    for i in range(2*(dim - 1)):
-        a -= i
-    for i in range(3, 2*(dim - 3*(a+ fn(b)))):
-        a -= i
-    for i in range(3, 2*(dim - 3*(a+ fn(a,b)))):
-        a -= i
-    """
-    # this works:
-    #print test_data
-    #print for_statement.transformString(test_data)
-    
     f = open(sys.argv[1])
     print for_statement.transformString("".join(f.readlines()))
+    $
 
-It opens a file, changes all range(..) to from ..., and prints the result to stdout. The ``test_data`` variable contains all things, that this simple script can parse. You need [http://pyparsing.wikispaces.com/ pyparsing] to run it.
+It opens a file, changes all range(..) to from ..., and prints the result to stdout. You need [http://pyparsing.wikispaces.com/ pyparsing] to run it:
+
+::
+
+    $ python t.py testt.py
+    a = 0
+    for i from 1 <= i < dim:
+        a += i
+    for i from 2 <= i < dim - 1:
+        a *= i
+    for i from x <= i < dim:
+        a -= i
+    for i from 0 <= i < dim:
+        a -= i
+    for i from 0 <= i < 5:
+        a -= i
+    for i from 0 <= i < dim - 1:
+        a -= i
+    for i from 0 <= i < 2*dim - 1:
+        a -= i
+    for i from 0 <= i < 2*(dim - 1):
+        a -= i
+    for i from 3 <= i < 2*(dim - 3*(a+ fn(b))):
+        a -= i
+    for i from 3 <= i < 2*(dim - 3*(a+ fn(a,b))):
+        a -= i
+    $
+
