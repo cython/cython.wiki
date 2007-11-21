@@ -28,7 +28,7 @@ Imagine this simple file:
 
 The generated code is slow though, because range() is slow. I can either manually change all ranges to the "from 1 <= i <= dim -1" idiom, but that's annoying. I prefer Cython to do it automatically (for example by providing a switch "--convertrange" or something, it doesn't have to be default).
 
-Here is a script which does that:
+Here is a simple script which does that:
 
 ::
 
