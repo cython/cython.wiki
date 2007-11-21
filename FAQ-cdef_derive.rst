@@ -1,6 +1,6 @@
 Describe FAQ/cdef derive here.
 
-An example of deriving from a builtin type (using the sage notebook):
+An example from Greg Ewing illustrating deriving from a builtin type (using the sage notebook):
 
 ::
 
