@@ -58,7 +58,7 @@ I originally tried that, and built the whole framework under Pyrex. Built and in
     from dvedit.filters.flip import FlipFilter
     from dvedit.filters.reverse import ReverseFilter
 
-And, the crash always happened on the import of the third dvedit.filters.* module. No matter how I simplified dvedit.core.pyx and each of the dvedit.filters.*.pyx files, the problem kept happening. So maybe that was the gods telling me that now is a good time to commit to Cython.
+And, the crash always happened on the import of the third ``dvedit.filters.*`` module. No matter how I simplified ``dvedit.core.pyx`` and each of the ``dvedit.filters.*.pyx`` files, the problem kept happening. So maybe that was the gods telling me that now is a good time to commit to Cython.
 
 Under Cython, this module hierarchy is laid out exactly as for pure-python files:
 
@@ -77,7 +77,7 @@ Under Cython, this module hierarchy is laid out exactly as for pure-python files
 
 Much simpler.
 
-However, I couldn't get it to build under distutils. It took a bit of time sifting through Pyrex source, and sticking in print statements here and there, to figure out the bleedingly obvious solution. So here's the setup.py file I'm using to build all this. There's a tiny amount of sophistication - my setup.py file does a scan of the ``dveidt`` directory to find all the ``.pyx`` files, and creates ``Extension`` objects for each of them.
+However, I couldn't get it to build under distutils. It took a bit of time sifting through Pyrex source, and sticking in ``print`` statements here and there, to figure out the bleedingly obvious solution. So here's the ``setup.py`` file I'm using to build all this. There's a tiny amount of sophistication - my ``setup.py`` file does a recursive scan of the ``dvedit`` directory to find all the ``.pyx`` files, and creates ``Extension`` objects for each of them.
 
 ::
 
