@@ -22,12 +22,12 @@ I wanted to create the following package hierarchy:
     dvedit.filters.flip       - ditto
     dvedit.filters.reverse    - ditto
 
-The tricky thing was that the ``dvedit.filters.*`` extension modules do a ``cimport`` of class definitions from ``dvedit.core``. Initially, when compiling, I couldn't get Cython to find the .pxd file for dvedit.core. Even if I got it all to compile, then I couldn't get all the modules to load at run-time.
+The tricky thing was that the ``dvedit.filters.*`` extension modules do a ``cimport`` of class definitions from ``dvedit.core``. Initially, when compiling, I couldn't get Cython to find the ``.pxd`` file for dvedit.core. Even if I got it all to compile, then I couldn't get all the modules to load at run-time.
 
 The Solution
 ^^^^^^^^^^^^
 
-The area of module hierarchy within packages is one where Cython and Pyrex differ markedly. Pyrex insists that .pyx files be named according to their position in the hierarchy, while Cython allows the .pyx files to exist under their 'leaf names' at the appropriate place in a package directory (just like pure-python modules, java source files etc).
+The area of module hierarchy within packages is one where Cython and Pyrex differ markedly. Pyrex insists that ``.pyx`` and ``.pxd`` files be named according to their position in the hierarchy, while Cython allows the ``.pyx`` files to exist under their 'leaf names' at the appropriate place in a package directory (just like pure-python modules, java source files etc).
 
 So for Pyrex, you'd have all the files sitting flat together in a directory:
 
@@ -44,7 +44,10 @@ Also, you'd have to have a separate directory tree containing the pure-python co
 ::
 
     dvedit/
+      __init__.py
       clipview.py
+      filters/
+        __init__.py
 
 I originally tried that, and built the whole framework under Pyrex. Built and installed fine, and initially seemed to work. However, for some strange reason, the following script would cause a SEGV and much stack corruption:
 
@@ -62,10 +65,12 @@ Under Cython, this module hierarchy is laid out exactly as for pure-python files
 ::
 
     dvedit/
+      __init__.py
       core.pxd
       core.pyx
       clipview.py
       filters/
+        __init__.py
         inverse.pyx
         flip.pyx
         reverse.pyx
