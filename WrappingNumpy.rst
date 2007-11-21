@@ -44,7 +44,7 @@ use with
     >>> mysum(array([1., 2., 3., -8]))
     -2.0
 
-Note: you can modify the array inplace and it will work. For example, you can add a line in matrix.pyx:
+Note: you can modify the array inplace and it will work. For example, you can add a line to ``mysum`` in ``matrix.pyx``:
 
 ::
 
