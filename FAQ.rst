@@ -2,6 +2,10 @@
 Cython FAQ
 ^^^^^^^^^^
 
+QUESTION: Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
+
+ANSWER: [:/cdef_derive: Yes it is]
+
 QUESTION: Can I place the output (some bindings for another library in my case) under the BSD licence, or does it have to be the python-licence as well?
 
 ANSWER:
