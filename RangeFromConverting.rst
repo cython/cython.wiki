@@ -98,4 +98,4 @@ Here is a script which does that:
     f = open(sys.argv[1])
     print for_statement.transformString("".join(f.readlines()))
 
-It opens a file, changes all range(..) to from ..., and prints the result to stdout. The ``test_data`` variable contains all things, that this simple script can parse. You need pyparsing to run it.
+It opens a file, changes all range(..) to from ..., and prints the result to stdout. The ``test_data`` variable contains all things, that this simple script can parse. You need [http://pyparsing.wikispaces.com/ pyparsing] to run it.
