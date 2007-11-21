@@ -1,4 +1,4 @@
-Let's show it on an example, that takes Python numpy array of floats, converts it to C double array, sums the elements and modifies it in place and return everything back to Python.
+Let's show it on an example, that takes Python numpy array of floats, converts it to C double array, sums the elements and modifies it in place and returns everything back to Python.
 
 Create ``matrix.pyx``:
 
