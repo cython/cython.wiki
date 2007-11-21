@@ -15,16 +15,14 @@ Create ``matrix.pyx``:
             cdef intp *strides
             cdef int flags
     
-    def mysum(numpy_matrix):
-        cdef ndarray n
-        cdef double *p
-        cdef int dim
-        n = numpy_matrix
-        p = <double *>n.data
-        dim = n.dimensions[0]
+    def mysum(ndarray a):
+        cdef double *p = <double *>a.data
+        cdef int dim = a.dimensions[0]
+    
         cdef double s=0
         for i in range(dim):
             s += p[i]
+        p[0] = 13.
         return s
 
 Compile with:
@@ -35,19 +33,19 @@ Compile with:
     gcc -O3 -I/usr/include/python2.4/ -I/usr/lib/python2.4/site-packages/numpy/core/include/numpy/ -c -o matrix.o matrix.c
     gcc -shared matrix.o -o matrix.so
 
-use with
+use like
 
 ::
 
-    >>> from numpy import array
-    >>> from matrix import mysum
-    >>> mysum(array([1., 2., 3., -8]))
+    $ cat t.py
+    from numpy import array
+    from matrix import mysum
+    a = array([1., 2., 3., -8])
+    print a
+    print mysum(a)
+    print a
+    $ python t.py
+    [ 1.  2.  3. -8.]
     -2.0
+    [ 13.   2.   3.  -8.]
 
-Note: you can modify the array inplace and it will work. For example, you can add a line to ``mysum`` in ``matrix.pyx``:
-
-::
-
-    p[0] = 13.
-
-and when you run the function in Python, the first element of the matrix will be 13.
