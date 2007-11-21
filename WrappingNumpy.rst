@@ -44,3 +44,10 @@ use with
     >>> mysum(array([1., 2., 3., -8]))
     -2.0
 
+Note: you can modify the array inplace and it will work. For example, you can add a line in matrix.pyx:
+
+::
+
+    p[0] = 13.
+
+and when you run the function in Python, the first element of the matrix will be 13.
