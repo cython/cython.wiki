@@ -20,6 +20,8 @@ http://cython.org/
 
 The same as Pyrex, but some new nice features added, see DifferencesFromPyrex for details.
 
+Projects: SAGE
+
 SWIG
 ^^^^
 
