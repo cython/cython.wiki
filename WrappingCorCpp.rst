@@ -15,3 +15,18 @@ Cython
 ^^^^^^
 
 http://cython.org/
+
+SWIG
+^^^^
+
+http://www.swig.org/
+
+Boost.Python
+^^^^^^^^^^^^
+
+http://www.boost.org/libs/python/doc/
+
+SIP
+^^^
+
+http://www.riverbankcomputing.co.uk/sip/
