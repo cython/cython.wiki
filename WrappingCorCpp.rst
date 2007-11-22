@@ -61,4 +61,4 @@ f2py
 
 http://www.scipy.org/F2py
 
-It's mostly for wrapping fortran files, but it can also wrap C files, even though it's not a well documented feature.
+It's mostly for wrapping fortran files, but it can also wrap C files, even though it's not a very well-known [http://www.scipy.org/Cookbook/f2py_and_NumPy feature].
