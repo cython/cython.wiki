@@ -40,3 +40,10 @@ SIP
 http://www.riverbankcomputing.co.uk/sip/
 
 There are not many users, mostly only used for PyQT and PyKDE bindings. Similar to SWIG.
+
+f2py
+^^^^
+
+http://www.scipy.org/F2py
+
+It's mostly for wrapping fortran files, but it can also wrap C files, even though it's not a well documented feature.
