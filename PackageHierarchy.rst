@@ -77,7 +77,7 @@ Under Cython, this module hierarchy is laid out exactly as for pure-python files
 
 Much simpler.
 
-However, I couldn't get it to build under distutils. It took a bit of time sifting through Pyrex source, and sticking in ``print`` statements here and there, to figure out the bleedingly obvious solution. So here's the ``setup.py`` file I'm using to build all this. There's a tiny amount of sophistication - my ``setup.py`` file does a recursive scan of the ``dvedit`` directory to find all the ``.pyx`` files, and creates ``Extension`` objects for each of them.
+However, I couldn't get it to build under distutils. It took a bit of time sifting through Pyrex source, and sticking in ``print`` statements here and there, to figure out the bleedingly obvious solution - adding ``"."`` to the ``include_dirs`` list in the ``Extension`` constructor call. So here's the ``setup.py`` file I'm using to build all this. There's a tiny amount of sophistication added - my ``setup.py`` file does a recursive scan of the ``dvedit`` directory to find all the ``.pyx`` files, and creates ``Extension`` objects for each of them.
 
 ::
 
