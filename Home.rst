@@ -21,8 +21,9 @@ Quick Links
  * [https://launchpad.net/cython Bug and Feature Tracker]
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
  * **Cython Installers**
-  * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
+   * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
+ * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
  * [:Unsupported: Unsupported Python features] (aka TODO list)
  * Tips and Tricks
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
