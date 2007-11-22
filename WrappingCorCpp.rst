@@ -25,14 +25,16 @@ SWIG
 
 http://www.swig.org/
 
-Can wrap almost any C and C++ code, including templates etc. Disadvantage is that it produces a C file, this compiles to .so, but then it also produces a Python wrapper on top of this .so file. So it's messy and it's slow.
+Can wrap almost any C and C++ code, including templates etc. Disadvantage is that it produces a C file, this compiles to .so, but then it also produces a Python wrapper on top of this .so file. So it's messy and it's slow. Also SWIG is not only targeting Python, but other languages as well.
 
 SIP
 ^^^
 
 http://www.riverbankcomputing.co.uk/sip/
 
-There are not many users, mostly only used for PyQT and PyKDE bindings. Similar to SWIG.
+Similar to SWIG, but only aimed at wrapping C++ to Python.
+
+Projects: PyQT, PyKDE
 
 Boost.Python
 ^^^^^^^^^^^^
