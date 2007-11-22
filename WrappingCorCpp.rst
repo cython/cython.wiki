@@ -29,6 +29,8 @@ http://www.swig.org/
 
 Can wrap almost any C and C++ code, including templates etc. Disadvantage is that it produces a C file, this compiles to .so, but then it also produces a Python wrapper on top of this .so file. So it's messy and it's slow. Also SWIG is not only targeting Python, but other languages as well.
 
+Projects: [http://pysvn.tigris.org/ pysvn], [http://www.wxpython.org/ wxPython], [http://pyopengl.sourceforge.net/ PyOpenGL] and many [http://www.swig.org/projects.html more].
+
 SIP
 ^^^
 
