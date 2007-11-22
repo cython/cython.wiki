@@ -27,6 +27,13 @@ http://www.swig.org/
 
 Can wrap almost any C and C++ code, including templates etc. Disadvantage is that it produces a C file, this compiles to .so, but then it also produces a Python wrapper on top of this .so file. So it's messy and it's slow.
 
+SIP
+^^^
+
+http://www.riverbankcomputing.co.uk/sip/
+
+There are not many users, mostly only used for PyQT and PyKDE bindings. Similar to SWIG.
+
 Boost.Python
 ^^^^^^^^^^^^
 
@@ -34,12 +41,12 @@ http://www.boost.org/libs/python/doc/
 
 The bindings are fast, but the C++ files compile very slowly and it's very difficult to debug (several pages of C++ errors in templates if you make a mistake in your code).
 
-SIP
-^^^
+Py++
+^^^^
 
-http://www.riverbankcomputing.co.uk/sip/
+http://www.language-binding.net/pyplusplus/pyplusplus.html
 
-There are not many users, mostly only used for PyQT and PyKDE bindings. Similar to SWIG.
+It generates Boost.Python wrappers.
 
 f2py
 ^^^^
