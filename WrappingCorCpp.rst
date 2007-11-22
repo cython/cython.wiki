@@ -52,6 +52,8 @@ http://www.language-binding.net/pyplusplus/pyplusplus.html
 
 It generates Boost.Python wrappers.
 
+Projects: [http://www.ogre3d.org/wiki/index.php/PyOgre PyOgre]
+
 f2py
 ^^^^
 
