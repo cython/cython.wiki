@@ -20,7 +20,7 @@ http://cython.org/
 
 The same as Pyrex, but some new nice features added, see DifferencesFromPyrex for details.
 
-Projects: SAGE
+Projects: [http://www.riverbankcomputing.co.uk/pykde/index.php SAGE]
 
 SWIG
 ^^^^
@@ -36,7 +36,7 @@ http://www.riverbankcomputing.co.uk/sip/
 
 Similar to SWIG, but only aimed at wrapping C++ to Python.
 
-Projects: PyQT, PyKDE
+Projects: [http://www.riverbankcomputing.co.uk/pyqt/ PyQT], [http://www.riverbankcomputing.co.uk/pykde/index.php PyKDE]
 
 Boost.Python
 ^^^^^^^^^^^^
