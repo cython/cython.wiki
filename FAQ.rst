@@ -23,7 +23,6 @@ Today, cython is an advanced version of Pyrex that has several additions already
            2. List comprehensions
            3. Optimized looping (for blah in blah: is much faster in Cython)
            4. Better support for module imports: import a.b.cython_module
-           5. 64-bit Python 2.5 support (thanks to Stefan Behnel)
 
 The intention is to make it a drop-in replacement for existing Pyrex code.
 
