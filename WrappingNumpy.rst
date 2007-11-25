@@ -49,3 +49,7 @@ use like
     -2.0
     [ 13.   2.   3.  -8.]
 
+Discussion
+^^^^^^^^^^
+
+This would be very nice to grow up into an example of manipulating an array of extension types.
