@@ -166,3 +166,8 @@ Conclusion
 This page has, using a real example, illustrated how to create a working distribution package containing a hierarchy of Cython and pure-Python modules.
 
 One non-intuitive pitfall was the need to put ``"."`` into the ``include_dirs`` list in each ``Extension`` constructor call, so that the Cython compiler could find the needed ``.pxd`` files when various modules perform a ``cimport``. Another pitfall was the need to list all submodule names in the ``packages`` list in the final ``setup()`` call. But with these details addressed, Cython just gets on with the job of building a perfectly working package tree of interdependent extension modules and pure-python modules.
+
+Discussion
+^^^^^^^^^^
+
+Some attached files: [[AttachList]]
