@@ -20,7 +20,7 @@ Create ``matrix.pyx``:
         cdef int dim = a.dimensions[0]
     
         cdef double s=0
-        for i in range(dim):
+        for i from 0 <= i < dim:
             s += p[i]
         p[0] = 13.
         return s
