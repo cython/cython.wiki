@@ -68,4 +68,4 @@ PyD
 
 http://pyd.dsource.org/
 
-This works like boost.python, but for the [http://www.digitalmars.com/d/ D language], maybe it is possible to call C++ things from D, that would allow to bind C++ to Python, through D. The advantage of PyD over boost.python are [http://pyd.dsource.org/vsboost.html described] on the upstream webpage - basically it removes all the problems mentioned above that boost.python has.
+This works like boost.python, but for the [http://www.digitalmars.com/d/ D language], maybe it is possible to call C++ things from D, that would allow to bind C++ to Python, through D. The advantages of PyD over boost.python are [http://pyd.dsource.org/vsboost.html described] on the upstream webpage - basically it removes all the problems mentioned above that boost.python has.
