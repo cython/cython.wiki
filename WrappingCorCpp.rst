@@ -62,3 +62,10 @@ f2py
 http://www.scipy.org/F2py
 
 It's mostly for wrapping fortran files, but it can also wrap C files, even though it's not a very well-known [http://www.scipy.org/Cookbook/f2py_and_NumPy feature].
+
+PyD
+^^^
+
+http://pyd.dsource.org/
+
+This works like boost.python, but for the [http://www.digitalmars.com/d/ D language], maybe it is possible to call C++ things from D, that would allow to bind C++ to Python, through D. The advantage of PyD over boost.python are [http://pyd.dsource.org/vsboost.html described] on the upstream webpage - basically it removes all the problems mentioned above that boost.python has.
