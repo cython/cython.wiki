@@ -97,6 +97,20 @@ Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boo
  }}}
  The first conversion would happen via ``x.__int__()`` wheras the second would happen via ``x.__nonzero__()``. (Actually, if x is the python object True or False then no method call is made.)
 
+Executable class bodies
+^^^^^^^^^^^^^^^^^^^^^^^
+
+  Including a working classmethod
+
+  {{{
+  cdef class Blah:
+      def some_method(self):
+          print self
+      some_method = classmethod(some_method)
+      a = 2*3
+      print "hi", a
+  }}}
+
 Improved error reporting (e.g. syntax error on non-existant builtin)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
