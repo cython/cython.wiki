@@ -32,6 +32,7 @@ Quick Links
   * [:RangeFromConverting: Automatically convert range(...) to from .. <= .. < ..]
   * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
   * [:PackageHierarchy: Successful creation of a hierarchy of modules in a package]
+  * [:DebuggingTechniques: One method for source-level debugging]
 
 People
 ^^^^^^
