@@ -135,6 +135,17 @@ For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is 
 
 (Can anyone offer some wisdom here for debugging Cython/Pyrex with the MinGW Dev-C++ IDE?)
 
+For Sage Users
+^^^^^^^^^^^^^^
+
+Typing
+
+::
+
+    sage -gdb
+
+at the command line will start up Sage but under gdb, so you can get back traces, etc.  We don't have any special support for ddd yet in Sage.
+
 Conclusion
 ^^^^^^^^^^
 
