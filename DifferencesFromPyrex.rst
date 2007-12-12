@@ -163,3 +163,15 @@ x.foo()  # will check to see if overridden
 A.foo(x) # will call A's implementation whether overridden or not
 
  See [:EarlyBindingForSpeed] for explanation and usage tips.
+
+(Optional) automatic range conversion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ This will convert statements of the form ``for i in range(...)``
+ to ``for i from ...`` when i is any cdef'd integer type, and the direction
+ (i.e. sign of step) can be determined.
+
+ WARNING: This may change the symantics if the range causes assignment to
+ i to overflow. Specifically, if this option is set, an error will be
+ raised before the loop is entered, wheras without this option the loop
+ will execute util a overflowing value is encountered.
