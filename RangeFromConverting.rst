@@ -1,3 +1,5 @@
+Update: this can not be handled automatically (and more selectively) via an option. See http://wiki.cython.org/DifferencesFromPyrex
+
 Imagine this simple file:
 
 inline:exampleIn.pyx
