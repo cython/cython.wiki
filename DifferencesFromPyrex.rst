@@ -174,4 +174,4 @@ A.foo(x) # will call A's implementation whether overridden or not
  WARNING: This may change the symantics if the range causes assignment to
  i to overflow. Specifically, if this option is set, an error will be
  raised before the loop is entered, wheras without this option the loop
- will execute util a overflowing value is encountered.
+ will execute until a overflowing value is encountered.
