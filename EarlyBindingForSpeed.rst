@@ -45,7 +45,7 @@ However, in Pyrex, it is possible to eliminate a lot of this overhead in cases w
                 area = -area
             return area
         def area(self):
-            return self.area()
+            return self._area()
     
     def rectArea(x0, y0, x1, y1):
         cdef Rectangle rect
