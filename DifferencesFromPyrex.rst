@@ -121,7 +121,7 @@ Many optimizations (e.g. list indexing, tuple unpacking, caching of builtin name
 
  (please elaborate)
 
- Some stuff that used to be new is now incorporated into Pyrex (e.g. using fast c/api functions rather than builtins for stuff like len, and importing c functions across modules.
+ Runtime checks for (exact) lists and tuples are created and if true macros are used rather than generic API for element access, etc.
 
 cpdef functions
 ^^^^^^^^^^^^^^^
