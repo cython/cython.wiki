@@ -17,7 +17,7 @@ Quick Links
 
  * [:FAQ: The Cython FAQ]
  * RecentChanges to this wiki
- * [http://www.cython.org/Cython-0.9.6.10.zip Download Cython 0.9.6.10] (released 2007-11-21; Python Software Foundation License)
+ * [http://www.cython.org/Cython-0.9.6.10.zip Download Cython 0.9.6.10] (released 2007-12-29; Python Software Foundation License)
  * [https://launchpad.net/cython Bug and Feature Tracker]
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
  * **Cython Installers**
