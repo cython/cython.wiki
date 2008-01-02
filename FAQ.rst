@@ -90,6 +90,13 @@ See the following example code:
 
 -------------------------------------------------------------------------
 
+QUESTION: Can Cython generate C code for classes?
+
+ANSWER:
+Yes, these classes become fully fledged Python classes.
+
+-------------------------------------------------------------------------
+
 QUESTION: Can Cython create objects or apply operators to locally created  objects as pure C code?
 
 ANSWER:
@@ -138,6 +145,23 @@ With CPython, both functions lead to the following exception:
 With Cython, the first variant prints "None", the second variant leads to a
 compile time error. Both behaviours differ from CPython's.
 
+-------------------------------------------------------------------------
+
+QUESTION: How well is Unicode supported?
+
+ANSWER:
+The support for Unicode is as good as CPythons, as long as you are using
+Unicode. But there is no C type available for Unicode strings and treating
+them as char * is not going to be correct.
+
+-------------------------------------------------------------------------
+
+QUESTION: Can I use builtins like len() with the C type char *?
+
+ANSWER:
+Yes you can. But the generated code will be inefficient, as len() only works
+on Python strings, so a temporary object needs to be created. It's better to
+use strlen() instead.
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
