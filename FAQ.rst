@@ -40,6 +40,13 @@ immediately when it incorporates the changes of a new Pyrex version.
 
 -------------------------------------------------------------------------
 
+QUESTION: Can Cython generate C code for classes?
+
+ANSWER:
+Yes, these classes become fully fledged Python classes.
+
+-------------------------------------------------------------------------
+
 QUESTION: Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
 
 ANSWER: [:/cdef_derive: Yes it is]
@@ -87,13 +94,6 @@ See the following example code:
             cdef Py_ssize_t len
             PyString_AsStringAndSize(input_string, &buffer, &len)
             return PyStringFromStringAndSize(buffer, len) #return a new string object
-
--------------------------------------------------------------------------
-
-QUESTION: Can Cython generate C code for classes?
-
-ANSWER:
-Yes, these classes become fully fledged Python classes.
 
 -------------------------------------------------------------------------
 
