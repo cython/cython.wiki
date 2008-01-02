@@ -97,7 +97,7 @@ See the following example code:
 
 -------------------------------------------------------------------------
 
-QUESTION: Can Cython create objects or apply operators to locally created  objects as pure C code?
+QUESTION: Can Cython create objects or apply operators to locally created  objects as pure C code?
 
 ANSWER:
 No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
@@ -162,6 +162,14 @@ ANSWER:
 Yes you can. But the generated code will be inefficient, as len() only works
 on Python strings, so a temporary object needs to be created. It's better to
 use strlen() instead.
+
+-------------------------------------------------------------------------
+
+QUESTION: How can I interface numpy arrays using Cython?
+
+ANSWER:
+Follow the example: http://wiki.cython.org/WrappingNumpy
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
