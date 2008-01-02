@@ -170,6 +170,13 @@ QUESTION: How can I interface numpy arrays using Cython?
 ANSWER:
 Follow the example: http://wiki.cython.org/WrappingNumpy
 
+-------------------------------------------------------------------------
+
+QUESTION: Is it possible to call my Python code form C?
+
+ANSWER:
+Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
