@@ -64,6 +64,27 @@ discussion decided that disabling this behavior was better than letting it go. A
 
 This is the only case I can think of that valid Pyrex is not valid Cython.
 
+QUESTION: How to pass buffers that may contain 0 to Cython?
+
+There currently is no way of doing this directly into C code. You will have to
+accept the string buffer as an object. For efficient work with it, through a
+char *data, int size pair, you need to cimport Python C/API.
+
+See the following example code:
+
+::
+
+        cdef extern from "Python.h":
+            object PyString_FromStringAndSize(char *v, int len)
+            int PyString_AsStringAndSize(object obj, char **buffer, Py_ssize_t* length) except -1
+    
+        #copy a string by converting it to C values and back
+        cdef copyString(object input_string):
+            cdef char *buffer
+            cdef Py_ssize_t len
+            PyString_AsStringAndSize(input_string, &buffer, &len)
+            return PyStringFromStringAndSize(buffer, len) #return a new string object
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
