@@ -97,6 +97,16 @@ No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calli
 
 If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
 
+For the ``__new__`` technique in use, see the PY_NEW macro here:
+
+http://codespeak.net/svn/lxml/trunk/src/lxml/etree_defs.h
+
+and its usage at the bottom of this source file:
+
+http://codespeak.net/svn/lxml/trunk/src/lxml/dtd.pxi
+
+for an example of very fast class creation (even without ``__init__`` call).
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
