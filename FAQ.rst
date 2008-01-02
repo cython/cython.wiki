@@ -64,8 +64,11 @@ discussion decided that disabling this behavior was better than letting it go. A
 
 This is the only case I can think of that valid Pyrex is not valid Cython.
 
+-------------------------------------------------------------------------
+
 QUESTION: How to pass buffers that may contain 0 to Cython?
 
+ANSWER:
 There currently is no way of doing this directly into C code. You will have to
 accept the string buffer as an object. For efficient work with it, through a
 char *data, int size pair, you need to cimport Python C/API.
@@ -84,6 +87,15 @@ See the following example code:
             cdef Py_ssize_t len
             PyString_AsStringAndSize(input_string, &buffer, &len)
             return PyStringFromStringAndSize(buffer, len) #return a new string object
+
+-------------------------------------------------------------------------
+
+QUESTION: Can Cython create objects or apply operators to locally created  objects as pure C code?
+
+ANSWER:
+No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
+
+If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
 
 ----
 
