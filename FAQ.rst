@@ -107,6 +107,37 @@ http://codespeak.net/svn/lxml/trunk/src/lxml/dtd.pxi
 
 for an example of very fast class creation (even without ``__init__`` call).
 
+-------------------------------------------------------------------------
+
+QUESTION: Why does Cython not always give errors for uninitialized variables?
+
+ANSWER:
+Cython does some static checks for variable initialization before use during
+compile time, but these are very basic, as Cython has no definite knowledge
+what paths of code will be taken at runtime:
+
+Consider the following
+
+::
+
+    def testUnboundedLocal1():
+       if False:
+          c = 1
+    
+       print c
+    
+    def testUnboundedLocal2():
+       print c
+
+With CPython, both functions lead to the following exception:
+
+::
+
+    NameError: global name 'c' is not defined
+
+With Cython, the first variant prints "None", the second variant leads to a
+compile time error. Both behaviours differ from CPython's.
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
