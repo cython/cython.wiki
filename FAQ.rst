@@ -53,14 +53,25 @@ ANSWER: [:/cdef_derive: Yes it is]
 
 -------------------------------------------------------------------------
 
-QUESTION: Can I place the output (some bindings for another library in my case) under the BSD licence, or does it have to be the python-licence as well?
+QUESTION: Can I place the output under the BSD licence, or does it have to be the python-licence as well?
 
 ANSWER:
-The Python License is different from the GPL used for GCC, for example. GCC requires a special exception clause for its output as it is *linked* against the library part of GCC, i.e. against GPL software, which triggers the GPL restrictions.
+You can use the output of Pyrex/Cython however you like (and lincense
+it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
 
-Pyrex doesn't do anything similar, and linking against Python is not restricted by the Python License, so the output belongs to the User, no other rights or restrictions involved.
+More details:
+The Python License is different from the GPL used for GCC, for
+example. GCC requires a special exception clause for its output as it
+is *linked* against the library part of GCC, i.e. against GPL
+software, which triggers the GPL restrictions.
 
-Also, all of the copyright holders of Pyrex/Cython stated in mailing list that people are allowed to use the output of Pyrex/Cython however they would like.
+Pyrex doesn't do anything similar, and linking against Python is not
+restricted by the Python License, so the output belongs to the User,
+no other rights or restrictions involved.
+
+Also, all of the copyright holders of Pyrex/Cython stated in mailing
+list that people are allowed to use the output of Pyrex/Cython however
+they would like.
 
 -------------------------------------------------------------------------
 
@@ -144,6 +155,8 @@ With CPython, both functions lead to the following exception:
 
 With Cython, the first variant prints "None", the second variant leads to a
 compile time error. Both behaviours differ from CPython's.
+
+This is considered a BUG and will change in the future.
 
 -------------------------------------------------------------------------
 
