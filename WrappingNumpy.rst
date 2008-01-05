@@ -53,3 +53,14 @@ Discussion
 ^^^^^^^^^^
 
 This would be very nice to grow up into an example of manipulating an array of extension types.
+
+More information
+^^^^^^^^^^^^^^^^
+
+Other examples are in the numpy upstream tarball in the directory:
+
+::
+
+    numpy/doc/pyrex
+
+You can also browse the sources of Sage, which is a production usage of Cython.
