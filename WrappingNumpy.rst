@@ -49,6 +49,11 @@ use like
     -2.0
     [ 13.   2.   3.  -8.]
 
+Alternative
+^^^^^^^^^^^
+
+One can also cimport the numpy types from the c_numpy.pxd file.
+
 Discussion
 ^^^^^^^^^^
 
