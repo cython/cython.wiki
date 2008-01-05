@@ -177,6 +177,20 @@ QUESTION: Is it possible to call my Python code form C?
 ANSWER:
 Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
 
+-------------------------------------------------------------------------
+
+QUESTION: What is the difference between a .pxd and .pxi file? When should either be used?
+
+SHORT ANSWER:
+A .pxd file is associated to a specific Python module, a .pxi file is not.
+
+LONG ANSWER:
+A .pxd file is a declaration file, and is used to declare classes, methods, etc. in a C extension module, (typically as implemented in a .pyx file of the same name). It can contain declarations only, i.e. no executable statements. One can ``cimport`` things from .pxd files just as one would import things in Python. Two separate modules cimporting from the same .pxd file will receive identical objects.
+
+A .pxi file is an include file and is textually included (similar to the C ``#include`` directive) and may contain any valid Cython code at the given point in the program. It may contain implementations (e.g. common cdef inline functions) which will be copied into both files. For example, this means that if I have a class A declared in a.pxi, and both b.pyx and c.pyx do ``include a.pxi`` then I will have two distinct classes b.A and c.A. Interfaces to C libraries (including the Python/C API) are usually declared in .pxi files (as they are not associated to a specific module).
+
+Note that for technical reasons one cannot ``(c)import *``, so all names from a .pxd file must be referred to explicitly. Because a .pxi file is included, all symbols are naturally imported into the current namespace.
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
