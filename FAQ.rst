@@ -49,7 +49,7 @@ Yes, these classes become fully fledged Python classes.
 
 QUESTION: Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
 
-ANSWER: [:/cdef_derive: Yes it is]
+ANSWER: [:/cdef_derive: Yes it is]. The only exception is the type PyStringObject (str), which can only be subtyped by Python classes (not cdef classes). However, you can subtype PyUnicodeObject instead.
 
 -------------------------------------------------------------------------
 
