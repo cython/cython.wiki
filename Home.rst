@@ -44,7 +44,9 @@ Mailing Lists
 
 We often use the [http://lists.copyleft.no/mailman/listinfo/pyrex Pyrex] mailing list.
 
-We also have a [http://groups.google.com/group/cython Google group], which we will soon phase out in favor of [https://lists.berlios.de/mailman/listinfo/cython-dev the berliOS list].
+We also have our own [http://groups.google.com/group/cython Google group], although there was some debate about the requirements Google pushes on subscribers.
+
+The [https://lists.berlios.de/mailman/listinfo/cython-dev BerliOS list] is out-of-order, as the site admins can't manage to provide a reliable service (or currently any service at all). You can still read [http://blog.gmane.org/gmane.comp.python.cython.devel the archives at Gmane].
 
 Project Goals
 ^^^^^^^^^^^^^
