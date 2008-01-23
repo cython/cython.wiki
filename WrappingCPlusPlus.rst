@@ -23,7 +23,6 @@ Procedure Overview
  * Create constructors and destructors
  * Add class methods as function pointers
  * Create Pyrex wrapper class
-
 ----
 
 An example C++ API
@@ -222,7 +221,6 @@ Cython does not natively understand C++ templates but we can put them to use in 
     cdef extern from "some .h file which includes <vector>":
         ctypedef struct intvec "std::vector<unsigned int>":
             void (* push_back)(int elem)
-    
         intvec intvec_factory "std::vector<unsigned int>"(int len)
 
 now we can use the vector like this:
@@ -258,6 +256,8 @@ Some operators (e.g. +,-,...) can be accessed from Cython like this:
 
     ctypedef struct c_Rectangle "Rectangle":
        c_Rectangle (*add) "operator+"(c_Rectangle right)
+
+*__Visitor's comment__: is it certain? No matter how I try, I get a syntax error here. The "alternate_c_name"-renaming trick doesn't seem to be accepted for struct members.  (That would be nice if it was made to work though)*
 
 ----
 
