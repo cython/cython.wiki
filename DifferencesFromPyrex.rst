@@ -179,8 +179,8 @@ A.foo(x) # will call A's implementation whether overridden or not
 More friendly type casting
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Pyrex, if one types ``<int>x`` where x is a Python object, one will get the memory address of x. Likewise, if one types ``<object>i`` where i is a C int, one will get an "object" at location i in memory. This leads to confusing results and segfaults.
+ In Pyrex, if one types ``<int>x`` where x is a Python object, one will get the memory address of x. Likewise, if one types ``<object>i`` where i is a C int, one will get an "object" at location i in memory. This leads to confusing results and segfaults.
 
-In Cython ``<type>x`` will try and do a coercion (as would happen on assignment of ``x`` to a variable of type ``type``) if exactly one of the types is a python object. It does not stop one from casting where there is no conversion (though it will emit a warning).
+ In Cython ``<type>x`` will try and do a coercion (as would happen on assignment of ``x`` to a variable of type ``type``) if exactly one of the types is a python object. It does not stop one from casting where there is no conversion (though it will emit a warning).
 
-As in Pyrex ``<MyExtensionType>x`` will cast ``x`` to type ``MyExtensionType`` without any type checking. Cython supports the syntax ``<MyExtensionType?>`` to do the cast with type checking (i.e. it will throw an error if ``x`` is not (a subclass of) ``MyExtensionType``.
+ As in Pyrex ``<MyExtensionType>x`` will cast ``x`` to type ``MyExtensionType`` without any type checking. Cython supports the syntax ``<MyExtensionType?>`` to do the cast with type checking (i.e. it will throw an error if ``x`` is not (a subclass of) ``MyExtensionType``.
