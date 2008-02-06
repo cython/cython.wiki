@@ -208,3 +208,4 @@ Note that for technical reasons one cannot ``(c)import *``, so all names from a 
 
 Does anyone have a good FAQ format to suggest for this page?
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
+ * To accompany the bug tracker: https://answers.launchpad.net/cython/
