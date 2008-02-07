@@ -37,7 +37,7 @@ SIP
 
 http://www.riverbankcomputing.co.uk/sip/
 
-Similar to SWIG, but only aimed at wrapping C++ to Python.
+Similar to SWIG, but only aimed at wrapping C and C++ to Python. Unlike SWIG there is no Python wrapper. Projects moving from SWIG to SIP have shown a 40% increase in speed.
 
 Projects: [http://www.riverbankcomputing.co.uk/pyqt/ PyQT], [http://www.riverbankcomputing.co.uk/pykde/ PyKDE]
 
