@@ -33,6 +33,7 @@ Quick Links
   * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
   * [:PackageHierarchy: Successful creation of a hierarchy of modules in a package]
   * [:DebuggingTechniques: One method for source-level debugging]
+ * [:projects: Project using Cython]
 
 People
 ^^^^^^
