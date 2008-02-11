@@ -4,4 +4,5 @@ Projects using Cython
 
  * [http://sagemath.org Sage] math software
  * [http://codespeak.net/lxml/ lxml] XML processing library
+ * [http://htom.de/gitweb?p=tom/python-yacairo;a=summary yacairo] yet another cairo binding (alpha)
  * others...
