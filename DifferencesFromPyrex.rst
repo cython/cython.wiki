@@ -203,7 +203,7 @@ For example, one can have the ``.pxd`` file
     cdef class C(B):
         cpdef foo(self, x=*, int k=*)
 
-with corresponding ``pyx`` file
+with corresponding ``.pyx`` file
 
 ::
 
