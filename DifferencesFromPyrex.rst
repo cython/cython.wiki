@@ -181,6 +181,11 @@ More friendly type casting
 
  In Pyrex, if one types ``<int>x`` where x is a Python object, one will get the memory address of x. Likewise, if one types ``<object>i`` where i is a C int, one will get an "object" at location i in memory. This leads to confusing results and segfaults.
 
- In Cython ``<type>x`` will try and do a coercion (as would happen on assignment of ``x`` to a variable of type ``type``) if exactly one of the types is a python object. It does not stop one from casting where there is no conversion (though it will emit a warning).
+ In Cython ``<type>x`` will try and do a coercion (as would happen on assignment of ``x`` to a variable of type ``type``) if exactly one of the types is a python object. It does not stop one from casting where there is no conversion (though it will emit a warning). If one really wants the address, cast to a ``void *`` first.
 
- As in Pyrex ``<MyExtensionType>x`` will cast ``x`` to type ``MyExtensionType`` without any type checking. Cython supports the syntax ``<MyExtensionType?>`` to do the cast with type checking (i.e. it will throw an error if ``x`` is not (a subclass of) ``MyExtensionType``.
+ As in Pyrex ``<MyExtensionType>x`` will cast ``x`` to type ``MyExtensionType`` without any type checking. Cython supports the syntax ``<MyExtensionType?>`` to do the cast with type checking (i.e. it will throw an error if ``x`` is not a (subclass of) ``MyExtensionType``.
+
+Optional arguments in cdef/cpdef functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython now supports optional arguments for cdef and cpdef functions. The syntax in the ``.pyx`` file remains as in Python, but one declares such functions in the ``.pxd`` file by writing ``cdef foo(x=*)``. The number of arguments may increase on subclassing, but the argument types and order must remain the same. There is a slight performance penalty in some cases when a cdef/cpdef function without any optional is overridden with one that does have default argument values.
