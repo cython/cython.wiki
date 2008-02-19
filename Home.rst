@@ -69,3 +69,6 @@ Documentation
   * [http://ldots.org/pyrex-guide/ Quick Guide to Pyrex] from Michael JasonSmith.
  * CategoryCythonDoc lists pages that are related to Cython documentation.
  * SAGE Days 4 talk highlighting some of the [http://cython.org/talks/SageX.pdf differences between Pyrex and SageX] (the predecessor of Cython).
+----
+
+CategoryHomepage
