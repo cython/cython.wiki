@@ -6,4 +6,5 @@ Projects using Cython
  * [http://codespeak.net/lxml/ lxml] XML processing library
  * [http://htom.de/gitweb?p=tom/python-yacairo;a=summary yacairo] yet another cairo binding (alpha)
  * [http://cdsware.cern.ch/invenio/index.html CDS Invenio] CERN Document Server Invenio
+ * [http://staff.get-e.org/ Python-EFL] Python-EFL (under e17/proto/python-efl)
  * others...
