@@ -259,6 +259,8 @@ Some operators (e.g. +,-,...) can be accessed from Cython like this:
 
 *__Visitor's comment__: is it certain? No matter how I try, I get a syntax error here. The "alternate_c_name"-renaming trick doesn't seem to be accepted for struct members.  (That would be nice if it was made to work though)*
 
+*__Another comment__: I am also having problems with the overloaded operator. It would be really helpful if a working example of this could be added to the distribution.*
+
 ----
 
 Conclusion
