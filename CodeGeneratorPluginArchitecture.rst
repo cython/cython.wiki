@@ -1,16 +1,16 @@
 
-Update
-^^^^^^
-
-I've spent an hour reading Cython source and it looks like the approach (after discussion and probably some modification) is possible to implement
-without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less). Added some notes on possible implementation strategy near the end.
-
 Introduction
 ^^^^^^^^^^^^
 
 This represents Dag Sverre Seljebotn's suggestions for a plugin architecture for Cython capable of more easily providing syntax candy and special optimization for what I'll denote "Cython types" (which is basically the behaviour of C types after being wrapped in Cython). In particular, this might provide much C++ support without any extra explicit support.
 
 If this (well, a heavily modified version) gets support from Cython developers, I *might* be able to spend some time implementing it during the summer of 2008, but cannot promise anything at this stage.
+
+Update
+^^^^^^
+
+I've spent an hour reading Cython source and it looks like the approach (after discussion and probably some modification) is possible to implement
+without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less). Added some notes on possible implementation strategy near the end.
 
 The Idea
 ^^^^^^^^
@@ -238,7 +238,41 @@ As I work myself through the source code I get a better idea of how to specify i
 
 These features can be regarded seperate and can be added to get the desired result.
 
-1. Type arguments
+1. Behaviour system
+^^^^^^^^^^^^^^^^^^^
+
+(Cannot seem to find a good name for this...)
+Have a system for hooking into many of action Cython does, and override them in specific cases. In order for such hooks to be able to live comfortably in other libraries (for instance NumPy might support Cython rather than the other way around), a new layer of indirection and simplification is added. This is not a pure duplication, because the Cython compiler works on the level of source code tokens, while this system works on higher-level primitives such as variables (and perhaps eventually functions).
+
+ * Behaviour.py is added to Cython core, and specifies a default Behaviour outlining the possible actions to hook into. The instantiated object can be replaced at run-time by plugin modules (and the replaced object should make sure to forward the non-handled calls back to the default implementation).
+
+::
+
+    class Behaviour:
+      def typeof_indexed_var(self, var): return None
+      def typeof_allowed_indices(self, var): return None
+      def getexpr_indexed_var(self, scope, var, indices): return None
+
+ Currently the implementation will return None which will trigger the Cython builtin, however the Cython core may be refactored to this class later if it turns out that the layer of indirection is useful.
+ * A TypeBehaviourFactory is provided, which can filter Behaviour events and if the variable has the correct type, one VariableBehaviour descendant is instantiated per unique var object and events forwarded to the right var object.
+ * A VariableBehaviour descendant gets the same calls but without the var parameter.
+ * The gettype_XXX calls should return a Cython type object. The getexpr_XXX should return an instance of Behaviour.ExprResult like this:
+
+::
+
+    # within gettype_XXX function...:
+    
+    # Need to do temporary calculation, store it in temporary variable which
+    # is the expression, and finally clean up...
+    
+    result = scope.expr_result()
+    tmpvar = result.tmp_c_var("int[]")
+    result.c_pre("%s = new int[10];" % tmpvar)
+    result.c_post("delete[] %s;" % tmpvar)
+    result.set_expr(tmpvar)
+    return result
+
+2. Type arguments
 ^^^^^^^^^^^^^^^^^
 
 Whenever a type is allowed, one can add arguments. These works about the same way as templates in C++:
