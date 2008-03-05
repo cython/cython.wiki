@@ -178,16 +178,16 @@ A possible problem with this approach is that it is very little declarative, usi
 Implementation strategy
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-(These are mostly mental dumps for myself -- in case I end up implementing it.)
+(These are mostly mental dumps for myself -- in case I end up implementing it. Most of this is also very applicable for implementing NumPy support directly as well.)
 I'll call the class above (VarGenerator) etc. for a "varhandler".
 
  * The plugins should have direct access to PyrexTypes.py and use it as the type engine.
  * PyrexTypes.py should include a field for specifying optional varhandler class for types.
  * The symbol table in Symtab.py should be changed to include an optional field for one varhandler instantiation
-   per symbol. One can either hack Symtab to instantiate the varhandler (if it exists for the type) or figure
-   out where Symtab is called and see if it fits there.
+ per symbol. One can either hack Symtab to instantiate the varhandler (if it exists for the type) or figure
+ out where Symtab is called and see if it fits there.
  * Change lots of the classes in ExprNodes.py to first attempt to delegate to a varhandler if it exists for
-   a variable -- example rewriting of IndexNode.analyse_types (ExprNodes.py, line ~1210):
+ a variable -- example rewriting of IndexNode.analyse_types (ExprNodes.py, line ~1210):
 
 ::
 
@@ -210,3 +210,23 @@ I'll call the class above (VarGenerator) etc. for a "varhandler".
             if not set_by_varhandler: # original code follows...
     
 
+ * A problem here is that self.index.analyse_types will coerce all slice arguments etc. to Python objects, which may not be what we want. So the varhandler must
+ somehow control how the coercion of the indices happens...perhaps by a declarative strategy like this:
+
+::
+
+    class NumPyVarHandler....:
+        def get_legal_indexes(self):
+            return [int_type] * self.nd # Allow exactly nd ints in []-notation
+
+ Other specs could be:
+
+::
+
+    # First index can be string or int, second only int
+    spec = [MultiTypes(str_type, int_type), int_type]
+    
+    # Must have two slices with int increments
+    spec = [(int_type, int_type, int_type)] * 2
+
+ The result could be passed to analyse_types as an optional "accepts" argument (where None means "just do what Pyrex does")
