@@ -47,8 +47,6 @@ Now, the following is cython_numpy.py. It is a bit crude - of course, care could
       def __init__(self, type, numdimensions):
         self.datatype = type
         self.nd = numdimensions
-        self.direct_idx_var = None # See bottom...
-    
     
       def enter_scope(self, ctx, varname, is_function_argument):
         # This is called right after __init__
@@ -90,6 +88,9 @@ Now, the following is cython_numpy.py. It is a bit crude - of course, care could
         # is an object that is a descendant of VarGenerator as well
         raise CompileError("Cannot assign directly to ndarray")
         # Or we might have code to copy entire buffer...
+    
+    # Comment: assign and get cannot both convert to C, should probably
+    # drop either get or assign...well, it's a scetch anyway... (DagSverreSeljebotn)
     
       def slice_assign(self, ctx, indices, value):
         # Called when we are the a of a[i, j:k] = b...
