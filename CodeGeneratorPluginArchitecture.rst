@@ -91,14 +91,15 @@ Now, the following is cython_numpy.py. It is a bit crude - of course, care could
         raise CompileError("Cannot assign directly to ndarray")
         # Or we might have code to copy entire buffer...
     
-      def slice_assign(self, ctx, indices):
-        # Called when we are the a of a[i, j:k]...
+      def slice_assign(self, ctx, indices, value):
+        # Called when we are the a of a[i, j:k] = b...
         # Indices is a list of tuples, in the example from last line would
-        # be [(i, None), (j, k)], where i, j, k are VarGenerators like usual
+        # be [(i, None), (j, k)], where i, j, k (and value) are VarGenerators like usual
         for f, t in indices:
           if not t is None: raise CompilerError("Slice notation not supported for typed numpy arrays.")
         if len(indices) != self.nd:
           raise CompilerError("Variabled %s allocated with %d dimensions, but indexed with %d indices" % ....)
+        if value.get_type() != self.type: raise CompilerError(...)
     
         idxexprs = []
         for f, t, idx in zip(indices, len(indices)):
