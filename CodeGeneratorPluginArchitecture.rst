@@ -19,6 +19,24 @@ The code I expect to be able to write in Cython using NumPy is this:
         for j in range(0, arr.shape[1]):
           arr[i, j] = 255 - arr[i, j]
 
+Also, this would be nice:
+
+::
+
+    def my_func(numpy.ndarray(numpy.float, 2) arr):
+      for i, j in arr.coords():
+        arr[i, j] = i * j * j
+    
+    
+    def my_sum(numpy.ndarray(uint8, ANY) arr):
+      # By not declaring number of dimensions I've yielded my right
+      # to a [] operator, but I can still do:
+      cdef int total_sum = 0
+      for value in arr: total_sum += value
+      return total_sum
+    
+    
+
 In order to declare numpy.ndarray, one might say (note the added cextend and generator, syntax is just to get the idea across):
 
 ::
