@@ -1,0 +1,121 @@
+This represents Dag Sverre Seljebotn's suggestions for a plugin architecture for Cython capable of more easily providing syntax candy and special optimization for what I'll denote "Cython types" (which is basically the behaviour of C types after being wrapped in Cython). In particular, this might provide much C++ support without any extra explicit support.
+
+A possible problem with this approach is that it is very little declarative, using instead an imperative approach to the wrapping. My thinking is that as long as this is available as a emegerency fallback, one can always polish the declarative language (ie "cdef class ...") one area after another so that using this framework becomes necesarry in fewer and fewer areas - however, currently a lot of basic support is "missing" or difficult to add (C++ templates, ) and this might provide a shortcut to getting there at all.
+
+I'll introduce my ideas by example, by implementing NumPy array support simply assuming that Cython has been developed to the stage that it includes my underlying ideas. None of the code below will run now of course.
+
+The code I expect to be able to write in Cython using NumPy is this:
+
+::
+
+    def negative_grayscale_image(numpy.ndarray(numpy.uint8, 2) arr):
+      cdef int i, j
+      for i in range(0, arr.shape[0]):
+        for j in range(0, arr.shape[1]):
+          arr[i, j] = 255 - arr[i, j]
+
+In order to declare numpy.ndarray, one might say (note the added cextend and generator, syntax is just to get the idea across):
+
+::
+
+    
+    cextend cython_numpy
+    
+    ctypedef extern class numpy.ndarray [object PyArrayObject, generator NumPyNdArrayVarGenerator]:
+      cdef char *data
+      cdef int nd
+      cdef intp *dimensions
+      cdef intp *strides
+      cdef int flags
+
+Now, the following is cython_numpy.py. It is a bit crude - of course, care could be taken to implement more generic plugins that can be used for more than one type, an hierarchy and so on.
+
+::
+
+    from cython.plugin import *
+    
+    # The following is instantiated by Cython as the Cython code is
+    # parsed and C code generated. It is instantiated once per variable
+    # in the source code that has the type numpy.ndarray
+    #
+    # ctx is a "code generator" that represents the function that is
+    # currently being written to C source
+    #
+    class NumPyNdArrayVarGenerator(VarGenerator):
+      def __init__(self, type, numdimensions):
+        self.datatype = type
+        self.nd = numdimensions
+        self.direct_idx_var = None # See bottom...
+    
+    
+      def enter_scope(self, ctx, varname, is_function_argument):
+        # This is called right after __init__
+    
+        # For numpy: Cache stride variables in local variables
+        self.varname = varname
+        self.stridevars = [ ctx.new_temp_var("int") for x in range(self.nd) ]
+        for stridevar, idx in zip(self.stridvars, range(self.nd)):
+          # prepend a statement using C directly
+          ctx.prepend_statement_c("%s = %s.strides[%d]" % (stridevar, varname, idx));
+    
+      def exit_scope(self, ctx): pass
+    
+      def get(self, ctx, type):
+        # Called when we are the b variable in "a = b". Should generate
+        # code for returning an expression (C or Python) for making it
+        # happen. Code can be inserted through ctx in order to assign the
+        # value to a temporary variable...
+    
+        # If we were an int, we might return ctx.expr_c(self.varname)
+        # If we were a magic int that truncated if above 1000 when assigned to a short, we might
+        # do:
+        # if type == "short":
+        #   tmpvar = ctx.new_temp_var("int")
+        #   ctx.append_statement("%s = (%s > 1000) ? 1000 : %s" % (tmpvar, self.varname, self.varname))
+        #   return ctx.c_expr(tmpvar)
+        # Also, to return cython code instead, you would do return ctx.cython_expr(...)
+    
+        return None # cannot assign ndarray to anything
+    
+    
+      def assign(self, ctx, value_expr):
+        # Called whenever a = b where a is ourselves. b is in value_expr and
+        # is an object that is a descendant of VarGenerator as well
+        raise CompileError("Cannot assign directly to ndarray")
+        # Or we might have code to copy entire buffer...
+    
+      def slice_assign(self, ctx, indices):
+        # Called when we are the a of a[i, j:k]...
+        # Indices is a list of tuples, in the example from last line would
+        # be [(i, None), (j, k)], where i, j, k are VarGenerators like usual
+        for f, t in indices:
+          if not t is None: raise CompilerError("Slice notation not supported for typed numpy arrays.")
+        if len(indices) != self.nd:
+          raise CompilerError("Variabled %s allocated with %d dimensions, but indexed with %d indices" % ....)
+    
+        idxexprs = []
+        for f, t, idx in zip(indices, len(indices)):
+          # Use the get method of the index arguments... these will
+          # allocate their own temporaries and insert code for calculating themselves
+          # if needed
+          e = f.get(ctx, "int")
+          if e == None: raise CompilerError("Expression %s cannot be converted to integer index" % ...)
+          idxexprs.append("%s * %s" % (e, self.slicevars[idx]))
+    
+        idxstring = " + ".join(idxexprs)
+        return ctx.expr_c("%s[%s]" % (self.varname, idxstring))
+    
+    
+      ... other ways of using a variable...
+    
+      def iterated_in_for_loop(self, ctx, itervars, body):
+        # Called when we are the a of: for i, j, k in a: ....
+        # Itervars is a list of VarGenerators
+        # The way to process body is TODO
+        # Basically, this should output an optimized loop, and is free
+        # to use whatever means necesarry to raise performance (duplicate body in if-branch
+        # depending on dimension ordering and so on)
+        raise CompilerError("No NumPy direct iteration yet...")
+    
+    
+
