@@ -95,10 +95,10 @@ Now, the following is cython_numpy.py. It is a bit crude - of course, care could
     # Comment: assign and get cannot both convert to C, should probably
     # drop either get or assign...well, it's a scetch anyway... (DagSverreSeljebotn)
     
-      def slice_assign(self, ctx, indices, value):
+      def get_slice(self, ctx, indices):
         # Called when we are the a of a[i, j:k] = b...
         # Indices is a list of tuples, in the example from last line would
-        # be [(i, None), (j, k)], where i, j, k (and value) are VarGenerators like usual
+        # be [(i, None), (j, k)], where i, j, k are VarGenerators like usual
         for f, t in indices:
           if not t is None: raise CompilerError("Slice notation not supported for typed numpy arrays.")
         if len(indices) != self.nd:
