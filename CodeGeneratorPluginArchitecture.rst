@@ -1,6 +1,6 @@
 This represents Dag Sverre Seljebotn's suggestions for a plugin architecture for Cython capable of more easily providing syntax candy and special optimization for what I'll denote "Cython types" (which is basically the behaviour of C types after being wrapped in Cython). In particular, this might provide much C++ support without any extra explicit support.
 
-If this gets support from Cython developers, I *might* be able to spend some time implementing it during the summer of 2008, but cannot promise anything at this stage.
+If this (well, a heavily modified version) gets support from Cython developers, I *might* be able to spend some time implementing it during the summer of 2008, but cannot promise anything at this stage.
 
 A possible problem with this approach is that it is very little declarative, using instead an imperative approach to the wrapping. My thinking is that as long as this is available as a emegerency fallback, one can always polish the declarative language (ie "cdef class ...") one area after another so that using this framework becomes necesarry in fewer and fewer areas - however, currently a lot of basic support is "missing" or difficult to add (C++ templates, ) and this might provide a shortcut to getting there at all.
 
