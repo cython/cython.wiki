@@ -53,6 +53,11 @@ Now, the following is cython_numpy.py. It is a bit crude - of course, care could
       def enter_scope(self, ctx, varname, is_function_argument):
         # This is called right after __init__
     
+        # Sanity checking. This is easiest to write in Cython, and let ctx
+        # spawn a sub-conversion to make C out of it
+        ctx.prepend_statement_cython("if %s.nd != %d: raise ValueError(\"Wrong
+    numer of dimensions...\")" % (varname, self.nd))
+    
         # For numpy: Cache stride variables in local variables
         self.varname = varname
         self.stridevars = [ ctx.new_temp_var("int") for x in range(self.nd) ]
