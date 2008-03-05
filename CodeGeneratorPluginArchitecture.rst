@@ -3,7 +3,7 @@ Update
 ^^^^^^
 
 I've spent an hour reading Cython source and it looks like the approach (after discussion and probably some modification) is possible to implement
-without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less)
+without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less). Added some notes on possible implementation strategy near the end.
 
 Introduction
 ^^^^^^^^^^^^
@@ -174,3 +174,39 @@ Problems with the approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A possible problem with this approach is that it is very little declarative, using instead an imperative approach to the wrapping. My thinking is that as long as this is available as a emegerency fallback, one can always polish the declarative language (ie "cdef class ...") one area after another so that using this framework becomes necesarry in fewer and fewer areas - however, currently a lot of basic support is "missing" or difficult to add (NumPy syntax candy, C++ templates) and this might provide a shortcut to getting there at all.
+
+Implementation strategy
+^^^^^^^^^^^^^^^^^^^^^^^
+
+(These are mostly mental dumps for myself -- in case I end up implementing it.)
+I'll call the class above (VarGenerator) etc. for a "varhandler".
+
+ * The plugins should have direct access to PyrexTypes.py and use it as the type engine.
+ * PyrexTypes.py should include a field for specifying optional varhandler class for types.
+ * The symbol table in Symtab.py should be changed to include an optional field for one varhandler instantiation
+   per symbol. One can either hack Symtab to instantiate the varhandler (if it exists for the type) or figure
+   out where Symtab is called and see if it fits there.
+ * Change lots of the classes in ExprNodes.py to first attempt to delegate to a varhandler if it exists for
+   a variable -- example rewriting of IndexNode.analyse_types (ExprNodes.py, line ~1210):
+
+::
+
+        def analyse_types(self, env):
+            self.base.analyse_types(env)
+            self.index.analyse_types(env)
+    
+            varhandler = env.lookup_var_extension(self.base.name)  # dagss
+            set_by_varhandler = False
+            if varhandler != None:
+                # Delegate call to extension
+                try:
+                  self.type = varhandler.type_when_indexed()
+                  if self.type != None: set_by_varhandler = True
+                except CompileError, e:
+                  error(self.pos, e.message)
+    
+                self.py_index = CloneNode(self.index)
+    
+            if not set_by_varhandler: # original code follows...
+    
+
