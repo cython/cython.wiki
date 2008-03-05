@@ -230,3 +230,44 @@ I'll call the class above (VarGenerator) etc. for a "varhandler".
     spec = [(int_type, int_type, int_type)] * 2
 
  The result could be passed to analyse_types as an optional "accepts" argument (where None means "just do what Pyrex does")
+
+Suggested specification
+^^^^^^^^^^^^^^^^^^^^^^^
+
+As I work myself through the source code I get a better idea of how to specify it...
+
+These features can be regarded seperate and can be added to get the desired result.
+
+1. Type arguments
+^^^^^^^^^^^^^^^^^
+
+Whenever a type is allowed, one can add arguments. These works about the same way as templates in C++:
+A new subtype is created which contains references to the base type and the parameters.
+
+The default behaviour of any type will be to not allow any parameters (however an empty parens, (), will
+always be allowed). When a type (through other mechanisms) do accept parameters, the default behaviour
+of the Cython system when encountering such types will still be to treat it exactly like its base type.
+However the arguments are stored and can be used by C generation code specific to that type.
+
+Any number of arguments are allowed, but each parameter must be specified fully. *args, **kws, named
+arguments are not supported. Each argument must be /either/ a compile-time expression as documented on
+the Pyrex website, resolving to a value of a primitive type, /or/ A compile-time Cython type. The
+latter can in turn
+
+Steps to implement
+^^^^^^^^^^^^^^^^^^
+
+ * Modify Parsing.py to parse the arguments
+ * Add parametrized subtype support to PyrexTypes.py.
+ * Make the parametrized subtype act like the original type everywhere.
+
+Examples:
+
+::
+
+    cdef myfunc(cpp.vector(unsigned int) vec):
+      cpp.vector(float) vec2
+    
+    ctypedef numpy.ndarray(numpy.uint8, 2) grayscale_bitmap
+    
+
