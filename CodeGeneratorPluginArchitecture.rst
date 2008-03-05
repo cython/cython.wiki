@@ -1,3 +1,13 @@
+
+Update
+^^^^^^
+
+I've spent an hour reading Cython source and it looks like the approach (after discussion and probably some modification) is possible to implement
+without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less)
+
+Introduction
+^^^^^^^^^^^^
+
 This represents Dag Sverre Seljebotn's suggestions for a plugin architecture for Cython capable of more easily providing syntax candy and special optimization for what I'll denote "Cython types" (which is basically the behaviour of C types after being wrapped in Cython). In particular, this might provide much C++ support without any extra explicit support.
 
 If this (well, a heavily modified version) gets support from Cython developers, I *might* be able to spend some time implementing it during the summer of 2008, but cannot promise anything at this stage.
