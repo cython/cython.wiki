@@ -135,7 +135,7 @@ Arguments in favor of the approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Python allows simple syntax like a[2,3:4,:] to mean arbitrarily complex things because of operator overloading, getattr overloading etc.
- * It would be nice to not have a limit for how good/efficient C code NumPy can generate
+ * It would be nice to not have a limit for how efficient C code Cython can generate
  * Thus, something like this is needed
 
 (Of course, if applied everywhere this way of thinking becomes ridicilous, it simply then means that all lines of Python code must be able to mean one thing to Python and another to Cython, without there being any other link than what the user "intends" the code to do.
