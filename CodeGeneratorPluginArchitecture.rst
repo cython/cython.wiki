@@ -6,6 +6,8 @@ This represents Dag Sverre Seljebotn's suggestions for a plugin architecture for
 
 If this (well, a heavily modified version) gets support from Cython developers, I *might* be able to spend some time implementing it during the summer of 2008, but cannot promise anything at this stage.
 
+(Note: I am not a developer of Cython, just a random user of it that became interested in hacking on the source -- so this document does in no way reflect any "official" direction Cython development will go in.)
+
 Update
 ^^^^^^
 
