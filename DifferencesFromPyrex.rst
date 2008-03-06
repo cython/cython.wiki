@@ -45,6 +45,7 @@ cdef inline
  cdef inline int something_fast(int a, int b):
     return a*a+b
  }}}
+ Note that class-level cdef functions are handled via a virtual function table, so the compiler won't be able to inline them in almost all cases.
 
 Assignment on declaration (e.g. "cdef int spam = 5")
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
