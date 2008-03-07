@@ -7,6 +7,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * Basic [:enhancements/typeinference: Type inference]
  * Support for [:enhancements/operators: operator overloading]
  * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
+ * [:enhancements/parsetreetransforms: Parse tree transforms]
  * Full Python syntax support
   * from blah [:enhancements/import: import *]
   * [:enhancements/with: with] statements
