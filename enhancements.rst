@@ -1,6 +1,6 @@
 This is a list of some of the stuff that we'd like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1]
 
-These are by no means mutually exclusive.
+These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
 
  * More automated [[enhancements/picking]]
  * Improved [:enhancements/cpp: C++ support]
@@ -11,4 +11,10 @@ These are by no means mutually exclusive.
   * from blah [:enhancements/import: import *]
   * [:enhancements/with: with] statements
   * [:enhancements/closures: closures]
+  * [:enhancements/decorators: decorators]
   * more?
+ * [:enhancements/pure: Pure] Python syntax support
+ * [:enhancements/builtins: builtin types]
+ * better [:enhancements/locals: local variable] handling
+ * [:enhancements/build: build] system
+ * [:enhancements/3000: Python 3000]
