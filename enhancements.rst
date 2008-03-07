@@ -12,6 +12,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
   * [:enhancements/with: with] statements
   * [:enhancements/closures: closures]
   * [:enhancements/decorators: decorators]
+  * semantically correct [:enhancements/scope: scope]
   * more?
  * [:enhancements/pure: Pure] Python syntax support
  * [:enhancements/builtins: builtin types]
