@@ -149,7 +149,7 @@ And here comes the transform:
                 else_clause=node.else_clause,
                 step=None,
                 relation1 = "<=",
-                relation2 = ">"
+                relation2 = "<"
             )
             if len(range_func.args) >= 2:
                 result.bound1 = range_func.args[0]
@@ -215,15 +215,13 @@ Running it:
      *         print 'a'
      *     for j from 0 <= j < 4:
      */
-      for (__pyx_1 = 0; __pyx_1 > 4; __pyx_1++) {
+      for (__pyx_1 = 0; __pyx_1 < 4; __pyx_1++) {
         __pyx_2 = PyInt_FromLong(__pyx_1); if (unlikely(!__pyx_2)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 9; goto __pyx_L1;}
         Py_DECREF(__pyx_v_i);
         __pyx_v_i = __pyx_2;
         __pyx_2 = 0;
     
     
-
-...ehrm, and there's a bug :-), but I'll "leave it for the reader"!
 
 Conclusion
 ^^^^^^^^^^
