@@ -83,6 +83,7 @@ Then, run Cython like usual but add some command-line options (better use a scri
            -t after_analyse_function:Cython.Compiler.Transform.PrintTree \
            myfile.pyx
 
+(Note: This command-line parameter is not intended to even be the beginning of a plugin system, rather it can be considered a developer tool.)
 This will simply dump descriptions of (incomplete, ie terminating too early some places because the DOM isn't defined on all nodes yet) parse trees for the functions, one before type information has been added to symbols and one after.
 
 Then, to make it interesting:
