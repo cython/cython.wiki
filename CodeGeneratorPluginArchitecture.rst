@@ -8,11 +8,166 @@ If this (well, a heavily modified version) gets support from Cython developers, 
 
 (Note: I am not a developer of Cython, just a random user of it that became interested in hacking on the source -- so this document does in no way reflect any "official" direction Cython development will go in.)
 
-Update
-^^^^^^
+Update 2008-03-07
+^^^^^^^^^^^^^^^^^
 
-I've spent an hour reading Cython source and it looks like the approach (after discussion and probably some modification) is possible to implement
-without any real obstacles. A week or so of full-time work perhaps for the basic functionality and NumPy support? (But that's a very rough guess, and somebody very familiar with Cython development might use less). Added some notes on possible implementation strategy near the end.
+I've spent quite a few hours reading Cython source now and a real approach to implementation is beginning to take form. Still estimate about a week for basic functionality.
+
+If you are new to this then start reading the section at the bottom ("The idea") -- I keep the most finished, polished part to the top but they assume having read the unpolished stuff at the bottom.
+
+Suggested changes as seperate specifications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+As I work myself through the source code I get a better idea of how to specify it...
+
+These features can be regarded seperate and can be added to get the desired result.
+
+1. Parse tree transform system
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A way of installing transforms that should happen on the parse tree after parsing it but prior to the type coercion transform. Possibly (if ever needed) can also be called after the type coercion transform.
+
+ * A function/class will be created which will be passed every node in the tree (which will forward to registered hooks)
+ * In order to support this, every descendant of Node should also implement a visitor function.
+ * The method must be able to stop traversing at all, stop traversing a certain sub-path and so on. This must probably be controlled by the transform side (so the only purpose of the method in Node descendants really is to specify what constitutes the children).
+
+Details coming.
+
+2. Behaviour system
+^^^^^^^^^^^^^^^^^^^
+
+(Cannot seem to find a good name for this...)
+Basically a more friendly interface to the parse tree transforms -- wraps a user-friendly plugin-interface for a more specific scenario and implements a tree transform on their behalf.
+
+This is in order for such hooks to be able to live comfortably in other libraries (for instance NumPy might support Cython rather than the other way around), and then a new layer of indirection and simplification is added. This is not a pure duplication, because the Cython parse tree works on the level of source code tokens, while this system works on higher-level primitives by specifying the behaviour of certain variables, types (and perhaps eventually functions).
+
+ * Behaviour.py is added to Cython core, and specifies a default Behaviour outlining the possible actions to hook into. The instantiated object can be replaced at run-time by plugin modules (and the replaced object should make sure to forward the non-handled calls back to the default implementation).
+
+::
+
+    class Behaviour:
+      def typeof_indexed_var(self, var): return None
+      def typeof_allowed_indices(self, var): return None
+      def getexpr_indexed_var(self, scope, var, indices): return None
+
+ Currently the implementation will return None which will trigger the Cython builtin, however the Cython core may be refactored to this class later if it turns out that the layer of indirection is useful.
+ * A TypeBehaviourFactory is provided, which can filter Behaviour events and if the variable has the correct type, one VariableBehaviour descendant is instantiated per unique var object and events forwarded to the right var object.
+ * A VariableBehaviour descendant gets the same calls but without the var parameter.
+ * The gettype_XXX calls should return a Cython type object. The getexpr_XXX should return an instance of Behaviour.ExprResult like this:
+
+::
+
+    # within gettype_XXX function...:
+    
+    # Need to do temporary calculation, store it in temporary variable which
+    # is the expression, and finally clean up...
+    
+    result = scope.expr_result()
+    tmpvar = result.tmp_c_var("int[]")
+    result.c_pre("%s = new int[10];" % tmpvar)
+    result.c_post("delete[] %s;" % tmpvar)
+    result.set_expr(tmpvar)
+    return result
+
+2. Type arguments
+^^^^^^^^^^^^^^^^^
+
+Whenever a type is allowed, one can add arguments. These works about the same way as templates in C++:
+A new subtype is created which contains references to the base type and the parameters.
+
+The default behaviour of any type will be to not allow any parameters (however an empty parens, (), will
+always be allowed). When a type (through other mechanisms) do accept parameters, the default behaviour
+of the Cython system when encountering such types will still be to treat it exactly like its base type.
+However the arguments are stored and can be used by C generation code specific to that type.
+
+Any number of arguments are allowed, but each parameter must be specified fully. *args, **kws, named
+arguments are not supported. Each argument must be /either/ a compile-time expression as documented on
+the Pyrex website, resolving to a value of a primitive type, /or/ A compile-time Cython type. The
+latter can in turn
+
+Steps to implement
+^^^^^^^^^^^^^^^^^^
+
+ * Modify Parsing.py to parse the arguments
+ * Add parametrized subtype support to PyrexTypes.py.
+ * Make the parametrized subtype act like the original type everywhere.
+
+Examples:
+
+::
+
+    cdef myfunc(cpp.vector(unsigned int) vec):
+      cpp.vector(float) vec2
+    
+    ctypedef numpy.ndarray(numpy.uint8, 2) grayscale_bitmap
+    
+
+Key observations
+^^^^^^^^^^^^^^^^
+
+ * The main strategy of Cython source is to a) create a parse tree of the Python source, b) assume that it pretty much maps 1:1 to C source, except for type handling which is done by a hard-coded strategy of inserting coercion nodes, c) run methods on the parse tree to generate source.
+ * What this architecture must do is to insert a new step that allows transforms to the tree (new kinds of transforms can be added as needed), in order to remove the 1:1 mapping.
+
+Take the Numpy example as usual (below in "The idea"). The end result of the code written there should end up in a transform that:
+ * Acts on all IndexNodes in the tree which has a base of the type of ndarray.
+ * Replaces the node by a node which generates a numpy lookup operation.
+ * Only a part of the tree is replaced -- the "index" child is in many cases a TupleNode and that will probably be unpacked so that individual arguments can be considered by numpy code generating code -- but below that level the tree must be kept to evaluate the index expressions.
+
+Older notes on implementation strategy (a bit obsolete)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+(These are mostly mental dumps for myself -- in case I end up implementing it. Most of this is also very applicable for implementing NumPy support directly as well.)
+I'll call the class above (VarGenerator) etc. for a "varhandler".
+
+ * The plugins should have direct access to PyrexTypes.py and use it as the type engine.
+ * PyrexTypes.py should include a field for specifying optional varhandler class for types.
+ * The symbol table in Symtab.py should be changed to include an optional field for one varhandler instantiation
+ per symbol. One can either hack Symtab to instantiate the varhandler (if it exists for the type) or figure
+ out where Symtab is called and see if it fits there.
+ * Change lots of the classes in ExprNodes.py to first attempt to delegate to a varhandler if it exists for
+ a variable -- example rewriting of IndexNode.analyse_types (ExprNodes.py, line ~1210):
+
+::
+
+        def analyse_types(self, env):
+            self.base.analyse_types(env)
+            self.index.analyse_types(env)
+    
+            varhandler = env.lookup_var_extension(self.base.name)  # dagss
+            set_by_varhandler = False
+            if varhandler != None:
+                # Delegate call to extension
+                try:
+                  self.type = varhandler.type_when_indexed()
+                  if self.type != None: set_by_varhandler = True
+                except CompileError, e:
+                  error(self.pos, e.message)
+    
+                self.py_index = CloneNode(self.index)
+    
+            if not set_by_varhandler: # original code follows...
+    
+
+ * A problem here is that self.index.analyse_types will coerce all slice arguments etc. to Python objects, which may not be what we want. So the varhandler must
+ somehow control how the coercion of the indices happens...perhaps by a declarative strategy like this:
+
+::
+
+    class NumPyVarHandler....:
+        def get_legal_indexes(self):
+            return [int_type] * self.nd # Allow exactly nd ints in []-notation
+
+ Other specs could be:
+
+::
+
+    # First index can be string or int, second only int
+    spec = [MultiTypes(str_type, int_type), int_type]
+    
+    # Must have two slices with int increments
+    spec = [(int_type, int_type, int_type)] * 2
+
+ The result could be passed to analyse_types as an optional "accepts" argument (where None means "just do what Pyrex does")
 
 The Idea
 ^^^^^^^^
@@ -176,134 +331,3 @@ Problems with the approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A possible problem with this approach is that it is very little declarative, using instead an imperative approach to the wrapping. My thinking is that as long as this is available as a emegerency fallback, one can always polish the declarative language (ie "cdef class ...") one area after another so that using this framework becomes necesarry in fewer and fewer areas - however, currently a lot of basic support is "missing" or difficult to add (NumPy syntax candy, C++ templates) and this might provide a shortcut to getting there at all.
-
-Implementation strategy
-^^^^^^^^^^^^^^^^^^^^^^^
-
-(These are mostly mental dumps for myself -- in case I end up implementing it. Most of this is also very applicable for implementing NumPy support directly as well.)
-I'll call the class above (VarGenerator) etc. for a "varhandler".
-
- * The plugins should have direct access to PyrexTypes.py and use it as the type engine.
- * PyrexTypes.py should include a field for specifying optional varhandler class for types.
- * The symbol table in Symtab.py should be changed to include an optional field for one varhandler instantiation
- per symbol. One can either hack Symtab to instantiate the varhandler (if it exists for the type) or figure
- out where Symtab is called and see if it fits there.
- * Change lots of the classes in ExprNodes.py to first attempt to delegate to a varhandler if it exists for
- a variable -- example rewriting of IndexNode.analyse_types (ExprNodes.py, line ~1210):
-
-::
-
-        def analyse_types(self, env):
-            self.base.analyse_types(env)
-            self.index.analyse_types(env)
-    
-            varhandler = env.lookup_var_extension(self.base.name)  # dagss
-            set_by_varhandler = False
-            if varhandler != None:
-                # Delegate call to extension
-                try:
-                  self.type = varhandler.type_when_indexed()
-                  if self.type != None: set_by_varhandler = True
-                except CompileError, e:
-                  error(self.pos, e.message)
-    
-                self.py_index = CloneNode(self.index)
-    
-            if not set_by_varhandler: # original code follows...
-    
-
- * A problem here is that self.index.analyse_types will coerce all slice arguments etc. to Python objects, which may not be what we want. So the varhandler must
- somehow control how the coercion of the indices happens...perhaps by a declarative strategy like this:
-
-::
-
-    class NumPyVarHandler....:
-        def get_legal_indexes(self):
-            return [int_type] * self.nd # Allow exactly nd ints in []-notation
-
- Other specs could be:
-
-::
-
-    # First index can be string or int, second only int
-    spec = [MultiTypes(str_type, int_type), int_type]
-    
-    # Must have two slices with int increments
-    spec = [(int_type, int_type, int_type)] * 2
-
- The result could be passed to analyse_types as an optional "accepts" argument (where None means "just do what Pyrex does")
-
-Suggested specification
-^^^^^^^^^^^^^^^^^^^^^^^
-
-As I work myself through the source code I get a better idea of how to specify it...
-
-These features can be regarded seperate and can be added to get the desired result.
-
-1. Behaviour system
-^^^^^^^^^^^^^^^^^^^
-
-(Cannot seem to find a good name for this...)
-Have a system for hooking into many of action Cython does, and override them in specific cases. In order for such hooks to be able to live comfortably in other libraries (for instance NumPy might support Cython rather than the other way around), a new layer of indirection and simplification is added. This is not a pure duplication, because the Cython compiler works on the level of source code tokens, while this system works on higher-level primitives such as variables (and perhaps eventually functions).
-
- * Behaviour.py is added to Cython core, and specifies a default Behaviour outlining the possible actions to hook into. The instantiated object can be replaced at run-time by plugin modules (and the replaced object should make sure to forward the non-handled calls back to the default implementation).
-
-::
-
-    class Behaviour:
-      def typeof_indexed_var(self, var): return None
-      def typeof_allowed_indices(self, var): return None
-      def getexpr_indexed_var(self, scope, var, indices): return None
-
- Currently the implementation will return None which will trigger the Cython builtin, however the Cython core may be refactored to this class later if it turns out that the layer of indirection is useful.
- * A TypeBehaviourFactory is provided, which can filter Behaviour events and if the variable has the correct type, one VariableBehaviour descendant is instantiated per unique var object and events forwarded to the right var object.
- * A VariableBehaviour descendant gets the same calls but without the var parameter.
- * The gettype_XXX calls should return a Cython type object. The getexpr_XXX should return an instance of Behaviour.ExprResult like this:
-
-::
-
-    # within gettype_XXX function...:
-    
-    # Need to do temporary calculation, store it in temporary variable which
-    # is the expression, and finally clean up...
-    
-    result = scope.expr_result()
-    tmpvar = result.tmp_c_var("int[]")
-    result.c_pre("%s = new int[10];" % tmpvar)
-    result.c_post("delete[] %s;" % tmpvar)
-    result.set_expr(tmpvar)
-    return result
-
-2. Type arguments
-^^^^^^^^^^^^^^^^^
-
-Whenever a type is allowed, one can add arguments. These works about the same way as templates in C++:
-A new subtype is created which contains references to the base type and the parameters.
-
-The default behaviour of any type will be to not allow any parameters (however an empty parens, (), will
-always be allowed). When a type (through other mechanisms) do accept parameters, the default behaviour
-of the Cython system when encountering such types will still be to treat it exactly like its base type.
-However the arguments are stored and can be used by C generation code specific to that type.
-
-Any number of arguments are allowed, but each parameter must be specified fully. *args, **kws, named
-arguments are not supported. Each argument must be /either/ a compile-time expression as documented on
-the Pyrex website, resolving to a value of a primitive type, /or/ A compile-time Cython type. The
-latter can in turn
-
-Steps to implement
-^^^^^^^^^^^^^^^^^^
-
- * Modify Parsing.py to parse the arguments
- * Add parametrized subtype support to PyrexTypes.py.
- * Make the parametrized subtype act like the original type everywhere.
-
-Examples:
-
-::
-
-    cdef myfunc(cpp.vector(unsigned int) vec):
-      cpp.vector(float) vec2
-    
-    ctypedef numpy.ndarray(numpy.uint8, 2) grayscale_bitmap
-    
-
