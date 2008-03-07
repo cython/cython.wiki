@@ -2,7 +2,7 @@ This is a list of some of the stuff that we'd like to see in Cython, and hopeful
 
 These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
 
- * More automated [[enhancements/picking]]
+ * More automated [:enhancements/picking: picking]
  * Improved [:enhancements/cpp: C++ support]
  * Basic [:enhancements/typeinference: Type inference]
  * Support for [:enhancements/operators: operator overloading]
