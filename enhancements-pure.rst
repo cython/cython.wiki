@@ -13,6 +13,7 @@ Pros
  * Lots of Python development tools (profiling, lint, etc)
  * Faster debug cycle (no c compile step)
  * Possibly easier code conversion
+ * Lower learning curve for Python users who wants to type a few parts of their code for speed but doesn't want to know anything about the C part? Also simply higher consistency in general for anybody using Cython primarily as a language in it's own right rather than for wrapping. (DagSverreSeljebotn, 2008-03-07)
 
 Cons
 ^^^^
