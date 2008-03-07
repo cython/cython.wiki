@@ -138,10 +138,6 @@ And here comes the transform:
                     isinstance(node.iterator.sequence.function, ExprNodes.NameNode) and \
                     node.iterator.sequence.function.name == "range":
                 return self.process_for_in_range(node, node.iterator.sequence)
-            elif isinstance(node, Nodes.ForFromStatNode):
-                # investigate how ForFromStatNode works here...
-                print node.bound1
-                return default()
             else:
                 return default()
     
@@ -165,6 +161,50 @@ And here comes the transform:
                 result.bound2 = range_func.args[0]
             return result
     
+
+Running it:
+
+::
+
+    Parse tree dump at stage 'before_analyse_function'
+    - (root): DefNode
+      - args: (nodelist)
+      - body: StatListNode
+        - stats: (nodelist)
+          - [0]: ForInStatNode
+            - target: NameNode(type=None)
+            - iterator: IteratorNode(type=None)
+              - sequence: SimpleCallNode(type=None)
+                - self: (none)
+                - coerced_self: (none)
+                - function: NameNode(type=None)
+                - args: (nodelist)
+                  - [0]: IntNode(type=<CNumericType long>)
+                  - [1]: IntNode(type=<CNumericType long>)
+                - arg_tuple: (none)
+            - body: PrintStatNode
+            - else_clause: (none)
+            - item: (none)
+          - [1]: ForFromStatNode
+            - target: NameNode(type=None)
+            - step: (none)
+            - body: PrintStatNode
+            - else_clause: (none)
+    Parse tree dump at stage 'before_analyse_function'
+    - (root): DefNode
+      - args: (nodelist)
+      - body: StatListNode
+        - stats: (nodelist)
+          - [0]: ForFromStatNode
+            - target: NameNode(type=None)
+            - step: (none)
+            - body: PrintStatNode
+            - else_clause: (none)
+          - [1]: ForFromStatNode
+            - target: NameNode(type=None)
+            - step: (none)
+            - body: PrintStatNode
+            - else_clause: (none)
 
 Conclusion
 ^^^^^^^^^^
