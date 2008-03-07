@@ -25,13 +25,7 @@ These features can be regarded seperate and can be added to get the desired resu
 1. Parse tree transform system
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A way of installing transforms that should happen on the parse tree after parsing it but prior to the type coercion transform. Possibly (if ever needed) can also be called after the type coercion transform.
-
- * A function/class will be created which will be passed every node in the tree (which will forward to registered hooks)
- * In order to support this, every descendant of Node should also implement a visitor function.
- * The method must be able to stop traversing at all, stop traversing a certain sub-path and so on. This must probably be controlled by the transform side (so the only purpose of the method in Node descendants really is to specify what constitutes the children).
-
-Details coming.
+See [[enhancements/parsetreetransforms]]
 
 2. Behaviour system
 ^^^^^^^^^^^^^^^^^^^
