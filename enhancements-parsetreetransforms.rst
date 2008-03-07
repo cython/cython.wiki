@@ -206,6 +206,23 @@ Running it:
             - body: PrintStatNode
             - else_clause: (none)
 
+::
+
+     /* "/home/dagss/code/cython/sample/numpy.pyx":9
+     *
+     * def negative_grayscale_image():
+     *     for i in range(0, 4):             # <<<<<<<<<<<<<<
+     *         print 'a'
+     *     for j from 0 <= j < 4:
+     */
+      for (__pyx_1 = 0; __pyx_1 > 4; __pyx_1++) {
+        __pyx_2 = PyInt_FromLong(__pyx_1); if (unlikely(!__pyx_2)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 9; goto __pyx_L1;}
+        Py_DECREF(__pyx_v_i);
+        __pyx_v_i = __pyx_2;
+        __pyx_2 = 0;
+    
+    
+
 Conclusion
 ^^^^^^^^^^
 
