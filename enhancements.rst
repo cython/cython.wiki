@@ -2,6 +2,7 @@ This is a list of some of the stuff that we'd like to see in Cython, and hopeful
 
 These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
 
+ * Framework for writing [:enhancements/parsetreetransforms: encapsulated code tree transforms], to help with doing all the rest (prototype working, mostly done if wanted)
  * More automated [:enhancements/picking: picking]
  * Improved [:enhancements/cpp: C++ support]
  * Basic [:enhancements/typeinference: Type inference]
