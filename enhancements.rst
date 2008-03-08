@@ -21,3 +21,4 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * better [:enhancements/locals: local variable] handling
  * [:enhancements/build: build] system
  * [:enhancements/3000: Python 3000]
+ * Distribution of [:declaration: declaration files]
