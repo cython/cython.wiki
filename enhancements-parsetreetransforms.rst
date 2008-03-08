@@ -3,7 +3,7 @@ Enhancement proposal: Support for parse tree transforms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Proposal written, my own prototype implementation ready.
+ * Status: Patch submitted to mailing list
  * Note: If you came here directly, please be aware that I'm not a developer in the project, this is only a demonstration by a user of Cython. I.e. this has no official status.
 
 Description
@@ -60,10 +60,65 @@ is probably a much better solution.
 This doesn't look like an impossible task at all, because the two are already quite seperate, they just happen to be done
 in the same chain of function calls.
 
+Parse tree DOM
+^^^^^^^^^^^^^^
+
+User side
+^^^^^^^^^
+
+Each node has a function ``get_child_accessors`` which returns an iterator over a "child accessor". A child accessor has three methods: get(), set(value), and name():
+
+::
+
+    >>> childacc = funcnode.get_child_accessors().next()
+    >>> print childacc.name() # What is the relation between funcnode and this child?
+    'body'
+    >>> print childacc.get() # Get this child
+    <StatListNode at ....>
+    >>> childacc.set(other) # Replace the entire function body
+
+Currently, this is all. Adding more functions would just make it more complex, while one can be pretty sure that this functionality
+can be emulated on top of any future DOM for backwards compatability.
+
+What can be accessed through the DOM?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The DOM only exists to interact with the tree structure, so most information (type, name, everything interesting) is
+*not* available through the DOM, rather the nodes can be checked for type and interacted with directly.
+
+Notes about lists and node sets
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Lists of children are treated as their own level in the tree and exists in their own right, ie ``get`` will return the list and ``set`` will replace the entire list.
+This way, one doesn't need to add list manipulation functions to the API.
+
+Node implementation side
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+For ExprNodes nothing is needed, since they already carry information in "subexprs" that is made use of by ExprNode on their behalf to provide children (though they can override get_child_accessors of course).
+
+Other nodes should either reimplement ``get_child_accessors``, or use the default implementation which expect that they list the names of the children attributes is listed in ``child_attrs``. A child should either be a Node descandant, or a Python list. Such a list should in turn contain a valid child (list or Node) and so on.
+Example:
+
+::
+
+    class SingleAssignmentNode(AssignmentNode):
+        child_attrs = ["lhs", "rhs"]
+    ...
+
+Note again that not all attributes are listed, only the ones that consists of more nodes in the parse tree.
+
+If a Node doesn't implement this an exception will be raised if DOM access is tried. If a Node is a leaf node,
+it can implement this by declaring
+
+::
+
+    child_attrs = []
+
 Demonstration
 ^^^^^^^^^^^^^
 
-Download my patch here: http://heim.ifi.uio.no/dagss/cython-transforms-1.diff , and apply it to the Mercurial cython-devel repo as of Thu Mar 06 11:39:10 2008 +010 (how does on e refer to mercurial revisions?). It is only a demonstration (in particular I want to go over it and make some variable renaming etc.)
+Download my patch here: http://heim.ifi.uio.no/dagss/cython-transforms-2.diff , and apply it to the Mercurial cython-devel repo as of Thu Mar 06 11:39:10 2008 +010 (how does one refer to mercurial revisions?).
 
 Make test.pyx:
 
@@ -79,8 +134,8 @@ Then, run Cython like usual but add some command-line options (better use a scri
 
 ::
 
-    cython -t before_analyse_function:Cython.Compiler.Transform.PrintTree \
-           -t after_analyse_function:Cython.Compiler.Transform.PrintTree \
+    cython -T before_analyse_function:Cython.Compiler.Transform.PrintTree \
+           -T after_analyse_function:Cython.Compiler.Transform.PrintTree \
            myfile.pyx
 
 (Note: This command-line parameter is not intended to even be the beginning of a plugin system, rather it can be considered a developer tool.)
@@ -98,9 +153,9 @@ And use the following call:
 
 ::
 
-    cython -t before_analyse_function:Cython.Compiler.Transform.PrintTree \
-           -t before_analyse_function:Cython.Optional.ForRange.ForRangeOptimization \
-           -t before_analyse_function:Cython.Compiler.Transform.PrintTree \
+    cython -T before_analyse_function:Cython.Compiler.Transform.PrintTree \
+           -T before_analyse_function:Cython.Optional.ForRange.ForRangeOptimization \
+           -T before_analyse_function:Cython.Compiler.Transform.PrintTree \
            myfile.pyx
 
 (The two print "statements" are only so that you can inspect the results of the transform manually). Notice that the for... in range is transformed!
@@ -123,8 +178,8 @@ And here comes the transform:
     # ForFromStatNode.
     
     class ForRangeOptimization(Transform.Transform):
-        def initialize(self, stage):
-            assert stage == "before_analyse_function"
+        def initialize(self, phase, env, genv, lenv):
+            assert phase == "before_analyse_function"
     
         def process_node(self, node, name):
             def default():
@@ -160,57 +215,68 @@ And here comes the transform:
                 result.bound1 = ExprNodes.IntNode(pos=node.pos, value=0)
                 result.bound2 = range_func.args[0]
             return result
-    
 
 Running it:
 
 ::
 
-    Parse tree dump at stage 'before_analyse_function'
+    Parse tree dump at phase 'before_analyse_function'
     - (root): DefNode
-      - args: (nodelist)
+      - star_arg: (none)
+      - starstar_arg: (none)
       - body: StatListNode
-        - stats: (nodelist)
-          - [0]: ForInStatNode
-            - target: NameNode(type=None)
-            - iterator: IteratorNode(type=None)
-              - sequence: SimpleCallNode(type=None)
-                - self: (none)
-                - coerced_self: (none)
-                - function: NameNode(type=None)
-                - args: (nodelist)
-                  - [0]: IntNode(type=<CNumericType long>)
-                  - [1]: IntNode(type=<CNumericType long>)
-                - arg_tuple: (none)
-            - body: PrintStatNode
-            - else_clause: (none)
-            - item: (none)
-          - [1]: ForFromStatNode
-            - target: NameNode(type=None)
-            - step: (none)
-            - body: PrintStatNode
-            - else_clause: (none)
-    Parse tree dump at stage 'before_analyse_function'
+        - stats[0]: ForInStatNode
+          - target: NameNode(type=None)
+          - iterator: IteratorNode(type=None)
+            - sequence: SimpleCallNode(type=None)
+              - self: (none)
+              - coerced_self: (none)
+              - function: NameNode(type=None)
+              - args[0]: IntNode(type=<CNumericType long>)
+              - args[1]: IntNode(type=<CNumericType long>)
+              - arg_tuple: (none)
+          - body: PrintStatNode
+            - args[0]: StringNode(type=<CPtrType <CNumericType char>>)
+          - else_clause: (none)
+          - item: (none)
+        - stats[1]: ForFromStatNode
+          - target: NameNode(type=None)
+          - bound1: IntNode(type=<CNumericType long>)
+          - bound2: IntNode(type=<CNumericType long>)
+          - step: (none)
+          - body: PrintStatNode
+            - args[0]: StringNode(type=<CPtrType <CNumericType char>>)
+          - else_clause: (none)
+          - py_loopvar_node: (none)
+    Parse tree dump at phase 'before_analyse_function'
     - (root): DefNode
-      - args: (nodelist)
+      - star_arg: (none)
+      - starstar_arg: (none)
       - body: StatListNode
-        - stats: (nodelist)
-          - [0]: ForFromStatNode
-            - target: NameNode(type=None)
-            - step: (none)
-            - body: PrintStatNode
-            - else_clause: (none)
-          - [1]: ForFromStatNode
-            - target: NameNode(type=None)
-            - step: (none)
-            - body: PrintStatNode
-            - else_clause: (none)
+        - stats[0]: ForFromStatNode
+          - target: NameNode(type=None)
+          - bound1: IntNode(type=<CNumericType long>)
+          - bound2: IntNode(type=<CNumericType long>)
+          - step: (none)
+          - body: PrintStatNode
+            - args[0]: StringNode(type=<CPtrType <CNumericType char>>)
+          - else_clause: (none)
+          - py_loopvar_node: (none)
+        - stats[1]: ForFromStatNode
+          - target: NameNode(type=None)
+          - bound1: IntNode(type=<CNumericType long>)
+          - bound2: IntNode(type=<CNumericType long>)
+          - step: (none)
+          - body: PrintStatNode
+            - args[0]: StringNode(type=<CPtrType <CNumericType char>>)
+          - else_clause: (none)
+          - py_loopvar_node: (none)
 
 ::
 
      /* "/home/dagss/code/cython/sample/numpy.pyx":9
      *
-     * def negative_grayscale_image():
+     * def test():
      *     for i in range(0, 4):             # <<<<<<<<<<<<<<
      *         print 'a'
      *     for j from 0 <= j < 4:
