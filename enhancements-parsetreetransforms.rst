@@ -115,6 +115,26 @@ it can implement this by declaring
 
     child_attrs = []
 
+Possible extension: Visitor pattern
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This is not implemented yet, but might become useful.
+
+If doing and/or refactoring a very wide transform (like type coercion), then the way to do it is this:
+ * Have one class for the transform (CoercionTransform), don't spread it all over the types (like it is now)
+ * Define an abstract base class that has methods "visit_NameNode" and so on
+ * Override all these to provide the behaviour for different classes
+ * Define a method in Node and descendants, visit, like this:
+
+::
+
+    class NameNode(Node):
+       ...
+       def visit(self, visitor, *args, **kwargs): return self.visit_NameNode(self, *args, **kwargs)
+
+ * Back to our transform, the process_node simply becomes a call to node.visit()...
+Nice and reusable for lots of situations...
+
 Demonstration
 ^^^^^^^^^^^^^
 
