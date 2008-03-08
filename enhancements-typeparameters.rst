@@ -1,0 +1,62 @@
+
+Proposal: Type parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Author: DagSverreSeljebotn
+ * Status: Prototype patch supplied
+
+Description
+^^^^^^^^^^^
+
+Parametrizing types has lots of potential uses:
+ * C++ template compatability
+ * Declare "variable-wide" modifications to how code should be generated for a type. This includes declaring expectations of NumPy arrays as being of a certain type and dimension, or even more obscure parameters like (contrived example warning) declaring in what way a float should be automatically rounded.
+ * Easy implementation of a more Pythonic syntax for arrays and pointers: ``carray(int, 4) foo``, ``ptr(int) my_ptr``
+
+Proposed syntax
+^^^^^^^^^^^^^^^
+
+Type name with parenthesis containing the arguments. Each argument must be /either/
+a compile-time expression as documented on the Pyrex website, resolving to a value of a primitive type,
+/or/ a Cython type.
+
+Paranthesis is selected because it is most "Pythonic" compared to other syntax, and it is forward-compatible
+if one wants to put type information in Python argument decorators instead of before, to get valid Python code.
+
+Names arguments might be an idea, but is not implemented in prototype.
+
+Example
+^^^^^^^
+
+::
+
+    DEF ND = 4
+    def foo(numpy.ndarray(float, 4) bar1):
+        cdef cpp.map(str, int) my_cppmap
+
+Prototype
+^^^^^^^^^
+
+To scale down a little, use this example instead :-) :
+
+::
+
+    def foo():
+        cdef int(4,3) testvar
+        # Note: This is not a 4x3 array, rather it should result be a syntax error!
+        # I am pretty sure that arrays, if wanted, should be written like this:
+        # cdef carray(int, 4, 3) myarray
+
+and probably [:enhancements/parsetreetransforms: parse tree transforms] to have a look at the result.
+
+A patch can be downloaded on http://heim.ifi.uio.no/dagss/cython-typeargs1.diff . How it works:
+
+ * Pulls in type arguments after types (for any and all types), and set the ``typeargs`` attribute of
+ the corresponding CSimpleBaseTypeNode in the parse tree.
+ * In the type inference phase, the default behaviour of CSimpleBaseTypeNode is to complain loudly
+ if the argument list isn't empty (so that a compiler error will be given on the above example,
+ because int doesn't take arguments.
+
+Known issues:
+ * There are syntax errors in the existing code base that I don't have time to fix that come into play now
+ and then.
