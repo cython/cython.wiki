@@ -46,6 +46,7 @@ Note that one may want to turn off any type inference if locals() is used anywhe
         locals()[s[::-1]] = "turning bar to a string"
 
 StefanBehnel: How would you know that "locals()" is used?
+Dag Sverre: Search the parse tree for the symbol within the function. If locals() is not called at all wi
 
 ::
 
@@ -59,4 +60,6 @@ StefanBehnel: How would you know that "locals()" is used?
         s = "rab"
         __builtins__.locals()[s[::-1]] = "turning bar to a string"
 
-(does "locals()" even work at all in Cython??)
+Stefan: (does "locals()" even work at all in Cython??)
+
+Dag Sverre: I don't know, probably not, but one shouldn't spec things basing on an assumption based on it never will be supported? (But you are right - one would probably think of solving this anyway when locals() are implemented).
