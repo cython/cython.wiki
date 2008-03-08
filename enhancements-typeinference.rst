@@ -45,3 +45,18 @@ Note that one may want to turn off any type inference if locals() is used anywhe
         s = "rab"
         locals()[s[::-1]] = "turning bar to a string"
 
+StefanBehnel: How would you know that "locals()" is used?
+
+::
+
+    import __builtins__
+    
+    def locals():
+        pass
+    
+    def foo():
+        bar = 34
+        s = "rab"
+        __builtins__.locals()[s[::-1]] = "turning bar to a string"
+
+(does "locals()" even work at all in Cython??)
