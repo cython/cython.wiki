@@ -23,9 +23,16 @@ Paranthesis is selected because it is most "Pythonic" compared to other syntax, 
 
 Named arguments might be an idea, but is not implemented in prototype.
 
+Discussion
+^^^^^^^^^^
+
 *Stefan Behnel:* Why not use Py3k type annotations instead of introducing yet another new syntax?
 
 http://www.python.org/dev/peps/pep-3107/
+
+*Dag Sverre:* The two are seperate things. In fact, if anything this proposal is a prerequisite for a good use of that PEP in Cython. It specifies what constitutes a type, not in what position the type is declared. It would not make sense to try to cram every possible future feature into this spec, and so I use example code with the currently supported syntax - one spec per change, and PEP-3107 belong to another spec (in fact the code lines needed to change for the two won't overlap at all).
+
+I totally agree with making use of PEP-3107 (while keeping the old syntax for backwards compatability).
 
 Example
 ^^^^^^^
