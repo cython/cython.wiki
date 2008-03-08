@@ -1,0 +1,30 @@
+
+Enhancement proposal: Basic Type Inference
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Author: Robert Bradshaw
+
+Status: Wishlist
+
+Justification
+^^^^^^^^^^^^^
+
+Cython makes most of its speed gains, and derives it's ability to efficiently wrap external libraries, by explicitly declaring types. Many of these type declarations are redundant, and forgetting to declare a type can lead to drastic inefficiencies (e.g. converting back and forth between python objects and native C types). Reducing the volume of explicit type declarations will also bring Cython code closer to pure Python code.
+
+Proposal
+^^^^^^^^
+
+I propose that undeclared variables be typed according to the union of the types of their assignments. Many objects (e.g. literal integers, lists, etc.) would already have types associated to them which would be propagated throughout the code. The most generic type would be a Python object. Thus for
+
+::
+
+    def foo(self, int x):
+        a = x
+        a *= 1.5
+        b = x*x
+        c = x*x
+        c = "hi"
+
+The type of ``a`` would be a c double, the type of ``b`` a c int, and the type of ``c`` a Python object.
+
+This would probably require a new phase (specifically, splitting analyze_types into two distinct phases, with a type resolution step between them). It would also probably require more unification of the Python and non-python types, which should be looked at in the context of the other proposals.
