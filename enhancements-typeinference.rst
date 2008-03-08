@@ -29,6 +29,11 @@ The type of ``a`` would be a c double, the type of ``b`` a c int, and the type o
 
 This would probably require a new phase (specifically, splitting analyze_types into two distinct phases, with a type resolution step between them). It would also probably require more unification of the Python and non-python types, which should be looked at in the context of the other proposals.
 
+Comments
+^^^^^^^^
+
+DagSverreSeljebotn:
+
 [:enhancements/parsetreetransforms: tree transforms] can be used for this (and that also advocates a split of analyze_types). An implementation strategy would then be first applying a more generic "find usages" transform that records all usages of a symbol and links them together, and then have a seperate type inference transform afterwards (the find usages transform has a lot more uses).
 
 Note that one may want to turn off any type inference if locals() is used anywhere within the scope:
