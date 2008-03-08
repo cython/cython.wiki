@@ -12,22 +12,25 @@ Development of Cython is mainly motivated by the needs of [http://www.sagemath.o
 
 ----
 
+ * [http://www.cython.org/Cython-0.9.6.12.zip Download Cython 0.9.6.12] (released 2008-02-13; Python Software Foundation License)
+
 Quick Links
 ^^^^^^^^^^^
 
  * [:FAQ: The Cython FAQ]
  * RecentChanges to this wiki
- * [http://www.cython.org/Cython-0.9.6.12.zip Download Cython 0.9.6.12] (released 2008-02-13; Python Software Foundation License)
  * [https://launchpad.net/cython Bug and Feature Tracker]
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
  * **Cython Installers**
    * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
- * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
  * [:Unsupported: Unsupported Python features] (aka TODO list)
+ * [:enhancements: Enhancement proposals]
  * Tips and Tricks
+  * [:quickstart: Getting started]
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
+  * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
   * [:WrappingNumpy: Helpful notes for accessing numpy arrays from C]
   * [:RangeFromConverting: Automatically convert range(...) to from .. <= .. < ..]
   * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
