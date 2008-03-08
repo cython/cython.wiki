@@ -45,7 +45,7 @@ Mailing Lists
 
 We often use the [http://lists.copyleft.no/mailman/listinfo/pyrex Pyrex] mailing list.
 
-Our primary mailing list [http://codespeak.net/mailman/listinfo/cython-dev cython-dev] is hosted at [http://codespeak.net/ codespeak.net].
+Our primary mailing list [http://codespeak.net/mailman/listinfo/cython-dev cython-dev] is hosted at [http://codespeak.net/codespeak.net].
 
 In the past we also used a [http://groups.google.com/group/cython Google group] and a list at [https://lists.berlios.de/mailman/listinfo/cython-dev BerliOS Developer]. You can still read [http://blog.gmane.org/gmane.comp.python.cython.devel the archives at Gmane].
 
@@ -54,10 +54,11 @@ Project Goals
 
  * Fully supported easy-to-use test suite: (see [http://www.cython.org/auttest.html this post]).
  * EasyInstall support
- * Put all the official Pyrex documentation into a latex document, clean it up, and augment it with discussion of all Cython-specific extensions.  Make sure the examples are plentify and can be automatically tested.
+ * Put all the official Pyrex documentation into a latex document, clean it up, and augment it with discussion of all Cython-specific extensions.  Make sure the examples are plenty and can be automatically tested.
  * Make Cython part of the standard distribution of Python (like ctypes).
- * Cython should be able to compile all Python code except for some obvious exclusions, which will be worked out by developers.
- * Very fast when the user explicitly declares types (but we're not going to do too much with type inference).  Precise benchmarks.
+ * Compile all Python code except for possibly some obvious exclusions, which will be worked out by developers.
+ * Very fast when the user explicitly declares types (but we're not going to make promises with type inference).  Precise benchmarks.
+ * Mitigate or eliminate the need for users to invoke the Python/C API directly without sacrificing performance.
 
 Documentation
 ^^^^^^^^^^^^^
