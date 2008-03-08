@@ -8,6 +8,11 @@ If this (well, a heavily modified version) gets support from Cython developers, 
 
 (Note: I am not a developer of Cython, just a random user of it that became interested in hacking on the source -- so this document does in no way reflect any "official" direction Cython development will go in.)
 
+Update 2008-03-08
+^^^^^^^^^^^^^^^^^
+
+This is already a bit outdated, read [[enhancements/parsetreetransforms]] before this document.
+
 Update 2008-03-07
 ^^^^^^^^^^^^^^^^^
 
