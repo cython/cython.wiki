@@ -62,4 +62,4 @@ Dag Sverre: Search the parse tree for the symbol within the function. If locals(
 
 Stefan: (does "locals()" even work at all in Cython??)
 
-Dag Sverre: I don't know, probably not, but one shouldn't spec things basing on an assumption based on it never will be supported? (But you are right - one would probably think of solving this anyway when locals() are implemented).
+Dag Sverre: I don't know, probably not, but one shouldn't spec things basing on an assumption that it will never be supported? (But you are right - one would probably think of solving this anyway when locals() are implemented).
