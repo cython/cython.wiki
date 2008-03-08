@@ -23,7 +23,7 @@ a compile-time expression as documented on the Pyrex website, resolving to a val
 Paranthesis is selected because it is most "Pythonic" compared to other syntax, and it is forward-compatible
 if one wants to put type information in Python argument decorators instead of before, to get valid Python code.
 
-Names arguments might be an idea, but is not implemented in prototype.
+Named arguments might be an idea, but is not implemented in prototype.
 
 Example
 ^^^^^^^
@@ -31,7 +31,7 @@ Example
 ::
 
     DEF ND = 4
-    def foo(numpy.ndarray(float, 4) bar1):
+    def foo(numpy.ndarray(float, ND) bar1):
         cdef cpp.map(str, int) my_cppmap
 
 Prototype
