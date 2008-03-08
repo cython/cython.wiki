@@ -1,4 +1,4 @@
-It would be nice to be able to express Cython semantics (i.e. everything the cdef keyword is used for) in such a way that the resulting code is valid Python. The most obvious way of doing this is with decorators (I would like to avoid hiding stuff in comments and/or strings).
+It would be nice to be able to express Cython semantics (i.e. everything the cdef keyword is used for) in such a way that the resulting code is valid Python. The most obvious way of doing this is with decorators (I would like to avoid hiding stuff in comments and/or strings). [:enhancements/typeinference: Type inference] should make this easier.
 
 There are three increasingly attractive levels of doing this.
  1. It is syntactically valid but won't run.
