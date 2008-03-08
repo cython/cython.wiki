@@ -7,6 +7,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * Improved [:enhancements/cpp: C++ support]
  * Basic [:enhancements/typeinference: Type inference]
  * Support for [:enhancements/operators: operator overloading]
+ * Support for [:enhancements/typeparameters: type parameters] in parser
  * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
  * Full Python syntax support
   * from blah [:enhancements/import: import *]
