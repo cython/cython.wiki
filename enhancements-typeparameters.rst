@@ -3,7 +3,7 @@ Proposal: Type parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Prototype patch supplied
+ * Status: Prototype patch supplied (parsing only)
 
 Description
 ^^^^^^^^^^^
@@ -57,6 +57,8 @@ A patch can be downloaded on http://heim.ifi.uio.no/dagss/cython-typeargs1.diff 
  if the argument list isn't empty (so that a compiler error will be given on the above example,
  because int doesn't take arguments.
 
-Known issues:
- * There are syntax errors in the existing code base that I don't have time to fix that come into play now
- and then.
+Known issues
+^^^^^^^^^^^^
+
+ * *Note*: This only does the parsing and leaves the info in the parse tree -- probably, the type hierarchy in PyrexTypes.py should also be modified to export the parameters. This is done in the type inference phase of CSimpleBaseTypeNode.
+ * There are syntax errors in the existing code base that I don't have time to fix that come into play now and then.
