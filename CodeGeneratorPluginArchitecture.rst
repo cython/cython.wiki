@@ -27,7 +27,12 @@ These features can be regarded seperate and can be added to get the desired resu
 
 See [[enhancements/parsetreetransforms]]
 
-2. Behaviour system
+2. Type arguments
+^^^^^^^^^^^^^^^^^
+
+See [[enhancements/typeparameters]]
+
+3. Behaviour system
 ^^^^^^^^^^^^^^^^^^^
 
 (Cannot seem to find a good name for this...)
@@ -62,22 +67,6 @@ This is in order for such hooks to be able to live comfortably in other librarie
     result.c_post("delete[] %s;" % tmpvar)
     result.set_expr(tmpvar)
     return result
-
-2. Type arguments
-^^^^^^^^^^^^^^^^^
-
-Whenever a type is allowed, one can add arguments. These works about the same way as templates in C++:
-A new subtype is created which contains references to the base type and the parameters.
-
-The default behaviour of any type will be to not allow any parameters (however an empty parens, (), will
-always be allowed). When a type (through other mechanisms) do accept parameters, the default behaviour
-of the Cython system when encountering such types will still be to treat it exactly like its base type.
-However the arguments are stored and can be used by C generation code specific to that type.
-
-Any number of arguments are allowed, but each parameter must be specified fully. *args, **kws, named
-arguments are not supported. Each argument must be /either/ a compile-time expression as documented on
-the Pyrex website, resolving to a value of a primitive type, /or/ A compile-time Cython type. The
-latter can in turn
 
 Steps to implement
 ^^^^^^^^^^^^^^^^^^
