@@ -137,9 +137,7 @@ Nice and reusable for lots of situations...
 Demonstration
 ^^^^^^^^^^^^^
 
-Download my patch here: http://heim.ifi.uio.no/dagss/cython-transforms-2.diff , and apply it to the Mercurial cython-devel repo as of Thu Mar 06 11:39:10 2008 +010 (how does one refer to mercurial revisions?).
-
-Make test.pyx:
+Make sure you have the latest cython-devel. Make test.pyx:
 
 ::
 
