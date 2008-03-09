@@ -180,7 +180,7 @@ And use the following call:
 
 (The two print "statements" are only so that you can inspect the results of the transform manually). Notice that the for... in range is transformed!
 
-And here comes the transform:
+And here comes the transform (for now I'll leave it as an excersize for the reader to find and fix the bug that causes nested cases not to be transformed and update the wiki accordingly):
 
 ::
 
