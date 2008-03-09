@@ -4,7 +4,6 @@ Enhancement proposal: Support for parse tree transforms
 
  * Author: DagSverreSeljebotn
  * Status: Accepted ([http://cython.org/hg/cython-devel/rev/d49c041d0853 cython-devel rev d49c041d0853])
- * Note: If you came here directly, please be aware that I'm not a developer in the project, this is only a demonstration by a user of Cython. I.e. this has no official status.
 
 Description
 ^^^^^^^^^^^
