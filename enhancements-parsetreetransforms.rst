@@ -3,7 +3,7 @@ Enhancement proposal: Support for parse tree transforms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Patch submitted to mailing list
+ * Status: Accepted ([http://cython.org/hg/cython-devel/rev/d49c041d0853 cython-devel rev d49c041d0853])
  * Note: If you came here directly, please be aware that I'm not a developer in the project, this is only a demonstration by a user of Cython. I.e. this has no official status.
 
 Description
@@ -318,3 +318,5 @@ Comments
 ^^^^^^^^
 
 robertwb: This looks very good, I have included it in the development branch to play with (there appears to be no regression). It may be nice to be able to parse the entire file at once (rather than function-by-function). One issue is that in the current model the phases are not necessarily all in sync (e.g. analyzing function bodies happens during the generate execution code phase of the module).
+
+dagss: True. However I think what is most important is that one can be sure that transforms written now will be easily used with future approaches, and if one writes a transform for a function-analyze-within-module-generation phase I'm sure it can also be used with very few changes for a global-analyse-everything phase later -- that way small, incremental steps can be taken rather than changing all Cython code at once.
