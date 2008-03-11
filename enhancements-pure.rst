@@ -49,4 +49,4 @@ Pure Python syntax only could still be supported by using type coercion though.
 
 Robertwb: The case above would result in a compile-time error, the only "conversion-on-assignments" that happen automatically are ones that are non-destructive.
 
-DagSverreSeljebotn: Looks like I'm assuming too much now and then (regarding locals() as well), I'll try to be more careful.
+DagSverreSeljebotn: Looks like I'm assuming too much now and then (regarding locals() as well), I'll try to be more careful. (Of course, I should have known, that's kind of the way it is in C when I just stop and think about it.)
