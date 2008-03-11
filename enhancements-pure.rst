@@ -48,3 +48,5 @@ Because of this, I think "magic variables that have side-effects when assigned t
 Pure Python syntax only could still be supported by using type coercion though.
 
 Robertwb: The case above would result in a compile-time error, the only "conversion-on-assignments" that happen automatically are ones that are non-destructive.
+
+DagSverreSeljebotn: Looks like I'm assuming too much now and then (regarding locals() as well), I'll try to be more careful.
