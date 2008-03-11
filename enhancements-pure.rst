@@ -23,7 +23,26 @@ Cons
  * Violate the "one way" of doing things mantra of Python
  * May be harder to express some things
  * What we have works well
+ * Might conflict with the behaviour users expect (see comment section)
 
 Another idea:
 
 What if there were a @cython decorator such that one places it in a pure Python file which takes the function, compiles it, and returns the resulting compiled function.
+
+Comments
+^^^^^^^^
+
+DagSverreSeljebotn: I originally supported this heavily but have come to a different conclusion now. The problem is that Cython has an approach of typed variables, which Python does not, and a Python coder will therefore make different assumptions about what code should do. Consider this example:
+
+::
+
+    def test(x: cython.types.int):
+      print x
+      x = 2.34
+      print x
+
+Cython thinking is then to do like C++ and coerce the type and print "2" the second time. This is in deep contrast with an ingrown assumption when coding in Python that assigning pure variables only copies the reference and has no side-effects (though with fields it is different, one can override __setattr__).
+
+Because of this, I think "magic variables that have side-effects when assigned to" (like, what is completely normal in typed languages, but it is still abnormal in Python) at least should have a custom, non-Python syntax when declared.
+
+Pure Python syntax only could still be supported by using type coercion though.
