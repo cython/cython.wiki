@@ -46,3 +46,5 @@ Cython thinking is then to do like C++ and coerce the type and print "2" the sec
 Because of this, I think "magic variables that have side-effects when assigned to" (like, what is completely normal in typed languages, but it is still abnormal in Python) at least should have a custom, non-Python syntax when declared.
 
 Pure Python syntax only could still be supported by using type coercion though.
+
+Robertwb: The case above would result in a compile-time error, the only "conversion-on-assignments" that happen automatically are ones that are non-destructive.
