@@ -22,3 +22,8 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * [:enhancements/build: build] system
  * [:enhancements/3000: Python 3000]
  * Distribution of [:declaration: declaration files]
+
+More for the sake of discussion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * [:enhancements/notypedvars: Not typing variables]
