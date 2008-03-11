@@ -26,4 +26,4 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
 More for the sake of discussion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * [:enhancements/notypedvars: Not typing variables]
+ * [:enhancements/notypedvars: Not typing variables] mode (in addition)
