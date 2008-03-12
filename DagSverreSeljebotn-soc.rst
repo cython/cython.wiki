@@ -30,7 +30,7 @@ NumPy can currently be accessed just like in Python using Cython, however there'
         for j in range(arr.shape[1]):
           buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
 
-Clearly, this can be done better. The goal of this project is to make some variation of the following snippet compile with Cython to efficient code:
+Clearly, this can be done better. The goal of this project is make Cython and NumPy play together nicely enough so that a variation of the following code snippet compile with Cython to efficient code:
 
 ::
 
