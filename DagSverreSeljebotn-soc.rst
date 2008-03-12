@@ -51,7 +51,7 @@ Strategy
 
 I have already contributed a patch to Cython that makes it possible to introduce pluggable code tree transforms in different compiler phases without affecting the existing operations of the compiler. The patch was well accepted in the community and will be the foundation of this project. It will make it possible to introduce new functionality to Cython without breaking existing Cython code. (http://wiki.cython.org/enhancements/parsetreetransforms)
 
-It is possible to simply do the rewrite scetched above using a NumPy-specific plugin doing the necesarry transform of the parsed code tree, and this will be the approach taken for a quick, initial prototype. This will make me understand any subtleties involved. I expect that writing this should be possible in one and a half week.
+It is possible to simply do the rewrite scetched above using a NumPy-specific plugin doing the necesarry transform of the parsed code tree, and this will be the approach taken for a quick, initial prototype. This will make me understand any subtleties involved. I expect that writing this should be possible in two to three weeks.
 
 The problem with this initial approach is that it will contain a lot of "magic" applying only to the numpy types -- as a generic Python compilation tool, Cython should aim for easy custom code-generation for all libraries and promote code reuse between them, rather than require a full-blown Cython-specific plugin written for each.
 
