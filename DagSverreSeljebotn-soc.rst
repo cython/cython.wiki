@@ -51,13 +51,15 @@ Strategy
 
 I have already contributed a patch to Cython that makes it possible to introduce pluggable code tree transforms in different compiler phases without affecting the existing operations of the compiler. The patch was well accepted in the community and will be the foundation of this project. It will make it possible to introduce new functionality to Cython without breaking existing Cython code. (http://wiki.cython.org/enhancements/parsetreetransforms)
 
-It is possible to simply do the rewrite scetched above using a NumPy-specific plugin doing the necesarry transform of the parsed code tree, and this will be the approach taken for a quick, initial prototype. This will make me understand any subtleties involved. Also it will provide a plan B if I understand in the middle of summer that the rest of my plan fails; I can simply polish the prototype towards production use.
+It is possible to simply do the rewrite scetched above using a NumPy-specific plugin doing the necesarry transform of the parsed code tree, and this will be the approach taken for a quick, initial prototype. This will make me understand any subtleties involved, and provide a quick way out if time gets short.
 
 The problem with this initial approach is that it requires lot of code specific to only the Cython/NumPy-binding -- as a generic Python compilation tool, Cython should aim for easy custom code-generation of any library, and optimize code reuse between the bindings.
 
-So what I plan to do is take step after step of the necessary code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behavior of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
+So what I plan to do is take step after step of the necessary code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behavior of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython). This process of refactoring the prototype can be aborted at any time, leaving polishing the prototype as a convenient plan B.
 
-While I will strive to write reuseable code, I am conscious about the trap of guessing what future use of the code will demand from it, and will thus make sure that the needs of NumPy integration "pull" my code design through, rather than "pushing" through a code design that I think can be assembled into NumPy support.
+Other than that, each step in the development can be defined by a code snippet that one should be able to compile in Cython, making test-driven development easy.
+
+While I will strive to write reuseable code, I am conscious about the trap of guessing too early what future use of the code will demand from it. Therefore I will make sure that the needs of NumPy integration "pull" my code design through, rather than "pushing" through a code design that I think can be assembled into NumPy support.
 
 About Cython
 ^^^^^^^^^^^^
