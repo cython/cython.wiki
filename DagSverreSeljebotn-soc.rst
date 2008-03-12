@@ -16,11 +16,11 @@ My private motivation is that in my own university, Python is used as the introd
 The details
 ^^^^^^^^^^^
 
-NumPy can currently be accessed just like in Python using Cython, however there's an unacceptable speed penalty because every access happens through the Python runtime environment. From Cython it is in addition possible to access the underlying C data-structure of the NumPy objects, and then the code becomes as fast as the pure C equivalent. The problem with this is that there's a steep learning curve and that one has to access NumPy implementation internals. The following code is valid in current Cython and will result in fast, natively compiled C-code for inverting an 8-bit grayscale image stored in a Python NumPy array object:
+NumPy can currently be accessed just like in Python using Cython, however there's an unacceptable speed penalty because every access happens through the Python runtime environment. From Cython it is in addition possible to access the underlying C data-structure of the NumPy objects, and then the code becomes as fast as the pure C equivalent. The problem with this is that there's a steep learning curve and that one has to access NumPy implementation internals. The following code is valid in current Cython and will result in fast, natively compiled C code:
 
 ::
 
-    def sum(c_numpy.ndarray img):
+    def negative_grayscale_image(c_numpy.ndarray img):
       assert img.nd == 2 and img.arr.dtype == numpy.dtype(numpy.uint8)
       cdef int di, dj, i, j
       di = arr.strides[0]/sizeof(c_numpy.uint8)
@@ -34,7 +34,7 @@ Clearly, this can be done better. The goal of this project is to make some varia
 
 ::
 
-    def sum(numpy.ndarray(numpy.uint8, 2) img):
+    def negative_grayscale_image(numpy.ndarray(numpy.uint8, 2) img):
       cdef int i, j
       for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
