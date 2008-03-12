@@ -1,7 +1,5 @@
 This page is my proposed SoC application for Cython. If you are involved in me applying to SoC then feel free to edit directly without inserting name, I'll just inspect the wiki differences.
 
-It is currently ~6500 characters so I have ~1000 characters left before I have to start linking into the wiki.
-
 Abstract and motivation
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -56,6 +54,13 @@ The problem with this initial approach is that it requires lot of code specific 
 So what I plan to do is take step after step of the necessary code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behavior of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
 
 While I will strive to write reuseable code, I am conscious about the trap of guessing what future use of the code will demand from it, and will thus make sure that the needs of NumPy integration "pull" my code design through, rather than "pushing" through a code design that I think can be assembled into NumPy support.
+
+About Cython
+^^^^^^^^^^^^
+
+Cython is a fork of the well-known Pyrex initiated by the SAGE project (http://sagemath.org). It's original purpose is to be a good tool for seamlessly wrapping code compiled in C into compiled Python modules, however support is added all the time to make it a good all-round Python compiler as well.
+
+What especially appeals to me about the Cython philosophy is that it doesn't try to convert pure Python to pure C, instead it has a default behavior of using the C equivalents of the Python opcodes that would have been generated, making it easy to make full use of the Python runtime environment and go in and out between compiled and non-compiled code. Once this principle is in place, it is possible to optimize performance more by translating a few well-known patterns to pure C (this project is a good example), and do it one optimization at the time after Cython has been adopted for regular use.
 
 About me
 ^^^^^^^^
