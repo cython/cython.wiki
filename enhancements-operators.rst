@@ -23,6 +23,12 @@ The former case cannot be overloaded in Python, as = cannot have side-effects/"d
 
 ``ClassName& ClassName::operator=(ClassName& other)``
 
+The latter might not be very relevant as accessor methods often are to be preferred in both Python and C++. (setting a field in an object) can be overloaded in Python by ``__setattr__``.
+
+In C++ one would have to instead store a wrapper type with cast operators and assignment operator overloaded (so instead of storing a field with ``A&``, one should store ``Accessor<A>``, and ``Accessor<A>`` would overload automatic conversion to ``A`` and the assignment operator).
+
+Conclusion: It might not be necesarry to support assignment overloading?
+
 Binary operators
 ^^^^^^^^^^^^^^^^
 
@@ -45,7 +51,7 @@ Python: ``__getitem__, __setitem__, __delitem__, __getslice__, __setslice__``
 C++: Only one hook,
 ``A& ClassName::operator[](const B& idx)``
 
-Slices are not supported by direct syntax, however any kind of parameter can be passed to the indexing operator which can amount to the same thing with less syntax candy. Also a seperate overload for assigning to an index is not directly supported (instead the object should be returned by reference), however the same thing can be achieved in C++ by returning a specific wrapper type with cast operators and (so instead of returning ``A&``, one returns ``Accessor<A>``, and ``Accessor<A>`` would overload automatic conversion to ``A`` and the assignment operator to do what one would do in seperate array fetch and assignmnet.
+Slices are not supported by direct syntax, however any kind of parameter can be passed to the indexing operator which can amount to the same thing with less syntax candy. Also a seperate overload for assigning to an index is not directly supported (instead the object should be returned by reference), however the same thing can be achieved by using the same trick as for assignment.
 
 There are more, but these at least should give a starting point for thinking about it.
 
