@@ -11,7 +11,9 @@ NumPy is widely used for numerical calculations with Python, however one is for 
 
 Cython can here provide an alternative to C and FORTRAN, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax. The proposed project removes a final barrier in the usability of the Python/Cython/NumPy combination. I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability.
 
-My private motivation is that in my own university, Python is used as the introductory programming language, however the current culture is to put Python away and switch to C or FORTRAN for serious work later. As I'm going to do a master's degree involving numerical computations, I would like to have a more convenient solution available. Also I see that to introductory students this project can be especially useful since one is often asked to program low-level numerical algorithms oneself rather than relying on library functions, so this could help with Python adoption for that target audience. As I plan to use this project as a tool for my master's thesis work I have good motivation for making it work and stay involved later.
+My private motivation is that in my own university, Python is used as the introductory programming language, however the current culture is to put Python away and switch to C or FORTRAN for serious work later. As I'm going to do a master's degree involving numerical computations, I would like to have a more convenient solution available. As I plan to use this project as a tool for my master's thesis work I have good motivation for making it work and stay involved later.
+
+Also I see that to introductory students this project can be especially useful since one is often asked to program low-level numerical algorithms oneself rather than relying on library functions, so this could help with Python adoption for that target audience.
 
 The details
 ^^^^^^^^^^^
