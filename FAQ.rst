@@ -204,6 +204,32 @@ A .pxi file is an include file and is textually included (similar to the C ``#in
 
 Note that for technical reasons one cannot ``(c)import *``, so all names from a .pxd file must be referred to explicitly. Because a .pxi file is included, all symbols are naturally imported into the current namespace.
 
+-------------------------------------------------------------------------
+
+QUESTION: How do I access native Python file objects?
+
+ANSWER:
+See this small example of how to access Python file objects:
+
+::
+
+    # Idiom for accessing Python files.
+    # First, declare the Python macro to access files:
+    cdef extern from "Python.h":
+        ctypedef struct FILE
+        FILE* PyFile_AsFile(object)
+    # Next, enter the builtin file class into the namespace:
+    cdef extern from "fileobject.h":
+        ctypedef class __builtin__.file [object PyFileObject]:
+            pass
+    # Now declare the C function that requires a file:
+    cdef extern from "myheader.h":
+        double (*c_printSomething)(FILE* outFile)
+    # Now create a class or some other definition that uses the function:
+    ctypedef class ExampleUsingFile:
+        def printSomething(self, file outFile):
+            c_printSomething(PyFile_AsFile(outFile))
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
