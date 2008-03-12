@@ -1,7 +1,5 @@
 This page is my proposed SoC application for Cython. If you are involved in me applying to SoC then feel free to edit directly without inserting name, I'll just inspect the wiki differences.
 
-For now I'll just work on what should be in it and not so leave typos aside -- after the basics are in place, I'd be very happy to have native English speakers look over it, and someone who is not myself to adjust the sound of my ego.
-
 It is currently ~6500 characters so I have ~1000 characters left before I have to start linking into the wiki.
 
 Abstract and motivation
