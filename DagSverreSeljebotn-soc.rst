@@ -1,5 +1,7 @@
 This page is my proposed SoC application for Cython. If you are involved in me applying to SoC then feel free to edit directly without inserting name, I'll just inspect the wiki differences.
 
+I might be wrong of making NumPy the primary vehicle rather than raw Cython features, however that is where interest has been highest for the end users so I took that approach.
+
 Abstract and motivation
 ^^^^^^^^^^^^^^^^^^^^^^^
 
