@@ -1,1 +1,55 @@
+
+Introduction
+^^^^^^^^^^^^
+
 There should be a way of specifying, in a C++ file, that certain types overload certain operators (for example, addition and indexing (with assignment). All types should be declared. These could be translated directly into operands in C++ code, or possibly an alternative function name could be specified (e.g. ``c=a+b`` would get translated to something like ``c=a+b`` or ``set_function(&c, add_function(a, b))`` . Syntax and semantics would need to be decided, perhaps we could look at C++ for inspiration (and compatibility).
+
+DagSverreSeljebotn: (I was planning on writing more but time suddenly ran out...oh well, I'll just save it to the wiki for now):
+
+List of operators
+^^^^^^^^^^^^^^^^^
+
+Just listing some of the operators and their syntax in Python and C++ for some inspiration.
+
+Assignment operator
+^^^^^^^^^^^^^^^^^^^
+
+::
+
+    a = b
+    o.a = b
+
+The former case cannot be overloaded in Python, as = cannot have side-effects/"do something" other than copying a reference. In C++ the = operator doesn't means copying reference but copying contents, so it can be overloaded the usual way:
+
+``ClassName& ClassName::operator=(ClassName& other)``
+
+Binary operators
+^^^^^^^^^^^^^^^^
+
+Python: ``self.__add__``
+
+C++: ``ClassName& ClassName::operator+(ClassName& other)``
+
+Array indexing and slicing
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+    a = b[i,j:k,l:m:n]
+    print a[p]
+
+The logic behind assignment and fetching are treated differently in C++ and Python (because of different assignment operator rules Python could not go the C++ way if it wanted).
+
+Python: ``__getitem__, __setitem__, __delitem__, __getslice__, __setslice__``
+
+C++: Only one hook,
+``A& ClassName::operator[](const B& idx)``
+
+Slices are not supported by direct syntax, however any kind of parameter can be passed to the indexing operator which can amount to the same thing with less syntax candy. Also a seperate overload for assigning to an index is not directly supported (instead the object should be returned by reference), however the same thing can be achieved in C++ by returning a specific wrapper type with cast operators and (so instead of returning ``A&``, one returns ``Accessor<A>``, and ``Accessor<A>`` would overload automatic conversion to ``A`` and the assignment operator to do what one would do in seperate array fetch and assignmnet.
+
+There are more, but these at least should give a starting point for thinking about it.
+
+Questions
+^^^^^^^^^
+
+In C++ operators can be overloaded depending on parameter types. Is similar functionality (overloading by types) wanted in Cython for operators, or should one simply always generate the same code for the same operator? (Of course, that code can in turn trigger overloads in C/C++ code, that will be supported anyway.)
