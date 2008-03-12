@@ -71,7 +71,7 @@ What especially appeals to me about the Cython philosophy is that it doesn't try
 About me
 ^^^^^^^^
 
-I'm graduating with a bachelor's degree in Mathematics, informatics and technology from the University of Oslo this spring.
+I'm graduating with a bachelor's degree in "Mathematics, informatics and technology" from the University of Oslo this spring.
 
 While I don't think knowing a language is important in itself, I do have lots of experience with both Python, C and C++. I also have experience with transforming XML through different approaches (Java and SAX, XSLT), which might provide some higher-level abstraction experience necessary for working with transforms towards the compiler code tree.
 
