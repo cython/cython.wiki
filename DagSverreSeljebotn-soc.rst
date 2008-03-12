@@ -1,0 +1,71 @@
+This page is my proposed SoC application for Cython. If you are involved in me applying to SoC then feel free to edit directly without inserting name, I'll just inspect the wiki differences.
+
+For now I'll just work on what should be in it and not so leave typos aside -- after the basics are in place, I'd be very happy to have native English speakers look over it, and someone who is not myself to adjust the sound of my ego.
+
+It is currently ~6500 characters so I have ~1000 characters left before I have to start linking into the wiki.
+
+Abstract and motivation
+^^^^^^^^^^^^^^^^^^^^^^^
+
+I propose a project to improve the user experience of Python when used in the area of numerical computations. The plan is to make a better integration between NumPy (http://scipy.org) and Cython (http://cython.org), both already successful projects.
+
+NumPy is widely used for numerical calculations with Python, however one is for speed reasons restricted to higher-level operations that operate on thousands of numbers at the time. Often this is a good approach, but sometimes only a for-loop will do the  trick. Using for-loops within the Python interpreter is not an option for numerical computations for speed reasons, so the common approach is to implement the needed loops in C or FORTRAN instead.
+
+Cython can here provide an alternative to C and FORTRAN, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax. (More on Cython below). The proposed project removes a final barrier in the usability of the Python/Cython/NumPy combination. I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability.
+
+My private motivation is that in my own university, Python is used as the introductory programming language, however the current culture is to put Python away and switch to C or FORTRAN for serious work later. As I'm going to do a master's degree in numerical computations, I would like to have a more convenient solution available. As I plan to use this project as a tool for my master's thesis work I have good motivation for making it work and stay involved later.
+
+The details
+^^^^^^^^^^^
+
+NumPy can currently be accessed just like in Python using Cython, however there's an unacceptable speed penalty because every access happens through the Python runtime environment. From Cython it is in addition possible to access the underlying C data-structure of the NumPy objects, and then the code becomes as fast as the pure C equivalent. The problem with this is that there's a steep learning curve and that one has to access NumPy implementation internals. The following code is valid in current Cython and will result in fast, natively compiled C-code for inverting an 8-bit grayscale image stored in a Python NumPy array object:
+
+::
+
+    def sum(c_numpy.ndarray img):
+      assert img.nd == 2 and img.arr.dtype == numpy.dtype(numpy.uint8)
+      cdef int di, dj, i, j
+      di = arr.strides[0]/sizeof(c_numpy.uint8)
+      dj = arr.strides[1]/sizeof(c_numpy.uint8)
+      cdef c_numpy.uint8* buf = <c_numpy.uint8*>img.data
+      for i in range(arr.shape[0]):
+        for j in range(arr.shape[1]):
+          buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
+
+Clearly, this can be done better. The goal of this project is to make some variation of the following snippet compile with Cython to efficient code:
+
+::
+
+    def sum(numpy.ndarray(numpy.uint8, 2) img):
+      cdef int i, j
+      for i in range(arr.shape[0]):
+        for j in range(arr.shape[1]):
+          buf[i, j] = 255 - buf[i, j]
+
+There is a 1:1 correspondance between the two snippets and this is therefore not that difficult in principle.
+
+The Cython community has expressed some desire to later implement automatic type inference, making it possible to express the code above in normal Python syntax. While type inference is definitely outside the scope, the implementation must be clean enough that NumPy will continue to work with future efforts in this direction. In effect, native support must be built in the Cython compiler rather than using a preprocessor.
+
+Strategy
+^^^^^^^^
+
+I have already contributed a patch to Cython that makes it possible to introduce pluggable code tree transforms in different compiler phases without affecting the existing operations of the compiler. The patch was well accepted in the community and will be the foundation of this project. It will make it possible to introduce new functionality to Cython without breaking existing Cython code. (http://wiki.cython.org/enhancements/parsetreetransforms)
+
+It is possible to simply do the rewrite scetched above using a NumPy-specific plugin doing the necesarry transform of the parsed code tree, and this will be the approach taken for a quick, initial prototype. This will make me understand any subtleties involved. Also it will provide a plan B if I understand in the middle of summer that the rest of my plan fails; I can simply polish the prototype towards production use.
+
+The problem with this initial approach is that it requires lot of code specific to only the Cython/NumPy-binding -- as a generic Python compilation tool, Cython should aim for easy custom code-generation of any library, and optimize code reuse between the bindings.
+
+So what I plan to do is take step after step of the necesarry code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behaviour of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
+
+About me
+^^^^^^^^
+
+I'm graduating for bachelors degree in Mathematics, informatics and technology from the University of Oslo this spring. I will continue with a master's degree involving numerical computation, for which I hope I can use the results of this project. This will probably keep me interested in Cython during my master's.
+
+I have been having summer internships the last four summers for a company developing Norwegian language tools (http://nynodata.no). From there I got experience with test-driven development and thinking very consciously about code architecture.
+
+A few years ago I was one of five active developers in an open source RPG computer game project that failed miserably. In retrospect I believe this has been important because I learned a lot about what not to do there. Especially, I learned that releasing early and often is much more important than having an 100% elegant dream-solution.
+
+I am also the project administrator for a (successful) effort for running Linux on the Compaq EVO T20 thin client (http://open-evot20.sourceforge.net).
+
+In high school I was twice on the Norwegian team in the International Olympiad in Informatics (algorithm competition).
