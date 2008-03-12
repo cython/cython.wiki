@@ -53,17 +53,17 @@ It is possible to simply do the rewrite scetched above using a NumPy-specific pl
 
 The problem with this initial approach is that it requires lot of code specific to only the Cython/NumPy-binding -- as a generic Python compilation tool, Cython should aim for easy custom code-generation of any library, and optimize code reuse between the bindings.
 
-So what I plan to do is take step after step of the necesarry code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behaviour of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
+So what I plan to do is take step after step of the necessary code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behavior of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
 
 About me
 ^^^^^^^^
 
-I'm graduating for bachelors degree in Mathematics, informatics and technology from the University of Oslo this spring. I will continue with a master's degree involving numerical computation, for which I hope I can use the results of this project. This will probably keep me interested in Cython during my master's.
+I'm graduating with a bachelor's degree in Mathematics, informatics and technology from the University of Oslo this spring.
 
-I have been having summer internships the last four summers for a company developing Norwegian language tools (http://nynodata.no). From there I got experience with test-driven development and thinking very consciously about code architecture.
+While I don't think knowing a language is important in itself, I do have lots of experience with both Python, C and C++. I also have experience with transforming XML through different approaches (Java and SAX, XSLT), which might provide some higher-level abstraction experience necessary for working with transforms towards the compiler code tree.
 
-A few years ago I was one of five active developers in an open source RPG computer game project that failed miserably. In retrospect I believe this has been important because I learned a lot about what not to do there. Especially, I learned that releasing early and often is much more important than having an 100% elegant dream-solution.
+I have been having summer internships the last four summers for a company developing Norwegian language tools (http://nynodata.no), doing Java and C development. From there I got experience with test-driven development and thinking very consciously about code architecture
 
-I am also the project administrator for a (successful) effort for running Linux on the Compaq EVO T20 thin client (http://open-evot20.sourceforge.net).
+A few years ago I was one of five active developers for two years in an open source computer game project that failed miserably. In retrospect I believe this has been important because I learned a lot about what not to do there. Especially, I learned first-hand that releasing small improvements early and often is much more important than having an 100% elegant dream-solution that remains a dream.
 
-In high school I was twice on the Norwegian team in the International Olympiad in Informatics (algorithm competition).
+In high school I was twice on the Norwegian team in the International Olympiad in Informatics (algorithm competition). I am currently the project administrator for a (successful) effort for running Linux on the Compaq EVO T20 thin client (http://open-evot20.sourceforge.net).
