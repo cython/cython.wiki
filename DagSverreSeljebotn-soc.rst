@@ -55,6 +55,8 @@ The problem with this initial approach is that it requires lot of code specific 
 
 So what I plan to do is take step after step of the necessary code tree transform out of the prototype and work towards generalizing them. For instance, generic support for specifying the behavior of the [] operator would be better than doing a magic rewrite only for the NumPy type -- my work can then be used by others for accessing standard C++ containers as well (also a missing feature in Cython).
 
+While I will strive to write reuseable code, I am conscious about the trap of guessing what future use of the code will demand from it, and will thus make sure that the needs of NumPy integration "pull" my code design through, rather than "pushing" through a code design that I think can be assembled into NumPy support.
+
 About me
 ^^^^^^^^
 
