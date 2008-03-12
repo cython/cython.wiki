@@ -40,7 +40,7 @@ Clearly, this can be done better. The goal of this project is make Cython and Nu
       cdef int i, j
       for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
-          buf[i, j] = 255 - buf[i, j]
+          img[i, j] = 255 - img[i, j]
 
 There is a 1:1 correspondance between the two snippets and this is therefore not that difficult in principle.
 
