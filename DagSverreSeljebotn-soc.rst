@@ -18,7 +18,7 @@ Also I see that to introductory students this project can be especially useful s
 The details
 ^^^^^^^^^^^
 
-NumPy can currently be accessed just like in Python using Cython, however there's an unacceptable speed penalty because every access happens through the Python runtime environment. From Cython it is in addition possible to access the underlying C data-structure of the NumPy objects, and then the code becomes as fast as the pure C equivalent. The problem with this is that there's a steep learning curve and that one has to access NumPy implementation internals. The following code is valid in current Cython and will result in fast, natively compiled C code:
+NumPy arrays can currently be accessed just like in Python using Cython, however there's an unacceptable speed penalty because every access happens through the Python runtime environment. From Cython it is in addition possible to access the underlying C data-structure of the NumPy objects, and then the code becomes as fast as the pure C equivalent. The problem with this is that there's a steep learning curve and that one has to access NumPy implementation internals. The following code is valid in current Cython and will result in fast, natively compiled C code:
 
 ::
 
