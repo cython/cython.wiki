@@ -21,8 +21,8 @@ The idea is that this code:
         BLOCK
 
 can be translated to a C switch statement. The rules are simple, it applies to if-elif-else statements where every clause operates on the same variable, and:
- * Either, that variable is on one side of a == expression, with a compile-time-evaluatable expression on the other side
- * Or, it is checked where that variable is ``in`` a list or tuple of compile-time-evaluatable expressions.
+ * Either, that variable is on one side of a == expression, with a compile-time-evaluatable expression of ordinal type on the other side
+ * Or, the variable appears in a ``in``-statement against a list or tuple of compile-time-evaluatable expressions of ordinal type.
 
 The C code to generate from this should be obvious. If one of these rules are violated, simply skip transforming the code to a switch statement and leave it as a list of ifs.
 
