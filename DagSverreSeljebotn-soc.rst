@@ -25,9 +25,9 @@ NumPy can currently be accessed just like in Python using Cython, however there'
     def negative_grayscale_image(c_numpy.ndarray img):
       assert img.nd == 2 and img.dtype == numpy.dtype(numpy.uint8)
       cdef int di, dj, i, j
-      di = arr.strides[0]/sizeof(c_numpy.uint8)
-      dj = arr.strides[1]/sizeof(c_numpy.uint8)
-      cdef c_numpy.uint8* buf = <c_numpy.uint8*>img.data
+      di = arr.strides[0]/sizeof(c_numpy.npy_uint8)
+      dj = arr.strides[1]/sizeof(c_numpy.npy_uint8)
+      cdef c_numpy.npy_uint8* buf = <c_numpy.npy_uint8*>img.data
       for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
           buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
