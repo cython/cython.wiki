@@ -20,9 +20,10 @@ The idea is that this code:
     else:
         BLOCK
 
-can be translated to a C switch statement. The rules are simple, it applies to if-elif-else statements where every clause operates on the same variable, and:
- * Either, that variable is on one side of a == expression, with a compile-time-evaluatable expression of ordinal type on the other side
- * Or, the variable appears in a ``in``-statement against a list or tuple of compile-time-evaluatable expressions of ordinal type.
+can be translated to a C switch statement. The rules are simple, it applies to if-elif-else statements where every clause operates on the same variable (say ``a``), and:
+ * ``a`` is of a simple ordinal type
+ * Either, ``a`` is on one side of a == expression, with a compile-time-evaluatable ordinal value on the other side
+ * Or, the variable appears in a ``in``-statement against a compile-time-evaluatable list or tuple containing only ordinal values of the same type.
 
 The C code to generate from this should be obvious. If one of these rules are violated, simply skip transforming the code to a switch statement and leave it as a list of ifs.
 
