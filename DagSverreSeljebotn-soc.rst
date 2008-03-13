@@ -45,8 +45,8 @@ A string-based preprocessor named PEX (not published) takes the approach of doin
 Instead of a preprocessing approach, I believe Cython should be improved so that NumPy support can easily be added through the right declarations. The details can be found on a seperate page (http://wiki.cython.org/DagSverreSeljebotn/soc/details), here is a short summary of the kind of features I plan to add. Note however that this must be done in close cooperation with others in the Cython community, and that the feature-set might change. If this project is accepted I will attend a conference where Cython development will be in focus (http://wiki.sagemath.org/dev1), allowing me to discuss the issues face to face with the core Cython developers.
 
  * Extending the Cython parser and type system so that declaring parametrized types is possible, since the NumPy types needs parameters.
- * Implement type-wide operator overloading, so that types can specify custom C code to be generated when instances of given types are operated on. This includes support for the NumPy array indexing that must happen.
- * In a similar way, implement hooks for types to introduce custom code that is run when objects of the given type enters or leaves scope.
+ * Implement type-wide operator overloading, so that types can specify custom behaviour when instances of given types are operated on. This includes support for the NumPy array indexing that must happen.
+ * In a similar way, implement hooks for types to introduce custom behaviour for when objects of the given type enters or leaves scope.
  * Currently the Cython native types and Python types live in seperate namespaces which is confusing to new users, make an effort to merge the two (optional).
  * Split the type analysis and type coercion phases in the compiler so that parse tree operations can be run in-between.
 
