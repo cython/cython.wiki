@@ -1,0 +1,50 @@
+
+Generate C switch if possible
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Author: DagSverreSeljebotn
+ * Status: Just a thought
+
+This is easily implemented, but then again the gains are probably small as well.
+
+The idea is that this code:
+
+::
+
+    if a == 1:
+        BLOCK
+    elif 2 == a:
+        BLOCK
+    elif a in [3, 4, 5]:
+      ...
+    else:
+        BLOCK
+
+can be translated to a C switch statement. The rules are simple, it applies to if-elif-else statements where every clause operates on the same variable, and:
+ * Either, that variable is on one side of a == expression, with a compile-time-evaluatable expression on the other side
+ * Or, it is checked where that variable is ``in`` a list or tuple of compile-time-evaluatable expressions.
+
+The C code to generate from this should be obvious. If one of these rules are violated, simply skip transforming the code to a switch statement and leave it as a list of ifs.
+
+(The place where one will see performance gains I think is in the "a in [2,3,4]" part)
+
+Background
+^^^^^^^^^^
+
+::
+
+    I did some experiments with this, and the results seemed to indicated
+    it does not. Also, nested ifs performed poorly compared to a flat
+    list of ifs (for a medium-sized (5-50) set of conditions).
+    
+    It would be nice to have some syntax for switch statements. Several
+    alternatives have been rejected for Python: http://www.python.org/dev/
+    peps/pep-3103/
+    
+    - Robert
+    
+    On Mar 12, 2008, at 11:32 AM, Simon Burton wrote:
+    
+    > > Does anyone know if gcc can optimise a switch done with nested if's
+    > > as well as it optimises a real switch ? (eg. using computed-gotos)
+
