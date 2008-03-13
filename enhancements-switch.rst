@@ -17,17 +17,34 @@ The idea is that this code:
         BLOCK
     elif a in [3, 4, 5]:
       ...
+    elif a == 6 or a == 7:
+      ...
     else:
         BLOCK
 
 can be translated to a C switch statement. The rules are simple, it applies to if-elif-else statements where every clause operates on the same variable (say ``a``), and:
  * ``a`` is of a simple ordinal type
- * Either, ``a`` is on one side of a == expression, with a compile-time-evaluatable ordinal value on the other side
+ * Either, ``a`` is on one side of a == expression, with a compile-time-evaluatable ordinal value on the other side. (Or more clauses like that seperated by or)
  * Or, the variable appears in a ``in``-statement against a compile-time-evaluatable list or tuple containing only ordinal values of the same type.
 
 The C code to generate from this should be obvious. If one of these rules are violated, simply skip transforming the code to a switch statement and leave it as a list of ifs.
 
 (The place where one will see performance gains I think is in the "a in [2,3,4]" part)
+
+Comments
+^^^^^^^^
+
+The ``a in [2,3,4]`` part could actually be a seperate transform done to all "in-compile-time-evaluatable-to-ordinal-list" expressions, as doing this rewrite:
+
+::
+
+    (a in [x_1, x_2, ...])
+    =>
+    (a == x_1 or a == x_2 or ...)
+
+in all situations will always be faster than starting to construct a Python list object and then run through it to check for member variables.
+
+This might already be done? I don't know.
 
 Background
 ^^^^^^^^^^
