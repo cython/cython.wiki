@@ -42,7 +42,7 @@ The ``a in [2,3,4]`` part could actually be a seperate transform done to all "in
     =>
     (a == x_1 or a == x_2 or ...)
 
-in all situations will always be faster than starting to construct a Python list object and then run through it to check for member variables.
+in all situations will always be faster than starting to construct a Python list object and then run through it to check for member variables. (Hmm. Is this true? The list object is created at program startup, and if it is then sorted then a binary search could be used instead. However whenever it is possible to type the list out in source the number of elements are likely so small that the chained == is the right apporach.)
 
 This might already be done? I don't know.
 
