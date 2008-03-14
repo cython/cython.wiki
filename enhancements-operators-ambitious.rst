@@ -1,0 +1,125 @@
+
+Ambitious operator overloading
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Author: DagSverreSeljebotn
+ * Status: Draft
+
+This is my current proposal for operator overloading, however I do question the feasibility in a short time-frame myself.
+
+Also, I'm getting tired of the NumPy example myself :-), but I think it is what will strain the syntax most so I use it.
+
+What I propose is to simply let the user define ``__getitem__`` and friends, but try to be overly clever in how one processes them. Since this is doomed to fail as a first attempt, I go on to define ``__m_getitem__``, a macro-based approach, which I believe will be a building block towards the first one.
+
+Optimal syntax
+^^^^^^^^^^^^^^
+
+Example:
+
+::
+
+    cdef extern from "numpy/arrayobject.h":
+        ctypedef class numpy.ndarray [object PyArrayObject]:
+            cdef char *data
+            cdef int nd
+            cdef Py_intptr_t *dimensions
+            cdef Py_intptr_t *strides
+    
+            # I need typeargs below so knocking up a quick syntax, this is not the point
+            __typeargs__ = { # type, mandatory, default value
+                'dtype' : (cython.types.type, True, None),
+                'nd' : (int, True, None),
+                'checkbounds' : (bool, False, True)
+            }
+    
+    
+            def __getitem__(self, index):
+                cdef int bufidx = 0
+                if len(index) != type(self).nd: raise ValueError("...")
+                if type(self).checkbounds:
+                  ...do bounds checking, negative index handling, etc...
+                if len(index) == 1:
+                  bufidx = index
+                else:
+                    for subindex, dim in zip(index, range(len(index)):
+                        if len(subindex) > 1: raise ValueError("...")
+                        bufidx += self.strides[dim] // sizeof(type(self).dtype) * subindex
+                return (<cython.types.ptr(type(self).dtype)>self.data)[bufidx]
+    
+
+So, what is this kind of code? Basically the ``__getitem__`` function is envisioned to be written as if it is called at run-time, but as much as possible of the code that is possible to evaluate at compile-time should be done at compile-time.
+
+What this basically requires is a Python interpreter that can be run on any fragments our parse tree (another transform...), and evaluates any compile-time-evaluateable expressions using the full Python machinery while leaving run-time-only expressions alone.
+
+Such a thing isn't awfully difficult in principle:
+ * Each node has a compile_time_evaluatable state that can be recursively determined by a transform.
+ * For each type of node in our parse tree there's going to be some action that can be done by such an interpreter depending on the compile-time-evaluatable
+ * Functions (above: len, zip, range etc.) must be whitelisted. If not whitelisted they are assumed to be only run-time-evaluateable, if on the other hand whitelisted, and their arguments are compile-time-evaluatable, then their arguments passed directly to the function *in the Python interpreter that interprets the compiler*.
+
+Of course, this serves as a convenient macro approach as well (perhaps one of many, there can be decorators saying python-function-to-macro).
+
+Question/answers
+^^^^^^^^^^^^^^^^
+
+Q: So what about index argument checking?
+A: If it is compile-time-evaluatable that the function will always result in an exception then raise a compile-time exception. Otherwise it is considered legal.
+
+Q: And what about the return type of the expression?
+A: If the return type is not compile-time evaluatable then it is a Python object that must be converted accordingly on both ends and throw a run-time exception if failing.
+
+Q: Sure about that?
+A: Perhaps the declaration might be ``cdef cython.types.ptr(type(self).dtype) __getitem__(self, index)`` instead. Making it cdef instead could be good anyway.
+
+Q: Inlined or not inlined?
+A: GCC might be able to do it anyway. On the other hand, there are a lot of temporary variables in that function (like the stride sizes divided by type size) that I hoped GCC would cache in a temporary variable. If it does not, another transform will be needed anyways (LocalVariableCacheTransform), but that is not terribly advanced.
+
+A little less ambitious
+^^^^^^^^^^^^^^^^^^^^^^^
+
+If this looks like a good direction, the following code would make the demands much less, while I don't believe it would result in anything that is redundant when the above approach is implemented:
+
+::
+
+    import cython.codetree as t
+    
+            def __getitem_macro__(self, index):
+                result = []
+                cdef int bufidx = 0
+                if len(index) != type(self).nd: raise ValueError("...")
+                if type(self).checkbounds:
+                    for subindex, dim in zip(index, range(len(index)):
+                        result.append(t.if(
+                bufidx = []
+                if len(index) == 1:
+                  bufidx = index
+                else:
+                    for subindex, dim in zip(index, range(len(index)):
+                        if len(subindex) > 1: raise ValueError("...")
+                        bufidx += self.strides[dim] // sizeof(type(self).dtype) * subindex
+                result.append(t.cast(type(self).dtype)[bufidx])
+                return result
+
+It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment.
+
+Here, cython.codetree is an advanced DOM API to our parse tree that overloads all possible operators, so that
+
+::
+
+    a + b => t.add(a, b)  # When a is a code tree node
+    a(b)  => t.call(a, b) # When a is a code tree node
+
+(Just like for SAGE expressions...)
+
+Note however that the final cast, and the bounds checking, has to be explicitly returned as run-time code.
+
+Rationale
+^^^^^^^^^
+
+One could envision a more declarative approach, however I believe that as both Python and C++ uses imperative methods for doing this it might be most intuitive to simply follow in the footsteps.
+
+BTW, Robert's usual suggestion to forward everything to a C function is easily achievable thus:
+
+::
+
+    def __index__(self, index): return some_c_func(self, index)
+
