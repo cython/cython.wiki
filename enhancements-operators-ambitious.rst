@@ -140,7 +140,7 @@ Then:
                 result.append(t.cast(typeof(self).dtype)[bufidx])
                 return result
 
-It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment. Note that the final cast, and the bounds checking etc., has to be explicitly returned as run-time code constructed by calls to ``t`` and its operators.
+It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment (ie "self" is IndexExprNode().base, and "index" will be an IntNode or an ExprNode descendant or TupleNode or... hmmm..the API must wrap those for each iteration etc. too...). Note that the final cast, and the bounds checking etc., has to be explicitly returned as run-time code constructed by calls to ``t`` and its operators.
 
 Rationale
 ^^^^^^^^^
