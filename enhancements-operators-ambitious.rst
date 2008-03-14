@@ -11,10 +11,11 @@ Also, I'm getting tired of the NumPy example myself :-), but I think it is what 
 
 What I propose is to simply let the user define ``__getitem__`` and friends, but try to be overly clever in how one processes them. Since this is doomed to fail as a first attempt, I go on to define ``__getitem_macro__``, a macro-based approach, which I believe will be a building block towards the first one.
 
-BTW, of course this should be split into three different proposals:
+BTW, of course this should be split into many different proposals:
  1. The parse tree API on the second proposal
  2. A simple convention to translate [] to ``.__getitem__(...)`` if available.
  3. A compile-time-known-expression optimizer (which perhaps has magic to treat any call to ``__getitem__`` as being "inline", or by some other mechanism is controlled on what to inline. It can try everything and weigh it according to some size/speed-rule...)
+ 4. If GCC doesn't cache local non-modified recalculated expressions well enough, then a LocalVarCacheTransform stage too.
 
 Optimal syntax
 ^^^^^^^^^^^^^^
