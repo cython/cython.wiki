@@ -91,6 +91,24 @@ A little less ambitious
 
 If this looks like a good direction, the following code would make the demands much less, while I don't believe it would result in anything that is redundant when the above approach is implemented:
 
+First, let cython.codetree be an advanced DOM API to our parse tree that overloads all possible operators, so that
+
+::
+
+    # a is always a code tree node
+    a + b => t.add(a, b)
+    a(b)  => t.call(a, b)
+    a.b   => t.getattr(a, "b")
+    a < 0 => t.lessthan(a, t.int(0))
+    str(a) => t.str(a)
+    str(t.inspect(a)) => 'VarExprNode'
+    t.inspect(a).name => 'name'
+
+Like for SAGE expressions...
+
+(Well, it might take three days to "let" cython.codetree be exactly that, but I digress...)
+Then:
+
 ::
 
     import cython.codetree as t
@@ -114,24 +132,7 @@ If this looks like a good direction, the following code would make the demands m
                 result.append(t.cast(typeof(self).dtype)[bufidx])
                 return result
 
-It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment.
-
-Here, cython.codetree is an advanced DOM API to our parse tree that overloads all possible operators, so that
-
-::
-
-    # a is always a code tree node
-    a + b => t.add(a, b)
-    a(b)  => t.call(a, b)
-    a.b   => t.getattr(a, "b")
-    a < 0 => t.lessthan(a, t.int(0))
-    str(a) => t.str(a)
-    str(t.inspect(a)) => 'VarExprNode'
-    t.inspect(a).name => 'name'
-
-Like for SAGE expressions...
-
-Note however that the final cast, and the bounds checking, has to be explicitly returned as run-time code.
+It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment. Note that the final cast, and the bounds checking etc., has to be explicitly returned as run-time code constructed by calls to ``t`` and its operators.
 
 Rationale
 ^^^^^^^^^
