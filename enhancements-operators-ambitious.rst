@@ -11,6 +11,11 @@ Also, I'm getting tired of the NumPy example myself :-), but I think it is what 
 
 What I propose is to simply let the user define ``__getitem__`` and friends, but try to be overly clever in how one processes them. Since this is doomed to fail as a first attempt, I go on to define ``__m_getitem__``, a macro-based approach, which I believe will be a building block towards the first one.
 
+BTW, of course this should be split into three different proposals:
+ 1. The parse tree API on the second proposal
+ 2. A simple convention to translate [] to .__index__(...) if available.
+ 3. A compile-time-known-expression optimizer (which perhaps has magic to treat any call to __index__ as being "inline", or by some other mechanism is controlled on what to inline. It can try everything and weigh it according to some size/speed-rule...)
+
 Optimal syntax
 ^^^^^^^^^^^^^^
 
