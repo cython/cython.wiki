@@ -12,8 +12,8 @@ If one looks at the examples below it is possible to see right away what lines o
 
 Cython has (like it's ascendant Pyrex) quite a set of extra keywords intended for convenient C library wrapping. However these are usually only used within seperate ``pxd``-files specific to the libraries one wants to use. In other words
 
-Types with attributes
-^^^^^^^^^^^^^^^^^^^^^
+1. Types with attributes
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax I use. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays), this is needed in order to generate efficient C code.
 
@@ -26,11 +26,18 @@ Subtasks:
  * Modify the internal Cython type management system so that the information is available through it
  * Add a syntax in ``pxd`` files to declare possible type argument, and add code to raise compiler errors if the restrictions are not met.
 
-Operator overloading for types + enter/leaving scope
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2. Split type analysis and type coercion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Split type analysis and type coercion
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3. Operator overloading for types + enter/leaving scope
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+4. Polish NumPy integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Much of this will be done in parallel with the other tasks as test code and examples, but there's sure to be some polishing left. Basically, make sure that a ``numpy.pxd`` can be written.
+
+If a surprise turns up and some unforeseen features are needed for NumPy integration, and I cannot quickly work out a nice general approach to them, then I might take a short-cut by introducing a custom, pluggable NumPy transform in the Cython compilation pipeline that does the necesarry changes directly only for NumPy. While not an ideal approach, and I hope it can be avoided, it would meet the goal of NumPy integration and can be refactored and polished later.
 
 [#examples]
 
