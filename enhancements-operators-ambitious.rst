@@ -67,8 +67,7 @@ Note that while GCC might be able to do lots of smart things, there is absolutel
 What this basically requires is a Python interpreter that can be run on any fragments our parse tree (another transform...), and evaluates any compile-time-evaluateable expressions using the full Python machinery while leaving run-time-only expressions alone.
 
 Such a thing isn't awfully difficult in principle:
- * Each node has a compile_time_evaluatable state that can be recursively determined by a transform.
- * For each type of node in our parse tree there's going to be some kind of action. If all the arguments needed for the action are compile-time-known, then the operation itself can perhaps be evaluated compile-time (basically, an IfStatNode might be collapsed to an IntNode if that will be it's compile-time-known value, otherwise just leave it as IfStatNode).
+ * For each type of node in our parse tree there's going to be some kind of action (there's should be about ~30-50 different kinds of nodes so this is doable). If all the arguments needed for the action are compile-time-known, then the operation itself can perhaps be evaluated compile-time (basically, an IfStatNode with a compile-time-known condition (recurse!) might replace itself with its content statement list (condition True) or nothing (condition False).
  * Function-calling-nodes (above made for len, zip, range etc.) will have a whitelist for library functions. If not whitelisted (getting current time will never be!...) they are assumed to be only run-time-evaluateable, if on the other hand whitelisted, and their arguments are compile-time-evaluatable, then their arguments passed directly to the function *in the Python interpreter that interprets the compiler*.
 
 Of course, this serves as a convenient macro approach as well (perhaps one of many, there can be decorators saying python-function-to-macro).
