@@ -109,8 +109,7 @@ First, let cython.codetree be an advanced DOM API to our parse tree that overloa
     a.b   => t.getattr(a, "b")
     a < 0 => t.lessthan(a, t.int(0))
     str(a) => t.str(a)
-    str(t.inspect(a)) => 'VarExprNode'
-    t.inspect(a).name => 'name'
+    str(t.inspect(a)) => '<VarExprNode instance at ...>'
 
 Like for SAGE expressions...
 
