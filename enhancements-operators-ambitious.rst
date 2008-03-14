@@ -38,13 +38,13 @@ Example:
                 if len(index) != type(self).nd: raise ValueError("...")
                 if type(self).checkbounds:
                   ...do bounds checking, negative index handling, etc...
-                if len(index) == 1:
+                if not isinstance(index, list):
                   bufidx = index
                 else:
                     for subindex, dim in zip(index, range(len(index)):
                         if len(subindex) > 1: raise ValueError("...")
-                        bufidx += self.strides[dim] // sizeof(type(self).dtype) * subindex
-                return (<cython.types.ptr(type(self).dtype)>self.data)[bufidx]
+                        bufidx += self.strides[dim] // sizeof(typeof(self).dtype) * subindex
+                return (<cython.types.ptr(typeof(self).dtype)>self.data)[bufidx]
     
 
 So, what is this kind of code? Basically the ``__getitem__`` function is envisioned to be written as if it is called at run-time, but as much as possible of the code that is possible to evaluate at compile-time should be done at compile-time.
@@ -85,18 +85,19 @@ If this looks like a good direction, the following code would make the demands m
             def __getitem_macro__(self, index):
                 result = []
                 cdef int bufidx = 0
-                if len(index) != type(self).nd: raise ValueError("...")
+                if len(index) != typeof(self).nd: raise ValueError("...")
                 if type(self).checkbounds:
+                    if isinstance(index, list):
                     for subindex, dim in zip(index, range(len(index)):
-                        result.append(t.if(
+                        result.append(t.if(subindex < 0, t.raise(t.call(ValueError, "..."))))
                 bufidx = []
-                if len(index) == 1:
+                if not isinstance(index, list):
                   bufidx = index
                 else:
                     for subindex, dim in zip(index, range(len(index)):
                         if len(subindex) > 1: raise ValueError("...")
-                        bufidx += self.strides[dim] // sizeof(type(self).dtype) * subindex
-                result.append(t.cast(type(self).dtype)[bufidx])
+                        bufidx += self.strides[dim] // sizeof(typeof(self).dtype) * subindex
+                result.append(t.cast(typeof(self).dtype)[bufidx])
                 return result
 
 It is now explicit that ``__getitem_macro__`` is called compile time and passed a code tree fragment.
@@ -105,10 +106,16 @@ Here, cython.codetree is an advanced DOM API to our parse tree that overloads al
 
 ::
 
-    a + b => t.add(a, b)  # When a is a code tree node
-    a(b)  => t.call(a, b) # When a is a code tree node
+    # a is always a code tree node
+    a + b => t.add(a, b)
+    a(b)  => t.call(a, b)
+    a.b   => t.getattr(a, "b")
+    a < 0 => t.lessthan(a, t.int(0))
+    str(a) => t.str(a)
+    str(t.inspect(a)) => 'VarExprNode'
+    t.inspect(a).name => 'name'
 
-(Just like for SAGE expressions...)
+Like for SAGE expressions...
 
 Note however that the final cast, and the bounds checking, has to be explicitly returned as run-time code.
 
