@@ -21,7 +21,7 @@ The simple example is a simple function forwarding to C code:
     cdef extern from "mytype.h":
         ctypedef class mytype.mytype [object MyTypeObject]:
             cdef char *foo
-            cdef char __getitem__(self, int index): return mytype_instance_getitem(index)
+            cdef char __getitem__(mytype self, int index): return mytype_instance_getitem(self, index)
 
 However NumPy will require more:
 
