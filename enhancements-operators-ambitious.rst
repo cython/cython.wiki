@@ -62,6 +62,8 @@ However NumPy will require more:
 
 So, what is this kind of code? Basically the ``__getitem__`` function is envisioned to be written as if it is called at run-time, but as much as possible of the code that is possible to evaluate at compile-time should be done at compile-time.
 
+Note that while GCC might be able to do lots of smart things, there is absolutely no chance that it will roll out that entire function converted to generic Python object-dependant code into a simple "i * a.strides[0]//16".
+
 What this basically requires is a Python interpreter that can be run on any fragments our parse tree (another transform...), and evaluates any compile-time-evaluateable expressions using the full Python machinery while leaving run-time-only expressions alone.
 
 Such a thing isn't awfully difficult in principle:
