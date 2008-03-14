@@ -7,4 +7,5 @@ Projects using Cython
  * [http://htom.de/gitweb?p=tom/python-yacairo;a=summary yacairo] yet another cairo binding (alpha)
  * [http://cdsware.cern.ch/invenio/index.html CDS Invenio] CERN Document Server Invenio
  * [http://staff.get-e.org/ Python-EFL] Python-EFL (under e17/proto/python-efl)
+ * [http://plasticity.googlecode.com Plasticity] Synaptic Modification in Rate-Based Neurons (simulation package)
  * others...
