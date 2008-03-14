@@ -25,14 +25,12 @@ Subtasks:
  * Modify the parser so that it puts information about the type parameters in the source tree
  * Modify the internal Cython type management system so that the information is available through it
  * Add a syntax in ``pxd`` files to declare possible type argument, and add code to raise compiler errors if the restrictions are not met.
- *
 
-Extending the Cython parser and type system so that declaring parametrized types is possible, since the NumPy types needs parameters.
+Operator overloading for types + enter/leaving scope
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Implement type-wide operator overloading, so that types can specify custom behaviour when instances of given types are operated on. This includes support for the NumPy array indexing that must happen.
- * In a similar way, implement hooks for types to introduce custom behaviour for when objects of the given type enters or leaves scope.
- * Currently the Cython native types and Python types live in seperate namespaces which is confusing to new users, make an effort to merge the two (optional).
- * Split the type analysis and type coercion phases in the compiler so that parse tree operations can be run in-between.
+Split type analysis and type coercion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [#examples]
 
