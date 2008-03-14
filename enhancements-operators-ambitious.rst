@@ -14,7 +14,16 @@ What I propose is to simply let the user define ``__getitem__`` and friends, but
 Optimal syntax
 ^^^^^^^^^^^^^^
 
-Example:
+The simple example is a simple function forwarding to C code:
+
+::
+
+    cdef extern from "mytype.h":
+        ctypedef class mytype.mytype [object MyTypeObject]:
+            cdef char *foo
+            cdef char __getitem__(self, int index): return mytype_instance_getitem(index)
+
+However NumPy will require more:
 
 ::
 
@@ -36,13 +45,17 @@ Example:
             def __getitem__(self, index):
                 cdef int bufidx = 0
                 if len(index) != type(self).nd: raise ValueError("...")
-                if type(self).checkbounds:
-                  ...do bounds checking, negative index handling, etc...
                 if not isinstance(index, list):
+                    if typeof(self).checkbounds:
+                        if index < 0: raise ValueError("...")
+                        ...etc...
                   bufidx = index
                 else:
                     for subindex, dim in zip(index, range(len(index)):
-                        if len(subindex) > 1: raise ValueError("...")
+                        if len(subindex) > 1: raise ValueError("slices not supported")
+                        if typeof(self).checkbounds:
+                            if subindex < 0: raise ValueError("...")
+                            ...and so on...
                         bufidx += self.strides[dim] // sizeof(typeof(self).dtype) * subindex
                 return (<cython.types.ptr(typeof(self).dtype)>self.data)[bufidx]
     
@@ -86,16 +99,17 @@ If this looks like a good direction, the following code would make the demands m
                 result = []
                 cdef int bufidx = 0
                 if len(index) != typeof(self).nd: raise ValueError("...")
-                if type(self).checkbounds:
-                    if isinstance(index, list):
-                    for subindex, dim in zip(index, range(len(index)):
-                        result.append(t.if(subindex < 0, t.raise(t.call(ValueError, "..."))))
-                bufidx = []
                 if not isinstance(index, list):
+                  if typeof(self).checkbounds:
+                    result.append(t.if(index < 0, t.raise(t.call(ValueError, "..."))))
+                    ..etc..
                   bufidx = index
                 else:
+                    bufidx = t.int(0)
                     for subindex, dim in zip(index, range(len(index)):
-                        if len(subindex) > 1: raise ValueError("...")
+                        if len(subindex) > 1: raise ValueError("slices not accepted")
+                        if typeof(self).checkbounds:
+                            result.append(t.if(subindex < 0, t.raise(t.call(ValueError, "..."))))
                         bufidx += self.strides[dim] // sizeof(typeof(self).dtype) * subindex
                 result.append(t.cast(typeof(self).dtype)[bufidx])
                 return result
