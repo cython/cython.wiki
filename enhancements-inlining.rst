@@ -10,7 +10,7 @@ This is a proposal for creating a code tree transform that will take a normal co
 Why?
 ^^^^
 
- * It leaves the way open for a hassle-free operator overloading syntax - use the same operator overloading conventions that Python use even for native C types without worrying about performance.
+ * It leaves the way open for a hassle-free operator overloading syntax - use the same operator overloading conventions that Python use even for wrapped C library types without worrying about performance.
  * A convenient tool for doing compile-time calculations. The creative use C++'s template syntax has gotten over the years should demonstrate that the inlining the GCC compiler does is not sufficient for advanced use cases (see http://ubiety.uwaterloo.ca/~tveldhui/papers/Expression-Templates/exprtmpl.html, Blitz++ etc., basically using the C++ template system to inline vector multiplications etc. that's written dynamically according to vector sizes).
  * Some places where Python objects are used temporarily, the inlining might eliminate the conversion back and forth (but must be careful to preserve all semantics, so this will probably not be in the first version).
 
