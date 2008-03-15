@@ -49,7 +49,7 @@ then division operations are inserted within the loop:
             jne     .L2
     ...
 
-Attached the C file.
+Attached the C file: attachment:test.c
 
 Simple example
 ^^^^^^^^^^^^^^
