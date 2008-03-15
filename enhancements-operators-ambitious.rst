@@ -50,7 +50,7 @@ NumPy example
                 'checkbounds' : (bool, False, True)
             }
     
-    
+            @cython.inline
             def __getitem__(self, index):
                 cdef int bufidx = 0
                 if len(index) != type(self).nd: raise ValueError("...")
@@ -70,6 +70,14 @@ NumPy example
     
 
 Note that while GCC might be able to do lots of smart things, there is absolutely no chance that it will roll out that entire function converted to generic Python object-dependant code into a simple "i * a.strides[0]//16".
+
+With loop unrolling etc. this might look like the following (in the parse tree only, and using the datatype int64 and two dimensions and no bounds checking):
+
+::
+
+    ctypdef class numpy ...
+      def __getitem__(self, index):
+        return (<c_numpy.int64*>self.data)[self.strides[0] // 8 * index[0] + self.strides[1] // 8 * index[1]]
 
 Question/answers
 ^^^^^^^^^^^^^^^^
