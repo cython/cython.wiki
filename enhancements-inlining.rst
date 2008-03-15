@@ -101,6 +101,6 @@ So here, the ">="-node in the tree can compare an expression stored for max of t
 
 If this functionality can be added, then any [] operator within a loop can simply spit out bounds-checking, and then they will be removed by the inliner afterwards only if they are not needed.
 
-(Good example for this would be code for doing discrete convolution; lots of simple calculations done one the indexes but they are.
+(Good example for this would be code for doing discrete convolution; lots of simple calculations done one the indices but they are all known to be inside the bounds, at least if one uses the method of restraining the indexing vars with min and max beforehand...I'll post it later...).
 
 There might be an NP-complete (satisfiability...) problem buried in this, but I don't know enough about this stuff to know about it immedeately. (Proof that it is solvable: Interpret the code for every value of i).
