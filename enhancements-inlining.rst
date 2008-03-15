@@ -13,6 +13,7 @@ Why?
  * It leaves the way open for a hassle-free operator overloading syntax - use the same operator overloading conventions that Python use even for wrapped C library types without worrying about performance.
  * A convenient tool for doing compile-time calculations and having parametrized code written at compile-time. The creative use C++'s template syntax has gotten over the years should demonstrate that the inlining the GCC compiler does is not sufficient for advanced use cases (see http://ubiety.uwaterloo.ca/~tveldhui/papers/Expression-Templates/exprtmpl.html, Blitz++ etc., basically using the C++ template system to inline vector multiplications etc. that's written dynamically according to vector sizes).
  * Some places where Python objects are used temporarily, the inlining might eliminate the conversion back and forth (but must be careful to preserve all semantics, so this will probably not be in the first version).
+ * Possibly (see bottom) it can make it possible to write code for always doing bounds-checking on array access, but have that bounds-checking automatically removed if it is not needed (like is often the case within loops).
 
 How?
 ^^^^
@@ -99,3 +100,7 @@ A way to do this is to, when a variable is in RUNTIME state in the inlining inte
 So here, the ">="-node in the tree can compare an expression stored for max of the i variable. Hmm, knowing that "<n" is not ">= n" will in principle require knowing stuff like "a + b == b + a"...ie comparing expression trees. One would prefer not to have to invoke SAGE for this kind of thing :-) but like always, doing the trivial cases is probably all that is needed.
 
 If this functionality can be added, then any [] operator within a loop can simply spit out bounds-checking, and then they will be removed by the inliner afterwards only if they are not needed.
+
+(Good example for this would be code for doing discrete convolution; lots of simple calculations done one the indexes but they are.
+
+There might be an NP-complete (satisfiability...) problem buried in this, but I don't know enough about this stuff to know about it immedeately. (Proof that it is solvable: Interpret the code for every value of i).
