@@ -97,3 +97,5 @@ A way to do this is to, when a variable is in RUNTIME state in the inlining inte
       ...
 
 So here, the ">="-node in the tree can compare an expression stored for max of the i variable. Hmm, knowing that "<n" is not ">= n" will in principle require knowing stuff like "a + b == b + a"...ie comparing expression trees. One would prefer not to have to invoke SAGE for this kind of thing :-) but like always, doing the trivial cases is probably all that is needed.
+
+If this functionality can be added, then any [] operator within a loop can simply spit out bounds-checking, and then they will be removed by the inliner afterwards only if they are not needed.
