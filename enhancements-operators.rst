@@ -9,6 +9,8 @@ DagSverreSeljebotn: (I was planning on writing more but time suddenly ran out...
 Syntax
 ^^^^^^
 
+This is just a proposal.
+
 ::
 
     cdef extern from "Rectangle.h":
