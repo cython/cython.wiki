@@ -19,6 +19,38 @@ Cons
 
 How to instruct it to actually generate C [] or similar?
 
+But this might probably better be in a seperate transform anyway.
+
+GCC performance
+^^^^^^^^^^^^^^^
+
+Experimentation shows that when the below C code is put inside a tight for-loop and run with GCC -O3:
+
+::
+
+      ((int*)arr.buf)[i*arr.strides[0]/sizeof(int) + j*arr.strides[1]/sizeof(int)] = val;
+
+then division operations are inserted within the loop:
+
+::
+
+    .L2:
+    ...
+    .L3:
+    ...
+            shrq    $2, %rdx
+            shrq    $2, %rax
+            addq    %rax, %rdx
+    ...
+            cmpl    $100, %ecx
+            jne     .L3
+            addq    $1, %rbx
+            cmpq    $100, %rbx
+            jne     .L2
+    ...
+
+Attached the C file.
+
 Simple example
 ^^^^^^^^^^^^^^
 
