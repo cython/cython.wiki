@@ -46,7 +46,7 @@ This basically requires a "Python interpreter" transform that can be run on any 
 
  * Keep a current scope of variables in a dictionary. Each variable can either be in a RUNTIME state, meaning that their value cannot be resolved at compile-time, or a COMPILETIME state meaning that their value can be known and is resolved.
  * Recursively process nodes, always returning clones of the nodes instead of just passing them through, even if they don't change (this is so that the old syntax tree isn't destroyed when iterating through loops for instance, then it is needed many times).
- * Handle each type of node in obvious and not-so-obvious ways. For instance for-loops
+ * Handle each type of node in obvious and not-so-obvious ways. For instance for-loops one must first determine if they should be unrolled (see bottom), and if so they would repeatedly call the interpreter on the contents while setting the iterator variables to COMPILETIME but with different values.
  * Functions are a bit tricky:
    * For functions compiled in the same phase the compiler might simply proceed into them under certain conditions (or drop the conditions but make sure to memoize the results, also keying on the RUNTIME/COMPILETIME flags).
    * For calls into Python libraries, a whitelist (of the full module name of the function) is checked. Functions on the whitelist are the common ones without side-effects (len, range, etc.); these can be called directly from the compiler itself to get the compile-time results. Functions that are not on the whitelist are deferred to runtime.
@@ -81,3 +81,19 @@ A more serious problem is that this kind of thing easily leads into the halting 
  * Or, skip inlining once a memoized function is called with more than 10 different parameters or something like that.
 
 Also loops must be restricted (while: loops should probably just be left for runtime and never unrolled)
+
+Additional possible features
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This would also probably be a good place to introduce "range-knowledge" of variables. This can be used to automatically remove array index checking within for-loops. (Perhaps it is easier to not insert them in the first place, I'm not sure...)
+
+A way to do this is to, when a variable is in RUNTIME state in the inlining interpreter, also keep the set of possible values. Only tracking min and max should cover most cases. Example:
+
+::
+
+    for i from 0 <= i < n:
+      if i < 0 or i >= n:
+        raise IndexError(...)
+      ...
+
+So here, the ">="-node in the tree can compare an expression stored for max of the i variable. Hmm, knowing that "<n" is not ">= n" will in principle require knowing stuff like "a + b == b + a"...ie comparing expression trees. One would prefer not to have to invoke SAGE for this kind of thing :-) but like always, doing the trivial cases is probably all that is needed.
