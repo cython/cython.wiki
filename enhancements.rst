@@ -27,3 +27,8 @@ Optimizations
 ^^^^^^^^^^^^^
 
  * [:enhancements/switch: Generate C switch statements]
+
+Brainstorming
+^^^^^^^^^^^^^
+
+ * [:enhancements/inlining: Compile-time inlining/computation of expressions and functions]
