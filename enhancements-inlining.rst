@@ -1,6 +1,6 @@
 
-Compile time evalutation and inlining
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Compile time evaluation and inlining
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
  * Status: Suggestion/brainstorming
