@@ -1,11 +1,11 @@
 
-Operator overloading given a compile time evaluator/inliner/unroller
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+An operator overloading proposal
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
  * Status: Draft
 
-Basically, the proposal is to use the same syntax as in Python. Any cdef-ed or def-ed function carrying the Python operator overloading method names is used for carrying through operators if they exist.
+Basically, the proposal is to use the same syntax as in Python. Any cdef-ed or def-ed function carrying the Python operator overloading method names is used for carrying through operators if they exist; also on extension types like NumPy (ctypedef class... are subject to having operators declared in them).
 
 For complex types like NumPy, the operator code is required to parse a complex tuple structure, check it, do calculations etc., however most of this (especially all the loops, see below) can be evaluated at compile-time using [:enhancements/inlining]. As long as that is implemented, and one make sure to decorate the operator function with @cython.inline, this should be ok.
 
