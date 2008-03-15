@@ -76,4 +76,8 @@ The real challenge I think will be tuning the inliner; which cases to take? A fe
 
 Also tuning the inliner with respect to compilation time might be a problem - if you create a program to compute PI to great precision and start dumping it then everything might be hard-coded without any user input, so everything is determinable compile-time, and so everything runs in a slow compiler (possibly for ever) which was not the intent.
 
-Not jumping into functions that are not explicitly declared "inline" by decorators or custom syntax and having limits to loop unrolling seems like a good start.
+A more serious problem is that this kind of thing easily leads into the halting problem. Some ways out of the halting problem (ie, inlining program calculating infinite precision of PI problem):
+ * Either only jump into functions declared "inline", if they are infinitely recursive then let the user shoot him/herself in the foot.
+ * Or, skip inlining once a memoized function is called with more than 10 different parameters or something like that.
+
+Also loops must be restricted (while: loops should probably just be left for runtime and never unrolled)
