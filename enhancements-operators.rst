@@ -6,6 +6,20 @@ There should be a way of specifying, in a C++ file, that certain types overload 
 
 DagSverreSeljebotn: (I was planning on writing more but time suddenly ran out...oh well, I'll just save it to the wiki for now):
 
+Syntax
+^^^^^^
+
+::
+
+    cdef extern from "Rectangle.h":
+        ctypedef struct Rectangle:
+            __init__(self, int w, int h) # gets translated to "new Rectangle(w,h)" unless another string is given
+            __del__(self) # gets translated to "delete(self)" unless another string is given
+            int __getitem__(int) # gets translated to self[i] in C
+            __add__(self, Rectangle) # "a+b" preserved in C, verifying types on a, b
+            __sub__ "my_sub" (self, Rectangle) # "a-b" turns into my_sub(a,b)
+            ...
+
 List of operators
 ^^^^^^^^^^^^^^^^^
 
