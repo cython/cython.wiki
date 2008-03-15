@@ -26,8 +26,21 @@ Subtasks:
  * Modify the internal Cython type management system so that the information is available through it
  * Add a syntax in ``pxd`` files to declare possible type argument, and add code to raise compiler errors if the restrictions are not met.
 
-2. Split type analysis and type coercion
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2. Work on parse tree transforms and split type analysis and type coercion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+I have already contributed a patch to Cython that makes it possible to introduce new functionality through reasonably independent code tree transforms (http://wiki.cython.org/enhancements/parsetreetransforms). Currently the operation of Cython is this:
+ * The code is parsed and put in a parse tree
+ * The nodes of the parse tree contains methods for everything that must happen (type detection, outputting C code, etc.).
+ * These nodes are called in a recursive fashion for everything that must happen.
+
+todo...
+
+Specifically, any changes
+
+To implement the remaining features, it is necesarry to extend this approach
+
+This change has already got wide accept on the Cython mailing list.
 
 3. Operator overloading for types + enter/leaving scope
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
