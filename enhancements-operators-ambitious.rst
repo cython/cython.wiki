@@ -15,8 +15,8 @@ The cases I can think of:
  4. Do something more complicated Cython-side. For instance, to support negative indices, bounds checking, slices, variable number of arguments etc., quite complicated argument parsing is needed. This is the NumPy case -- first off, the number of arguments will vary, second off, the expression will contain lookups and divisions which are not cached/optimized by GCC on -O3 and thus optimization *must* happen Cython-side (see GCC experiment below).
 
 In order to make things clearer, I propose that seperate mechanisms are needed for
- * letting through operators from C into Cython on the one hand, and
- * overriding an operator with a Cython expression on the other hand
+ * letting through operators from C into Cython on the one hand (tackles 1), and
+ * overriding an operator with a Cython expression on the other hand (tackles 2,3,4)
 
 The former is about declaring the capabilities of the type C-side while the latter will be about declaring what Cython-code should be generated when hitting operators.
 
