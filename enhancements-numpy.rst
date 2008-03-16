@@ -7,19 +7,15 @@ Access strategies
 
 While different plain-array access methods (C-style, Fortran-style) can be added, this document will be about generic multidimensionsal access using strides, which I expect will be the default choice to avoid copying, at least for non-critical stuff in performance.
 
-So, one has code like this:
+So, one has code like this in Cython:
 
 ::
 
     arr[i, j]
 
-which must access a numpy buffer like this:
+and the question is if this can through a normal Python operator overload generate code to look up a NumPy array using strides and still be as efficient as possible.
 
-::
-
-    arr[i*arr.strides[0] // sizeof(dtype) + j*arr.strides[1] // sizeof(dtype)]
-
-The question then is: Is it possible to put the stride access and division within an array access function, and hope that GCC inlining deals with it?
+The question then is: Is it possible to put the stride access and division within a C array access function, and hope that GCC inlining deals with it?
 
 The answer: No, unfortunately not ... at least gcc -O3 didn't deal with it. Experiment below.
 
