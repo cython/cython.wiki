@@ -35,10 +35,10 @@ logging.pxd:
         def log(self, str)
     
         @cython.inline
-        def debug(self, str):
+        cdef void debug(self, object str):
             self.log("DEBUG: %s" % str)
 
-logging.pyx contains the implementation of the Log class and does
+logging.pyx contains the implementation of the Log class (with the log method, but *not* the debug method).
 
 myapp.pxd:
 
@@ -56,8 +56,10 @@ myapp.c:
        implemented Log.debug in the pxd file so it is dumped as
        an inlineable function for GCC to find here. */
     
-    static inline mangled_name_Log_debug(self, ... s) {
+    static inline void mangled_name_Log_debug(self, PyObject* s) {
+      ...
       mangled_name_Log_log(self, s);
+      ...
     }
     
     ...
