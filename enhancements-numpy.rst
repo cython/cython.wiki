@@ -5,7 +5,7 @@ NumPy support notes
 Access strategies
 ^^^^^^^^^^^^^^^^^
 
-While different plain-array access methods (C-style, Fortran-style) can be added, this document will be about generic multidimensionsal access using strides, which I expect will be the default choice to avoid copying, at least for non-critical stuff in performance.
+While different plain-array access methods (C-style, Fortran-style) can be added, this document will be about generic multidimensionsal access using strides, which I expect will be the common choice because of user convenience and no buffer copying without the user knowing about it.
 
 So, one has code like this in Cython:
 
