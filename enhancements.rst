@@ -1,4 +1,4 @@
-This is a list of some of the stuff that we'd like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1] or perhaps even [http://wiki.python.org/moin/SummerOfCode Google Summer of Code] projects
+This is a list of some of the stuff that we'd like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1] or perhaps even as [http://wiki.python.org/moin/SummerOfCode Google Summer of Code] projects.
 
 These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
 
