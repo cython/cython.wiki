@@ -19,12 +19,14 @@ The question then is: Is it possible to put the stride access and division withi
 
 The answer: No, unfortunately not ... at least gcc -O3 didn't deal with it. Experiment below.
 
+Note: This really makes sense and is the expected answer, because you cannot know whether buf and strides overlaps compile-time.
+
 Possible workarounds
 ^^^^^^^^^^^^^^^^^^^^
 
  * Have a custom tree transform for NumPy (through plugin or pxd or whatever)
  * Extra Cython language feature: "Scope variable", for modifying a set of local function variables that follows the scope of an instance.
- * Output the code the way that is most convenient, but rely on generic Cython inlining and optimization (in particular, caching commonly looked-up values within a loop that cannot change, but in order to do that, the code looking up the values must be inlined Cython-side as well).
+ * Output the code the way that is most convenient, but rely on generic Cython inlining and optimization (in particular, caching commonly looked-up values within a loop that cannot change, but in order to do that, the code looking up the values must be inlined Cython-side as well). This does however meet the same problem that GCC meets (how to know that the buffers are non-overlapping at compile-time)...that can be solved with special declarations or assumptions, but it might be far-fetched.
 
 The experiment
 ^^^^^^^^^^^^^^
