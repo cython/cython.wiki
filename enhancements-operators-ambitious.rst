@@ -26,26 +26,39 @@ The idea for the former is (syntax is NOT important, but I wanted something that
 
     cdef extern from "Rectangle.h":
         ctypedef struct Rectangle:
+            Rectangle(int) # constructor takes an int
             Rectangle operator+(Rectangle)
             Coordinate& operator[](Corner corner) # & means result is assignable
 
-So, the expression level of this syntax is
+So, the expression level of this syntax is exactly that of the underlying C/C++. On this level, only plain arguments to operator[] is supported, no variable number of arguments, slices etc.
 
-Basically, the proposal is to use the same syntax as in Python. Any cdef-ed or def-ed function carrying the Python operator overloading method names is used for carrying through operators if they exist; also on extension types like NumPy (ctypedef class... are subject to having operators declared in them).
+On the other hand, one might want syntax candy Cython-side. That's where Python syntax come in:
 
-For complex types like NumPy, the operator code is required to parse a complex tuple structure, check it, do calculations etc., however most of this (especially all the loops, see below) can be evaluated at compile-time using [:enhancements/inlining]. As long as that is implemented, and one make sure to decorate the operator function with @cython.inline, this should be ok.
+::
 
-Pros
-^^^^
+    cdef class Foo:
+        cdef Foo __add__(self, Foo other):
+            return add_foo(self, other)
 
-Consistent with Python syntax in every way.
+add_foo might here be either a declared C function. On this level, any kind of fancy parameters for [] is supported, by writing the obvious Cython code to interpret the argument list.
 
-Cons
-^^^^
+I feel that this gives a natural resolution of all the usecases (dropping thoughts about efficiency for now).
 
-How to instruct it to actually generate C [] or similar?
+However, we here have a potential problem: There will be a "namespace" conflict with the following:
 
-But this might probably better be in a seperate transform anyway.
+::
+
+        ctypedef struct Rectangle:
+            Rectangle operator+(Rectangle)
+            def __add__(self, other): ....
+
+I see three solutions:
+ * struct shouldn't allow the Cython operator overloads, only describe the C type. This is definitely my preferred solution! This means that NumPy support must be in an efficient Cython wrapper class around the struct, rather than having it's overload declared directly in the struct.
+ * Allow Cython operator overloads in structs too, but raise compiler error if both types are defined.
+ * Make the Cython operator shadow the C one, however add a special syntax or function call to call the c one, like _``self.__c_getitem__(...)``. Ugh.
+
+Notes on performance
+^^^^^^^^^^^^^^^^^^^^
 
 GCC performance
 ^^^^^^^^^^^^^^^
@@ -76,77 +89,3 @@ then division operations are inserted within the loop:
     ...
 
 Attached the C file: attachment:test.c
-
-Simple example
-^^^^^^^^^^^^^^
-
-The simple example is a simple function forwarding to C code:
-
-::
-
-    cdef extern from "mytype.h":
-        ctypedef class mytype.mytype [object MyTypeObject]:
-            cdef char *foo
-            cdef char __getitem__(mytype self, int index): return mytype_instance_getitem(self, index)
-
-NumPy example
-^^^^^^^^^^^^^
-
-::
-
-    cdef extern from "numpy/arrayobject.h":
-        ctypedef class numpy.ndarray [object PyArrayObject]:
-            cdef char *data
-            cdef int nd
-            cdef Py_intptr_t *dimensions
-            cdef Py_intptr_t *strides
-    
-            # I need typeargs below so knocking up a quick syntax, this is not the point
-            __typeargs__ = { # type, mandatory, default value
-                'dtype' : (cython.types.type, True, None),
-                'nd' : (int, True, None),
-                'checkbounds' : (bool, False, True)
-            }
-    
-            @cython.inline
-            def __getitem__(self, index):
-                cdef int bufidx = 0
-                if len(index) != type(self).nd: raise ValueError("...")
-                if not isinstance(index, list):
-                    if typeof(self).checkbounds:
-                        if index < 0: raise ValueError("...")
-                        ...etc...
-                  bufidx = index
-                else:
-                    for subindex, dim in zip(index, range(len(index)):
-                        if len(subindex) > 1: raise ValueError("slices not supported")
-                        if typeof(self).checkbounds:
-                            if subindex < 0: raise ValueError("...")
-                            ...and so on...
-                        bufidx += self.strides[dim] // sizeof(typeof(self).dtype) * subindex
-                return (<cython.types.ptr(typeof(self).dtype)>self.data)[bufidx]
-    
-
-Note that while GCC might be able to do lots of smart things, there is absolutely no chance that it will roll out that entire function converted to generic Python object-dependant code into a simple "i * a.strides[0]//16".
-
-After compile time calculation and optimization with loop unrolling etc., with datatype and number of dimensions known, it might look like the following in the parse tree (at the point of inlining of the [] operator):
-
-::
-
-    (<c_numpy.int64*>self.data)[self.strides[0] // 8 * index[0] + self.strides[1] // 8 * index[1]]
-
-Question/answers
-^^^^^^^^^^^^^^^^
-
-Q: So what about index argument checking?
-
-A: If it is compile-time-evaluatable that the function will always result in an exception then raise a compile-time exception. Otherwise it is considered legal.
-
-Q: And what about the return type of the expression?
-
-A: If the return type is not compile-time evaluatable then it is a Python object that must be converted accordingly on both ends and throw a run-time exception if failing. Of course, a simple way of making it compile-time evaluatable is to declare it.
-
-Rationale
-^^^^^^^^^
-
-One could envision a more declarative approach, however I believe that as both Python and C++ uses imperative methods for doing this it might be most intuitive to simply follow in the footsteps.
