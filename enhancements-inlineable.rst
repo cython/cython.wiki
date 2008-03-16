@@ -5,6 +5,8 @@ Inlineable code in .pxd files
  * Author: DagSverreSeljebotn
  * Status: Idea
 
+Warning: The author has no experience with the differences between pxd and pyx file and is making big assumptions all over the place. Somebody should look over this and remove this note if things are ok.
+
 Currently, pxd files only contains declarations of things that live in C header files and is not allowed to contain code. pyx files contain code, and are compiled to Python modules. This gives a clear separation between declaration/export and the symbols themselves.
 
 The arguments in favor of this are easy to spot. This document will make a case for allowing code to live in pxd files, and specify what is done about it.
