@@ -21,23 +21,14 @@ which must access a numpy buffer like this:
 
 The question then is: Is it possible to put the stride access and division within an array access function, and hope that GCC inlining deals with it?
 
-The answer: No, unfortunately not ... at least gcc -O3 didn't deal with it. The following C code:
-
-::
-
-      int di = arr.strides[0] / sizeof(int), dj = arr.strides[1] / sizeof(int);
-      int i, j;
-      for (i = 0; i != 100; ++i) {
-        for (j = 0; j != 100; ++j) {
-            ((int*)data.buf)[i*di + j*dj] = i*j;
-
-generated considerably better assembler code than if the stride lookups where done inside the loop; and leaving the access in a seperate function enforces that the stride lookup cannot be cached cleanly.
+The answer: No, unfortunately not ... at least gcc -O3 didn't deal with it. Experiment below.
 
 Possible workarounds
 ^^^^^^^^^^^^^^^^^^^^
 
- * Have a custom tree transform for NumPy that inserts
- *
+ * Have a custom tree transform for NumPy (through plugin or pxd or whatever)
+ * Extra Cython language feature: "Scope variable", for modifying a set of local function variables that follows the scope of an instance.
+ * Output the code the way that is most convenient, but rely on generic Cython inlining and preprocessing (in particular, "lifting out" commonly looked-up values that cannot change).
 
 The experiment
 ^^^^^^^^^^^^^^
