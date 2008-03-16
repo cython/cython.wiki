@@ -1,6 +1,6 @@
 
-Proposal: Type parameters
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Proposal: Type arguments
+^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
  * Status: Prototype patch supplied (parsing only)
