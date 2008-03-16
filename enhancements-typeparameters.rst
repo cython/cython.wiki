@@ -23,6 +23,12 @@ Paranthesis is selected because it is most "Pythonic" compared to other syntax, 
 
 Named arguments might be an idea, but is not implemented in prototype.
 
+NumPy
+^^^^^
+
+Note that there are different levels of type specification. For example, if I have a numpy array, I may know just the type, or the type and dimension, or the type and dimension and size at compile time. We should be able to handle all of these cases.
+(Essentially, we can think of this as ``numpy.ndarray(numpy.uint8)``, ``numpy.ndarray(numpy.uint8, dim=2)``, and ``numpy.ndarray(numpy.uint8, 2, 10)`` are distinct types.)
+
 Discussion
 ^^^^^^^^^^
 
