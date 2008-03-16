@@ -9,10 +9,7 @@ The plan is to increase the power of pxd files so that it is possible to ship a 
 
 The end user experience for somebody using this hypothetical numpy.pxd is [enhancements/numpy: schetched here] (TODO).
 
-The plan is to implement the following wishlist items in Cython, which should make the new pxd possible. Note that after step 3 it is possible to break development and go to plan B (more below) if time gets short (but this is not expected).
-
- *
- * [:enhancements/inlineable Inlineable code in pxd files]
+The plan is to implement the following wishlist items in Cython, which should make the new pxd possible. Note that after step 2 it is possible to break development and go to plan B (more below) if time gets short (but this is not expected).
 
 1. Work on parse tree transforms and split type analysis and type coercion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
