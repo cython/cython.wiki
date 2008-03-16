@@ -53,9 +53,9 @@ However, we here have a potential problem: There will be a "namespace" conflict 
             def __add__(self, other): ....
 
 I see three solutions:
- * struct shouldn't allow the Cython operator overloads, only describe the C type. This is definitely my preferred solution! This means that NumPy support must be in an efficient Cython wrapper class around the struct, rather than having it's overload declared directly in the struct.
+ * struct shouldn't allow the Cython operator overloads, only describe the C type. This means wrapper classes or something if you want to provide Cython syntax candy, which might be good or bad depending on your stance. This is a favorite with me.
  * Allow Cython operator overloads in structs too, but raise compiler error if both types are defined.
- * Make the Cython operator shadow the C one, however add a special syntax or function call to call the c one, like _``self.__c_getitem__(...)``. Ugh.
+ * Make the Cython operator shadow the C one, however add a special syntax or function call to call the c one, like _``self.__c_getitem__(...)``.
 
 Notes on performance and NumPy
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
