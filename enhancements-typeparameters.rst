@@ -40,7 +40,7 @@ By simply adding new keywords etc liberally one can end up with something like t
         typearguments:
             # Providing defaults make the arguments optional
             cython.type dtype
-            int strategy = Null
+            int strategy = 0
     
     ctypedef Foo Bar # Bar takes same arguments
 
@@ -106,11 +106,27 @@ http://www.python.org/dev/peps/pep-3107/
 
 I totally agree with making use of PEP-3107 (while keeping the old syntax for backwards compatability).
 
-NumPy
-^^^^^
+Hierarchy
+^^^^^^^^^
 
+Robertwb:
 Note that there are different levels of type specification. For example, if I have a numpy array, I may know just the type, or the type and dimension, or the type and dimension and size at compile time. We should be able to handle all of these cases.
 (Essentially, we can think of this as ``numpy.ndarray(numpy.uint8)``, ``numpy.ndarray(numpy.uint8, dim=2)``, and ``numpy.ndarray(numpy.uint8, 2, 10)`` are distinct types.)
+
+DagSverreSeljebotn:
+It might be possible to somehow have an hierarchy of specifity (see NumPy discussion below), so that instead of having (in the PyrexTypes.py type info object hierarchy)
+ * Foo
+   * Foo(int, 0)
+   * Foo(int, 1)
+
+one would have
+ * Foo
+   * Foo(int)
+     * Foo(int, 1)
+
+Anyway, having a flat list of arguments that are either set or remain at default values should be forward-compatible with any more complex approach like this. However, it is simply to come up with a declarative syntax for levels of specificity...perhaps simply nested typearguments blocks, each level being a new level of specificity.
+
+Before seeing a concrete use-case one should simply leave it though?
 
 Work so far
 ^^^^^^^^^^^
