@@ -57,6 +57,8 @@ I see three solutions:
  * Allow Cython operator overloads in structs too, but raise compiler error if both types are defined.
  * Make the Cython operator shadow the C one, however add a special syntax or function call to call the c one, like _``self.__c_getitem__(...)``.
 
+robertwb: I like option 2. The ``operator+`` will require a bit of changes to the parser. There is also the question of polymorphism (this is, of course, a more general issue).
+
 Notes on performance and NumPy
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
