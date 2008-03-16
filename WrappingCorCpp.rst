@@ -77,3 +77,10 @@ PyD
 http://pyd.dsource.org/
 
 This works like boost.python, but for the [http://www.digitalmars.com/d/ D language], maybe it is possible to call C++ things from D, that would allow to bind C++ to Python, through D. The advantages of PyD over boost.python are [http://pyd.dsource.org/vsboost.html described] on the upstream webpage - basically it removes all the problems mentioned above that boost.python has.
+
+Interrogate
+^^^^^^^^^^^
+
+http://panda3d.net/wiki/index.php/Interrogate
+
+This works similar to SWIG.  It created dynamic link libraries that can be used both from python and c++ via the Python C API.  No other files are needed.  Its not very well documented but is used in several commercial mmorpg's and is native to the [http://panda3d.org Panda3d] 3d engine.  The method is pretty robust supporting templates, default parameters, function overloading and some other arcade c++ features.
