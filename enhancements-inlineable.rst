@@ -79,6 +79,6 @@ Inlining for speed purposes, while not having to write C code to do what one wan
 Future possibilites / current problems
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This leads to double compilation of any inlined methods to C, and also one cannot use precompiled headers like might be the case for things like this.
+This leads to multiple translation of any inlined methods to C, and also one cannot use precompiled headers like might be the case for things like this.
 
 However I think that the functionality above is a precondition for doing anything about this; in the next stage, one can always implement a mode where Cython will translate a pure pxd file to a h file containing only the inlineable code, which can be used in a more advanced build system, in order for the code to only be translated to C once.
