@@ -40,7 +40,7 @@ logging.pxd:
 
 logging.pyx contains the implementation of the Log class (with the log method, but *not* the debug method).
 
-myapp.pxd:
+myapp.pyx:
 
 ::
 
