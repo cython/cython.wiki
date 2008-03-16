@@ -17,42 +17,36 @@ The plan is to implement the following wishlist items in Cython, which should ma
 1. Work on parse tree transforms and split type analysis and type coercion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-I have contributed a patch to Cython to be able to work on the code tree by defining standalone transform classes: [:enhancements/parsetreetransforms: Code tree transforms]. This patch has already got wide accept on the Cython mailing list.
+[:enhancements/refactorcoercion: Details]
 
-Currently, Cython operation is to first parse the text into a tree, and then call recursive methods in the tree that gradually takes it to the state that is finally serial. Thus every kind of node (for instance a EqExprNode (TODO: Find proper name) containing a comparison happening with ==) contains code for figuring out if there is a compile-time value, finding out which type the resulting expression is, dumping C code, and so on.
+Some new features for Cython are best implemented as [:enhancements/parsetreetransforms: code tree transforms], essentially a stand-alone piece of code sits in a pipeline that modifies the code tree to get the desired effect.
 
-Two important examples of such actions that happen on the tree is this:
- * A node figure out what type it is
- * Coercion nodes are inserted if an automatic conversion is needed
+While this is a very convenient way of introducing certain functionality, there's currently a showstopper: It is not possible to insert new transforms between type analyzis and type coercion.
 
-When writing new transforms the best place is usually in-between these two: You want to know the types of the variables etc. on which you are operating, but you also want coercion to happen on the code that you insert in the tree yourself (and avoid having to deal with already inserted coercion nodes cluttering the tree).
+For NumPy implementation (and, in fact, most interesting transformations) having a transform inserted between these two is crucial, as whatever one does:
+ * One must some way or another attach the NumPy-specific functionality to the type of the variable being a NumPy array
+ * The information extracted from and put into the array must have support for being coerced.
 
-The problem is that these two changes in the tree currently happen in the same recursive chain of function call on the nodes. There is no need for these to happen in the same chain, they just do for historic reasons.
+2. Types with arguments
+^^^^^^^^^^^^^^^^^^^^^^^
 
-So this subproject is about refactoring the code split the two phases up - probably by creating a new transform using the new transform framework doing the coercion and remove the coercion from the original source. There is virtually no disagreement on this needing to happen within the Cython community, it seems that most people have reached the same conclusion that this refactoring needs to be done in order to move the project forward.
-
-For NumPy implementation it is crucial, as one must some way or another attach the functionality to the type of the variable, while the information extracted from and put into the array must be coerced.
-
-Since this is potentially very dangerous, good regression tests are essential. As the output shouldn't change, this can be done simply by checking that Cython produces the same output for lots of code before and after the change (preferably code with lots of automatic conversion in it).
-
-1. [:enhancements/typeparameters: Types with arguments]
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[:enhancements/typeparameters: See details/specification]
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
 
-However this can also benefit other work, see the spec.
+3. Operator overloading
+^^^^^^^^^^^^^^^^^^^^^^^
 
-3. Operator overloading for types + enter/leaving scope
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[:enhancements/operators: Details]
 
-4. Polish NumPy integration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This will be the main vehicle of making NumPy access convenient.
 
-Much of this will be done in parallel with the other tasks as test code and examples, but there's sure to be some polishing left. Basically, make sure that a ``numpy.pxd`` can be written.
+n. Polish NumPy integration and tutorial for NumPy users
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If a surprise turns up and some unforeseen features are needed for NumPy integration, and I cannot quickly work out a nice general approach to them, then I might take a short-cut by introducing a custom, pluggable NumPy transform in the Cython compilation pipeline that does the necesarry changes directly only for NumPy. While not an ideal approach, and I hope it can be avoided, it would meet the goal of NumPy integration and can be refactored and polished later.
+The pieces needed for NumPy functionality will be used for testing out the other features underway and will probably be mostly done by now, but some polishing, extra features etc. may be needed to get the perfect numpy.pxd file.
 
-[#examples]
+Also, a tutorial should be written, making use of this new functionality and introducing Cython to numerical programmers that are used to Python and NumPy, but don't want to spend time learning about the exact semantics of how to wrap C code with it.
 
 Example code
 ^^^^^^^^^^^^
