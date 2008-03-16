@@ -12,19 +12,18 @@ If one looks at the examples below it is possible to see right away what lines o
 
 Cython has (like it's ascendant Pyrex) quite a set of extra keywords intended for convenient C library wrapping. However these are usually only used within seperate ``pxd``-files specific to the libraries one wants to use. In other words
 
+The following proposals will be implemented. In sum they will allow easy NumPy integration; concept code for integrating NumPy through a standard .pxd-declaration-file is included at the bottom of this document.
+
 1. Types with attributes
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax I use. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays), this is needed in order to generate efficient C code.
+Description: [:enhancements/typeparameters: Type arguments]
 
-If somebody wants to support convenient C++ template wrapping in Cython then this work will be a good fit.
+Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
 
-I already started investigating this and I will be surprised if it takes more than two days. A draft specification is written at [enhancements/typeparameters].
+Implementing this will also provide a generic Cython language feature that can be used for many things. Also it will provide a good start towards convenient C++ template wrapping through Cython.
 
-Subtasks:
- * Modify the parser so that it puts information about the type parameters in the source tree
- * Modify the internal Cython type management system so that the information is available through it
- * Add a syntax in ``pxd`` files to declare possible type argument, and add code to raise compiler errors if the restrictions are not met.
+I estimate about a week for a solid implementation of this, including the "template member methods" suggestion if that is accepted.
 
 2. Work on parse tree transforms and split type analysis and type coercion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -138,4 +137,43 @@ Cython code needed now:
     
       cdef c_numpy.npy_uint8* buf = <c_numpy.npy_uint8*>img.data
       buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
+
+NumPy pxd file
+^^^^^^^^^^^^^^
+
+In the end, NumPy support should be possible by declaring something similar to the following pxd file.
+
+::
+
+    cdef extern from "numpy/arrayobject.h":
+        ctypedef class numpy.ndarray [object PyArrayObject]:
+            cdef char *data
+            cdef int nd
+            cdef Py_intptr_t *dimensions
+            cdef Py_intptr_t *strides
+    
+            typearguments:
+                cython.types.type dtype
+                int nd = 1
+                bool checkbounds = True
+    
+            @cython.passtypeargs("dtype", "nd", "checkbounds")
+            def __getitem__(self, index, dtype, nd, checkbounds):
+                cdef int bufidx = 0
+                if len(index) != nd: raise ValueError("...")
+                if not isinstance(index, list):
+                    if checkbounds:
+                        if index < 0: raise ValueError("...")
+                        ...etc...
+                  bufidx = index
+                else:
+                    for subindex, dim in zip(index, range(len(index)):
+                        if len(subindex) > 1: raise ValueError("slices not supported")
+                        if checkbounds:
+                            if subindex < 0: raise ValueError("...")
+                            ...and so on...
+                        bufidx += self.strides[dim] // sizeof(dtype) * subindex
+                return (<cython.types.ptr(dtype)>self.data)[bufidx]
+    
+    
 
