@@ -1,45 +1,46 @@
 WORK IN PROGRESS
 
-Developing Cython for easy NumPy integration: Details
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Implementation plan: Developing Cython for easy NumPy integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This is my plan for my proposed Summer of Code project.
+Support for external C libraries, and for accessing the internals of Python extensions for quicker access, is in Cython done by shipping a pxd-file containing the necesarry declarations for accessing the C code. Accessing numpy using for instance [http://new.scipy.org/Wiki/Cookbook/Pyrex_and_NumPy: this pxd] is not difficult (see below), however it does require cumbersome code to be written.
 
-Plan
-^^^^
+The plan is to increase the power of pxd files so that it is possible to ship a more powerful numpy.pxd that contains the necesarry syntax candy and inlineable functions to make NumPy access convenient for the end-user (concept code provided further down).
 
-If one looks at the examples below it is possible to see right away what lines of code that must be generated for the wanted examples.
+The end user experience for somebody using this hypothetical numpy.pxd is [enhancements/numpy: schetched here] (TODO).
 
-Cython has (like it's ascendant Pyrex) quite a set of extra keywords intended for convenient C library wrapping. However these are usually only used within seperate ``pxd``-files specific to the libraries one wants to use. In other words
+The plan is to implement the following wishlist items in Cython, which should make the new pxd possible. Note that after step 3 it is possible to break development and go to plan B (more below) if time gets short (but this is not expected).
 
-The following proposals will be implemented. In sum they will allow easy NumPy integration; concept code for integrating NumPy through a standard .pxd-declaration-file is included at the bottom of this document.
+ *
+ * [:enhancements/inlineable Inlineable code in pxd files]
 
-1. Types with attributes
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-Description: [:enhancements/typeparameters: Type arguments]
-
-Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
-
-Implementing this will also provide a generic Cython language feature that can be used for many things. Also it will provide a good start towards convenient C++ template wrapping through Cython.
-
-I estimate about a week for a solid implementation of this, including the "template member methods" suggestion if that is accepted.
-
-2. Work on parse tree transforms and split type analysis and type coercion
+1. Work on parse tree transforms and split type analysis and type coercion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-I have already contributed a patch to Cython that makes it possible to introduce new functionality through reasonably independent code tree transforms (http://wiki.cython.org/enhancements/parsetreetransforms). Currently the operation of Cython is this:
- * The code is parsed and put in a parse tree
- * The nodes of the parse tree contains methods for everything that must happen (type detection, outputting C code, etc.).
- * These nodes are called in a recursive fashion for everything that must happen.
+I have contributed a patch to Cython to be able to work on the code tree by defining standalone transform classes: [:enhancements/parsetreetransforms: Code tree transforms]. This patch has already got wide accept on the Cython mailing list.
 
-todo...
+Currently, Cython operation is to first parse the text into a tree, and then call recursive methods in the tree that gradually takes it to the state that is finally serial. Thus every kind of node (for instance a EqExprNode (TODO: Find proper name) containing a comparison happening with ==) contains code for figuring out if there is a compile-time value, finding out which type the resulting expression is, dumping C code, and so on.
 
-Specifically, any changes
+Two important examples of such actions that happen on the tree is this:
+ * A node figure out what type it is
+ * Coercion nodes are inserted if an automatic conversion is needed
 
-To implement the remaining features, it is necesarry to extend this approach
+When writing new transforms the best place is usually in-between these two: You want to know the types of the variables etc. on which you are operating, but you also want coercion to happen on the code that you insert in the tree yourself (and avoid having to deal with already inserted coercion nodes cluttering the tree).
 
-This change has already got wide accept on the Cython mailing list.
+The problem is that these two changes in the tree currently happen in the same recursive chain of function call on the nodes. There is no need for these to happen in the same chain, they just do for historic reasons.
+
+So this subproject is about refactoring the code split the two phases up - probably by creating a new transform using the new transform framework doing the coercion and remove the coercion from the original source. There is virtually no disagreement on this needing to happen within the Cython community, it seems that most people have reached the same conclusion that this refactoring needs to be done in order to move the project forward.
+
+For NumPy implementation it is crucial, as one must some way or another attach the functionality to the type of the variable, while the information extracted from and put into the array must be coerced.
+
+Since this is potentially very dangerous, good regression tests are essential. As the output shouldn't change, this can be done simply by checking that Cython produces the same output for lots of code before and after the change (preferably code with lots of automatic conversion in it).
+
+1. [:enhancements/typeparameters: Types with arguments]
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
+
+However this can also benefit other work, see the spec.
 
 3. Operator overloading for types + enter/leaving scope
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
