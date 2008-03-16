@@ -3,7 +3,7 @@ Discussing operator overloading...
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Ehhrmm...essay?
+ * Status: Idea
 
 What could one want to do with operator overloading in Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -57,8 +57,10 @@ I see three solutions:
  * Allow Cython operator overloads in structs too, but raise compiler error if both types are defined.
  * Make the Cython operator shadow the C one, however add a special syntax or function call to call the c one, like _``self.__c_getitem__(...)``. Ugh.
 
-Notes on performance
-^^^^^^^^^^^^^^^^^^^^
+Notes on performance and NumPy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The implementation of NumPy's operator will require extensive loops etc. . Hence the performance really depends on smart Cython compile-time unrolling&calculation and some variable caching. See GCC experiment.
 
 GCC performance
 ^^^^^^^^^^^^^^^
