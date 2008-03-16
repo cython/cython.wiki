@@ -28,7 +28,7 @@ Possible workarounds
 
  * Have a custom tree transform for NumPy (through plugin or pxd or whatever)
  * Extra Cython language feature: "Scope variable", for modifying a set of local function variables that follows the scope of an instance.
- * Output the code the way that is most convenient, but rely on generic Cython inlining and preprocessing (in particular, "lifting out" commonly looked-up values that cannot change).
+ * Output the code the way that is most convenient, but rely on generic Cython inlining and optimization (in particular, caching commonly looked-up values within a loop that cannot change, but in order to do that, the code looking up the values must be inlined Cython-side as well).
 
 The experiment
 ^^^^^^^^^^^^^^
