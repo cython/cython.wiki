@@ -1,9 +1,35 @@
 
-An operator overloading proposal
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Discussing operator overloading...
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Draft
+ * Status: Ehhrmm...essay?
+
+What could one want to do with operator overloading in Cython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The cases I can think of:
+ 1. Simply declare that an operator is available C/C++ side so that one can "let" an operator on the type through. Declaring the type is important so that coercion can happen Cython-side.
+ 2. Add a thin layer of syntax candy around C functions that does the operation.
+ 3. Writing new types in Cython itself that supports operator overloading. I haven't checked whether this is already supported.
+ 4. Do something more complicated Cython-side. For instance, to support negative indices, bounds checking, slices, variable number of arguments etc., quite complicated argument parsing is needed. This is the NumPy case -- first off, the number of arguments will vary, second off, the expression will contain lookups and divisions which are not cached/optimized by GCC on -O3 and thus optimization *must* happen Cython-side (see GCC experiment below).
+
+In order to make things clearer, I propose that seperate mechanisms are needed for
+ * letting through operators from C into Cython on the one hand, and
+ * overriding an operator with a Cython expression on the other hand
+
+The former is about declaring the capabilities of the type C-side while the latter will be about declaring what Cython-code should be generated when hitting operators.
+
+The idea for the former is (syntax is NOT important, but I wanted something that stands out from the Python to seperate the two cases):
+
+::
+
+    cdef extern from "Rectangle.h":
+        ctypedef struct Rectangle:
+            Rectangle operator+(Rectangle)
+            Coordinate& operator[](Corner corner) # & means result is assignable
+
+So, the expression level of this syntax is
 
 Basically, the proposal is to use the same syntax as in Python. Any cdef-ed or def-ed function carrying the Python operator overloading method names is used for carrying through operators if they exist; also on extension types like NumPy (ctypedef class... are subject to having operators declared in them).
 
