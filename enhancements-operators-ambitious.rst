@@ -48,8 +48,14 @@ However, we here have a potential problem: There will be a "namespace" conflict 
 
 ::
 
+    pxd:
         ctypedef struct Rectangle:
             Rectangle operator+(Rectangle)
+
+::
+
+    pyx:
+        ctypedef struct Rectangle:
             def __add__(self, other): ....
 
 I see three solutions:
