@@ -2,6 +2,8 @@
 NumPy support notes
 ^^^^^^^^^^^^^^^^^^^
 
+Note: Everywhere below where it says "buf" it should be "data".
+
 Access strategies
 ^^^^^^^^^^^^^^^^^
 
