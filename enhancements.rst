@@ -32,3 +32,4 @@ Brainstorming
 ^^^^^^^^^^^^^
 
  * [:enhancements/inlining: Compile-time inlining/computation of expressions and functions]
+ * [:enhancements/inlineable: Inlineable code in .pxd-files]
