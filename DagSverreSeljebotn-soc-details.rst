@@ -34,7 +34,11 @@ Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax me
 3. Operator overloading
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-[:enhancements/operators: Details]
+[:enhancements/operators/ambitious: Details]
+
+(
+Note: C++ operators support NOT needed for this, only the Cython-side ones. I copied that info to the C++ support page and will remove it from the operators page.
+)
 
 This will be the main vehicle of making NumPy access convenient.
 
