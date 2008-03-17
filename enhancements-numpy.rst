@@ -5,64 +5,36 @@ NumPy integration
  * Author: DagSverreSeljebotn (though the ideas seems to have been around a long time)
  * Status: Idea
 
-Accessing through the Python API is too slow, so with Cython one would like an additional API for NumPy access so that C code
-
-can be generated that operates directly on the internal NumPy structure.
+Accessing through the Python API is too slow, so with Cython one would like an additional API for NumPy access so that C code can be generated that operates directly on the internal NumPy structure.
 
 Description
 ^^^^^^^^^^^
 
-The exact names for arguments, constants etc. used are only suggestions and will probably change. The c_numpy module
+The exact names for arguments, constants etc. used are only suggestions and will probably change. The c_numpy module represents the current state of Cython module imports, being able to write "numpy" instead belong to a seperate document.
 
-represents the current state of Cython module imports, being able to write "numpy" instead belong to a seperate document.
+NumPy arrays are very flexible -- each array object can have any number of dimensions, the data can be ordered in different ways, and the array can contain data of many different types. In order to be able to compile efficient C code the properties of an array must however be known compile-time.
 
-NumPy arrays are very flexible -- each array object can have any number of dimensions, the data can be ordered in different
-
-ways, and the array can contain data of many different types. In order to be able to compile efficient C code the properties
-
-of an array must however be known compile-time.
-
-The solution to this is using [:enhancements/typeparameters: type arguments] to specify a "subtype" of a c_numpy.ndarray,
-
-like this:
+The solution to this is using [:enhancements/typeparameters: type arguments] to specify a "subtype" of a c_numpy.ndarray, like this:
 
 ::
 
     c_numpy.ndarray(c_numpy.uint64, 3) # three-dimensional unsigned 64-bit int
     c_numpy.ndarray(dtype=c_numpy.float, nd=1) # one-dimensional float array
-    c_numpy.ndarray(c_numpy.int32, mode=numpy.FORTRAN) # 32-bit int, number of dimensions not known compile-time,
-    
-    Fortran-contigous style
+    c_numpy.ndarray(c_numpy.int32, mode=numpy.FORTRAN) # 32-bit int, number of dimensions not known compile-time, Fortran-contigous style
 
 Possible type arguments:
 
-**dtype**: The type of the data in the array. This is mandatory, as one cannot otherwise know the type of the data to be
+**dtype**: The type of the data in the array. This is mandatory, as one cannot otherwise know the type of the data to be put into/retrieved from the array. (In time, C++-style template programming might be supported in Cython, but from the perspective of NumPy integration the type would still be strictly specified.) If dynamic type knowledge is needed, one should either code manually against the NumPy data structures or use the Python API for access.
 
-put into/retrieved from the array. (In time, C++-style template programming might be supported in Cython, but from the
-
-perspective of NumPy integration the type would still be strictly specified.) If dynamic type knowledge is needed, one should
-
-either code manually against the NumPy data structures or use the Python API for access.
-
- If an array object containing a different runtime dtype is assigned to a variable declared with a mismatching dtype then a
-
-runtime exception is raised:
+ If an array object containing a different runtime dtype is assigned to a variable declared with a mismatching dtype then a runtime exception is raised:
 
 ::
 
     c_numpy.ndarray(c_numpy.float, 2) = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception runtime
 
-**mode**: Access mode, which specifies how data is ordered. Default value is c_numpy.ND, making no assumptions about how
+**mode**: Access mode, which specifies how data is ordered. Default value is c_numpy.ND, making no assumptions about how the data is ordered. Other possible values are c_numpy.C and c_numpy.FORTRAN specifying that the data is C or FORTRAN contiguous.
 
-the data is ordered. Other possible values are c_numpy.C and c_numpy.FORTRAN specifying that the data is C or FORTRAN
-
-contiguous.
-
-If there is a mismatch between the mode of the declared variable and the object assigned to it, an exception will be raised
-
-runtime. Often a function will then fall back to copying the array instead, or reorder the array. (If needed, a "copy"
-
-argument could be added.)
+If there is a mismatch between the mode of the declared variable and the object assigned to it, an exception will be raised runtime. Often a function will then fall back to copying the array instead, or reorder the array. (If needed, a "copy" argument could be added.)
 
 **nd**: The number of dimensions. Can be any positive integer if **mode** is numpy.ND, *must* be 1 otherwise.
 
