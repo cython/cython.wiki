@@ -31,5 +31,5 @@ Optimizations
 Brainstorming
 ^^^^^^^^^^^^^
 
- * [:enhancements/inlining: Compile-time inlining/computation of expressions and functions]
+ * [:enhancements/inlining: Compile-time computation/unrolling of functions] - As a (simpler?) alternative to C++ template metaprogramming
  * [:enhancements/inlineable: Inlineable code in .pxd-files]
