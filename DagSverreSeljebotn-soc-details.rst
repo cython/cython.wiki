@@ -56,7 +56,7 @@ This will remove a requirement that was present after step 3 that an additional 
 5. Compile-time code unroller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-[:enhancements/inliner: Details]
+[:enhancements/inlining: Details]
 
 This is about creating a simplistic compile-time "interpreter" that executes the compile-time known bits of functions that are marked with a @cython.unroll decorator. There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
 
