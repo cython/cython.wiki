@@ -1,3 +1,5 @@
+**Note:** I have an easier time expressing myself clearly when I am awake, so I'll go over this later if the general approach is what we go for.
+
 WORK IN PROGRESS
 
 Implementation plan: Developing Cython for easy NumPy integration
@@ -58,7 +60,7 @@ This will remove a requirement that was present after step 3 that an additional 
 
 [:enhancements/inlining: Details]
 
-This is about creating a simplistic compile-time "interpreter" that executes the compile-time known bits of functions that are marked with a @cython.unroll decorator. There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
+This is about creating a simplistic compile-time "interpreter" that executes the compile-time known bits of functions (the functions must be marked with the @cython.unroll decorator for this to happen). There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
 
 This will provide some of the functionality of C++ templates into Cython, but without having a full template compiler or having to write functional code.
 
