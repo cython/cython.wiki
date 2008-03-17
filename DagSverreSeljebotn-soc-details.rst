@@ -27,7 +27,7 @@ For NumPy implementation (and, in fact, most interesting transformations) having
 2. Types with arguments
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-[:enhancements/typeparameters: See details/specification]
+[:enhancements/typeparameters: Details]
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
 
@@ -38,8 +38,30 @@ Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax me
 
 This will be the main vehicle of making NumPy access convenient.
 
-n. Polish NumPy integration and tutorial for NumPy users
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...more...
+
+After this step, the correct numpy.pxd support can essentially be written and it should be working -- however each access to an array will happen by function call to a non-inlineable function (compiled in another module) that uses if-tests and for-loops to decipher the index operator argument, which is packed up as a full Python object. This makes it unusable so far for performance reasons.
+
+4. Inlineable code in pxd files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[:enhancements/inlineable: Details]
+
+This will remove a requirement that was present after step 3 that an additional module would have to be shipped with numpy.pxd, and also make it possible for GCC to inline the call in principle. The main performance problems still remains though, because the loops and packing/unpacking into Python objects of index operator arguments are still present.
+
+5. Compile-time code unroller
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[:enhancements/inliner: Details]
+
+This is about creating a simplistic compile-time "interpreter" that executes the compile-time known bits of functions that are marked with a @cython.unroll decorator. There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
+
+This will provide some of the functionality of C++ templates into Cython, but without having a full template compiler or having to write functional code.
+
+After this step, each array access will be about 3-4 assembler instructions slower than the hand-written optimal code, which is deemed acceptable for now. We know that further Cython compiler optimizations to removed this overhead is possible, but there will probably not be time for doing this (if there is then great!)
+
+6. Polish NumPy pxd file and write tutorial for NumPy users
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The pieces needed for NumPy functionality will be used for testing out the other features underway and will probably be mostly done by now, but some polishing, extra features etc. may be needed to get the perfect numpy.pxd file.
 
