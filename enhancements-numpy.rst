@@ -49,7 +49,7 @@ If the access mode is C or FORTRAN then only one coordinate should be passed, ie
 Experiments
 ^^^^^^^^^^^
 
-Some discussion of the kind of code GCC will generate for multi-dimensional array access is [:gcc here].
+Some discussion of the kind of code GCC will generate for multi-dimensional array access is [:enhancements/numpy/gcc: here].
 
 Current access method
 ^^^^^^^^^^^^^^^^^^^^^
