@@ -1,22 +1,97 @@
 
-Compile time evaluation and inlining
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Compile time unrolling
+^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
  * Status: Suggestion/brainstorming
 
-This is a proposal for creating a code tree transform that will take a normal code-tree and perform compile-time inlining, unrolling, calculations etc.
+This is a proposal for creating a code tree transform that will take a normal code-tree and perform compile-time unrolling, calculations etc. The purpose is not to be an optimizing compiler, but have a quick way of allowing some of the same programming techniques that C++ templates allow for.
 
-Why?
-^^^^
+The creative use C++'s templates has gotten over the years should demonstrate that there are good uses this (see http://ubiety.uwaterloo.ca/~tveldhui/papers/Expression-Templates/exprtmpl.html, Blitz++ etc.).
 
- * It leaves the way open for a hassle-free operator overloading syntax - use the same operator overloading conventions that Python use even for wrapped C library types without worrying about performance.
- * A convenient tool for doing compile-time calculations and having parametrized code written at compile-time. The creative use C++'s template syntax has gotten over the years should demonstrate that the inlining the GCC compiler does is not sufficient for advanced use cases (see http://ubiety.uwaterloo.ca/~tveldhui/papers/Expression-Templates/exprtmpl.html, Blitz++ etc., basically using the C++ template system to inline vector multiplications etc. that's written dynamically according to vector sizes).
- * Some places where Python objects are used temporarily, the inlining might eliminate the conversion back and forth (but must be careful to preserve all semantics, so this will probably not be in the first version).
- * Possibly (see bottom) it can make it possible to write code for always doing bounds-checking on array access, but have that bounds-checking automatically removed if it is not needed (like is often the case within loops).
+This attempts to get some of the advantages without introducing a full template compiler. It also allows using the regular Python syntax rather than a function-style side-effect of the template compilation.
 
-How?
-^^^^
+Examples of use
+^^^^^^^^^^^^^^^
+
+These examples may seem useless. The main usecase for now is the operators for NumPy arrays, which will contain lots of tests on access methods, contiguous mode etc. declared compile-time; and where it is not acceptable to insert run-time tests.
+
+Make it possible to use compile-time constants in new ways:
+
+::
+
+    DEF STRATEGY = 2
+    
+    @cython.unroll
+    def allocate_node():
+        if STRATEGY = 1:
+           ..lots of code ..
+        elif STRATEGY == 2:
+           .. lots of code ..
+
+This will generate C code that only contains the second block, while the first block will never make it past Cython.
+
+A small modification gives:
+
+::
+
+    @cython.unroll("strategy")
+    def allocate_node(strategy):
+        if strategy == 1:
+           ..lots of code ..
+        elif strategy == 2:
+           .. lots of code ..
+    
+    
+    a = allocate_node(1)
+    b = allocate_node(2)
+    c = allocate_node(1 if after_midnight() else 2)
+
+This will generate three different C functions:
+ * One called to get the result of a, containing only the first block
+ * One called to get the result of b, containing only the second block
+ * A generic version for when the argument is only known run-time, which contains the if-test and both blocks. (Admittedly, one could "know" that there are only two cases that are already generated and move the if-test to the calling code, but that is not within the scope of this proposal.)
+
+Nothing is done to prevent the user from hanging oneself -- the following will output 10000 seperate functions to the C file:
+
+::
+
+    @cython.unroll("i")
+    def fibonacci(i):
+      if i == 0 or i == 1: return 1
+      return fibonacci(i-1) + fibonacci(i-2)
+    
+    a = fibonacci(10000)
+
+Ie, @cython.unroll will only be used by people who know what they do.
+
+Details
+^^^^^^^
+
+All the expressions in a function are classified to either be known compile-time or run-time. A lot of cases are obvious, other can demand developing a full-fledged optimizing compiler. To avoid the latter some simple restrictions are put on this. Some guidelines:
+
+ * Compile-time DEFs are known compile-time.
+ * Only a restricted set of types (numbers, strings, lists, tuples; all Python-style) can be regarded as known compile-time.
+ * A simple corrollary to this is that in methods, "self" is always classified as run-time.
+ * Global variables are never considered known compile-time.
+ * Only parameters listed in @cython.unroll are candidates for being known compile-time. Whether these are known compile-time or not is determined at the place of calling the function; different compile-time-known arguments will result in multiple versions of the function being generated. It is perfectly ok to pass values only known run-time, this will create a specific version of the function where this parameter is considered not known compile-time.
+ * Functions: Most functions are considered run-time-only. The exception are whitelisted Python builtins (len, range, zip, etc.); only functions without side-effects and operating on and returning primitive types can be whitelisted.
+
+Uncertain about this one:
+ * Function references. Compiling in a compile-time known function reference would be an excellent way of stringing together much code. This would mimic passing around code-generating templates to templates in C++. But it should not be a priority.
+
+Constructs that will be supported:
+ * if-tests
+ * for-loops
+
+Constructs that might be supported but not a priority:
+ * while-loops
+ * generators
+
+Not sure about whether internal functions/closures should be supported, at least they should be supported in Cython first :-) Anyway, they would then inherit .
+
+How to implement
+^^^^^^^^^^^^^^^^
 
 I'll introduce an example:
 
@@ -69,38 +144,3 @@ How much time?
 A week of hard work? All the cases that should be handled are already nicely declared as node types in our tree, it's just about writing a small piece of interpretive action for each of them (in a Transform descendant of course, not in the nodes themselves). A day or so for the basic structure that will simply pass things through
 
 More if it is found that the code tree of Cython relies heavily on "cross-references", which the cloning approach would break. But this will tend to break many transforms anyway and must be dealt with.
-
-Challenges
-^^^^^^^^^^
-
-The real challenge I think will be tuning the inliner; which cases to take? A few are obvious, like when the result you end up with is smaller in instruction. Unrolling loops will often tend to generate larger code though, so one might have tunable limits to the maximum loop unroll length, both in iterations and number of instructions.
-
-Also tuning the inliner with respect to compilation time might be a problem - if you create a program to compute PI to great precision and start dumping it then everything might be hard-coded without any user input, so everything is determinable compile-time, and so everything runs in a slow compiler (possibly for ever) which was not the intent.
-
-A more serious problem is that this kind of thing easily leads into the halting problem. Some ways out of the halting problem (ie, inlining program calculating infinite precision of PI problem):
- * Either only jump into functions declared "inline", if they are infinitely recursive then let the user shoot him/herself in the foot.
- * Or, skip inlining once a memoized function is called with more than 10 different parameters or something like that.
-
-Also loops must be restricted (while: loops should probably just be left for runtime and never unrolled)
-
-Additional possible features
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-This would also probably be a good place to introduce "range-knowledge" of variables. This can be used to automatically remove array index checking within for-loops. (Perhaps it is easier to not insert them in the first place, I'm not sure...)
-
-A way to do this is to, when a variable is in RUNTIME state in the inlining interpreter, also keep the set of possible values. Only tracking min and max should cover most cases. Example:
-
-::
-
-    for i from 0 <= i < n:
-      if i < 0 or i >= n:
-        raise IndexError(...)
-      ...
-
-So here, the ">="-node in the tree can compare an expression stored for max of the i variable. Hmm, knowing that "<n" is not ">= n" will in principle require knowing stuff like "a + b == b + a"...ie comparing expression trees. One would prefer not to have to invoke SAGE for this kind of thing :-) but like always, doing the trivial cases is probably all that is needed.
-
-If this functionality can be added, then any [] operator within a loop can simply spit out bounds-checking, and then they will be removed by the inliner afterwards only if they are not needed.
-
-(Good example for this would be code for doing discrete convolution; lots of simple calculations done one the indices but they are all known to be inside the bounds, at least if one uses the method of restraining the indexing vars with min and max beforehand...I'll post it later...).
-
-There might be an NP-complete (satisfiability...) problem buried in this, but I don't know enough about this stuff to know about it immedeately. (Proof that it is solvable: Interpret the code for every value of i).
