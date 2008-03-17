@@ -11,7 +11,7 @@ pxd
 The question often comes up, why pxd files? The main reason is so that other pyx files can build on dependancies without having to parse lots of other (perhaps unavailable) pyx files. Also, pyx files can be changed without having to worry about recompiling the stuff that builds on top of it.
 
 However, there is a lot of redundancy between pyx and pxd files that could perhaps be eliminated, or at least provide a .pyx -> .pxd file conversation tool.
-I see many issues with parallel builds here.  Perhaps this should be a seperate tool that can precompile pyx files into pickled pxd files.
+I see many issues with parallel builds here.  Perhaps this should be a seperate tool that can precompile pyx files into pickled pxd files. -- Gary
 
 caching
 ^^^^^^^
@@ -19,10 +19,10 @@ caching
 Currently in Sage, each and every file that depends on ``parent.pxd`` or ``element.pxd`` or ``cdefs.pxi`` (i.e. nearly all of them) has to reparse the entire file. Parsing is one of the most significant factors in Cython's runtime. When one is building the Sage library, and going up the same tree multiple times, one has almost O(n^2) runtime for what should be an O(n) operation.
 
 It would be nice if there were a way to cache a parsed pxd file as a pickled object, and read that until the pxd changed.
-Precompiled pxd's would be a great addition.
 
 Perhaps even the output of the file (i.e. all the pre-declarations and declarations of structs, vtabs, etc) could be cached too. Or maybe this should be put in a .h file that just gets included everywhere else?
-This will break enhancements I'm working on that solves certain issues with code generation order that allows very limited circular imports.
+
+Precompiled pxd's would be a great addition.  Caching the output will break enhancements I'm working on that solves certain issues with code generation order that allows very limited circular imports. -- Gary
 
 dependancies
 ^^^^^^^^^^^^
