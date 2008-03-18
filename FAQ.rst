@@ -218,17 +218,27 @@ See this small example of how to access Python file objects:
     cdef extern from "Python.h":
         ctypedef struct FILE
         FILE* PyFile_AsFile(object)
+        void  fprintf(FILE* f, char* s, char* s)
     # Next, enter the builtin file class into the namespace:
     cdef extern from "fileobject.h":
         ctypedef class __builtin__.file [object PyFileObject]:
             pass
     # Now declare the C function that requires a file:
-    cdef extern from "myheader.h":
-        double (*c_printSomething)(FILE* outFile)
+    cdef void c_printSomething(FILE* outFile, char* str):
+        fprintf(outFile, "%s", str)
     # Now create a class or some other definition that uses the function:
     ctypedef class ExampleUsingFile:
-        def printSomething(self, file outFile):
-            c_printSomething(PyFile_AsFile(outFile))
+        def printSomething(self, file outFile, char* str):
+            c_printSomething(PyFile_AsFile(outFile), str)
+
+with simple test:
+
+::
+
+    import sys
+    import file_example
+    x = file_example.ExampleUsingFile()
+    x.printSomething(sys.stdout, "hello world!\n")
 
 ----
 
