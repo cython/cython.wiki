@@ -126,6 +126,8 @@ one would have
 
 Anyway, having a flat list of arguments that are either set or remain at default values should be forward-compatible with any more complex approach like this. However, it is simply to come up with a declarative syntax for levels of specificity...perhaps simply nested typearguments blocks, each level being a new level of specificity.
 
+Perhaps we would express the hierarchy using the subtyping mechanism that is already part of Cython?
+
 Before seeing a concrete use-case one should simply leave it though?
 
 Work so far
