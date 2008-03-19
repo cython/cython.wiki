@@ -261,6 +261,11 @@ Some operators (e.g. +,-,...) can be accessed from Cython like this:
 
 *__Another comment__: I am also having problems with the overloaded operator. It would be really helpful if a working example of this could be added to the distribution.*
 
+Declaring/Using References
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+*__Question__: How do you declare and call a function that takes a reference as an argument?*
+
 ----
 
 Conclusion
