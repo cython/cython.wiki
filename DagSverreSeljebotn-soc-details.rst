@@ -49,7 +49,7 @@ Type arguments have many uses, but the one relevant for NumPy is method template
 4. Operator overloading
 ^^^^^^^^^^^^^^^^^^^^^^^
 
- * [:enhancements/operators/ambitious: Details]
+ * [:enhancements/operators: Details]
 
 This will be the main vehicle of making NumPy access convenient. Once this is in place, one can implement the needed operators for NumPy as templates.
 
