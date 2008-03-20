@@ -32,3 +32,10 @@ The former case is not discussed here, see [:enhancements/cpp: the C++ page]. Fo
             return add_foo(self, other)
 
 add_foo might here be either a declared C function or more Cython code. On this level, any kind of fancy parameters for [] is supported, by writing the obvious Cython code to interpret the argument list (as a Python tuple structure).
+
+Which operators?
+^^^^^^^^^^^^^^^^
+
+The normal set of Python binary operators, getitem, setitem etc.
+
+Also some Cython-specific operators are probably wanted for controlling coercion behaviour etc. (similar to C++ cast operators).
