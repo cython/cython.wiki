@@ -127,9 +127,9 @@ In the end, NumPy support should be possible by declaring something similar to t
                         if len(subindex) > 1: raise ValueError("Slices not supported")
                         if checkbounds:
                             if subindex < 0:
-                                subindex = self.dimensions[0] + index
+                                subindex = self.dimensions[dim] + index
                                 if subindex < 0: raise IndexError("Array index out of range")
-                            elif subindex >= self.dimensions[0]:
+                            elif subindex >= self.dimensions[dim]:
                                 raise IndexError("Array index out of range")
                         bufidx += self.strides[dim] * subindex
                 return (<dtype*>(self.data + bufidx))[0]
