@@ -34,3 +34,4 @@ Brainstorming
 
  * [:enhancements/inlining: Compile-time computation/unrolling of functions] - As a (simpler?) alternative to C++ template metaprogramming
  * [:enhancements/inlineable: Inlineable code in .pxd-files]
+ * [:enhancements/methodtemplates: Method templates]
