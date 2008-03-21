@@ -26,11 +26,11 @@ Possible type arguments:
 
 **dtype**: The type of the data in the array. This is mandatory, as one cannot otherwise know the type of the data to be put into/retrieved from the array. (In time, C++-style template programming might be supported in Cython, but from the perspective of NumPy integration the type would still be strictly specified.) If dynamic type knowledge is needed, one should either code manually against the NumPy data structures or use the Python API for access.
 
- If an array object containing a different runtime dtype is assigned to a variable declared with a mismatching dtype then a runtime exception is raised:
+ If an array object containing a different runtime dtype is assigned to a variable declared with a mismatching dtype then a TypeError is raised:
 
 ::
 
-    c_numpy.ndarray(c_numpy.float, 2) = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception runtime
+    c_numpy.ndarray(c_numpy.float, 2) = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception
 
 **mode**: Access mode, which specifies how data is ordered. Default value is c_numpy.ND, making no assumptions about how the data is ordered. Other possible values are c_numpy.C and c_numpy.FORTRAN specifying that the data is C or FORTRAN contiguous.
 
