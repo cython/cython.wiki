@@ -30,7 +30,8 @@ Possible type arguments:
 
 ::
 
-    c_numpy.ndarray(c_numpy.float, 2) = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception
+    cdef c_numpy.ndarray(c_numpy.float, 2) x
+    x = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception
 
 **mode**: Access mode, which specifies how data is ordered. Default value is c_numpy.ND, making no assumptions about how the data is ordered. Other possible values are c_numpy.C and c_numpy.FORTRAN specifying that the data is C or FORTRAN contiguous.
 
