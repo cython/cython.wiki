@@ -94,4 +94,6 @@ For contrast, the corresponding (must less efficient) Python code is this:
     def invert_grayscale_pixel(img, i, j):
      img[i, j] = 255 - img[i, j]
 
+The goal is writing code as efficient as the above example as easy as the below example.
+
 (of course this is not entirely fair - most of the code is a constant overhead for accessing the array, so accessing more than one pixel would even it out a little bit.)
