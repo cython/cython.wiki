@@ -32,6 +32,27 @@ Guido once proposed using brackets for template arguments in a blog...something 
 
     def foo(T a) [T]: ...
 
+Python-like duck typing syntax
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An alternative would also be to have
+
+::
+
+    cdef foo(a, b, c): ...
+
+automatically (or with a decorator or similar) do the same as (using Guido's template syntax):
+
+::
+
+    cdef foo(A a, B b, C c) [A, B, C]: ...
+
+which would basically allow for "compile-time duck-typing". While one might want to leave this for when template support is in place and stable, it could definitely be picked up again if Cython starts development for type inference etc.
+
+``typeof(a)`` could be used to reference the implicit ``A`` within the function.
+
+One way of doing this could be to change the default rule of *no type means ``object``* to *no type means templated argument type*. One could still specify ``object`` as the type if a template isn't wanted. This would make for a compelling syntax, but will break backwards compatability.
+
 Example
 ^^^^^^^
 
