@@ -9,7 +9,7 @@ Function/method overloading is about calling different functions depending on th
 ::
 
     cdef int min(int a, int b): return a if a <= b else b
-    cdef float divide(float a, float b): return a if a <= b else b
+    cdef float min(float a, float b): return a if a <= b else b
 
 So, whenever ``min`` is called the arguments are first checked for an exact match, then automatic conversions are tried until an unambigious match is found. If the match is ambigious or there is no match it is a compile-time error.
 
