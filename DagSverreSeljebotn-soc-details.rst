@@ -2,6 +2,8 @@
 Implementation plan: Developing Cython for easy NumPy integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+*Note:* I do not propose to implement everything here fully within the scope of the project, but it was convenient to list the full plan towards well integrated NumPy support on one page. Therefore some items are markes as prerequisites or bonus. The point I plan to leave off will give a good foundation and several valuable features, but will lack a final optimization regarding NumPy performance. Also, should even this prove too much, there is a plan B listed seperately.
+
 The main goal is described here: [:enhancements/numpy: Better NumPy integration]
 
 As can be seen in the examples on that page, the code for the easy-to-use approach can without too much trouble be automatically converted to code for the high-performance approach. A string-based preprocessor named PEX (not published) does this, and I plan to spend about one day studying what PEX has done so that I am sure I understand all the issues involved and don't reinvent the wheel. However there are compelling reasons for building analogous functionality directly into Cython without relying on yet another preprocessor. PEX also uses a little intuitive curly-brace syntax for array access to make the string transformation easier.
@@ -16,10 +18,12 @@ I have already contributed a patch to Cython that makes it possible to introduce
 
 *Note*: Any new syntax in the different drafts below are mostly to convey ideas rather than specifying the final syntax; final syntax must be discussed and decided upon with the Cython community.
 
-1. Work on parse tree transforms and split type analysis and type coercion
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Prerequisite - 1: Work on parse tree transforms and split type analysis and type coercion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/refactorcoercion: Details]
+
+*This subtask is well recognized between Cython developers and will hopefully be a joint effort between Cython developers during [http://wiki.sage.org/dev1 : SAGE Developer days 1] (which I plan to attend). If this subtask cannot be accomplished within that timeframe, plan B will be seriously considered.*
 
 Some new features for Cython are best implemented as [:enhancements/parsetreetransforms: code tree transforms], essentially a stand-alone piece of code sits in a pipeline that modifies the code tree to get the desired effect.
 
@@ -36,14 +40,16 @@ For NumPy implementation (and, in fact, most interesting transformations) having
 
 As the NumPy pxd will contain inlineable code, Cython must be changed to allow code in pxd files (for the same reasons that most C and C++ compilers require inlineable code and templates to be declared in header files).
 
-3. Types with arguments and method templates
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3. Types with arguments, overloading and method templates
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/typeparameters: Type arguments]
  * [:enhancements/overloading: Function overloading] (possibly a dependency)
  * [:enhancements/methodtemplates: Method templates]
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [:enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
+
+Function overloading is likely to be a prerequisite for method templates. Within this project this will definitely be restricted in scope to "cdef" functions (C-only, not callable from Python), which makes the task much more manageable.
 
 Type arguments have many uses, but the one relevant for NumPy is method templates: Allowing the compiler to generate multiple versions of a method for different compile-time arguments. This is one step below full C++ template functionality, in that class/type templates are not supported. Only method templates are wanted for NumPy support as one wants to integrate nicely with the existing Python runtime object for NumPy arrays, and so does not want to create new types for different modes of access. Rather different compile-time views of the same runtime object is wanted.
 
@@ -56,32 +62,38 @@ This will be the main vehicle of making NumPy access convenient. Once this is in
 
 After this step, the correct numpy.pxd support can essentially be written and it should be working -- however each access to an array will happen by function call to a non-inlineable function (compiled in another module) that uses if-tests and for-loops to decipher the index operator argument, which is packed up as a full Python object. This makes it unusable so far for performance reasons.
 
-5. Compile-time code unroller
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5. Write NumPy pxd file, tutorial for NumPy users
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Once these features are in place, NumPy functionality can be implemented as a pxd-file.
+
+Also, a tutorial should be written, making use of this new functionality and introducing Cython to numerical programmers that are used to Python and NumPy, but don't want to spend time learning about the exact semantics of how to wrap C code with it.
+
+*The project can be regarded complete with this subtask.* The NumPy integration will be fully working. The performance is likely to be a little bit better than the current Python access method, but not yet on the level of raw C access. However one is now in a much better position than before, only the extra steps outlined below are needed to improve the performance (which I hope to have time for within the scope of the project, but might not).
+
+Bonus - 6. Compile-time code unroller
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/inlining: Details]
 
-The ``__getitem__`` and ``__setitem__`` operators takes an argument consisting of Python tuples. The main structure of this argument is known compile time and the packing and unpacking into Python tuples must be avoided.
+*This is an optional step that I hope to have time for, but it should not be considered part of the project.*
+
+The ``__getitem__`` and ``__setitem__`` operators takes an argument consisting of Python tuples. The main structure of this argument is known compile time and the packing and unpacking into Python tuples can thus be removed.
 
 This subtask is about creating a transform that does the minimum of compile-time computation and unrolling of some compile-time known bits of functions (the functions must be marked with the @cython.unroll decorator for this to happen). There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make template methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
 
-After this step, each array access will be about 3-4 assembler instructions slower than the hand-written optimal code, which is deemed acceptable for now. We know that further Cython compiler optimizations to remove this overhead is possible, but there will probably not be time for doing this (if there is then great!)
+After this step, each array access will be one or two assembler instructions slower per dimension than the hand-written optimal code, which is deemed acceptable for now. We know that further Cython compiler optimizations to remove this overhead is possible, but there will probably not be time for doing this (if there is then great!)
 
-6. Write NumPy pxd file, tutorial for NumPy users
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The pieces needed for NumPy functionality will be used for testing out the other features underway and will probably be mostly done by now, but some polishing, extra features etc. may be needed to get the perfect numpy.pxd file. So this step is about creating the pxd-file.
-
-Also, a tutorial should be written, making use of this new functionality and introducing Cython to numerical programmers that are used to Python and NumPy, but don't want to spend time learning about the exact semantics of how to wrap C code with it.
+*Possible future work:* Removing those last assembler instructions is all about caching certain data lookups outside of any for-loops in the calling code. To do this, inlining of the overloaded operator must happen Cython side; and then one can either (advanced), or manually mark up the expressions that can be cached and the dependencies of the expression with a psuedo-function (simpler and hackier).
 
 Plan B: Direct NumPy transformation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-An alternative solution is possible that only requires items 1 and parts of 3 above: A plugin transformation in the Cython compilation pipeline could look specifically for the use of operators on NumPy variables and rewrite these directly in the parse tree. This is somewhat similar to what PEX is doing, but would remove the inconvenient curly braces syntax and potentially be more solid and powerful as it operates on the parse tree rather than on strings.
+This is a backup solution if something in the plan above explodes. The requirements of this approach is only the prerequisite item 1 and type arguments support in the parser (small part of subproject 3).
 
-This can easily be done in a week and would mean that at least steps 2, 4 and 5 would not be needed, so it provides a quick way out if something explodes. It is however not a preferred solution because it means that the code written will be much more specific to only NumPy, so that other libraries cannot make use of it.
+The backup plan is to write a plugin transformation in the Cython compilation pipeline could look specifically for the use of operators on NumPy variables and rewrite these directly in the parse tree. This is somewhat similar to what PEX is doing, but would remove the inconvenient curly braces syntax and potentially be more solid and powerful as it operates on the parse tree rather than on strings.
 
-This will be seriously considered if progress according to the above plan can't be made quickly enough.
+This is not very complicated and can be accomplished rather quickly. It is not a preferred solution because it means that the code written will be much more specific to only NumPy, and no new features are added to Cython itself along the way. This will be seriously considered if progress according to the above plan can't be made quickly enough.
 
 Example code
 ^^^^^^^^^^^^
