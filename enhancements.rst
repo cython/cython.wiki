@@ -23,6 +23,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * [:enhancements/3000: Python 3000]
  * Distribution of [:declaration: declaration files]
  * [:enhancements/numpy: Better NumPy support]
+ * [:enhancements/overloading: Function overloading]
 
 Optimizations
 ^^^^^^^^^^^^^
