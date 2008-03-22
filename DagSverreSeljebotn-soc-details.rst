@@ -72,13 +72,13 @@ Bonus - 6. Compile-time code unroller
 
 *This is an optional step that I hope to have time for, but it should not be considered part of the project.*
 
-The ``__getitem__`` and ``__setitem__`` operators takes an argument consisting of Python tuples. The main structure of this argument is known compile time and the packing and unpacking into Python tuples can thus be removed.
+The ``__getitem__`` and ``__setitem__`` operators takes an argument consisting of Python tuples. The main structure of this argument is known compile time and the packing and unpacking into Python tuples can thus be avoided.
 
 This subtask is about creating a transform that does the minimum of compile-time computation and unrolling of some compile-time known bits of functions (the functions must be marked with the @cython.unroll decorator for this to happen). There are other and purer approaches to doing this kind of optimization, but this will provide just enough power to make template methods with different behaviour depending on type arguments collapse into the right version already at compile-time; so it is just what is needed for NumPy.
 
 After this step, each array access will be one or two assembler instructions slower per dimension than the hand-written optimal code, which is deemed acceptable for now. We know that further Cython compiler optimizations to remove this overhead is possible, but there will probably not be time for doing this (if there is then great!)
 
-*Possible future work:* Removing those last assembler instructions is all about caching certain data lookups outside of any for-loops in the calling code. To do this, inlining of the overloaded operator must happen Cython side; and then one can either (advanced), or manually mark up the expressions that can be cached and the dependencies of the expression with a psuedo-function (simpler and hackier).
+*Possible future work:* Removing those last assembler instructions is all about caching certain data lookups outside of any for-loops in the calling code. To do this, inlining of the overloaded operator must happen Cython side; and then one can either mark up the expressions that can be cached and the dependencies of the expressions with a psuedo-function (simpler), or automatically recognize such expressions globally (advanced and depends on (wanted) Cython improvements in other areas).
 
 Plan B: Direct NumPy transformation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
