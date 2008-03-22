@@ -56,12 +56,10 @@ Type arguments have many uses, but the one relevant for NumPy is method template
 
  * [:enhancements/operators: Details]
 
-This will be the main vehicle of making NumPy access convenient. Once this is in place, one can implement the needed operators for NumPy as templates.
+This will be the final Cython language enhancment needed for NumPy. Once this is in place, one can implement the needed operators for NumPy as templates.
 
-After this step, the correct numpy.pxd support can essentially be written and it should be working -- however each access to an array will happen by function call to a non-inlineable function (compiled in another module) that uses if-tests and for-loops to decipher the index operator argument, which is packed up as a full Python object. This makes it unusable so far for performance reasons.
-
-5. Write NumPy pxd file, tutorial for NumPy users
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5. Write NumPy pxd file and tutorial for NumPy users
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Once these features are in place, NumPy functionality can be implemented as a pxd-file.
 
