@@ -58,12 +58,10 @@ Type arguments have many uses, but the one relevant for NumPy is method template
 
 This will be the final Cython language enhancment needed for NumPy. Once this is in place, one can implement the needed operators for NumPy as templates.
 
-5. Write NumPy pxd file and tutorial for NumPy users
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5. Write NumPy pxd file
+^^^^^^^^^^^^^^^^^^^^^^^
 
 Once these features are in place, NumPy functionality can be implemented as a pxd-file.
-
-Also, a tutorial should be written, making use of this new functionality and introducing Cython to numerical programmers that are used to Python and NumPy, but don't want to spend time learning about the exact semantics of how to wrap C code with it.
 
 *The project can be regarded complete with this subtask.* The NumPy integration will be fully working. The performance is likely to be a little bit better than the current Python access method, but not yet on the level of raw C access. However one is now in a much better position than before, only the extra steps outlined below are needed to improve the performance (which I hope to have time for within the scope of the project, but might not).
 
