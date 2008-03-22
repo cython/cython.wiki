@@ -8,10 +8,17 @@ Function/method overloading is about calling different functions depending on th
 
 ::
 
-    cdef int divide(int a, int b): return a // b
-    cdef float divide(float a, float b): return a /b
+    cdef int min(int a, int b): return a if a <= b else b
+    cdef float divide(float a, float b): return a if a <= b else b
 
-So, whenever ``divide`` is called the arguments are first checked for an exact match, then automatic conversions are tried until an unambigious match is found. If the match is ambigious or there is no match it is a compile-time error.
+So, whenever ``min`` is called the arguments are first checked for an exact match, then automatic conversions are tried until an unambigious match is found. If the match is ambigious or there is no match it is a compile-time error.
+
+Why?
+^^^^
+
+As C++ developers know, it is almost a necessity when working with typed code if one is working with multiple data types. These kind of functions often also can replace macros.
+
+Also, when combined with [:enhancements/methodtemplates: templates] it makes it possible to write Python-like generic "duck-typed" code that still is efficient.
 
 Which functions?
 ^^^^^^^^^^^^^^^^
