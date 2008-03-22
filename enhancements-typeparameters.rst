@@ -105,7 +105,7 @@ Since, in Cython, ``self`` is a parameter to member functions, one could by impl
     >>> y.newobj()
     Strategy 2 instance A
 
-This could also be combined with ``:enhancements/methodtemplates: method templates``.
+This could also be combined with [:enhancements/methodtemplates: method templates].
 
 C++ template support
 ^^^^^^^^^^^^^^^^^^^^
