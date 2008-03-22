@@ -34,23 +34,25 @@ The above code will, with a few modifications, compile in the current Cython. Ho
 
 Cython access to C libraries (including Python extensions written in C) is normally added by writing "pxd"-files. These files are analogous to C header files and declares the types, functions and structures that should be made available from the C library. The plan is to add features to Cython so that efficient and convenient NumPy support can be provided entirely through writing a NumPy pxd file. This approach will make sure that any work that goes into NumPy support can equally benefit other, similar libraries.
 
-http://wiki.cython.org/DagSverreSeljebotn/soc/details contains a more detailed implementation plan listing the needed features and linking to the appropriate drafts in the Cython wiki. A quick summary:
+Detailed implementation plan:
 
- * Extending the Cython parser and type system so that declaring parametrized types is possible. This will include some limited function template support; this is analogous to the C++ template system, but what will be aimed for in this project is more restricted in scope and less powerful compared to the C++ template system.
- * Add support for compile-time operator overloading. This will provide support for the NumPy array indexing that must happen.
- * General work on the Cython compiler transformation pipeline system. In particular, splitting the type analysis and type coercion phases in the compiler so that parse tree transforms can be run in-between. This is a roadblock for a lot of wanted Cython features, including the features needed for NumPy support.
+http://wiki.cython.org/DagSverreSeljebotn/soc/details
 
-None of the added features should impact Cython backwards-compatability at all. Regression testing will be done by checking that the Cython compiler produces the exact same result as before when compiling existing Cython code. Most of the new features can be tested by making a small code snippet testing the feature in isolation, and I plan to write such isolated tests for all new features.
+In short, it involves implementing a few features similar to C++ (but with a Cython twist): Parametrized types, inlineable code in pxd "header" files, and simple template support. While the features might seem a few, they are all relatively restricted in scope: Rather than e.g. trying to craft the perfect template system, only the kind of templates that are neeed and wanted now will be supported, making it easier to complete the project and allowing the actual needs to drive Cython development, rather than spending time polishing and adding extras that might never be used.
+
+The implementation plan scetches a few different options that can be taken depending on how quickly development goes. In the main plan, a working implementation with suboptimal performance will be achieved first, and then an optional step afterwards is to introduce generic Cython features that will optimize the performance.
+
+None of the added features should impact Cython backwards-compatability at all. Regression testing will be done by checking that the Cython compiler produces the exact same result as before when compiling existing Cython code (compiling the Cython code within the SAGE project will provde a very good test-case). Most of the new features can be tested by making a small code snippet testing the feature in isolation, and I plan to write such isolated tests for all new features.
 
 About me
 ^^^^^^^^
 
 I'm graduating with a bachelor's degree in "Mathematics, informatics and technology" from the University of Oslo this spring.
 
-I do have a lot of experience with both Python, C and C++. I also have experience with transforming XML through different approaches (Java and SAX, XSLT), which might provide some higher-level abstraction experience necessary for working with transforms towards the compiler code tree. I believe I have the necesarry knowledge of algorithms etc. for this project.
+I have experience with both Python, C and C++. I also have experience with transforming XML through different approaches (Java and SAX, XSLT), which might provide some higher-level abstraction experience necessary for working with transforms towards the compiler code tree. I believe I have the necesarry knowledge of algorithms etc. for this project.
 
 The previous four summers I've had summer internships for a company developing Norwegian language tools (http://nynodata.no), doing Java and C development. From there I got experience with test-driven development and thinking very consciously about code architecture.
 
-A few years ago I was one of five active developers for two years in an open source computer game project that failed miserably. In retrospect I believe this has been important because I learned a lot about what not to do there. Especially, I learned first-hand that releasing small improvements early and often is much more important than having an 100% elegant dream-solution that remains a dream.
+A few years ago I was one of five active developers for two years in an open source computer game project (using C++ with heavy use of all features like templates etc.) that failed miserably. In retrospect I believe this has been important because I learned a lot about what not to do there. Especially, I learned first-hand that releasing small improvements early and often is much more important than having an 100% polished dream-solution.
 
 In high school I was twice on the Norwegian team in the International Olympiad in Informatics (algorithm competition). I am currently the project administrator for a (successful) effort for running Linux on the Compaq EVO T20 thin client (http://open-evot20.sourceforge.net).
