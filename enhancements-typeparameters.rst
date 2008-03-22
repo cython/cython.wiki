@@ -77,7 +77,7 @@ Any specific use-case is considered outside the scope of this spec itself; howev
 Overloaded methods
 ^^^^^^^^^^^^^^^^^^
 
-Since, in Cython, ``self`` is a parameter to member functions, one could by implementing a form of ``:enhancements/overloading: function overloading`` provide different functionality depending on argument type; while making it perfectly clear that it is operating on instances of the same run-time class.
+Since, in Cython, ``self`` is a parameter to member functions, one could by implementing a form of [:enhancements/overloading: function overloading] provide different functionality depending on argument type; while making it perfectly clear that it is operating on instances of the same run-time class.
 
 ::
 
