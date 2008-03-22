@@ -21,6 +21,17 @@ Details
  * A method declared as a template method is **not** callable if the compile-time arguments cannot be resolved (as will happen if the necesarry type arguments have not been provided).
  * When a call to the method with a new combination of known compile-time arguments is compiled, the method implementation is copied, the name mangled and the  compile-time arguments substituted. An entry is made in a map so that subsequent calls the compiler sees will call the same instance of the method.
 
+More syntax notes
+^^^^^^^^^^^^^^^^^
+
+The argument against @cython.template is that the method defined beneath it uses symbols that has significance as template parameters to the parser, and decorators thus might seem unnatural. Therefore a new keyword (template?) might be in order instead.
+
+Guido once proposed using brackets for template arguments in a blog...something like this:
+
+::
+
+    def foo(T a) [T]: ...
+
 Example
 ^^^^^^^
 
