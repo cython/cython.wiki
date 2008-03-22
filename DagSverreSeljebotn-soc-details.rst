@@ -53,8 +53,8 @@ Function overloading is likely to be a prerequisite for method templates. Within
 
 Type arguments have many uses, but the one relevant for NumPy is method templates: Allowing the compiler to generate multiple versions of a method for different compile-time arguments. This is one step below full C++ template functionality, in that class/type templates are not supported. Only method templates are wanted for NumPy support as one wants to integrate nicely with the existing Python runtime object for NumPy arrays, and so does not want to create new types for different modes of access. Rather different compile-time views of the same runtime object is wanted.
 
-4. Operator overloading
-^^^^^^^^^^^^^^^^^^^^^^^
+4. Compile-time operator overloading
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/operators: Details]
 
