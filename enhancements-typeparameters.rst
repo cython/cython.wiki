@@ -44,56 +44,73 @@ By simply adding new keywords etc liberally one can end up with something like t
     
     ctypedef Foo Bar # Bar takes same arguments
 
-Subclasses can only append arguments, not remove or override anything in the parent list. This restriction might be made milder in time if needed (like it may become possible to change the ordering and make any new arguments come first etc.)
+Subclasses can only append arguments, not remove or override anything in the parent list. This restriction might be made weaker in time if needed (like it may become possible to change the ordering and make any new arguments come first etc.)
 
 Effect
 ^^^^^^
 
-The effect is that the parser expects any mandatory arguments to be specified or raises an error. The arguments are stored in the type (which will be a subtype of a special "unparametrized" root type) and can be retrieved in different way throughout Cython's compilation process. In particular, see the below syntax for calling methods. Also any custom/plugin transform can use the embedded information.
+The effect is that the parser expects any mandatory arguments to be specified or raises an error. The arguments are stored in the type (which will be a subtype of a special "unparametrized" root type) and can be retrieved in different way throughout Cython's compilation process.
 
-Template member functions
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Type compatability
+^^^^^^^^^^^^^^^^^^
 
-Member functions should have some way of accessing the type arguments. This can be dealt with in a number of ways, like accessing run-time objects containing the information by calling a special function etc.
-
-Another suggestion is to allow the following syntax for any kind of member function within a type that takes type arguments:
-
-.pxd-file:
+Some rules must be made with respect to how it is possible to convert types. These are the default rules, overrides can alwayas be done through overloaded coercion operators. Suggestion:
+ * Conversion "up" towards lesser specification are always ok. That way, ``foo(a=2, b=3)`` will be automatically converted to ``foo(a=2)``, ``foo(b=3)`` and ``foo`` (here a and b are both optional parameters).
+ * Conversion "down" towards higher specification must be explicitly cast. While a pure assignment wouldn't be unclear with automatic conversion, this example must also be considered:
 
 ::
 
-    cdef class Foo:
+    def myfunc(foo(a=2,b=4) arg): ...
     
+    cdef foo(a=2) myfoo
+    myfoo = ...
+    myfunc(myfoo) # we probably want this to produce error, not automatic conversion
+
+ Requiring explicit cast seems to be most in line with C++ rules too.
+ * Coercion from ``object`` is automatic to any parametrized type (and happens by coercion to the base type)
+
+Usecases
+^^^^^^^^
+
+Any specific use-case is considered outside the scope of this spec itself; however here are some examples and ideas for usage:
+
+Overloaded methods
+^^^^^^^^^^^^^^^^^^
+
+Since, in Cython, ``self`` is a parameter to member functions, one could by implementing a form of ``:enhancements/overloading: function overloading`` provide different functionality depending on argument type; while making it perfectly clear that it is operating on instances of the same run-time class.
+
+::
+
+    cdef class Allocator:
         typearguments:
-            int kind
+            int strategy
     
-        @cython.passtypeargs("kind")
-        cdef int what_kind(self, kind)
-
-.pyx-file:
-
-::
-
-    cdef class Foo:
-        cdef int what_kind(self, kind): return kind
-
-If no pxd-file is used then the decorator can be written in the pyx file instead.
-
-Then at compile-time a transform is included that will take any code like the following:
+        def __init__(self, name): self.name = name
+    
+        cdef object newobj(Allocator(1) self):
+            print "Strategy 1", self.name
+            ...
+    
+        cdef object newobj(Allocator(2) self):
+            print "Strategy 2", self.name
+            ...
 
 ::
 
-    Foo(4) a
-    print a.what_kind()
+    >>> cdef Allocator(1) x
+    >>> x = Allocator("instance A")
+    >>> x.newobj()
+    Strategy 1 instance A
+    >>> cdef Allocatpr(2) y = x
+    >>> y.newobj()
+    Strategy 2 instance A
 
-and turn it into
+This could also be combined with ``:enhancements/methodtemplates: method templates``.
 
-::
+C++ template support
+^^^^^^^^^^^^^^^^^^^^
 
-    Foo(4) a
-    print a.what_kind(4)
-
-This doesn't seem to be too strange; it is already a known idiom that the "a" will be passed as the self parameter.
+The type arguments would take the role of providing a way to instantiate the templates Cython-side. For outputting C++ code using templates one would need special support for it in the Cython compiler and extra syntax to "use" the type arguments as C++ template arguments.
 
 Discussion
 ^^^^^^^^^^
@@ -112,23 +129,6 @@ Hierarchy
 Robertwb:
 Note that there are different levels of type specification. For example, if I have a numpy array, I may know just the type, or the type and dimension, or the type and dimension and size at compile time. We should be able to handle all of these cases.
 (Essentially, we can think of this as ``numpy.ndarray(numpy.uint8)``, ``numpy.ndarray(numpy.uint8, dim=2)``, and ``numpy.ndarray(numpy.uint8, 2, 10)`` are distinct types.)
-
-DagSverreSeljebotn:
-It might be possible to somehow have an hierarchy of specifity (see NumPy discussion below), so that instead of having (in the PyrexTypes.py type info object hierarchy)
- * Foo
-   * Foo(int, 0)
-   * Foo(int, 1)
-
-one would have
- * Foo
-   * Foo(int)
-     * Foo(int, 1)
-
-Anyway, having a flat list of arguments that are either set or remain at default values should be forward-compatible with any more complex approach like this. However, it is simply to come up with a declarative syntax for levels of specificity...perhaps simply nested typearguments blocks, each level being a new level of specificity.
-
-Perhaps we would express the hierarchy using the subtyping mechanism that is already part of Cython?
-
-Before seeing a concrete use-case one should simply leave it though?
 
 Work so far
 ^^^^^^^^^^^
