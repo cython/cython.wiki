@@ -11,12 +11,14 @@ The way this will used is to at compile-time create different "views" of an obje
 
 For creating new, template-based libraries within Cython, type templates (not described here) are a better solution. They are much less complicated to grasp, as they create a new run-time type for each combination of type argument. However, sometime one does not want to create a real new type, only simulate it in order to generate different code at compile-time.
 
+The syntax below depends on [:enhancements/overloading: function overloading], however alternative syntax could more explicitly use only the type arguments so that this requirement isn't in any way absolute.
+
 Details
 ^^^^^^^
 
  * Only cdef methods are supported for now.
- * Some new syntax (in the examples below I use a decorator @cython.template, but there are arguments against this too) is introduced to mark a method as a template. Such methods must be fully implemented in the pxd file. Also it should be specified which compile-time arguments it takes. Below only type arguments are used, however see extras section.
- * A method declared as a template method is *not* callable if the compile-time arguments cannot be resolved (as will happen if the necesarry type arguments have not been provided).
+ * Some new syntax (in the examples below I use a decorator @cython.template, but there are arguments against this too) is introduced to mark a method as a template. Such methods must be fully implemented in the pxd file. Also it should be specified which compile-time arguments it takes.
+ * A method declared as a template method is **not** callable if the compile-time arguments cannot be resolved (as will happen if the necesarry type arguments have not been provided).
  * When a call to the method with a new combination of known compile-time arguments is compiled, the method implementation is copied, the name mangled and the  compile-time arguments substituted. An entry is made in a map so that subsequent calls the compiler sees will call the same instance of the method.
 
 Example
@@ -36,13 +38,13 @@ c_numpy.pxd:
             int nd
             ...
     
-        @cython.template(typeargs=["dtype", "nd"])
+        @cython.template("dtype", "nd")
         cdef dtype __getitem__(numpy.ndarray(dtype, nd) self, object indices):
             # code for accessing item
             # note that return type is specified
     
         # hypothetical Cython-specific operator to get the idea across
-        @cython.template(typeargs=["dtype", "nd"])
+        @cython.template("dtype", "nd")
         def __coercefromobject__(numpy.ndarray(dtype, nd) self, x):
             if not isinstance(x, numpy.ndarray): raise TypeError(...)
             if x.dtype != dtype: raise ValueError(...)
@@ -63,16 +65,15 @@ Usage:
 
 This would instantiate one version of ``__getitem__`` and two versions of ``__coercefromobject__``.
 
-Extras
-^^^^^^
+Function templates
+^^^^^^^^^^^^^^^^^^
 
-If/when method overloading is supported, one could extend this with method-specific template types (like in C++), and even support functions:
+One could also support functions:
 
 ::
 
-    @cython.template(types=["T"])
+    @cython.template("T")
     cdef T doubler(T value): return value * 2
-    
     
     float f = doubler(4.5)
     int x = doubler(8)
