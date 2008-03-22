@@ -42,12 +42,12 @@ As the NumPy pxd will contain inlineable code, Cython must be changed to allow c
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/typeparameters: Type arguments]
- * [:enhancements/overloading: Function overloading] (possibly a dependency)
+ * [:enhancements/overloading: Function overloading]
  * [:enhancements/methodtemplates: Method templates]
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [:enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
 
-Function overloading is likely to be a prerequisite for method templates. Within this project this will definitely be restricted in scope to "cdef" functions (C-only, not callable from Python), which makes the task much more manageable.
+Function overloading is likely to be a prerequisite for method templates (or at least share enough code for it to be wise to tackle it first). Within this project this will definitely be restricted in scope to "cdef" functions (C-only, not callable from Python), which makes the task much more manageable.
 
 Type arguments have many uses, but the one relevant for NumPy is method templates: Allowing the compiler to generate multiple versions of a method for different compile-time arguments. This is one step below full C++ template functionality, in that class/type templates are not supported. Only method templates are wanted for NumPy support as one wants to integrate nicely with the existing Python runtime object for NumPy arrays, and so does not want to create new types for different modes of access. Rather different compile-time views of the same runtime object is wanted.
 
