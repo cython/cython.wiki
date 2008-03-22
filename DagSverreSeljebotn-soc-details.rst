@@ -40,6 +40,7 @@ As the NumPy pxd will contain inlineable code, Cython must be changed to allow c
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/typeparameters: Type arguments]
+ * [:enhancements/overloading: Function overloading] (possibly a dependency)
  * [:enhancements/methodtemplates: Method templates]
 
 Currently Cython doesn't support the ``numpy.ndarray(numpy.uint8, 2)`` syntax mentioned in the [:enhancements/numpy: NumPy/Cython-spec]. For NumPy, the type attributes will be used as a convenient way to make assumptions about the type of the contents in the array and its number of dimensions (which is dynamic for NumPy arrays); this is needed in order to generate efficient C code.
@@ -66,17 +67,17 @@ This subtask is about creating a transform that does the minimum of compile-time
 
 After this step, each array access will be about 3-4 assembler instructions slower than the hand-written optimal code, which is deemed acceptable for now. We know that further Cython compiler optimizations to remove this overhead is possible, but there will probably not be time for doing this (if there is then great!)
 
-6. Polish NumPy pxd file and write tutorial for NumPy users
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+6. Write NumPy pxd file, tutorial for NumPy users
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The pieces needed for NumPy functionality will be used for testing out the other features underway and will probably be mostly done by now, but some polishing, extra features etc. may be needed to get the perfect numpy.pxd file.
+The pieces needed for NumPy functionality will be used for testing out the other features underway and will probably be mostly done by now, but some polishing, extra features etc. may be needed to get the perfect numpy.pxd file. So this step is about creating the pxd-file.
 
 Also, a tutorial should be written, making use of this new functionality and introducing Cython to numerical programmers that are used to Python and NumPy, but don't want to spend time learning about the exact semantics of how to wrap C code with it.
 
 Plan B: Direct NumPy transformation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-An alternative solution is possible that only requires items 1 and 3 above: A plugin transformation in the Cython compilation pipeline could look specifically for the use of operators on NumPy variables and rewrite these directly in the parse tree. This is somewhat similar to what PEX is doing, but would remove the inconvenient curly braces syntax and potentially be more solid and powerful as it operates on the parse tree rather than on strings.
+An alternative solution is possible that only requires items 1 and parts of 3 above: A plugin transformation in the Cython compilation pipeline could look specifically for the use of operators on NumPy variables and rewrite these directly in the parse tree. This is somewhat similar to what PEX is doing, but would remove the inconvenient curly braces syntax and potentially be more solid and powerful as it operates on the parse tree rather than on strings.
 
 This can easily be done in a week and would mean that at least steps 2, 4 and 5 would not be needed, so it provides a quick way out if something explodes. It is however not a preferred solution because it means that the code written will be much more specific to only NumPy, so that other libraries cannot make use of it.
 
@@ -113,7 +114,7 @@ In the end, NumPy support should be possible by declaring something similar to t
                 #
                 if len(index) != nd: raise ValueError("Needs exactly %d indices" % nd)
                 cdef int bufidx
-                if not isinstance(index, list):
+                if not isinstance(index, tuple):
                     # Access in 1-D mode
                     if checkbounds:
                         if index < 0:
@@ -124,14 +125,16 @@ In the end, NumPy support should be possible by declaring something similar to t
                     bufidx = index
                 else:
                     for subindex, dim in zip(index, range(len(index)):
-                        if len(subindex) > 1: raise ValueError("Slices not supported")
-                        if checkbounds:
-                            if subindex < 0:
-                                subindex = self.dimensions[dim] + index
-                                if subindex < 0: raise IndexError("Array index out of range")
-                            elif subindex >= self.dimensions[dim]:
-                                raise IndexError("Array index out of range")
-                        bufidx += self.strides[dim] * subindex
+                        if len(subindex) > 1:
+                           ...return a slice through NumPy API...
+                        else:
+                            if checkbounds:
+                                if subindex < 0:
+                                    subindex = self.dimensions[dim] + index
+                                    if subindex < 0: raise IndexError("Array index out of range")
+                                elif subindex >= self.dimensions[dim]:
+                                    raise IndexError("Array index out of range")
+                            bufidx += self.strides[dim] * subindex
                 return (<dtype*>(self.data + bufidx))[0]
     
            # Corresponding code for __setitem__
