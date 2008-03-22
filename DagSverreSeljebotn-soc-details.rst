@@ -23,7 +23,7 @@ Prerequisite - 1: Work on parse tree transforms and split type analysis and type
 
  * [:enhancements/refactorcoercion: Details]
 
-*This subtask is well recognized between Cython developers and will hopefully be a joint effort between Cython developers during [http://wiki.sage.org/dev1 : SAGE Developer days 1] (which I plan to attend). If this subtask cannot be accomplished within that timeframe, plan B will be seriously considered.*
+*This subtask is well recognized between Cython developers and will hopefully be a joint effort between Cython developers during [http://wiki.sagemath.org/dev1 SAGE Developer days 1] (which I plan to attend). If this subtask cannot be accomplished within that timeframe, plan B will be seriously considered.*
 
 Some new features for Cython are best implemented as [:enhancements/parsetreetransforms: code tree transforms], essentially a stand-alone piece of code sits in a pipeline that modifies the code tree to get the desired effect.
 
