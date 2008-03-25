@@ -34,13 +34,17 @@ While overloaded Python functions could in theory be supported by generating run
 Overloading on return type
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Con:
-
 In C++ the return type is not allowed (as in many situations the return type might be ignored and unspecificed while parameters are always mandatory). One might want to be consistent with this.
 
-Pro:
+However, allowing it would allow a simple ``__coerce__`` operator declaration for declaring possible coercions (C++ handles this by having the typename in the method signature for the cast operator, ``double operator double()``, which is basically a way of allowing overloading on return types in that specific case).
 
-It would allow a simple ``__coerce__`` operator declaration for declaring possible coercions (C++ handles this by having the typename in the method signature for the cast operator, ``double operator double()``, which is basically a way of allowing overloading on return types in that specific case).
+Also it would solve things like the getitem operator needing different return types depending on parameters (the method to use would be decided on the needed return type, and one would use assertions on the method arguments in addition).
+
+Making this work with Python duck-typing style template code (see the templates spec) leads to some complexity:
+ * A single template method may contain code to return multiple types at run-time depending on parameters and the environment (ie if writing in Python duck-typing style)
+ * With overloaded return types, the form of the call decides the type of the return value, and then a copy of the method with this return type is compiled...
+ * ...which will give problems for the returns having the wrong type.
+ * A proposed solution then is to simply replace the return statements returning a value with the wrong type with a run-time instruction to raise a TypeError, since control should not have reached that place. The exact set of returns statements replaced with raising a TypeError will be different for each template instantiation.
 
 Implementation
 ^^^^^^^^^^^^^^
