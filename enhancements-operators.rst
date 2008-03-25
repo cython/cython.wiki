@@ -39,3 +39,13 @@ Which operators?
 The normal set of Python binary operators, getitem, setitem etc.
 
 Also some Cython-specific operators are probably wanted for controlling coercion behaviour etc. (similar to C++ cast operators).
+
+Return type of getitem? (slices etc.)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The return type of the getitem operator (the operator for []) is a problem because it is esentially used for both looking up an element in a collection and for getting slices, and the return type of the former will typically be different from the latter.
+
+Some ways in which this can be solved (in order of increasing complexity):
+ * Introduce a new operator, getslice, which by default calls getitem, and which can be overloaded with a different return type.
+ * Allow [:enhancements/overloading: overloading] on method return type. Then getitem can be declared twice, once for each return type (and each would also assert the form of their parameters). See notes in the the overloading document for details.
+ * Return object, and rely on inlining and optimization to automatically remove conversion back and forth.
