@@ -7,6 +7,8 @@ Generate C switch if possible
 
 This is easily implemented, but then again the gains are probably small as well.
 
+StefanBehnel: This is actually non-trivial in a couple of cases, but the gain depends on the C compiler and can be quite noticeable.
+
 The idea is that this code:
 
 ::
@@ -30,6 +32,8 @@ can be translated to a C switch statement. The rules are simple, it applies to i
 The C code to generate from this should be obvious. If one of these rules are violated, simply skip transforming the code to a switch statement and leave it as a list of ifs.
 
 (The place where one will see performance gains I think is in the "a in [2,3,4]" part)
+
+StefanBehnel: Note that deciding that the same variable is used in all cases is not necessarily trivial. Think of the case where an entry in a struct is used ("mystruct.some.entry").
 
 Comments
 ^^^^^^^^
