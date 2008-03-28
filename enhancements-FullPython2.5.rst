@@ -19,10 +19,10 @@ Python 2.5 missing features
 Importance High:
 ^^^^^^^^^^^^^^^^
 
-       PEP 308: Conditional Expressions
+       --(PEP 308: Conditional Expressions)--
        	   	x = true_value if condition else false_value
 
-       PEP 341: Unified try/except/finally
+       --(PEP 341: Unified try/except/finally)--
 
        try:
            block-1 ...
@@ -46,13 +46,15 @@ Importance High:
        PEP 343 With Statement
        	       Support for contextManager ?
 
-       PEP 353: Using ssize_t as the index type
+       --(PEP 353: Using ssize_t as the index type )--
                 I think this affect Cython in some way
 
-	PEP 357: The '__index__' method
+	--(PEP 357: The '__index__' method)--
 	    	 Is this supported? can be optimized?
 
-Low:
+Importance Low:
+^^^^^^^^^^^^^^^
+
        PEP 328: Absolute and Relative Imports
        	   	from __future__ import absolute_import
 
