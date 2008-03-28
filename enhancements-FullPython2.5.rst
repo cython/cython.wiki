@@ -16,6 +16,8 @@ This document describes the tasks of the project, the work and the expected esti
 Python 2.5 missing features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Note by robertwb: Looking at the "new features" of Python 2.5 is not an accurate way to get a missing feature list. Pyrex/Cython is a subset of the 2.3 language, with extra features (type declarations, and 2.4/2/5 stuff) added on.
+
 Importance High:
 ^^^^^^^^^^^^^^^^
 
@@ -46,10 +48,10 @@ Importance High:
        PEP 343 With Statement
        	       Support for contextManager ?
 
-       --(PEP 353: Using ssize_t as the index type )-- Done
+       --(PEP 353: Using ssize_t as the index type )-- Implemented
                 I think this affect Cython in some way
 
-	--(PEP 357: The '__index__' method)-- Done Could be optimized.
+       --(PEP 357: The '__index__' method)-- Implemented. Could be optimized.
 	    	 Is this supported? can be optimized?
 
 Importance Low:
