@@ -16,7 +16,8 @@ This document describes the tasks of the project, the work and the expected esti
 Python 2.5 missing features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-=== Importance == High:
+Importance High:
+^^^^^^^^^^^^^^^^
 
        PEP 308: Conditional Expressions
        	   	x = true_value if condition else false_value
