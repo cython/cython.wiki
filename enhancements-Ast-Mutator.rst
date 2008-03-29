@@ -179,7 +179,7 @@ Comments
 
 Looks good!  A couple of minor comments.
 
-1) I don't like the _mutate_list interface, because it feels like the list is an internal property of the AST that shouldn't be exposed to the visitor.  I would prefer something like
+CarlWitty: 1) I don't like the _mutate_list interface, because it feels like the list is an internal property of the AST that shouldn't be exposed to the visitor.  I would prefer something like
 
 ::
 
@@ -187,6 +187,32 @@ Looks good!  A couple of minor comments.
 
 Of course, in this case, the only effect of my proposed change is to make things a little bit slower, so feel free to ignore me...
 
-2) A real implementation would need to come up with new names, instead of always using 'value', 'exc', 'exit'.  I'm curious how a slightly more realistic example incorporating this requirement would look.
+[:FabrizioM: FabrizioM] You are right. An internal property of the AST must not be exposed to the visitor. But this is a mutator, has a different contract with the Node interface. Visitor and Mutator shares only the interface.
 
--- CarlWitty
+CarlWitty: 2) A real implementation would need to come up with new names, instead of always using 'value', 'exc', 'exit'.  I'm curious how a slightly more realistic example incorporating this requirement would look.
+
+[:FabrizioM: Fabrizio]: Well since the WITH_REMOD is itself an ast tree you can do something like:
+
+::
+
+    #!python
+    class AstMutatorRenamer(AstVisitor):
+         def __init__(self, name_space, *args):
+             self.name_space = name_space
+             #...
+         def rename (self, name):
+             while name in self.name_space:
+                 name = '_' + name
+             return name
+    
+         def visitName(self, node):
+             node.name = self.reaname(node.name)
+             return node
+    
+    class WithMutator(AstVisitor):
+    
+        def visitWith(self, node):
+            #...
+            WITH_REMOD.mutate (AstMutatorRenamer())
+            #...
+
