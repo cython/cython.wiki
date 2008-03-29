@@ -177,3 +177,16 @@ Note: the mutator interface and the ast code is largely inspired from the [http:
 Comments
 ^^^^^^^^
 
+Looks good!  A couple of minor comments.
+
+1) I don't like the _mutate_list interface, because it feels like the list is an internal property of the AST that shouldn't be exposed to the visitor.  I would prefer something like
+
+::
+
+    self.nodes = visitor._mutate_list(self.nodes[:])
+
+Of course, in this case, the only effect of my proposed change is to make things a little bit slower, so feel free to ignore me...
+
+2) A real implementation would need to come up with new names, instead of always using 'value', 'exc', 'exit'.  I'm curious how a slightly more realistic example incorporating this requirement would look.
+
+-- CarlWitty
