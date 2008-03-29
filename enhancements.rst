@@ -11,6 +11,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
  * [:enhancements/AutoGenParser: AST] support
    * [:enhancements/Ast/Mutator: Mutator]
+   * [:enhancements/Ast/FlowGraph: FlowGraph]
  * Full Python syntax support
   * from blah [:enhancements/import: import *]
   * [:enhancements/with: with] statements
