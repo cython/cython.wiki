@@ -15,8 +15,10 @@ Specification
 ^^^^^^^^^^^^^
 
 Rather than only being allowed to declare the method in the pxd file, it should also be possible to provide a body. If a body is provided:
- * The method/function must be decorated with the @cython.inline decorator
+ * The method/function must be decorated with the inline
  * It is not allowed to provide an implementation in the pyx file
+
+Specifically, the body of the method is used by the *cimporting* module to generate the appropriate code.
 
 **Public API:** If possible, we should implement this so that inlineable functions doesn't get access to private members of the class. At any rate, any documentation on this feature must stress that inlineable code should only make use of the public API of the types, because as the code is going to be compiled into other modules, any changes in pxd files containing inlineable code means that all Cython modules built using it must also be rebuilt. If one only makes use of the public API (ie the inlineable code only covers standalone convenience functions) then already built modules should continue to work as expected.
 
@@ -34,8 +36,7 @@ logging.pxd:
     cdef class Log:
         def log(self, str)
     
-        @cython.inline
-        cdef void debug(self, object str):
+        cdef inline void debug(self, object str):
             self.log("DEBUG: %s" % str)
 
 logging.pyx contains the implementation of the Log class (with the log method, but *not* the debug method).
