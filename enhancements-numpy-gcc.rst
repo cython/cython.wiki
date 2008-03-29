@@ -7,7 +7,7 @@ Note: Everywhere below where it says "buf" it should be "data".
 Access strategies
 ^^^^^^^^^^^^^^^^^
 
-While different plain-array access methods (C-style, Fortran-style) can be added, this document will be about generic multidimensionsal access using strides, which I expect will be the common choice because of user convenience and no buffer copying without the user knowing about it.
+While different plain-array access methods (C-style, Fortran-style) can be added, this document will be about generic multidimensionsal access using strides and slices, which I expect will be the common choice because of user convenience and no buffer copying without the user knowing about it.
 
 So, one has code like this in Cython:
 
