@@ -19,13 +19,15 @@ June
 || Parser  ||
 
 ||<-7:99%:#80C9FF> **9 - 14  Week 3**   ||
-|| Parse / AST  ||
+|| Parser / AST  ||
 
 ||<-7:99%:#80C9FF> **16 - 21  Week 4**   ||
 || AST  ||
 
 ||<-7:99%:#80C9FF> **23 - 28  Week 5**   ||
 || AST  ||
+
+||**June 12**||Parser working ||
 
 July
 ^^^^
