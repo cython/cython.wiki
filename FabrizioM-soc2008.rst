@@ -148,9 +148,10 @@ Discussion
        see: http://wiki.Cython.org/enhancements/AutoGenParser/CythonVisitorTest
     
        To have a concrete idea of the amount of work to be done I wrote some documents describing the expected behavior
-       http://wiki.Cython.org/enhancements/Ast/FlowGraph
+       http://wiki.Cython.org/enhancements/Parser
+       http://wiki.Cython.org/enhancements/Ast
        http://wiki.Cython.org/enhancements/Ast/Mutator
-       http://wiki.Cython.org/enhancements/AutoGenParser
+       http://wiki.Cython.org/enhancements/FlowGraph
     
     What is the Project Estimate ?
     The schedule constraint is 12 Full Weeks.
@@ -250,7 +251,7 @@ Discussion
 Detailed description
 ^^^^^^^^^^^^^^^^^^^^
 
- This section is meant to be a detailed tecnical version of the submitted Soc proposal.
+ This section is meant to be a detailed technical version of the submitted Soc proposal.
  Some content may be repeated.
 
 Intro
