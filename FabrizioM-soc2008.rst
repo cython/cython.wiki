@@ -8,34 +8,49 @@ Towards Full Support of Python Syntax in Cython
 Abstract
 ^^^^^^^^
 
-I propose to improve the design of the Cython compiler by developing: a new parser, an Abstract Syntax Tree and a Flow Graph.
+Cython is a language that makes writing C extensions for the Python language as easy as Python itself, but it currently has some shortcomings.
+I propose to improve the design of the Cython compiler by developing and integrating:
 
-The Python programming Language (Python) have demonstrated to be successful also for
-his extendibility and his clean C API, besides at his intuitive and simple syntax.
+ * a new parser
+ * an Abstract Syntax Tree
+ * a Flow Graph.
+
+This will allow full parsing of all valid Python 2.5 code (also facilitating an easier transition to Python 3000),
+easier support of new features, and better reasoning about the code for optimizations.
+
+End Abstract
+^^^^^^^^^^^^
+
+[The stuff below belongs in the body, and is already there]
+
+The Python has been demonstrated to be successful for
+its extendibility and his clean C API, besides at its intuitive and simple syntax.
 Many of the existing extension are developed using the C language and this can be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
 The Cython project's vision is: "writing Python C extensions made as easy as Python itself"
 with this mission: "To develop and maintain the Cython compiler, for the Cython language, that enable to express the required C/C++ semantic for fast C module extensions."
 
-Studying the present cython design and reading the cython community suggested enhacement,
+Studying the present cython design and reading the cython community suggested enhancement,
 I propose to improve the design of the Cython compiler, by developing a new parser, an Abstract Syntax Tree and a Flow Graph,
 with the goal of enable the improved Cython compiler to transform, correctly, every Python 2.5 syntax-compliant code.
 
 The main motivations are:
-1. The existing implementation cannot support the full Python 2.5 syntax.
-1. The existing design is unable to support some resolution case.
-1. The existing design will require much more major efforts to support Python 3000 features.
+ 1. Ability to support the full Python 2.5 syntax.
+ 1. Better reasoning about local variables for optimization and correctness.
+ 1. Pave the way to support Python 3000 features.
 
 The project's accomplishment would bring several benefits to the python, cython and OpenSource community
-* Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
-* Usability: Fast prototyping, code reuse
-* Performance, many well know optimizing techniques could be implemented, boosting extension speed execution
-* C Programs could leverage from the power of python in a faster way
+ * Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
+ * Usability: Fast prototyping, code reuse
+ * Performance, many well know optimizing techniques could be implemented, boosting extension speed execution
+ * C Programs could leverage from the power of python in a faster way
 
 The main Deliverables, will be a new Parser + TestSuite, an AST + TestSuite, and a FlowGraph + TestSuite. Plus the required documentation
 
-This is not a from-scratch implementation. By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 Weeks sponsored by this initiative.
+This is not a from-scratch implementation. [XXX right here you should mention your PyPy experience and that you have code from that experience] By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 Weeks sponsored by this initiative.
 If we want to maintain Cython in the long term this is the right way.
+
+[XXX we have a table of contents at the top, and the proposal is short enough we don't need another one here]
 
 Discussion
 ^^^^^^^^^^
@@ -50,16 +65,18 @@ This document describes the plan of the project and is composed of  the followin
 Intro
 ^^^^^
 
-The Python programming Language (Python) have demonstrated to be successful also for
-his extendibility and his clean C API, besides at his intuitive and simple syntax.
+The Python programming Language (Python) has demonstrated successful for
+its extendibility and his clean C API, as well as its intuitive and simple syntax.
 Many of the existing extension are developed using the C language and this can be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
 The Cython Project
 ^^^^^^^^^^^^^^^^^^
 
+[XXX I'd cut vision/mission, they don't flow well with the rest of the app (well, the mission doesn't flow at all)]
 Vision:: writing Python C extensions made as easy as in Python.
 Mission:: "To develop and maintain the Cython compiler, for the Cython language, that enable to express the required C/C++ semantic for fast C module extensions."
 
+[XXX just put some references at the bottom, it's not big enough to have to number them]
 The Cython language[1] makes writing C extensions, for the
 Python language[2], as easy as Python itself. Cython is based on the
 well-known Pyrex[3], but supports more cutting edge functionality
@@ -70,17 +87,16 @@ It does not convert Python code to a pure C programs.
 Motivations
 ^^^^^^^^^^^
 
+[XXX use list above]
 Why this Project?
 The existing implementation cannot support the full Python 2.5 syntax.
 The existing design is unable to support some resolution case.
 The existing design will require much more major efforts to support Python 3000 features.
 
-The use of an AST is an enormous advantage in the design of a compiler
-This process have already been adopted by the Python language itslef, (http://www.python.org/dev/peps/pep-0339/)
-
 Benefits
 ^^^^^^^^
 
+[XXX kill this subsection]
 DRAFT
 This features will improve the use of cython
 will improve the use of cython among the python community
@@ -99,18 +115,20 @@ How will be implemented ?
 Overview
 ^^^^^^^^
 
+The use of an AST is an enormous advantage in the design of a compiler
+Recently, a similar process have already been adopted by the Python language itself, (http://www.python.org/dev/peps/pep-0339/)
+
 As Python to do the same improvement with Cython:
 That is creating an Abstract Syntax tree to manipulate, transform and then traverse to produce the output.
 developers did with 2.4 to 2.5 I suggest
 Instead the parse tree is converted to an abstract syntax tree
 (or AST), and it is the abstract syntax tree that's traversed
-to produce the bytecode
-Generating a Python Parser: I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
+to produce the bytecode. [XXX added] This project will not take the tree all the way to the code generating stage, but will pass it off to the rest of Cython for further processing.
 
 Parser
 ^^^^^^
 
- Task:: Adapt existing implementation of python parsers to Cython :
+ Task:: Adapt existing implementation of python parsers to Cython:
  Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 1 - 2 weeks
  Description::
@@ -120,11 +138,14 @@ Parser
  * The pypy parser
  Task Page:
 
+I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
+The parser will be generated from the standard Python grammar file, with additions for Cython keywords.
+
 Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^
 
  Task:: Use the Parser to generate an Abstract Syntax Visitor
- Goal:: The Visitor runs and passes the entire test Suite (~200 tests, ~4176 line of code)
+ Goal:: The Visitor runs and passes the entire Python and Cython test Suites (~200 tests, ~4176 line of code)
  Estimated Time:: 3 - 6 weeks
  Description::
  Further informations:: http://wiki.cython.org/enhancements/Ast/Mutator
@@ -139,6 +160,8 @@ Flow Graph
  Note this could not be achieved in time.
  Further Informations:: http://wiki.cython.org/enhancements/Ast/FlowGraph
 
+[XXX mention borrowing ideas from experience with PyPy]
+
 Schedule
 ^^^^^^^^
 
@@ -147,10 +170,10 @@ http://wiki.cython.org/FabrizioM/soc2008/Schedule
 Why Me?
 ^^^^^^^
 
-* I have done this before
-* I am an experienced Python / C/C++ programmer
-* I am competent about project's topic
-* I am passionate
+ * I have done this before
+ * I am an experienced Python and C/C++ programmer
+ * I am competent about project's topic
+ * I am passionate
 
 I have done this before
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -160,12 +183,12 @@ Much of the ideas and the base code comes from the pypy project.
 I participated to the EuroPython Conference in Geneve 2006 pypy sprint,
 doing some work on the stackless back-end support.
 During the sprint I proposed to implement a peephole optimizer for the pypy Ast [10]
-For evidence http://codespeak.net/pipermail/pypy-svn/2006-July.txt search for "misto" (my nick)
+See http://codespeak.net/pipermail/pypy-svn/2006-July.txt search for "misto" (my nick)
 
 I am an experienced Python / C/C++ programmer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Cython is written in python and I am 3+ experienced python
+Cython is written in python and I am 3+ years experienced python
 programmer. It involves the knowledge of C/C++ and I program a lot
 I have experience in writing compilers.
 
@@ -210,12 +233,12 @@ What is in it for the Cython project
 What is in it for me?
 ^^^^^^^^^^^^^^^^^^^^^
 
-1. This work will be the base of my thesis on automatic parallel code generation from dynamics language.
-1. Better understanding of Cython and Python internals
-1. Grow skill in optimization python scripts
-1. Learn more on Python and C / C++ integration
-1. Have fun with the community of cython!
-1. Being sponsored by my favorite company! (Google)
+ 1. This work will be the base of my thesis on automatic parallel code generation from dynamics language.
+ 1. Better understanding of Cython and Python internals
+ 1. Grow skill in optimization python scripts
+ 1. Learn more on Python and C / C++ integration
+ 1. Have fun with the community of cython!
+ 1. Being sponsored by my favorite company! (Google)
 
 Status
 ^^^^^^
@@ -233,6 +256,7 @@ http://wiki.cython.org/enhancements/AutoGenParser
 Summary
 ^^^^^^^
 
+[XXX most proposals don't have summaries]
 I proposed the next action that the cython project have to take in order to reach the goal of full supporting the
 Python 2.5 syntax.
 Three initial steps have been proposed:
@@ -242,9 +266,9 @@ Three initial steps have been proposed:
 
 At the completion of the project many existing issues will be resolved:
  * Python 2.3 2.4 2.5 syntax parsing
- *
-Locals
+ * Correct locals varaible handling
 
+[XXX just a closing statement like this]
 which really means to the python and cython community is that we can save a lot of time to many developers.
 ----
 
