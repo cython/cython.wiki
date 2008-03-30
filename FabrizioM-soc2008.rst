@@ -287,16 +287,18 @@ Abstract
 
 ::
 
-    Cython is a language that makes writing C extensions for the Python language as easy as Python itself, but it currently has some shortcomings. I propose to improve the design of the Cython compiler by developing and integrating:
+    Cython is a language that makes writing C extensions for the Python language as easy as Python itself, but it currently has some shortcomings.
+    Studying the present Cython design and reading the Cython community suggested enhancement, I propose to improve the design of the Cython compiler by developing and integrating:
     
         * a new parser
         * an Abstract Syntax Tree
         * a Flow Graph.
     
+    with the goal to enable the Cython compiler to correctly accept every Python 2.5 syntax-compliant code.
     This will allow full parsing of all valid Python 2.5 code (also facilitating an easier transition to Python 3000), easier support of new features, and better reasoning about the code for optimizations.
     
-    This is not a from-scratch implementation. By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 Weeks sponsored by this initiative. If we want to maintain Cython in the long term this is the right way.
-    
+    This is not a from-scratch implementation. By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 weeks sponsored by this initiative.
+    If we want to maintain Cython in the long term this is the right way.
 
 Detailed Description
 ^^^^^^^^^^^^^^^^^^^^
