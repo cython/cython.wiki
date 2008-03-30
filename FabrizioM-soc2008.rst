@@ -8,21 +8,37 @@ Towards Full Support of Python Syntax in Cython
 Abstract
 ^^^^^^^^
 
-Cython is a language that makes writing C extensions for the Python language as easy as Python itself.
-The existing implementation cannot support the full Python 2.5 syntax. Cython
-Builds the transformation tree during the parsing phase.
+Proposal: Improve the design of the Cython compiler, developing a new parser, an Abstract Syntax Tree and a Flow Graph
 
-Vision:: Cython can transform the full Python 2.5 syntax correctly
+Intro
+The Python programming Language (Python) have demonstrated to be successful also for
+his extendibility and his clean C API, besides at his intuitive and simple syntax.
+Many of the existing extension have been developed using the C language. To handle all the cases of whistles of C, this process could be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
-This project defines three steps that the design of Cython must accomplish to evolve further.
+The Cython Project
+Vision: writing Python C extensions made as easy as Python itself.
+Mission: Develop and maintain a super-set of Python to express the required C/C++ semantic
+Cython does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment, making it easy to mix compiled and non-compiled code.
 
-Actions::
- :: add Abstract Syntax Tree support to Cython
- :: add Flow Graph support to Cython
+Proposal: Improve the design of the Cython compiler, developing a new parser, an Abstract Syntax Tree and a Flow Graph
+Goal: The improved Cython compiler transforms all Python code, 2.5 syntax-compliant, correctly.
 
-Benefits::
-  Fast prototyping, C testing and more, Improved speed and features, code reuse
-  More easy porting for the python community
+Motivations
+The existing implementation cannot support the full Python 2.5 syntax.
+The existing design is unable to support some resolution case.
+The existing design will require much more major efforts to support Python 3000 features.
+
+Benefits
+Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
+Usability: Fast prototyping, code reuse
+Performance: improved speed and features
+C testing
+
+Main Deliverables:
+Parser + TestSuite
+AST + TestSuite
+FlowGraph + TestSuite
+Documentation
 
 Discussion
 ^^^^^^^^^^
@@ -34,8 +50,18 @@ This document describes the plan of the project and is composed of  the followin
  * How?:     How it will be done
  * Why Me ?  What qualifies me for this project
 
-What is Cython ?
-^^^^^^^^^^^^^^^^
+Intro
+^^^^^
+
+The Python programming Language (Python) have demonstrated to be successful also for
+his extendibility and his clean C API, besides at his intuitive and simple syntax.
+Many of the existing extension have been developed using the C language. To handle all the cases of whistles of C, this process could be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
+
+The Cython Project
+^^^^^^^^^^^^^^^^^^
+
+Vision: writing Python C extensions made as easy as Python itself.
+Mission: Develop and maintain a super-set of Python to express the required C/C++ semantic
 
 The Cython language[1] makes writing C extensions, for the
 Python language[2], as easy as Python itself. Cython is based on the
@@ -44,20 +70,28 @@ and optimizations.
 
 Vision:: Cython can transform the full Python 2.5 syntax correctly
 
+Motivations
+^^^^^^^^^^^
+
 Why this Project?
-^^^^^^^^^^^^^^^^^
+The existing implementation cannot support the full Python 2.5 syntax.
+The existing design is unable to support some resolution case.
+The existing design will require much more major efforts to support Python 3000 features.
+
+The use of an AST is an enormous advantage in the design of a compiler
+This process have already been adopted by the Python language itslef, (http://www.python.org/dev/peps/pep-0339/)
+
+Benefits
+^^^^^^^^
 
 DRAFT
-The use of an AST is an enormous advantage in the design of a compiler
-This claim is supported by the same Python2.5 community http://www.python.org/dev/peps/pep-0339/
-
 This features will improve the use of cython
 will improve the use of cython among the python community
 helping porting legacy codes to Python
 Other solutions exists, although produced code is ugly and poorly optimized
 
-How ?
-^^^^^
+How will be implemented ?
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Overview
  * The three Sub Tasks: The project is divided in 3 sub task
@@ -135,9 +169,10 @@ I am an experienced Python / C/C++ programmer
 
 Cython is written in python and I am 3+ experienced python
 programmer. It involves the knowledge of C/C++ and I program a lot
-I have experience in writing compilers,
+I have experience in writing compilers.
 
-I am writing a thesis on on stream computing for High Performance Computing (Cell Be)
+I'm graduating with a master's degree in "Computer Science" from the University of Rome "La Sapienza".
+I am writing a thesis on on stream computing for High Performance Computing.
 I have already studied many of the issues.
 
 I presented a Talk at the first Python Conference in Italy
@@ -163,10 +198,16 @@ myself and the world.
 Benefits
 ^^^^^^^^
 
-What is in it for the community
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+What is in it for the Python community
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- 1. faster development
+ 1. Faster development
+ 1. Better module support for the different Python API versions
+
+What is in it for the Cython project
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ 1. New features could be implemented on top of it
 
 What is in it for me?
 ^^^^^^^^^^^^^^^^^^^^^
@@ -190,20 +231,6 @@ http://wiki.cython.org/enhancements/AutoGenParser/CythonVisitorTest
 To have a concrete idea of the amount of work to be done I wrote some documents describing the expected behaviour
 http://wiki.cython.org/enhancements/Ast/FlowGraph
 http://wiki.cython.org/enhancements/AutoGenParser
-
-Schedule:
-	Weeks?
-	Task ?
-	Estimation 4 months?
-
-May 26:
-
-    * Students begin coding for their GSoC projects;
-    * Google begins issuing initial student payments provided tax forms are on file and students are in good standing with their communities.
-
-    Interim Period: July 7: 	Mentors give students a helping hand and guidance on their projects.
-    July 14:	Mentors and students can begin submitting mid-term evaluations.
-    August 11:
 
 Summary
 ^^^^^^^
