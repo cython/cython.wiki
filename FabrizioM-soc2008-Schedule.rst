@@ -1,0 +1,66 @@
+
+Schedule
+^^^^^^^^
+
+[[TableOfContents(2)]]
+
+May
+^^^
+
+||<-2:99%:#80C9FF> **Week 1**   ||
+|| **Stories** || ||
+
+||**May 26**||<#FFF2BF>Students begin coding for their GSoC projects ||
+
+June
+^^^^
+
+||<-7:99%:#80C9FF> **2 - 7  Week 2**   ||
+|| Parser  ||
+
+||<-7:99%:#80C9FF> **9 - 14  Week 3**   ||
+|| Parse / AST  ||
+
+||<-7:99%:#80C9FF> **16 - 21  Week 4**   ||
+|| AST  ||
+
+||<-7:99%:#80C9FF> **23 - 28  Week 5**   ||
+|| AST  ||
+
+July
+^^^^
+
+||<-7:99%:#80C9FF> **30 - 5  Week 6**   ||
+|| AST  ||
+
+||<-7:99%:#80C9FF> **7 - 12  Week 7**   ||
+|| AST/ Flow Graph / MidTerm Evaluation ||
+||<-7:99%:#80C9FF> **14 - 19  Week 8**   ||
+|| Flow Graph ||
+||<-7:99%:#80C9FF> **21 - 26  Week 9**   ||
+|| Flow Graph ||
+||<-7:99%:#80C9FF> **28 - 2  Week 10**   ||
+|| Flow Graph ||
+
+|| **July 7** ||<#FFF2BF> Mentors and students can begin submitting mid-term evaluations ||
+|| **July 14**||<#FFF2BF> Mid-term evaluations deadline ||
+
+August
+^^^^^^
+
+||<-7:99%:#80C9FF> **4 - 9  Week 11**   ||
+|| Flow Graph ||
+
+||<-7:99%:#80C9FF> **11 - 16  Week 12**   ||
+|| Write Documentation ||
+
+||**11**||<#FFF2BF>Suggested 'pencils down' date. Take a week to scrub code, write tests, improve documentation, etc||
+||**18** || Firm 'pencils down' date. Mentors, students and organization administrators can being submitting final evaluations to Google. ||
+
+Summary
+^^^^^^^
+
+ * **12** Weeks
+   * 2 Parser
+   * 3/4 AST
+   * 3/4 FlowGraph
