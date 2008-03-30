@@ -79,9 +79,34 @@ Discussion
         * The project would benefit the python, Cython and Open Source community in several ways.
     
     What will the accomplished project deliver?
-        * Ability to support the full Python 2.5 syntax.
-        * Better reasoning about local variables for optimization and correctness.
-        * Pave the way to support Python 3000 features.
+    What is in it for the Cython project ?
+    
+       1. New features could be implemented on top of it
+       2. Ability to support the full Python 2.5 syntax.
+       3. Better reasoning about local variables for optimization and correctness.
+       4. Pave the way to support Python 3000 features.
+       5. Performance: many well know optimizing techniques could be implemented, boosting extension speed execution
+    
+    What is in it for the Python community ?
+    
+       1. Better usability: Faster prototyping, development and code re-use
+       2. Better module support for the different Python API versions
+       3. Easier porting for existing C code, giving the python community more extensions to use and leverage.
+    
+    What is in it for the Open Source community ?
+    
+      1. Easier way of integrating python with existing C/C++ applications
+      2. C Programs could leverage from the power of python in a faster way
+    
+    What is in it for me?
+    
+       1. This work will be the base of my master's thesis on
+          "automatic code generation from dynamics language for high performance computers"
+       2. Gain a better understanding of Cython and Python internals
+       3. Improve my skill in writing optimizing python applications
+       4. Learn more on Python and C / C++ integration
+       5. Have fun with the community of Cython
+       6. Be sponsored by my favorite company (Google)
     
     How it will be done ?
     
@@ -154,9 +179,10 @@ Discussion
        http://wiki.Cython.org/enhancements/FlowGraph
     
     What is the Project Estimate ?
-    The schedule constraint is 12 Full Weeks.
-    
-    AST: needs to port ~141 Classes
+       The schedule constraint is 12 Full Weeks.
+       Parser: 1 to 3 weeks
+       Ast: 2 to 5 weeks
+       Flow Graph: 4 to 6+ weeks
     
     Why Me ?
     
@@ -185,8 +211,6 @@ Discussion
         I am writing a thesis on "automatic code generation from dynamics language for high performance computers", where I dealt with and
         studied many of the project pitfalls.
     
-     4. I am passionate
-    
         I presented a Talk at the first Python Conference in Italy.
         Title: Python & C/C++/Java/.Net : How To
         http://www.pycon.it/pycon1/schedule/speaker/1/
@@ -196,7 +220,7 @@ Discussion
         I was speaker at the Italian Agile Day 2007 (http://www.agileday.it/index.php?page=speakers)
     
         and at the European Summer School of Agile Programming 2007
-        with the Title: Software Creativity
+        with the title: Software Creativity
         (http://essap.dicom.uninsubria.it/pmwiki.php?n=Main.FabrizioMiloSoftwareCreativity)
     
         and many other public conferences (Linux Day, BarCamp, Java Meetings, etc)
@@ -207,34 +231,7 @@ Discussion
         have strong communication skills and an innate drive to continue improve
         myself and the world.
     
-    What is in it for the Python community ?
     
-       1. Better usability: Faster prototyping, development and code re-use
-       2. Better module support for the different Python API versions
-       3. Easier porting for existing C code, giving the python community more extensions to use and leverage.
-    
-    What is in it for the Cython project ?
-    
-       1. New features could be implemented on top of it
-       2. Ability to support the full Python 2.5 syntax.
-       3. Better reasoning about local variables for optimization and correctness.
-       4. Pave the way to support Python 3000 features.
-       5. Performance: many well know optimizing techniques could be implemented, boosting extension speed execution
-    
-    What is in it for the Open Source community ?
-    
-      1. Easier way of integrating python with existing C/C++ applications
-      2. C Programs could leverage from the power of python in a faster way
-    
-    What is in it for me?
-    
-       1. This work will be the base of my master's thesis on
-          "automatic code generation from dynamics language for high performance computers"
-       2. Gain a better understanding of Cython and Python internals
-       3. Improve my skill in writing optimizing python applications
-       4. Learn more on Python and C / C++ integration
-       5. Have fun with the community of Cython!
-       6. Be sponsored by my favorite company! (Google)
     
     Conclusion:
         By supporting this project, we can safe a lot of time to many developers
