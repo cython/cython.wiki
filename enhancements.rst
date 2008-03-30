@@ -9,9 +9,13 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * Support for [:enhancements/operators: operator overloading]
  * [:enhancements/typeparameters: Type arguments]
  * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
- * [:enhancements/AutoGenParser: AST] support
-   * [:enhancements/Ast/Mutator: Mutator]
-   * [:enhancements/Ast/FlowGraph: FlowGraph]
+ * New Compiler's design
+   * [:enhancements/Parser: Parser]([:enhancements/Parser/Status: Status])
+      * [:enhancements/Parser/Grammar: Cython Grammar File]
+   * [:enhancements/Ast: AST]([:enhancements/AST/Status: Status])
+      * [:enhancements/Ast/Visitor: Visitor Interface]
+      * [:enhancements/Ast/Mutator: Mutator Interface]
+   * [:enhancements/FlowGraph: FlowGraph]([:enhancements/FlowGraph/Status: Status])
  * Full Python syntax support
   * from blah [:enhancements/import: import *]
   * [:enhancements/with: with] statements
