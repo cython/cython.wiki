@@ -3,6 +3,7 @@ Towards Full Support of Python Syntax in Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author Fabrizio Milo
+[[TableOfContents(2)]]
 
 Abstract
 ^^^^^^^^
@@ -55,26 +56,46 @@ Why?
 Why Me?
 ^^^^^^^
 
-Main:
-    Cython is written in python and I am 3+ experienced python
-    programmer. It involves the knowledge of C/C++ and I program a lot
-    I have experience in writing compilers, I participated to one
-    pypy sprint
+* I have done this before
+* I am an experienced Python / C/C++ programmer
+* I am competent about project's topic
+* I am passionate
+
+I have done this before
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Much of the ideas and the base code comes from the pypy project.
+
+I participated to the EuroPython Conference in Geneve 2006 pypy sprint,
+doing some work on the stackless back-end support.
+During the sprint I proposed to implement a peephole optimizer for the pypy Ast [10]
+For evidence http://codespeak.net/pipermail/pypy-svn/2006-July.txt search for "misto" (my nick)
+
+I am an experienced Python / C/C++ programmer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython is written in python and I am 3+ experienced python
+programmer. It involves the knowledge of C/C++ and I program a lot
+I have experience in writing compilers,
 
 I am writing a thesis on on stream computing for High Performance Computing (Cell Be)
 I have already studied many of the issues.
-
-Additional
-^^^^^^^^^^
 
 I presented a Talk at the first Python Conference in Italy
 Title: Python & C/C++/Java/.Net : How To
 http://www.pycon.it/pycon1/schedule/speaker/1/
 
 I study the process of agile development with focus on the creative stage.
-I was speaker at the European Summer School of Agile Programming 2007
-Title: Software Creativity
+I was speaker at the Italian Agile Day 2007 http://www.agileday.it/index.php?page=speakers
+and at the European Summer School of Agile Programming 2007
+with the Title: Software Creativity
 http://essap.dicom.uninsubria.it/pmwiki.php?n=Main.FabrizioMiloSoftwareCreativity
+
+and many more things:
+ * http://www.communitydays.net/speakers/fabriziomilo.aspx (IronPython)
+
+I am passionate
+^^^^^^^^^^^^^^^
 
 I am passionated and highly motivated to accomplish this project,
 have strong communication skills and an innate force to continue improve
@@ -154,3 +175,4 @@ References:
 [2] www.python.org
 [3] http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/
     http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/About.html
+[10] http://www.python.org/workshops/1998-11/proceedings/papers/montanaro/montanaro.html
