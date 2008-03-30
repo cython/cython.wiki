@@ -322,7 +322,7 @@ Detailed Description
     How:	       How it will be done
     
     The Objective:
-        I will implement the machinery needed for Cython to handle the generation of code for python 2.5 syntax
+        I will implement the machinery needed for Cython to accept all [XXX this would be cool, but I bet it'd take more than 12 weeks -> handle the generation of code for] Python 2.5 syntax. I will also pave the way for future improvements and optimizations.
     
     What is Cython:
          The Cython language[1] makes writing C extensions, for the
