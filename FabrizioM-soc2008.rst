@@ -8,45 +8,42 @@ Towards Full Support of Python Syntax in Cython
 Abstract
 ^^^^^^^^
 
-Proposal: Improve the design of the Cython compiler, developing a new parser, an Abstract Syntax Tree and a Flow Graph
+I propose to improve the design of the Cython compiler by developing: a new parser, an Abstract Syntax Tree and a Flow Graph.
 
-Intro
 The Python programming Language (Python) have demonstrated to be successful also for
 his extendibility and his clean C API, besides at his intuitive and simple syntax.
-Many of the existing extension have been developed using the C language. To handle all the cases of whistles of C, this process could be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
+Many of the existing extension are developed using the C language and this can be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
-The Cython Project
-Vision: writing Python C extensions made as easy as Python itself.
-Mission: Develop and maintain a super-set of Python to express the required C/C++ semantic
-Cython does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment, making it easy to mix compiled and non-compiled code.
+The Cython project's vision is: "writing Python C extensions made as easy as Python itself"
+with this mission: "To develop and maintain the Cython compiler, for the Cython language, that enable to express the required C/C++ semantic for fast C module extensions."
 
-Proposal: Improve the design of the Cython compiler, developing a new parser, an Abstract Syntax Tree and a Flow Graph
-Goal: The improved Cython compiler transforms all Python code, 2.5 syntax-compliant, correctly.
+Studying the present cython design and reading the cython community suggested enhacement,
+I propose to improve the design of the Cython compiler, by developing a new parser, an Abstract Syntax Tree and a Flow Graph,
+with the goal of enable the improved Cython compiler to transform, correctly, every Python 2.5 syntax-compliant code.
 
-Motivations
-The existing implementation cannot support the full Python 2.5 syntax.
-The existing design is unable to support some resolution case.
-The existing design will require much more major efforts to support Python 3000 features.
+The main motivations are:
+1. The existing implementation cannot support the full Python 2.5 syntax.
+1. The existing design is unable to support some resolution case.
+1. The existing design will require much more major efforts to support Python 3000 features.
 
-Benefits
-Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
-Usability: Fast prototyping, code reuse
-Performance: improved speed and features
-C testing
+The project's accomplishment would bring several benefits to the python, cython and OpenSource community
+* Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
+* Usability: Fast prototyping, code reuse
+* Performance, many well know optimizing techniques could be implemented, boosting extension speed execution
+* C Programs could leverage from the power of python in a faster way
 
-Main Deliverables:
-Parser + TestSuite
-AST + TestSuite
-FlowGraph + TestSuite
-Documentation
+The main Deliverables, will be a new Parser + TestSuite, an AST + TestSuite, and a FlowGraph + TestSuite. Plus the required documentation
+
+This is not a from-scratch implementation. By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 Weeks sponsored by this initiative.
+If we want to maintain Cython in the long term this is the right way.
 
 Discussion
 ^^^^^^^^^^
 
 This document describes the plan of the project and is composed of  the following sections:
- * The Objective: What are the goals to achieve
- * Why?:     Why should be done
- * What?:     What will be done
+ * Introduction:  What is Cython and how it is related to Python
+ * Motivation:    Why should be done
+ * Deliverables:   What will be done
  * How?:     How it will be done
  * Why Me ?  What qualifies me for this project
 
@@ -55,20 +52,20 @@ Intro
 
 The Python programming Language (Python) have demonstrated to be successful also for
 his extendibility and his clean C API, besides at his intuitive and simple syntax.
-Many of the existing extension have been developed using the C language. To handle all the cases of whistles of C, this process could be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
+Many of the existing extension are developed using the C language and this can be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
 The Cython Project
 ^^^^^^^^^^^^^^^^^^
 
-Vision: writing Python C extensions made as easy as Python itself.
-Mission: Develop and maintain a super-set of Python to express the required C/C++ semantic
+Vision:: writing Python C extensions made as easy as in Python.
+Mission:: "To develop and maintain the Cython compiler, for the Cython language, that enable to express the required C/C++ semantic for fast C module extensions."
 
 The Cython language[1] makes writing C extensions, for the
 Python language[2], as easy as Python itself. Cython is based on the
 well-known Pyrex[3], but supports more cutting edge functionality
 and optimizations.
-
-Vision:: Cython can transform the full Python 2.5 syntax correctly
+The Cython Compiler generates C code that makes full use of the CPython API, making it easy to mix compiled and non-compiled code.
+It does not convert Python code to a pure C programs.
 
 Motivations
 ^^^^^^^^^^^
@@ -126,11 +123,11 @@ Parser
 Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^
 
- Task: Use the Parser to generate an Abstract Syntax Visitor
+ Task:: Use the Parser to generate an Abstract Syntax Visitor
  Goal:: The Visitor runs and passes the entire test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 3 - 6 weeks
  Description::
- Further information http://wiki.cython.org/enhancements/Ast/Mutator
+ Further informations:: http://wiki.cython.org/enhancements/Ast/Mutator
 
 Flow Graph
 ^^^^^^^^^^
@@ -140,11 +137,12 @@ Flow Graph
  Estimated Time:: 6+ weeks
  Description::
  Note this could not be achieved in time.
-
- Further Information:http://wiki.cython.org/enhancements/Ast/FlowGraph
+ Further Informations:: http://wiki.cython.org/enhancements/Ast/FlowGraph
 
 Schedule
 ^^^^^^^^
+
+http://wiki.cython.org/FabrizioM/soc2008/Schedule
 
 Why Me?
 ^^^^^^^
