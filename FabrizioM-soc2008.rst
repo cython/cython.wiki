@@ -110,7 +110,7 @@ Discussion
     
     How it will be done ?
     
-       Compilation from source code to C code involves two steps:
+       In the current compilation phase, from Cython source to C code, two steps are involved:
         1. Parse the source code into a parse tree (Compiler/Parser.py)
         2. Emit C code based on the parse tree (Compiler/Nodes.py Compiler/ExprNodes.py)
     
