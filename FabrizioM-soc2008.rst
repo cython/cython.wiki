@@ -46,10 +46,14 @@ its extendibility and his clean C API, besides at its intuitive and simple synta
 Many of the existing extensions are developed using the C language and this can be error prone and tedious which means longer development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on solving this problem.
 
 What is the Objective ?
+^^^^^^^^^^^^^^^^^^^^^^^
+
     * Improve Cython's compiler design, enabling the generation of code for Python 2.5 syntax.
     * Pave the way for future improvements and optimizations.
 
 What is Cython ? How it is related to Python?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
      The Cython language makes writing C extensions for the Python language as easy as writing in Python.
 
      The Cython Compiler generates C code that makes full use of the CPython API, making it easy
@@ -61,6 +65,8 @@ What is Cython ? How it is related to Python?
      Other solutions exist, although generated code is ugly and poorly optimized.
 
 What about the proposal ?
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
      The current Cython implementation has some shortcomings.
      After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
 
@@ -77,11 +83,14 @@ What about the proposal ?
     (More in the "How it will be done?" section)
 
 Why the need of this project ? Why should be the project approved?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
     * Cython's long term maintainability will be significantly enhanced by the project
     * The project would benefit the python, Cython and Open Source community in several ways
 
-What will the accomplished project deliver?
-What is in it for the Cython project ?
+What will the accomplished project deliver? What is in it for the Cython project ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 These enhancements will allow:
 
    1. Simpler support of new features
@@ -91,6 +100,7 @@ These enhancements will allow:
    5. Improve performance: many well know optimizing techniques could be implemented, boosting extension speed execution
 
 What is in it for the Python community ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
    1. Better usability: Faster prototyping, development and code re-use
    2. Better module support for the different Python API versions
@@ -98,11 +108,13 @@ What is in it for the Python community ?
    4. Improve performance: existing python modules could be translated to Cython
 
 What is in it for the Open Source community ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
   1. Easier way of integrating python with existing C/C++ applications
   2. C Programs could leverage from the power of python in a faster way
 
 What is in it for me?
+^^^^^^^^^^^^^^^^^^^^^
 
    1. This work will be the base of my master's thesis on
       "automatic code generation from dynamics language for high performance computers"
@@ -113,51 +125,57 @@ What is in it for me?
    6. Be sponsored by my favorite company (Google)
 
 How it will be done ?
+^^^^^^^^^^^^^^^^^^^^^
+
+Introduction
+^^^^^^^^^^^^
 
    In the current compilation phase, from Cython source to C code, two steps are involved:
     1. Parse the source code into a parse tree (Compiler/Parser.py)
-    2. Emit C code based on the parse tree (Compiler/Nodes.py Compiler/ExprNodes.py)
+    1. Emit C code based on the parse tree (Compiler/Nodes.py Compiler/ExprNodes.py)
 
    This is not how a standard compiler works. The usual steps for compilation are:
 
    1. Parse source code into a parse tree (new Parser)
-   2. Transform parse tree into an Abstract Syntax Tree (new Abstract Syntax Tree)
-   3. Transform AST into a Control Flow Graph ( new Flow Graph)
-   4. Emit C code based on the Control Flow Graph (Compiler/Nodes.py Compiler/ExprNodes.py)
+   1. Transform parse tree into an Abstract Syntax Tree (new Abstract Syntax Tree)
+   1. Transform AST into a Control Flow Graph ( new Flow Graph)
+   1. Emit C code based on the Control Flow Graph (Compiler/Nodes.py Compiler/ExprNodes.py)
 
    compare the current code for the 'if' stmt
-----------------------------------------------------------------------------------
 
-def p_simple_expr(s):
-    pos = s.position()
-    expr = p_or_test(s)
-    if s.sy == 'if':
-        s.next()
-        test = p_or_test(s)
-        if s.sy == 'else':
+::
+
+    #!python
+    def p_simple_expr(s):
+        pos = s.position()
+        expr = p_or_test(s)
+        if s.sy == 'if':
             s.next()
-            other = p_test(s)
-            return ExprNodes.CondExprNode(pos, test=test, true_val=expr, false_val=other)
+            test = p_or_test(s)
+            if s.sy == 'else':
+                s.next()
+                other = p_test(s)
+                return ExprNodes.CondExprNode(pos, test=test, true_val=expr, false_val=other)
+            else:
+                s.error("Expected 'else'")
         else:
-            s.error("Expected 'else'")
-    else:
-        return expr
-----------------------------------------------------------------------------------
+            return expr
 
     to the new one
-----------------------------------------------------------------------------------
 
-ast = parser.parse (source)
-ast.visit(AstVisitor())
+::
 
-class AstVisitor:
-    ...
-    def visitIfStmt (self, node):
-       node.test.accept (self)
-       node.then.accept (self)
-       node.else_.accept (self)
-
-----------------------------------------------------------------------------------
+    #!python
+    ast = parser.parse (source)
+    ast.visit(AstVisitor())
+    
+    class AstVisitor:
+        ...
+        def visitIfStmt (self, node):
+           node.test.accept (self)
+           node.then.accept (self)
+           node.else_.accept (self)
+    
 
     This is NOT a "from-scratch" implementation. I have done this before and many of
     the proposed ideas are have been already tested in CPython compiler and in pypy (another open source python compiler)
@@ -166,7 +184,65 @@ class AstVisitor:
     By modifying and adapting existing open source code and leveraging from my
     experience, I shall accomplish this project in the available 12 weeks.
 
+The Project have sub-tasks ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ The project is divided in three sub tasks:
+  * Parser
+  * Abstract Syntax Tree
+  * Flow Graph
+
+Parser
+^^^^^^
+
+----
+
+ Task:: Adapt existing implementation of python parsers to Cython:
+ Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
+ Estimated Time:: 1 - 2 weeks
+ Description::
+ * creating the grammar
+ * parsing the grammar
+ * The CPython 2.5 parser
+ * The pypy parser
+ Task Page:
+
+I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
+The parser will be generated from the standard Python grammar file, with additions for Cython keywords.
+
+Abstract Syntax Tree
+^^^^^^^^^^^^^^^^^^^^
+
+----
+
+ Task:: Use the Parser to generate an Abstract Syntax Visitor
+ Goal:: The Visitor runs and passes the entire Python and Cython test Suites (~200 tests, ~4176 line of code)
+ Estimated Time:: 3 - 6 weeks
+ Description::
+ Further informations:: http://wiki.Cython.org/enhancements/Ast/Mutator
+ http://wiki.Cython.org/enhancements/Ast
+ http://wiki.Cython.org/enhancements/Ast/Status
+
+Flow Graph
+^^^^^^^^^^
+
+----
+
+ Task:: Adapt the Flow Model to implement a Builder from the AST
+ Goal:: The FlowGraph Logic is able to resolve the Locals test
+ Estimated Time:: 6+ weeks
+ Description::
+ Note this could not be achieved in time.
+ Further Informations:: http://wiki.Cython.org/enhancements/Ast/FlowGraph
+
+ The proposed model is largely inspired by Pypy's one.
+ The main difference is how it will be assembled:
+ Their implementation assembles the Flow Graph visiting the Source-Compiled Byte Code
+ I will assemble it visiting the FunctionNode's AST.
+
 How do you know that your project is feasible?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
    During this week I spent time on the IRC Cython channel discussing with the Cython community the pros, cons, caveats and pitfalls
    of my proposal.
 
@@ -182,12 +258,20 @@ How do you know that your project is feasible?
    http://wiki.Cython.org/enhancements/FlowGraph
 
 What is the Project Estimate ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
    The schedule constraint is 12 Full Weeks.
    Parser: 1 to 3 weeks
    Ast: 2 to 5 weeks
    Flow Graph: 4 to 6+ weeks
 
+Schedule
+^^^^^^^^
+
+http://wiki.Cython.org/FabrizioM/soc2008/Schedule
+
 Why Me ?
+^^^^^^^^
 
     1. I have done this before
     2. I am an experienced Python and C/C++ programmer
@@ -234,70 +318,10 @@ Why Me ?
     have strong communication skills and an innate drive to continue improve
     myself and the world.
 
-How will the project be implemented ?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- The project is divided in three sub tasks:
-  * Parser
-  * Abstract Syntax Tree
-  * Flow Graph
-
-----
-
-Parser
-^^^^^^
-
- Task:: Adapt existing implementation of python parsers to Cython:
- Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
- Estimated Time:: 1 - 2 weeks
- Description::
- * creating the grammar
- * parsing the grammar
- * The CPython 2.5 parser
- * The pypy parser
- Task Page:
-
-I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
-The parser will be generated from the standard Python grammar file, with additions for Cython keywords.
-
-----
-
-Abstract Syntax Tree
-^^^^^^^^^^^^^^^^^^^^
-
- Task:: Use the Parser to generate an Abstract Syntax Visitor
- Goal:: The Visitor runs and passes the entire Python and Cython test Suites (~200 tests, ~4176 line of code)
- Estimated Time:: 3 - 6 weeks
- Description::
- Further informations:: http://wiki.Cython.org/enhancements/Ast/Mutator
- http://wiki.Cython.org/enhancements/Ast
- http://wiki.Cython.org/enhancements/Ast/Status
-----
-
-Flow Graph
+Conclusion
 ^^^^^^^^^^
 
- Task:: Adapt the Flow Model to implement a Builder from the AST
- Goal:: The FlowGraph Logic is able to resolve the Locals test
- Estimated Time:: 6+ weeks
- Description::
- Note this could not be achieved in time.
- Further Informations:: http://wiki.Cython.org/enhancements/Ast/FlowGraph
-
- The proposed model is largely inspired by Pypy's one.
- The main difference is how it will be assembled:
- Their implementation assembles the Flow Graph visiting the Source-Compiled Byte Code
- I will assemble it visiting the FunctionNode's AST.
-
-Schedule
-^^^^^^^^
-
-http://wiki.Cython.org/FabrizioM/soc2008/Schedule
-
-Conclusion:
     By supporting this project, you can save a lot of time and neurons for many developers.
-
-Note: for further detailed explanation read the detailed Description: http://wiki.cython.org/FabrizioM/soc2008
 
 References
 ^^^^^^^^^^
