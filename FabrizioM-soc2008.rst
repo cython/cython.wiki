@@ -18,13 +18,15 @@ Abstract
      * an Abstract Syntax Tree ,and
      * a Flow Graph
     
-    These enhancements will allow full parsing of all valid Python 2.5 code and also facilitate an
-    easier transition to Python 3000 and enable simpler support of new features and better
-    reasoning about the code for optimizations.
+    These enhancements will allow:
+     * full parsing of all valid Python 2.5 code
+     * easier transition to Python 3000
+     * simpler support of new features
+     * better reasoning about the code for optimizations
     
-    This is not a from-scratch implementation.  I have worked on similar projects before and many of
-    the proposed ideas have been already tested in pypy, a similar open source
-    project (I participated in a pypy sprint in 2006 and worked on an AST peephole optimizer)
+    This is not a from-scratch implementation.  I worked on similar projects before and many of
+    the proposed ideas have been already tested in pypy, another open source python compiler
+    (I participated in a pypy sprint in 2006 and worked on an AST peephole optimizer)
     
     By modifying and adapting existing open source code and leveraging the author's
     experience, this project will be accomplished in the 12 weeks sponsored by the
@@ -60,7 +62,7 @@ Discussion
     
     What about the proposal ?
          The current Cython implementation has some shortcomings.
-         After studying Cython's design, I propose to improve the design Cython's compiler by developing and integrating:
+         After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
     
         * a new Parser
         * an Abstract Syntax Tree
@@ -75,23 +77,25 @@ Discussion
         (More in the "How it will be done?" section)
     
     Why the need of this project ? Why should be the project approved?
-        * Cython's long term maintainability will be significantly enhanced by the project.
-        * The project would benefit the python, Cython and Open Source community in several ways.
+        * Cython's long term maintainability will be significantly enhanced by the project
+        * The project would benefit the python, Cython and Open Source community in several ways
     
     What will the accomplished project deliver?
     What is in it for the Cython project ?
+    These enhancements will allow:
     
-       1. New features could be implemented on top of it
-       2. Ability to support the full Python 2.5 syntax.
-       3. Better reasoning about local variables for optimization and correctness.
-       4. Pave the way to support Python 3000 features.
-       5. Performance: many well know optimizing techniques could be implemented, boosting extension speed execution
+       1. Simpler support of new features
+       2. Full parsing of Python 2.5 syntax
+       3. Better reasoning about the code for optimizations
+       4. Pave the way to support Python 3000 features
+       5. Improve performance: many well know optimizing techniques could be implemented, boosting extension speed execution
     
     What is in it for the Python community ?
     
        1. Better usability: Faster prototyping, development and code re-use
        2. Better module support for the different Python API versions
-       3. Easier porting for existing C code, giving the python community more extensions to use and leverage.
+       3. Easier porting for existing C code, giving the python community more extensions to use and leverage
+       4. Improve performance: existing python modules could be translated to Cython
     
     What is in it for the Open Source community ?
     
