@@ -12,6 +12,7 @@ Abstract
 
     The Cython language makes writing C extensions for the Python language as
     easy as writing in Python itself, but it currently has some shortcomings.
+    
     After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
     
      * a new Parser,
@@ -24,13 +25,12 @@ Abstract
      * simpler support of new features
      * better reasoning about the code for optimizations
     
-    This is not a from-scratch implementation.  I worked on similar projects before and many of
-    the proposed ideas have been already tested in pypy, another open source python compiler
+    This is not a from-scratch implementation. I worked on similar projects before and many of
+    the proposed ideas have been already tested in the CPython compiler and in pypy, another open source python compiler.
     (I participated in a pypy sprint in 2006 and worked on an AST peephole optimizer)
     
-    By modifying and adapting existing open source code and leveraging the author's
-    experience, this project will be accomplished in the 12 weeks sponsored by the
-    initiative.
+    By modifying and adapting existing open source code and leveraging from my
+    experience, I shall accomplish this project in the available 12 weeks.
     
     The ability to maintain Cython in the long term will be significantly enhanced by these modifications.
     
@@ -161,8 +161,8 @@ Discussion
 
     
         This is NOT a "from-scratch" implementation. I have done this before and many of
-        the proposed ideas are have been already tested in CPython and pypy (another open source python compiler)
-        (I know this, because I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer)
+        the proposed ideas are have been already tested in CPython compiler and in pypy (another open source python compiler)
+        (I know this, because I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer).
     
         By modifying and adapting existing open source code and leveraging from my
         experience, I shall accomplish this project in the available 12 weeks.
@@ -235,10 +235,8 @@ Discussion
         have strong communication skills and an innate drive to continue improve
         myself and the world.
     
-    
-    
     Conclusion:
-        By supporting this project, we can safe a lot of time to many developers
+        By supporting this project, you can save a lot of time and neurons for many developers.
     
     
     Note: for further detailed explanation read the detailed Description: http://wiki.cython.org/FabrizioM/soc2008
