@@ -1,15 +1,21 @@
 
-Developing Cython for easy NumPy integration
+Developing Cython for Easy NumPy Integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Overview and motivation
-^^^^^^^^^^^^^^^^^^^^^^^
+Summary
+^^^^^^^
 
-I propose a project to work on improving several aspects of Cython (http://cython.org). Cython is a fork of the well-known Pyrex initiated by the SAGE project (http://sagemath.org). Cython's original purpose is to be a good tool for seamlessly wrapping C libraries into compiled Python modules, however support is added all the time to make it a good all-round Python compiler as well. Cython does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment, making it easy to mix compiled and non-compiled code.
+This project is about improving several aspects of Cython (http://cython.org) in order to integrate NumPy (http://numpy.scipy.org/) in a better way. In short, the plan is to add a selected set of new features to Cython (like parametrized types, compiled operator overloads, and simple template support). This will in turn make it possible to improve NumPy integration with Cython greatly.
 
-The goal of this project is to improve Cython so that is it possible to cleanly integrate NumPy in a better way (http://numpy.scipy.org/). Improved NumPy support is an important goal in its own right, while at the same time improved NumPy support will be an advanced use-case that can help drive Cython development forward.
+Cython is a fork of the well-known Pyrex initiated by the SAGE project (http://sagemath.org). Cython's original purpose is to be a good tool for seamlessly wrapping C libraries into compiled Python modules, however support is added all the time to make it a good all-round Python compiler as well. Cython does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment, making it easy to mix compiled and non-compiled code.
 
-NumPy is widely used for numerical calculations with Python, however one is for speed reasons restricted to higher-level operations that operate on thousands of numbers at the time. Often this is a good approach, but sometimes only a low-level for-loop will do the trick. Using for-loops within the Python interpreter is not an option for numerical computations for speed reasons, so the common approach is to implement the needed loops in C or FORTRAN instead. Cython can here provide an alternative, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax, while achieving the speed of the equivalent C code. I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability.
+Improved NumPy support is an important goal in its own right, while at the same time improved NumPy support will be an advanced use-case that can help drive Cython development forward. NumPy is widely used for numerical calculations with Python, however one is for speed reasons restricted to higher-level operations that operate on thousands of numbers at the time. Often this is a good approach, but sometimes only a low-level for-loop will do the trick. Using for-loops within the Python interpreter is not an option for numerical computations for speed reasons, so the common approach is to implement the needed loops in C or FORTRAN instead. Cython can here provide an alternative, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax, while achieving the speed of the equivalent C code.
+
+NumPy support is already present in Cython, however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs well but is much harder to learn and use. This project aims to improve this situation so that one doesn't have to make a choice between user-friendliness and performance.
+
+I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability. This can, with maturity, give Python with NumPy an edge as a tool for numerical computations that is hard to find anywhere else: Combining high-level approaches (like MATLAB) seamlessly with low-level approaches (like C), where users are currently switching between tools and languages.
+
+an edge that other tools like MATLAB or C doesn't have: The combination of high-level, easy ; all within the same environment.
 
 My private motivation is that in my own university, Python is used as the introductory programming language, however the current culture is to put Python away and switch to C or FORTRAN for serious work later. As I'm going to do a master's degree involving numerical computations, it would be nice to have a more convenient tool available. Also I think from my experiences as an undergraduate that this could help with Python adoption as a generic numerical algorithms teaching tool.
 
