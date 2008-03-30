@@ -13,7 +13,7 @@ Abstract
     The Cython language makes writing C extensions for the Python language as
     easy as writing in Python itself, but it currently has some shortcomings.
     
-    After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
+    I propose to improve Cython's compiler design by developing and integrating:
     
      * a new Parser,
      * an Abstract Syntax Tree ,and
@@ -36,7 +36,6 @@ Abstract
     
     For the suggested enhancements see: http://wiki.cython.org/enhancements
     For the complete application text see: http://wiki.cython.org/FabrizioM/soc2008
-    For more on PyPy see : http://codespeak.net/pypy/dist/pypy/doc/home.html
 
 Discussion
 ^^^^^^^^^^
