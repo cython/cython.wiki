@@ -1,0 +1,156 @@
+
+Towards Full Support of Python Syntax in Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Author Fabrizio Milo
+
+Abstract
+^^^^^^^^
+
+Cython is a language that makes writing C extensions for the Python language as easy as Python itself.
+The existing implementation cannot support the full Python 2.5 syntax. Cython
+Builds the transformation tree during the parsing phase.
+
+Vision: Cython can transform the full Python 2.5 syntax correctly
+
+Actions:
+ * add Abstract Syntax Tree support to Cython
+ * add Flow Graph support to Cython
+
+Benefits:
+  Fast prototyping, C testing and more, Improved speed and features, code reuse
+  More easy porting for the python community
+
+Discussion
+^^^^^^^^^^
+
+This project defines three steps that the design of Cython must accomplish to evolve further.
+
+This document is composed of  the following sections:
+The Objective: What are the goals to achieve
+What:	       What will be done
+Why:	       Why should be selected
+How:	       How it will be done
+
+The Objective:
+    I will implement the machinery needed for Cython to handle the generation of code for python 2.5 syntax
+
+What is Cython ?
+^^^^^^^^^^^^^^^^
+
+The Cython language[1] makes writing C extensions, for the
+Python language[2], as easy as Python itself. Cython is based on the
+well-known Pyrex[3], but supports more cutting edge functionality
+and optimizations.
+
+Why?
+^^^^
+
+     This features will improve the use of cython
+     will improve the use of cython among the python community
+     helping porting legacy codes to Python
+     Other solutions exists, although produced code is ugly
+     and poorly optimized
+
+Why Me?
+^^^^^^^
+
+Main:
+    Cython is written in python and I am 3+ experienced python
+    programmer. It involves the knowledge of C/C++ and I program a lot
+    I have experience in writing compilers, I participated to one
+    pypy sprint
+
+I am writing a thesis on on stream computing for High Performance Computing (Cell Be)
+I have already studied many of the issues.
+
+Additional
+^^^^^^^^^^
+
+I presented a Talk at the first Python Conference in Italy
+Title: Python & C/C++/Java/.Net : How To
+http://www.pycon.it/pycon1/schedule/speaker/1/
+
+I study the process of agile development with focus on the creative stage.
+I was speaker at the European Summer School of Agile Programming 2007
+Title: Software Creativity
+http://essap.dicom.uninsubria.it/pmwiki.php?n=Main.FabrizioMiloSoftwareCreativity
+
+I am passionated and highly motivated to accomplish this project,
+have strong communication skills and an innate force to continue improve
+myself and the world.
+
+Benefits
+^^^^^^^^
+
+What is in it for the community
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- faster development
+
+What is in it for me?
+^^^^^^^^^^^^^^^^^^^^^
+
+- This work will be the base of my thesis on automatic parallel code generation from dynamics language.
+- Better understanding of Cython and Python internals
+- Grow skill in optimization python scripts
+- Learn more on Python and C / C++ integration
+- Have fun with the community of cython!
+- Being sponsored by my favorite company! (Google)
+
+Status
+^^^^^^
+
+To explore the entity of the project and getting an inside
+understanding of the written code, I started modifying the code,
+and writing some first tests,
+To have a concrete idea of the amount of work to be done I wrote some documents describing the expected behaviour
+http://wiki.cython.org/enhancements/Ast/FlowGraph
+
+How:
+	As Python to do the same improvement with Cython:
+	That is creating an Abstract Syntax tree to manipulate, transform and then traverse to produce the output.
+
+	developers did with 2.4 to 2.5 I suggest
+	Instead the parse tree is converted to an abstract syntax tree
+	(or AST), and it is the abstract syntax tree that's traversed
+	to produce the bytecode
+
+	Generating a Python Parser: I can adapt this from a previous experience in a pypy sprint
+
+Schedule:
+	Weeks?
+	Task ?
+	Estimation 4 months?
+
+May 26:
+
+    * Students begin coding for their GSoC projects;
+    * Google begins issuing initial student payments provided tax forms are on file and students are in good standing with their communities.
+
+    Interim Period: July 7: 	Mentors give students a helping hand and guidance on their projects.
+    July 14:	Mentors and students can begin submitting mid-term evaluations.
+    August 11:
+
+Summary
+^^^^^^^
+
+I proposed the next action that the cython project have to take in order to reach the goal of full supporting the
+Python 2.5 syntax.
+Three initial steps have been proposed:
+ * implementing/adapting a new parser
+ * implementing an Abstract Syntax Tree
+ * implementing a Graph Flow for the parser
+
+At the completion of the project many existing issues will be resolved:
+ * Python 2.3 2.4 2.5 syntax parsing
+ *
+Locals
+
+which really means to the python and cython community is that we can save a lot of time to many developers.
+
+References:
+[1] www.cython.org
+[2] www.python.org
+[3] http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/
+    http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/About.html
