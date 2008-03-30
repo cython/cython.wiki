@@ -48,19 +48,18 @@ Discussion
 
     This document describes the complete proposal for this project.
     It is composed of the following sections :
-     * Objective:     What I want to achieve?
-     * Introduction:  What is Cython and how it is related to Python
-     * Motivation:    Why should be the project approved?
-     * Deliverables:  What will the accomplished project deliver?
-     * How?:          How it will be done?
-     * Why Me ?       What qualifies me for this project?
+     * What is the Objective ?
+     * What is Cython ? How it is related to Python?
+     * Why the need of this project ? Why should be the project approved?
+     * What will the accomplished project deliver?
+     * How it will be done?
+     * What qualifies me for this project?
     
-    The Objective:
-    
+    What is the Objective ?
         * Implement the machinery needed for Cython to handle the generation of code for Python 2.5 syntax.
         * Pave the way for future improvements and optimizations.
     
-    What is Cython:
+    What is Cython ? How it is related to Python?
          The Cython language makes writing C extensions, for the
          Python language, as easy as Python itself. Cython is based on the
          well-known Pyrex, but supports more cutting edge functionality
@@ -69,36 +68,41 @@ Discussion
          The project defines Major Improvements in the Cython
          Codebase, some modules must be updated, others have to be created from scratch
     
-         [What have been allready done]
+         [What have been already done]
          To explore the entity of the project and getting an inside
-         understanding of the written code, I started modifyng the code,
-         and writing some first tests, (a patch of the modified part is
-         published at [4])
+         understanding of the written code, I started modifying the code,
+         and writing some first tests
     
-    Why?
+    What is the proposal ?
+    
+         Studying the present Cython design and reading the Cython community suggested
+         enhancements, I propose to improve the design of the Cython compiler by
+         developing and integrating:
+    
+        * a new Parser
+        * an Abstract Syntax Tree
+        * a Flow Graph
+    
+        Motivation For the Parser, for the AST for the Flow Graph:
+    
+    Why ?
+    
         * Ability to support the full Python 2.5 syntax.
         * Better reasoning about local variables for optimization and correctness.
         * Pave the way to support Python 3000 features.
+        * If we want to maintain Cython in the long term, this will needed.
+        * The project would benefit the python, Cython and Open Source community in several ways
     
-    Why Me?
+    How it will be done ?
     
-        * I have done this before
-        * I am an experienced Python and C/C++ programmer
-        * I am competent about project's topic
-        * I am passionate
+    This is not a from-scratch implementation.I have done this before and many of
+    the proposed ideas have been already tested by pypy, a similar open source
+    project (I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer)
     
-    Benefits:
-         [What is in it for the community?]
-    	  - faster development
+    By modifying and adapting existing open source code and leveraging the author's
+    experience, this project will be accomplished in the 12 weeks sponsored by the
+    initiative.
     
-        [What is in it for me?]
-    	  - Better understanding of Cython and Python internals
-    	  - Grow skill in optimization python scripts
-    	  - Learn more on Python and C / C++ integration
-    	  - Have fun with the community of Cython!
-    	  - Being sponsored by my favorite company! (Google)
-    
-    How:
     	As Python to do the same improvement with Cython:
     	That is creating an Abstract Syntax tree to manipulate, transform and then traverse to produce the output.
     
@@ -107,18 +111,53 @@ Discussion
     	(or AST), and it is the abstract syntax tree that's traversed
     	to produce the byte code
     
-    	Generating a Python Parser: I can adapt this from a previous experience in a pypy sprint
+    	Generating a Python Parser from a specification: I can adapt this from a previous experience in a pypy sprint
     
-    Schedule:
-    	12 Weeks: 2 Parser 4 Ast, 6 Flow Graph
+       Schedule:
+    	 12 Weeks: 2-3 weeks Parser 3-5 Ast, 6+ Flow Graph
     
-    Why Me ?:
+    Why Me ?
+    
+        1. I have done this before
+        2. I am an experienced Python and C/C++ programmer
+        3. I am competent about project's topic
+        4. I am passionate
+    
+    What is in it for the Python community ?
+    
+       1. Better usability: Faster prototyping, development and code re-use
+       2. Better module support for the different Python API versions
+       3. Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
+    
+    What is in it for the Cython project ?
+    
+       1. New features could be implemented on top of it
+       2. Ability to support the full Python 2.5 syntax.
+       3. Better reasoning about local variables for optimization and correctness.
+       4. Pave the way to support Python 3000 features.
+       5. Performance: many well know optimizing techniques could be implemented, boosting extension speed execution
+    
+    What is in it for the Open Source community ?
+    
+      1. Easier way of integrating python with existing C/C++ applications
+      2. C Programs could leverage from the power of python in a faster way
+    
+    What is in it for me?
+    
+       1. This work will be the base of my master's thesis on "automatic code generation from dynamics language for high performance computers"
+       2. Have a better understanding of Cython and Python internals
+       3. Improve my skill in optimizing python applications
+       4. Learn more on Python and C / C++ integration
+       5. Have fun with the community of Cython!
+       6. Be sponsored by my favorite company! (Google)
     
     Conclusion:
         By supporting this project, we can safe a lot of time to many developers
     
+    
+    Note: for further detailed explanation read the detailed Description: http://wiki.cython.org/FabrizioM/soc2008
+    
     References:
-     Detailed Description
      www.cython.org
      www.python.org
      Pyrex: http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/
@@ -127,10 +166,13 @@ Discussion
 Detailed description
 ^^^^^^^^^^^^^^^^^^^^
 
+ This section is meant to be a detailed version of the submitted Soc proposal.
+ Some content may be repeated.
+
 Intro
 ^^^^^
 
-The Python has been demonstrated to be successful for
+The Python language has been demonstrated to be successful for
 its extendibility and his clean C API, besides at its intuitive and simple syntax.
 Many of the existing extension are developed using the C language and this can be error prone, which means tedious, which really means long development cycles or the rejection of developing the extension. Cython, as Pyrex before, focuses on this problem.
 
@@ -158,12 +200,6 @@ The main motivations are:
 
 Benefits
 ^^^^^^^^
-
-The project would benefit the python, Cython and Open Source community in several ways:
- * Easier porting for existing C code, meaning to the python community more extension to use and leverage from.
- * Usability: Fast prototyping, code reuse
- * Performance, many well know optimizing techniques could be implemented, boosting extension speed execution
- * C Programs could leverage from the power of python in a faster way
 
 How will be implemented ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -261,7 +297,7 @@ I am an experienced Python / C/C++ programmer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 I'm graduating with a master's degree in "Computer Science" from the University of Rome "La Sapienza".
-I am writing a thesis on stream computing for High Performance Computers, where I dealt and studied many of the project pitfalls.
+I am writing a thesis on "automatic code generation from dynamics language for high performance computers", where I dealt and studied many of the project pitfalls.
 
 I am passionate
 ^^^^^^^^^^^^^^^
