@@ -8,35 +8,46 @@ Towards Full Support of Python Syntax in Cython
 Abstract
 ^^^^^^^^
 
-Cython is a language that makes writing C extensions for the Python language as
-easy as Python itself, but it currently has some shortcomings.
-Studying the present Cython design and reading the Cython community suggested
-enhancements, I propose to improve the design of the Cython compiler by
-developing and integrating:
+::
 
-    * a new parser
-    * an Abstract Syntax Tree
-    * a Flow Graph.
-
-with the goal to enable the Cython compiler to correctly accept every Python
-2.5 syntax-compliant code.
-
-This will allow full parsing of all valid Python 2.5 code (also facilitating an
-easier transition to Python 3000), easier support of new features, and better
-reasoning about the code for optimizations.
-
-This is not a from-scratch implementation.I have done this before and many of
-the proposed ideas have been already tested by pypy, a similar open source
-project (I participated to a pypy sprint in 2006 for an Ast Peephole Optimizer)
-
-By modifying and adapting existing open source code and leveraging the author's
-experience, this project can be accomplished in the 12 weeks sponsored by this
-initiative.
-
-If we want to maintain Cython in the long term this is the right way.
+    Cython is a language that makes writing C extensions for the Python language as
+    easy as Python itself, but it currently has some shortcomings.
+    Studying the present Cython design and reading the Cython community suggested
+    enhancements, I propose to improve the design of the Cython compiler by
+    developing and integrating:
+    
+        * a new Parser
+        * an Abstract Syntax Tree
+        * a Flow Graph
+    
+    with the goal to enable the Cython compiler to correctly accept every Python
+    2.5 syntax-compliant code.
+    
+    This will allow full parsing of all valid Python 2.5 code (also facilitating an
+    easier transition to Python 3000), easier support of new features, and better
+    reasoning about the code for optimizations.
+    
+    This is not a from-scratch implementation.I have done this before and many of
+    the proposed ideas have been already tested by pypy, a similar open source
+    project (I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer)
+    
+    By modifying and adapting existing open source code and leveraging the author's
+    experience, this project will be accomplished in the 12 weeks sponsored by the
+    initiative.
+    
+    If we want to maintain Cython in the long term, this is the right way.
+    
+    For the suggested enhancements see: http://wiki.cython.org/enhancements
+    For the complete application text see: http://wiki.cython.org/FabrizioM/soc2008
+    For more on PyPy see : http://codespeak.net/pypy/dist/pypy/doc/home.html
 
 Discussion
 ^^^^^^^^^^
+
+::
+
+    
+    
 
 Intro
 ^^^^^
@@ -256,41 +267,6 @@ References:
 
 Google SOC Official Application
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Abstract
-^^^^^^^^
-
-::
-
-    Cython is a language that makes writing C extensions for the Python language as
-    easy as Python itself, but it currently has some shortcomings.
-    Studying the present Cython design and reading the Cython community suggested
-    enhancements, I propose to improve the design of the Cython compiler by
-    developing and integrating:
-    
-        * a new parser
-        * an Abstract Syntax Tree
-        * a Flow Graph.
-    
-    with the goal to enable the Cython compiler to correctly accept every Python
-    2.5 syntax-compliant code.
-    This will allow full parsing of all valid Python 2.5 code (also facilitating an
-    easier transition to Python 3000), easier support of new features, and better
-    reasoning about the code for optimizations.
-    
-    This is not a from-scratch implementation.I have done this before and many of
-    the proposed ideas have been allready tested by pypy, a similar open source
-    project (I partecipated to a pypy sprint in 2006 for an Ast Peephole Optimizer)
-    
-    By modifying and adapting existing open source code and leveraging the author's
-    experience, this project can be accomplished in the 12 weeks sponsored by this
-    initiative.
-    
-    If we want to maintain Cython in the long term this is the right way.
-    
-    For the suggested enhancements see: http://wiki.cython.org/enhancements
-    For the complete application text see: http://wiki.cython.org/FabrizioM/soc2008
-    
 
 Detailed Description
 ^^^^^^^^^^^^^^^^^^^^
