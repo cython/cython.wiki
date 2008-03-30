@@ -17,8 +17,8 @@ Vision:: Cython can transform the full Python 2.5 syntax correctly
 This project defines three steps that the design of Cython must accomplish to evolve further.
 
 Actions::
- * add Abstract Syntax Tree support to Cython
- * add Flow Graph support to Cython
+ :: add Abstract Syntax Tree support to Cython
+ :: add Flow Graph support to Cython
 
 Benefits::
   Fast prototyping, C testing and more, Improved speed and features, code reuse
@@ -48,19 +48,33 @@ Why this Project?
 ^^^^^^^^^^^^^^^^^
 
 DRAFT
+The use of an AST is an enormous advantage in the design of a compiler
+This claim is supported by the same Python2.5 community http://www.python.org/dev/peps/pep-0339/
+
 This features will improve the use of cython
 will improve the use of cython among the python community
 helping porting legacy codes to Python
-Other solutions exists, although produced code is ugly
-and poorly optimized
+Other solutions exists, although produced code is ugly and poorly optimized
 
 How ?
 ^^^^^
 
-The project is divided in 3 sub task
- * Parser
- * Abstract Syntax Tree
- * Flow Graph
+ * Overview
+ * The three Sub Tasks: The project is divided in 3 sub task
+  * Parser
+  * Abstract Syntax Tree
+  * Flow Graph
+
+Overview
+^^^^^^^^
+
+As Python to do the same improvement with Cython:
+That is creating an Abstract Syntax tree to manipulate, transform and then traverse to produce the output.
+developers did with 2.4 to 2.5 I suggest
+Instead the parse tree is converted to an abstract syntax tree
+(or AST), and it is the abstract syntax tree that's traversed
+to produce the bytecode
+Generating a Python Parser: I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
 
 Parser
 ^^^^^^
@@ -69,6 +83,8 @@ Parser
  Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 1 - 2 weeks
  Description::
+ * creating the grammar
+ * parsing the grammar
  * The CPython 2.5 parser
  * The pypy parser
  Task Page:
@@ -80,15 +96,16 @@ Abstract Syntax Tree
  Goal:: The Visitor runs and passes the entire test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 3 - 6 weeks
  Description::
- Further information
+ Further information http://wiki.cython.org/enhancements/Ast/Mutator
 
 Flow Graph
 ^^^^^^^^^^
 
- Task::
- Goal::
- Estimated Time::
+ Task:: Adapt the Flow Model Implement a Builder from the AST
+ Goal:: The FlowGraph Logic is able to resolve the Locals test
+ Estimated Time:: 6+ weeks
  Description::
+ Note this could not be achieved in time.
 
  Further Information:http://wiki.cython.org/enhancements/Ast/FlowGraph
 
@@ -149,17 +166,17 @@ Benefits
 What is in it for the community
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- faster development
+ 1. faster development
 
 What is in it for me?
 ^^^^^^^^^^^^^^^^^^^^^
 
-- This work will be the base of my thesis on automatic parallel code generation from dynamics language.
-- Better understanding of Cython and Python internals
-- Grow skill in optimization python scripts
-- Learn more on Python and C / C++ integration
-- Have fun with the community of cython!
-- Being sponsored by my favorite company! (Google)
+1. This work will be the base of my thesis on automatic parallel code generation from dynamics language.
+1. Better understanding of Cython and Python internals
+1. Grow skill in optimization python scripts
+1. Learn more on Python and C / C++ integration
+1. Have fun with the community of cython!
+1. Being sponsored by my favorite company! (Google)
 
 Status
 ^^^^^^
@@ -167,19 +184,12 @@ Status
 To explore the entity of the project and getting an inside
 understanding of the written code, I started modifying the code,
 and writing some first tests,
+I have a working test in my local repository for a small subset of the above
+http://wiki.cython.org/enhancements/AutoGenParser/CythonVisitorTest
+
 To have a concrete idea of the amount of work to be done I wrote some documents describing the expected behaviour
 http://wiki.cython.org/enhancements/Ast/FlowGraph
-
-How:
-	As Python to do the same improvement with Cython:
-	That is creating an Abstract Syntax tree to manipulate, transform and then traverse to produce the output.
-
-	developers did with 2.4 to 2.5 I suggest
-	Instead the parse tree is converted to an abstract syntax tree
-	(or AST), and it is the abstract syntax tree that's traversed
-	to produce the bytecode
-
-	Generating a Python Parser: I can adapt this from a previous experience in a pypy sprint
+http://wiki.cython.org/enhancements/AutoGenParser
 
 Schedule:
 	Weeks?
@@ -211,6 +221,7 @@ At the completion of the project many existing issues will be resolved:
 Locals
 
 which really means to the python and cython community is that we can save a lot of time to many developers.
+----
 
 References:
 [1] www.cython.org
