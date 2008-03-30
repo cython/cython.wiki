@@ -12,29 +12,27 @@ Cython is a language that makes writing C extensions for the Python language as 
 The existing implementation cannot support the full Python 2.5 syntax. Cython
 Builds the transformation tree during the parsing phase.
 
-Vision: Cython can transform the full Python 2.5 syntax correctly
+Vision:: Cython can transform the full Python 2.5 syntax correctly
 
-Actions:
+This project defines three steps that the design of Cython must accomplish to evolve further.
+
+Actions::
  * add Abstract Syntax Tree support to Cython
  * add Flow Graph support to Cython
 
-Benefits:
+Benefits::
   Fast prototyping, C testing and more, Improved speed and features, code reuse
   More easy porting for the python community
 
 Discussion
 ^^^^^^^^^^
 
-This project defines three steps that the design of Cython must accomplish to evolve further.
-
-This document is composed of  the following sections:
-The Objective: What are the goals to achieve
-What:	       What will be done
-Why:	       Why should be selected
-How:	       How it will be done
-
-The Objective:
-    I will implement the machinery needed for Cython to handle the generation of code for python 2.5 syntax
+This document describes the plan of the project and is composed of  the following sections:
+ * The Objective: What are the goals to achieve
+ * Why?:     Why should be done
+ * What?:     What will be done
+ * How?:     How it will be done
+ * Why Me ?  What qualifies me for this project
 
 What is Cython ?
 ^^^^^^^^^^^^^^^^
@@ -44,9 +42,12 @@ Python language[2], as easy as Python itself. Cython is based on the
 well-known Pyrex[3], but supports more cutting edge functionality
 and optimizations.
 
-Why?
-^^^^
+Vision:: Cython can transform the full Python 2.5 syntax correctly
 
+Why this Project?
+^^^^^^^^^^^^^^^^^
+
+DRAFT
 This features will improve the use of cython
 will improve the use of cython among the python community
 helping porting legacy codes to Python
@@ -64,8 +65,8 @@ The project is divided in 3 sub task
 Parser
 ^^^^^^
 
- Task: Adapt existing implementation of python parsers to Cython :
- Goal:: The Parser will be able to parse the full Cython Test Suite (~200 tests, ~4176 tests)
+ Task:: Adapt existing implementation of python parsers to Cython :
+ Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 1 - 2 weeks
  Description::
  * The CPython 2.5 parser
@@ -76,8 +77,8 @@ Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^
 
  Task: Use the Parser to generate an Abstract Syntax Visitor
- Goal::
- Estimated Time::
+ Goal:: The Visitor runs and passes the entire test Suite (~200 tests, ~4176 line of code)
+ Estimated Time:: 3 - 6 weeks
  Description::
  Further information
 
@@ -88,6 +89,8 @@ Flow Graph
  Goal::
  Estimated Time::
  Description::
+
+ Further Information:http://wiki.cython.org/enhancements/Ast/FlowGraph
 
 Schedule
 ^^^^^^^^
