@@ -325,9 +325,9 @@ Detailed Description
         I will implement the machinery needed for Cython to accept all [XXX this would be cool, but I bet it'd take more than 12 weeks -> handle the generation of code for] Python 2.5 syntax. I will also pave the way for future improvements and optimizations.
     
     What is Cython:
-         The Cython language[1] makes writing C extensions, for the
-         Python language[2], as easy as Python itself. Cython is based on the
-         well-known Pyrex[3], but supports more cutting edge functionality
+         The Cython language makes writing C extensions, for the
+         Python language, as easy as Python itself. Cython is based on the
+         well-known Pyrex, but supports more cutting edge functionality
          and optimizations.
     
          [Scope]
@@ -400,10 +400,10 @@ Detailed Description
     	By supporting this project, we can safe a lot of time to many developers
     
     References:
-    [1] www.cython.org
-    [2] www.python.org
-    [3] http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/
-    [4] link to the patches TODO
+     www.cython.org
+     www.python.org
+     http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/
+     link to the patches TODO
     
     
     
