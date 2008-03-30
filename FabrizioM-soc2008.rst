@@ -295,6 +295,10 @@ Abstract
     
     This will allow full parsing of all valid Python 2.5 code (also facilitating an easier transition to Python 3000), easier support of new features, and better reasoning about the code for optimizations.
     
+    The main Deliverables, will be a new Parser + TestSuite, an AST + TestSuite, and a FlowGraph + TestSuite. Plus the required documentation
+    
+    This is not a from-scratch implementation. By modifying and adapting existing open source code and leveraging the author's experience it can be accomplished in the 12 Weeks sponsored by this initiative. If we want to maintain Cython in the long term this is the right way.
+    
 
 Detailed Description
 ^^^^^^^^^^^^^^^^^^^^
