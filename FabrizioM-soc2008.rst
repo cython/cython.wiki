@@ -3,7 +3,7 @@ Towards Full Support of Python Syntax in Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author Fabrizio Milo
-[[TableOfContents(2)]]
+[[TableOfContents(3)]]
 
 Abstract
 ^^^^^^^^
@@ -47,11 +47,50 @@ and optimizations.
 Why?
 ^^^^
 
-     This features will improve the use of cython
-     will improve the use of cython among the python community
-     helping porting legacy codes to Python
-     Other solutions exists, although produced code is ugly
-     and poorly optimized
+This features will improve the use of cython
+will improve the use of cython among the python community
+helping porting legacy codes to Python
+Other solutions exists, although produced code is ugly
+and poorly optimized
+
+How ?
+^^^^^
+
+The project is divided in 3 sub task
+ * Parser
+ * Abstract Syntax Tree
+ * Flow Graph
+
+Parser
+^^^^^^
+
+ Task: Adapt existing implementation of python parsers to Cython :
+ Goal:: The Parser will be able to parse the full Cython Test Suite (~200 tests, ~4176 tests)
+ Estimated Time:: 1 - 2 weeks
+ Description::
+ * The CPython 2.5 parser
+ * The pypy parser
+ Task Page:
+
+Abstract Syntax Tree
+^^^^^^^^^^^^^^^^^^^^
+
+ Task: Use the Parser to generate an Abstract Syntax Visitor
+ Goal::
+ Estimated Time::
+ Description::
+ Further information
+
+Flow Graph
+^^^^^^^^^^
+
+ Task::
+ Goal::
+ Estimated Time::
+ Description::
+
+Schedule
+^^^^^^^^
 
 Why Me?
 ^^^^^^^
