@@ -72,10 +72,10 @@ Discussion
          These enhancements will allow full parsing of all valid Python
          2.5 code.
     
-        The central idea in my design is the construction of an Abstract
-        Syntax Tree from the input source.
-        The benefit of this approach are further underlined by noticing
-        that Python itself adopted it during the 2.4 -> 2.5 transition
+        The central idea in my design is to build an Abstract
+        Syntax Tree from the parsed input source.
+        The concrete benefit of this approach lead the team of Python
+        developers to implement an AST for the Python compiler during the 2.4 -> 2.5 transition
         (see http://www.python.org/dev/peps/pep-0339/).
     
         (More technical details in "How it will be done?" section on
@@ -99,17 +99,16 @@ Discussion
     
     What is in it for the Python community ?
     
-       1. Better usability: Faster prototyping, development and code reuse
+       1. Better usability, Faster prototyping, development and code reuse
        2. Better module support for the different Python API versions
        3. Easier porting for existing C code, giving the python community
           more extensions to use and leverage
-       4. Improve performance: existing python modules could be translated
-          to Cython
+       4. Improve performance: existing python modules could be compiled to C
     
     What is in it for the Open Source community ?
     
       1. Easier way of integrating python with existing C/C++ applications
-      2. C Programs could leverage from the power of python in a faster
+      2. C Programs could leverage from the power of Python in a faster
          way
     
     What is in it for me?
@@ -118,7 +117,7 @@ Discussion
           "automatic code generation from dynamics language for high
           performance computers"
        2. Gain a better understanding of Cython and Python internals
-       3. Improve my skill in writing optimizing python applications
+       3. Improve my skill in writing optimized Python applications
        4. Learn more on Python and C / C++ integration
        5. Have fun with the community of Cython
        6. Be sponsored by my favorite company (Google)
@@ -134,11 +133,14 @@ Discussion
        tests.
     
        At the moment I have a working test in my local repository for a
-       small subset of the above ideas see:
-       http://wiki.Cython.org/enhancements/AutoGenParser/CythonVisitorTest
+       small subset of the above ideas. (see:
+       http://wiki.Cython.org/enhancements/AutoGenParser/CythonVisitorTest)
+    
+       Cython has a robust test suite (~200 tests, ~4176 line of code).
+       I shall heavily use it during development.
     
        To have a concrete idea of the amount of work to be done I wrote
-       some documents describing the expected behavior
+       some documents describing the expected behavior.
     
        http://wiki.Cython.org/enhancements/Parser
        http://wiki.Cython.org/enhancements/Ast
@@ -163,9 +165,20 @@ Discussion
         http://wiki.cython.org/FabrizioM/soc2008)
     
     Conclusion:
-        By supporting this project, you can save a lot of time and neurons
-        for many developers.
     
+        By supporting this project, you can save a lot of time and neurons
+        for many developers. This means that more developers will use Cython
+        to develop their libraries/extensions, leading to more libraries
+        for Python, that will increase Python's adoption by companies...
+    
+        And what is one of the key measurement of a language's success?
+        The number of companies using the language.
+    
+        Help me improve further Python and Cython's success.
+    
+        Thank you for your interest.
+    
+    Fabrizio Milo
     
     Note: for further detailed explanation read the detailed Description:
     http://wiki.cython.org/FabrizioM/soc2008
