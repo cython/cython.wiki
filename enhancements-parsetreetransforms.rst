@@ -11,10 +11,10 @@ Description
 In order to more easily implement more advanced features, it is suggested to have a simple API for implementing
 transforms that work on the parse tree level, at seperate stages. From this perspective the operation of Cython can be specified through
 a series of phases where the parse tree is successively transformed in small increments from the original Cython code and to a tree
-that will generate the wanted C code.
-
-This can be done almost without touching the original code base, only using the API when it is best for the job. If the API is
+that will generate the wanted C code. This can be done almost without touching the original code base, only using the API when it is best for the job. If the API is
 not used, nothing is different to the rest of Cython.
+
+Surely, doing this "the proper way" with an [:enhancements/Ast: abstract syntax tree] etc. would be better. That approach however represents a rebuild of parts of Cython, while this approach explores how one could incrementally improve the situation in smaller steps. The two are not necesarrily in conflict, there should be many forms of temporary or permanent hybrid solutions and compatability layers possible between the two.
 
 In order to do this:
 
