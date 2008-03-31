@@ -1,14 +1,64 @@
+[[TableOfContents(2)]]
 
-AST
-^^^
+An Abstract Syntax Tree for Cython (AST)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This Page describes the idea of introducing an Abstract Syntax Tree in Cython.
-(Note: The following code is functional but is not yet in the online repository)
 
-The current implementation of Cython creates directly from parsing the NodeLanguages.
-I suggest to follow Python2.4 to Python 2.5 [http://www.python.org/dev/peps/pep-0339 PEP0339] approach: Generate an AbstractSyntaxTree from the Parser phase and then traverse it to produce the code.
+I suggest to follow the same transition made by Python from the 2.4 version to 2.5 [http://www.python.org/dev/peps/pep-0339 PEP0339]
 
-to generate the AST you provide the required action. For example the for_stmt to build the ast.For Node:
+Intro
+^^^^^
+
+In the current compilation phase, from Cython source to C code, two steps are involved:
+
+ 1. Parse the source code into a parse tree (Compiler/Parser.py)
+ 1. Emit C code based on the parse tree (Compiler/Nodes.py Compiler/ExprNodes.py)
+
+This is not how a standard compiler works. The usual steps for compilation are:
+
+ 1. Parse source code into a parse tree (new Parser)
+ 1. Transform parse tree into an Abstract Syntax Tree (new Abstract Syntax Tree)
+ 1. Transform AST into a Control Flow Graph ( new Flow Graph)
+ 1. Emit C code based on the Control Flow Graph (Compiler/Nodes.py Compiler/ExprNodes.py)
+
+Compare the current code for the 'if' stmt
+
+::
+
+    #!python
+    def p_simple_expr(s):
+        pos = s.position()
+        expr = p_or_test(s)
+        if s.sy == 'if':
+            s.next()
+            test = p_or_test(s)
+            if s.sy == 'else':
+                s.next()
+                other = p_test(s)
+                return ExprNodes.CondExprNode(pos, test=test, true_val=expr, false_val=other)
+            else:
+                s.error("Expected 'else'")
+        else:
+            return expr
+
+to the new one
+
+::
+
+    #!python
+    ast = parser.parse (source)
+    ast.visit(AstVisitor())
+    
+    class AstVisitor:
+        ...
+        def visitIfStmt (self, node):
+           node.test.accept (self)
+           node.then.accept (self)
+           node.else_.accept (self)
+    
+
+To generate the AST, you provide the required action. For example the for_stmt to build the ast.For Node:
 
 ::
 
@@ -46,7 +96,7 @@ Where the ast.For in the last line is:
         def accept(self, visitor):
             return visitor.visitFor(self)
 
-Notice here the visit Method. The AstNodes support the VisitorPattern
+Notice here the visit Method. The AstNodes support the [:enhancements:/Ast/Visitor: VisitorPattern]
 
 Once you create the AST to convert it to the Cython actual representation you create a CythonVisitor:
 
@@ -64,7 +114,7 @@ Once you create the AST to convert it to the Cython actual representation you cr
             return CFuncDefNode(pos,visibility = 'private',base_type = basenode, declarator = declarator, body = suite,doc = node.doc,modifiers = [],api = False, overridable = False)
         # ...
 
-The above code is just a prototype of course. But it already translates with the new parser small cython programs.
+The above code is just a prototype of course. But it already translates with the new parser small Cython programs.
 The CFuncDefNode and other classes are used unmodified.
 
 To use the ASTVisitor you simply do:
@@ -173,10 +223,14 @@ Cons
 
   * should be clear that any future Pyrex feature parser-dependent will be not supported, but I am sure will be emulated without too much effort
 
-Comments
-^^^^^^^^
+  The previous code is functional but not yet published
 
 Thanks for reading! (and Sorry for the BAD English)
+
+-----
+
+Comments
+^^^^^^^^
 
 robertwb: Could you please write an example mutator for the visitWithNode? Re-creating and re-parsing a huge string is a bad idea on several levels (efficiency, loosing line number information, indentation woes, etc.)
 
