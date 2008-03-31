@@ -12,7 +12,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * New Compiler's design
    * [:enhancements/Parser: Parser]([:enhancements/Parser/Status: Status])
       * [:enhancements/Parser/Grammar: Cython Grammar File]
-   * [:enhancements/Ast: AST]([:enhancements/AST/Status: Status])
+   * [:enhancements/Ast: AST]([:enhancements/Ast/Status: Status])
       * [:enhancements/Ast/Visitor: Visitor Interface]
       * [:enhancements/Ast/Mutator: Mutator Interface]
    * [:enhancements/FlowGraph: FlowGraph]([:enhancements/FlowGraph/Status: Status])
