@@ -15,8 +15,8 @@ NumPy (http://numpy.scipy.org/) is a Python module that is widely used for numer
 
 Details can be found at http://wiki.cython.org/DagSverreSeljebotn/soc/details
 
-For mentors
-^^^^^^^^^^^
+Detailed description
+^^^^^^^^^^^^^^^^^^^^
 
 The goal of the project is that it should be easy for Python and NumPy users to write fast for-loop calculations by writing Cython code that, with the exception of added type information, closely resembles the Python code they are used to. Example:
 
