@@ -117,7 +117,7 @@ What is in it for me?
 ^^^^^^^^^^^^^^^^^^^^^
 
    1. This work will be the base of my master's thesis on
-      "automatic code generation from dynamics language for high performance computers"
+      "automatic code generation from dynamic language for high performance computers"
    1. Gain a better understanding of Cython and Python internals
    1. Improve my skill in writing optimizing python applications
    1. Learn more on Python and C / C++ integration
@@ -318,7 +318,7 @@ Why Me ?
  3. I am competent about project's topic
 
     I'm graduating with a master's degree in "Computer Science" from the University of Rome "La Sapienza".
-    I am writing a thesis on "automatic code generation from dynamics language for high performance computers", where I dealt with and
+    I am writing a thesis on "automatic code generation from dynamic language for high performance computers", where I dealt with and
     studied many of the project pitfalls.
 
     I presented a Talk at the first Python Conference in Italy.
