@@ -11,7 +11,7 @@ NumPy support is already present in Cython, however one currently has to make a 
 
 Cython is a fork of the well-known Pyrex initiated by the SAGE project (http://sagemath.org). Cython's original purpose is to be a good tool for wrapping C libraries into compiled Python modules, however support is added all the time to make it a good all-round Python compiler as well. Cython does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. This make it easy to mix compiled and non-compiled code.
 
-NumPy is widely used for numerical calculations with Python, however one is in practice restricted to higher-level operations that operate on thousands of numbers at the time as low-level for-loops within the Python interpreter is not an option for speed reasons. Currently one often implement any needed loops in C or FORTRAN instead. Cython can here provide an alternative, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax, while achieving the speed of the equivalent C code.
+NumPy is a Python module that is widely used for numerical calculations, however one is usually restricted to higher-level operations that operate on thousands of numbers at the time as low-level for-loops within the Python interpreter is too slow. Currently one often implement any needed loops in C or FORTRAN instead. Cython can here provide an alternative, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax, while achieving the speed of the equivalent C code.
 
 Details
 ^^^^^^^
