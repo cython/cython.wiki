@@ -14,7 +14,7 @@ low-level for-loop must be used. Doing this within the Python interpreter is not
 
 NumPy support is already present in Cython, however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs as well as C but is much harder to learn and use. This project aims to improve this situation.
 
-I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability. This can, with maturity, give Python with NumPy an edge as a tool for numerical computations that is hard to find anywhere else - most tools are either appropriate for array based computations or low-level for-loops, but not both.
+I believe the project should be attractive because most of the tools is already well developed and in production use -- this project will add a small finishing touch that have a big impact on usability. This can, with maturity, give Python with NumPy and Cython an edge as a tool for numerical computations that is hard to find anywhere else - most tools are either appropriate for array based computations or low-level for-loops, but not both.
 
 Details
 ^^^^^^^
