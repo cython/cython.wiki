@@ -2,6 +2,8 @@
 Implementation plan: Developing Cython for easy NumPy integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+This is the details page for my [:DagSverreSeljebotn/soc: SoC application] which should be read first.
+
 *Note:* I do not propose to implement everything here fully within the scope of the project, but it was convenient to list the full plan towards well integrated NumPy support on one page. Therefore some items are markes as prerequisites or bonus. The point I plan to leave off will give a good foundation and several valuable features, but will lack a final optimization regarding NumPy performance. Also, should even this prove to be too much, there is a plan B listed seperately.
 
 The main goal is described here: [:enhancements/numpy: Better NumPy integration]
