@@ -67,20 +67,20 @@ What is Cython ? How it is related to Python?
 What about the proposal ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-     The current Cython implementation has some shortcomings.
-     After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
+The current Cython implementation has some shortcomings.
+After studying Cython's design, I propose to improve Cython's compiler design by developing and integrating:
 
-    * a new Parser
-    * an Abstract Syntax Tree
-    * a Flow Graph
+ 1. a new Parser
+ 1. an Abstract Syntax Tree
+ 1. a Flow Graph
 
-     These enhancements will allow full parsing of all valid Python 2.5 code.
+These enhancements will allow full parsing of all valid Python 2.5 code.
 
-    The central idea in my design is the construction of an Abstract Syntax Tree from the input source.
-    The benefit of this approach are further underlined by noticing that Python itself adopted it during the 2.4 -> 2.5 transition
-    (see http://www.python.org/dev/peps/pep-0339/).
+The central idea in my design is the construction of an Abstract Syntax Tree from the input source.
+The benefit of this approach are further underlined by noticing that Python itself adopted it during the 2.4 -> 2.5 transition
+[http://www.python.org/dev/peps/pep-0339/ PEP 0339]
 
-    (More in the "How it will be done?" section)
+(More in the "How it will be done?" section)
 
 Why the need of this project ? Why should be the project approved?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -94,35 +94,35 @@ What will the accomplished project deliver? What is in it for the Cython project
 These enhancements will allow:
 
    1. Simpler support of new features
-   2. Full parsing of Python 2.5 syntax
-   3. Better reasoning about the code for optimizations
-   4. Pave the way to support Python 3000 features
-   5. Improve performance: many well know optimizing techniques could be implemented, boosting extension speed execution
+   1. Full parsing of Python 2.5 syntax
+   1. Better reasoning about the code for optimizations
+   1. Pave the way to support Python 3000 features
+   1. Improve performance: many well know optimizing techniques could be implemented, boosting extension speed execution
 
 What is in it for the Python community ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
    1. Better usability: Faster prototyping, development and code re-use
-   2. Better module support for the different Python API versions
-   3. Easier porting for existing C code, giving the python community more extensions to use and leverage
-   4. Improve performance: existing python modules could be translated to Cython
+   1. Better module support for the different Python API versions
+   1. Easier porting for existing C code, giving the python community more extensions to use and leverage
+   1. Improve performance: existing python modules could be translated to Cython
 
 What is in it for the Open Source community ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
   1. Easier way of integrating python with existing C/C++ applications
-  2. C Programs could leverage from the power of python in a faster way
+  1. C Programs could leverage from the power of python in a faster way
 
 What is in it for me?
 ^^^^^^^^^^^^^^^^^^^^^
 
    1. This work will be the base of my master's thesis on
       "automatic code generation from dynamics language for high performance computers"
-   2. Gain a better understanding of Cython and Python internals
-   3. Improve my skill in writing optimizing python applications
-   4. Learn more on Python and C / C++ integration
-   5. Have fun with the community of Cython
-   6. Be sponsored by my favorite company (Google)
+   1. Gain a better understanding of Cython and Python internals
+   1. Improve my skill in writing optimizing python applications
+   1. Learn more on Python and C / C++ integration
+   1. Have fun with the community of Cython
+   1. Be sponsored by my favorite company (Google)
 
 How it will be done ?
 ^^^^^^^^^^^^^^^^^^^^^
@@ -178,14 +178,13 @@ Introduction
     
 
     This is NOT a "from-scratch" implementation. I have done this before and many of
-    the proposed ideas are have been already tested in CPython compiler and in pypy (another open source python compiler)
-    (I know this, because I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer).
+    the proposed ideas are have been already tested in CPython compiler and in pypy (another open source python compiler)(I know this, because I participated to a pypy sprint in 2006 and worked on an Ast peephole optimizer).
 
     By modifying and adapting existing open source code and leveraging from my
     experience, I shall accomplish this project in the available 12 weeks.
 
-The Project have sub-tasks ?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Does the Project have sub-tasks ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  The project is divided in three sub tasks:
   * Parser
@@ -200,15 +199,13 @@ Parser
  Task:: Adapt existing implementation of python parsers to Cython:
  Goal:: The Parser is able to parse the full Cython Test Suite (~200 tests, ~4176 line of code)
  Estimated Time:: 1 - 2 weeks
- Description::
+
+ Summary Description::
  * creating the grammar
  * parsing the grammar
- * The CPython 2.5 parser
- * The pypy parser
  Task Page:
-
-I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
-The parser will be generated from the standard Python grammar file, with additions for Cython keywords.
+ I can adapt this from a previous experience in a pypy sprint (see further section: Why me?)
+ The parser will be generated from the standard Python grammar file, with additions for Cython keywords.
 
 Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^
@@ -219,6 +216,8 @@ Abstract Syntax Tree
  Goal:: The Visitor runs and passes the entire Python and Cython test Suites (~200 tests, ~4176 line of code)
  Estimated Time:: 3 - 6 weeks
  Description::
+ From the parsed structure
+
  Further informations:: http://wiki.Cython.org/enhancements/Ast/Mutator
  http://wiki.Cython.org/enhancements/Ast
  http://wiki.Cython.org/enhancements/Ast/Status
@@ -232,8 +231,18 @@ Flow Graph
  Goal:: The FlowGraph Logic is able to resolve the Locals test
  Estimated Time:: 6+ weeks
  Description::
- Note this could not be achieved in time.
- Further Informations:: http://wiki.Cython.org/enhancements/Ast/FlowGraph
+ At this phase we have functional AST. To build a function's flow graph you create
+ a Visitor, that hooks when he enter in a visitFuncDef Node:
+
+::
+
+    class FlowGraphGen(AstVisitor):
+    
+       def visitFuncDef(self,node):
+           graph = FlowGraph(node)
+           #...
+
+ The Flow Graph's model is described in [:enhancements/FlowGraph: ]
 
  The proposed model is largely inspired by Pypy's one.
  The main difference is how it will be assembled:
@@ -317,11 +326,6 @@ Why Me ?
     I am passionate and highly motivated to accomplish this project,
     have strong communication skills and an innate drive to continue improve
     myself and the world.
-
-Conclusion
-^^^^^^^^^^
-
-    By supporting this project, you can save a lot of time and neurons for many developers.
 
 References
 ^^^^^^^^^^
