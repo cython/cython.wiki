@@ -16,7 +16,7 @@ not used, nothing is different to the rest of Cython.
 
 Surely, doing this "the proper way" with an [:enhancements/Ast: abstract syntax tree] etc. would be better when considering the elegance of the Cython core code in isolation. That approach however represents a rebuild of parts of Cython, while this approach explores how one could incrementally improve the situation in smaller steps. The two are not necesarrily in conflict, there should be many forms of temporary or permanent hybrid solutions and compatability layers possible between the two.
 
-In order to do this:
+The proposal for parse tree transforms is:
 
  * A very simply "document object model" is put on top of the parse tree, so that code can be manipulated symbolically.
  * A simple Transform interface is specified.
