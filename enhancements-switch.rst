@@ -68,6 +68,8 @@ because mystruct might be a Python object with overloaded getattr (or property a
 
 The reason for these problems is that the C switch syntax clearly only does the lookup once, while supporting this latest snippet would mean converting multiple lookups into one lookup which is a more fundamental semantic change than converting a list of if-s to a switch.
 
+I.e., what this draft is about I think is documented behaviour for creating a C switch, rather than a magic optimization. (Of course, if a magic optimization is wanted then one can convert ifs with field lookups if the action of the field lookup is known compile-time.)
+
 Background
 ^^^^^^^^^^
 
