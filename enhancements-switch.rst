@@ -33,8 +33,6 @@ The C code to generate from this should be obvious. If one of these rules are vi
 
 (The place where one will see performance gains I think is in the "a in [2,3,4]" part)
 
-StefanBehnel: Note that deciding that the same variable is used in all cases is not necessarily trivial. Think of the case where an entry in a struct is used ("mystruct.some.entry").
-
 Comments
 ^^^^^^^^
 
@@ -49,6 +47,26 @@ The ``a in [2,3,4]`` part could actually be a seperate transform done to all "in
 in all situations will always be faster than starting to construct a Python list object and then run through it to check for member variables. (Hmm. Is this true? The list object is created at program startup, and if it is then sorted then a binary search could be used instead. However whenever it is possible to type the list out in source the number of elements are likely so small that the chained == is the right apporach.)
 
 This might already be done? I don't know.
+
+StefanBehnel: Note that deciding that the same variable is used in all cases is not necessarily trivial. Think of the case where an entry in a struct is used ("mystruct.some.entry").
+
+DagSverreSeljebotn: Still, it is possible to demand that the exact same variable is used and not do anything otherwise. This means that if a switch C-side is wanted one has to do
+
+::
+
+    x = mystruct.some.entry
+    if x == ...
+
+Even being just a little bit smarter, supporting the following, has problems:
+
+::
+
+    if mystruct.some.entry == 1: ...
+    elif mystruct.some.entry == 2: ...
+
+because mystruct might be a Python object with overloaded getattr (or property access methods), so that ``mystruct.some.entry`` can have a different value for each lookup. Granted, this is very obscure, but the mere possibility of it makes me reluctant to try to support anything like struct lookups.
+
+The reason for these problems is that the C switch syntax clearly only does the lookup once, while supporting this latest snippet would mean converting multiple lookups into one lookup which is a more fundamental semantic change than converting a list of if-s to a switch.
 
 Background
 ^^^^^^^^^^
