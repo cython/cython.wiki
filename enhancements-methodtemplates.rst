@@ -107,7 +107,7 @@ One could also support functions:
     @cython.template("T")
     cdef T doubler(T value): return value * 2
     
-    float f = doubler(4.5)
-    int x = doubler(8)
+    cdef float f = doubler(4.5)
+    cdef int x = doubler(8)
 
 Here, two versions of the doubler functions will be present in the C file, one for int and one for float.
