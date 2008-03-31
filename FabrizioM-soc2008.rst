@@ -266,13 +266,27 @@ How do you know that your project is feasible?
    http://wiki.Cython.org/enhancements/Ast/Mutator
    http://wiki.Cython.org/enhancements/FlowGraph
 
+Methodology
+^^^^^^^^^^^
+
+  I am Test Driven ! (to not be confused with UnitTesting)
+  I shall report Weekly current task's status.
+  I would like to introduce a test coverage system.
+
 What is the Project Estimate ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
    The schedule constraint is 12 Full Weeks.
    Parser: 1 to 3 weeks
+     * Grammar
+     * add Cython extended syntax rules and actions to python parser
+
    Ast: 2 to 5 weeks
+     * Create additional Nodes
+
    Flow Graph: 4 to 6+ weeks
+     * Implement the model
+     * Space Operations
 
 Schedule
 ^^^^^^^^
