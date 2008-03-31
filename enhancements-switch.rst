@@ -13,6 +13,7 @@ The idea is that this code:
 
 ::
 
+    #!python
     if a == 1:
         BLOCK
     elif 2 == a:
