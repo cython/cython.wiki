@@ -110,10 +110,9 @@ In the end, NumPy support should be possible by declaring something similar to t
                 int nd = 1
                 bool checkbounds = True
     
-            @cython.inline
             @cython.unroll
-            @cython.template("dtype", "nd", "checkbounds")
-            def dtype __getitem__(numpy.ndarray(dtype, nd, checkbounds) self, object index):
+            @cython.template("rtype", "dtype", "nd", "checkbounds")
+            cdef inline rtype __getitem__(numpy.ndarray(dtype, nd, checkbounds) self, object index):
                 #
                 # This big function will be unrolled/computed into much simpler statements by the
                 # unroller at compile time.
