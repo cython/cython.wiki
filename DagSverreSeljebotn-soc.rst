@@ -2,8 +2,8 @@
 Developing Cython for Easy NumPy Integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Summary
-^^^^^^^
+Abstract
+^^^^^^^^
 
 This project is about improving several aspects of Cython in order to integrate NumPy in a better way. In short, the plan is to add a selected set of new features to Cython (like parametrized types, compiled operator overloads, and simple template support). This will in turn make it possible to improve NumPy integration with Cython.
 
@@ -13,10 +13,10 @@ Cython (http://cython.org) is a fork of the well-known Pyrex initiated by the SA
 
 NumPy (http://numpy.scipy.org/) is a Python module that is widely used for numerical calculations, however one is usually restricted to higher-level operations that operate on thousands of numbers at the time (because for-loops within the Python interpreter is too slow). Sometimes custom low-level loops are needed in addition, currently one often implement such loops in C or FORTRAN instead. Cython can here provide an alternative, allowing one to write code operating in a full Python environment with all its conveniences and in a Python-like syntax, while achieving the speed of the equivalent C code.
 
-The complete application can be found at http://wiki.cython.org/DagSverreSeljebotn/soc
+Details can be found at http://wiki.cython.org/DagSverreSeljebotn/soc/details
 
-Details
-^^^^^^^
+For mentors
+^^^^^^^^^^^
 
 The goal of the project is that it should be easy for Python and NumPy users to write fast for-loop calculations by writing Cython code that, with the exception of added type information, closely resembles the Python code they are used to. Example:
 
