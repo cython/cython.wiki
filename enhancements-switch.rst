@@ -64,11 +64,11 @@ Even being just a little bit smarter, supporting the following, has problems:
     if mystruct.some.entry == 1: ...
     elif mystruct.some.entry == 2: ...
 
-because mystruct might be a Python object with overloaded getattr (or property access methods), so that ``mystruct.some.entry`` can have a different value for each lookup. Granted, this is very obscure, but the mere possibility of it makes me reluctant to try to support anything like struct lookups.
+because fields with property access methods would have to be excluded, potentially being a source of confusing inconsistency (but I'm not sure - can such fields be typed to a native C ordinal type?). Anything looked up within Python objects would have to be excluded of course.
 
 The reason for these problems is that the C switch syntax clearly only does the lookup once, while supporting this latest snippet would mean converting multiple lookups into one lookup which is a more fundamental semantic change than converting a list of if-s to a switch.
 
-I.e., what this draft is about I think is documented behaviour for creating a C switch, rather than a magic optimization. (Of course, if a magic optimization is wanted then one can convert ifs with field lookups if the action of the field lookup is known compile-time.)
+I.e., what this draft is about I think is documented behaviour for creating a C switch, rather than a magic optimization, so that at least this time around simply requiring the exact same basic non-looked-up variable will do the trick.
 
 Background
 ^^^^^^^^^^
