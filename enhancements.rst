@@ -16,7 +16,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
       * [:enhancements/Ast/Visitor: Visitor Interface]
       * [:enhancements/Ast/Mutator: Mutator Interface]
    * [:enhancements/FlowGraph: FlowGraph]([:enhancements/FlowGraph/Status: Status])
- * Full Python syntax support
+ * Full Python syntax support (this is a 1.0 goal)
   * from blah [:enhancements/import: import *]
   * [:enhancements/with: with] statements
   * [:enhancements/closures: closures]
