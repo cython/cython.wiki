@@ -18,6 +18,7 @@ The solution to this is using [:enhancements/typeparameters: type arguments] to 
 
 ::
 
+    #!python
     c_numpy.ndarray(c_numpy.uint64, 3) # three-dimensional unsigned 64-bit int
     c_numpy.ndarray(dtype=c_numpy.float, nd=1) # one-dimensional float array
     c_numpy.ndarray(c_numpy.int32, mode=numpy.FORTRAN) # 32-bit int, number of dimensions not known compile-time, Fortran-contigous style
@@ -30,6 +31,7 @@ Possible type arguments:
 
 ::
 
+    #!python
     cdef c_numpy.ndarray(c_numpy.float, 2) x
     x = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception
 
@@ -43,6 +45,7 @@ If access mode is c_numpy.ND then access of the data happens by passing one coor
 
 ::
 
+    #!python
     arr[3, 4, 5] = 10 # nd parameter of arr is 3, mode is c_numpy.ND
 
 If the access mode is C or FORTRAN then only one coordinate should be passed, ie the buffer is accessed directly.
@@ -59,6 +62,7 @@ The following code manipulates a single pixel in a 2-D array with bounds checkin
 
 ::
 
+    #!python
     def invert_grayscale_pixel(c_numpy.ndarray img, int i, int j):
       if img.nd != 2:
         raise ValueError("Array is not 2-dimensional")
@@ -91,9 +95,76 @@ For contrast, the corresponding (must less efficient) Python code is this:
 
 ::
 
+    #!python
     def invert_grayscale_pixel(img, i, j):
      img[i, j] = 255 - img[i, j]
 
 The goal is automated translation of the **easy to read and write** code to the **fast code** above when a little bit of typing information is provided.
 
 (of course this is not entirely fair - most of the code is a constant overhead for accessing the array, so accessing more than one pixel would even it out a little bit.)
+
+Slices, picking etc.
+^^^^^^^^^^^^^^^^^^^^
+
+It is proposed that indexing operations that return new array objects (slicing, picking) doesn't try to do anything smart -- they simply construct new ndarray objects (full Python objects). One can either fall back to the Python implementation of the indexing operators, or reimplement them by calls to the appropriate internal NumPy code (in the latter example one might be able to do some tricks to avoid the tuple packing and unpacking, I'm not sure and it's not a big issue).
+
+The alternative to this would be to provide for generating plain C for loops to create from examples like this:
+
+::
+
+    #!python
+    for cols in A[,:]:
+        for cell in cols:
+            print cell
+
+but it seems to be beyond our reach for some time. Once automatic type inference is in place, one can return a subclass of ndarray containing compile-time information about the slicing one is performing, but this is very advanced. (Of course, a manual parse tree transform doing this specific case is possible but hardly worth it either.)
+
+Advanced iteration
+^^^^^^^^^^^^^^^^^^
+
+ndenumerate
+^^^^^^^^^^^
+
+It would be nice to have support for turning this:
+
+::
+
+    #!python
+    ndarray(3, numpy.int) arr = ...
+    cdef int i, j, k, value
+    for i, j, k, value in ndenumerate(arr):
+        ...
+
+into
+
+::
+
+    #!python
+    ndarray(3, numpy.int) arr = ...
+    cdef int i, j, k, value
+    for i in range(arr.shape[0]):
+        for j in range(arr.shape[1]):
+            for k in range(arr.shape[2]):
+                value = arr[i,j,k]
+        ...
+
+which can be compiled to very efficient C.
+
+Another option is to generate a different order automatically when the array is not C-ordered, but this either requires a combinatorial explosion in the generated code according to the number of dimensions or a while-loop with some if-tests to create the right indices for each iteration. Depending on CPU caching some if-tests might be faster than jumping too much around in memory, but it really is a border case. So I'll leave this aside for now.
+
+Anyway, this can only be performed by a parse tree transform for now. Looking ahead, one could (very hypothetically) implement something like compile-time optimization of generators: Functions using the yield keyword are when iterated directly in a for loop (and only then) turned into functions taking a callback closure, and the whole thing is then unrolled and inlined, basically replacing the original for-statement with the called function and the body of the original for-loop at every yield. Then something like this might work, doing the transformation above by compile-time unrolling and inlining (but I am really pushing it here and this is years ahead, if ever):
+
+::
+
+    #!python
+    @cython.unroll(recursively=True)
+    cdef object ndenumerate_helper(indices, ndarray(nd=ND) arr) [ND]:
+        if len(indices) == ND:
+            yield tuple(indices + [arr[*indices]])
+        else:
+            for i in arr.shape[len(indices)]:
+                for x in ndenumerate_helper(indices + [i], arr): yield x
+    
+    cdef inline object ndenumerate(ndarray(nd=ND) arr) [ND]:
+        return ndenumerate_helper([], arr)
+
