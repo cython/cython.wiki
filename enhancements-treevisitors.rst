@@ -48,4 +48,70 @@ It is also possible to do stuff like this automatically by type introspection an
 Queries
 ^^^^^^^
 
-More later...
+Some sort of query language decorating member functions (we can type the decorators out for Python 2.3 support, but using Python 2.4 syntax below for brevity).
+
+For instance, find a decent Python XPath engine, then throw a standard W3C DOM on top of our structures, and we're ready for action. Proposed DOM is to let every node occupy two levels in the three, one for their "type" and one by listing their children attribute names (level 1, 3, 5 would be node types, level 2, 4, 6 would be attribute names).
+
+::
+
+    if a: pass
+
+would be represented by the DOM API as (the "XML" will never hit string representation at any time of course):
+
+::
+
+    <if>
+      <condition>
+        <name name="a"/>
+      </condition>
+      <body>
+        <pass>
+      </body>
+    </if>
+
+Then one can do:
+
+::
+
+    #!python
+    import cython.dom as d
+    
+    class MyTransform(TemplateMatchTransform):
+      @template("if_node[parent::*/parent:module]")
+      def if_tests_in_module_scope(self, node, name):
+          ...
+    
+    
+      @template("funcdef_node//funcdef_node")
+      def inner_functions(self, node, name):
+          ...
+    
+
+Real example: The for-in to for-from transformation example has this "selection":
+
+::
+
+    #!python
+            if isinstance(node, Nodes.ForInStatNode) and \
+                    isinstance(node.iterator, ExprNodes.IteratorNode) and \
+                    isinstance(node.iterator.sequence, ExprNodes.SimpleCallNode) and \
+                    isinstance(node.iterator.sequence.function, ExprNodes.NameNode) and \
+                    node.iterator.sequence.function.name == "range":
+
+which would be this in XPath (playing with the idea of letting functions acts as transforms as well):
+
+::
+
+    #!python
+    @template('forin_node[iterator/iterator_node/sequence/simplecall_node/function/name_node[@name = "range"]]')
+    def forin_to_forfrom(node):
+      ...
+
+Pros:
+ * Very convenient for more complex matches
+ * One can optimize compiler performance by using a good XPath engine, which is a well studied problem, so we don't have to reinvent the wheel for some of the most complex queries (where we'd probably implement a suboptimal algorithm)
+
+Discussion
+^^^^^^^^^^
+
+DagSverreSeljebotn: I think one should look into XPaths for when the power is needed, but make it very optional and have visitor patterns be the most common choice.
