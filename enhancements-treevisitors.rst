@@ -111,6 +111,10 @@ Pros:
  * Very convenient for more complex matches
  * One can optimize compiler performance by using a good XPath engine, which is a well studied problem, so we don't have to reinvent the wheel for some of the most complex queries (where we'd probably implement a suboptimal algorithm)
 
+This is a naive XPath 2 implementation: http://sourceforge.net/projects/webpath
+
+Some quick testing makes me very confident that making this work with any tree we come up with is very little work, the only problem would be performance. In order to hack something like XSLT "match", one would select a nodeset and check on node id on traversal (possibly setting manual priorities, or extend the XPath lib to compute expression complexity according to XSLT spec).
+
 Discussion
 ^^^^^^^^^^
 
