@@ -84,3 +84,10 @@ Interrogate
 http://panda3d.net/wiki/index.php/Interrogate
 
 This works similar to SWIG.  It created dynamic link libraries that can be used both from python and c++ via the Python C API.  No other files are needed.  Its not very well documented but is used in several commercial mmorpg's and is native to the [http://panda3d.org Panda3d] engine.  The method is pretty robust supporting templates, default parameters, function overloading and some other arcade c++ features.
+
+Robin
+^^^^^
+
+http://robin.python-hosting.com/
+
+Just saw this, seems like a good option, but haven't looked at it in detail.
