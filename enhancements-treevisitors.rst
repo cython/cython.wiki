@@ -132,6 +132,8 @@ while a more decent implementation would be something like (note that the = oper
       ...
     
 
+(BTW, to use the XPaths above, // is always prepended. Really, they are XSLT matches, which are not the same thing as XPath but very similar.)
+
 Pros:
  * Convenient for more complex matches
  * The W3C DOM can also be used to for instance use [http://www.logilab.org/859 : xmldiff] in order to compare two parse trees, making writing tests easy (for testing purposes, so speed doesn't matter)
@@ -141,6 +143,10 @@ Pros:
 This is a naive XPath 2 implementation written entirely in Python: http://sourceforge.net/projects/webpath
 
 Some quick testing makes me very confident that making this work with any tree we come up with is very little work, the "only" problem would be performance. In order to hack something like XSLT "match", one would select a nodeset and check on node id on traversal (possibly setting manual priorities, or extend the XPath lib to compute expression complexity according to XSLT spec).
+
+In order for this to work more efficiently though it would be necesarry to implement "parallell XPaths" (working through many XPaths in parallell in a search) and an XPath combiner; giving something like a state machine that's traversed during tree traversal. Attractive, but perhaps overkill for the simple problem one is trying to solve here.
+
+Finding an XSLT implementation written in Python (or at least able to operate on any foreign DOM) could be better, but finding that is not likely as efficient XPath implementations probably must cooperate closely with the DOM it operates on.
 
 Discussion
 ^^^^^^^^^^
