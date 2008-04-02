@@ -114,9 +114,23 @@ which would be this in XPath (playing with the idea of letting functions acts as
 ::
 
     #!python
-    @template('p:forin[iterator/p:iterator/sequence/p:simplecall/function/p:name[@name = "range"]]', ns={"p": "cython:pyrextree"})
+    @template('p:forin[iterator/p:iterator/sequence/p:simplecall/function/p:name[@name = "range"]]', nses={"p": "cython:pyrextree"})
     def forin_to_forfrom(node):
       ...
+
+while a more decent implementation would be something like (note that the = operator is generalized to set intersection in XPath!):
+
+::
+
+    #!python
+    @template(
+      'p:forin[iterator/p:iterator/sequence/p:simplecall[@fully_resolved_name = $rangefuncs]]',
+      nses={"p": "cython:pyrextree"},
+      vars={"rangefuncs" : ["__builtin__.range", "__builtin__.xrange"]}
+    )
+    def forin_to_forfrom(node):
+      ...
+    
 
 Pros:
  * Convenient for more complex matches
