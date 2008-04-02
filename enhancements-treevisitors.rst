@@ -50,7 +50,13 @@ Queries
 
 Some sort of query language decorating member functions (we can type the decorators out for Python 2.3 support, but using Python 2.4 syntax below for brevity).
 
-For instance, find a decent Python XPath engine, then throw a standard W3C DOM on top of our structures, and we're ready for action. Proposed DOM is to let every node occupy two levels in the three, one for their "type" and one by listing their children attribute names (level 1, 3, 5 would be node types, level 2, 4, 6 would be attribute names).
+For instance, find a decent Python XPath engine, then throw a standard W3C DOM on top of our structures, and we're ready for action. Proposed DOM:
+ * Let every node occupy two levels in the three, one for their "type" and one by listing their children attribute names (level 1, 3, 5 would be node types, level 2, 4, 6 would be attribute names)
+ * Have one namespace for each type of tree (for instance, "cython:pyrextree" and "cython:parsetree") which the nodes live in
+ * DOM attributes is used for looking up values in nodes (strings, ints) which are not children in the tree
+ * Child nodes are used for attributes which contain children in the tree
+ * One might want the children in a seperate namespace for brevity and clarity, for instance always the default namespace
+ * Attributes containing lists of children are expanded directly (ie many sibling nodes in the tree)
 
 ::
 
@@ -60,14 +66,19 @@ would be represented by the DOM API as (the "XML" will never hit string represen
 
 ::
 
-    <if>
+    #!xml
+    <p:if xmlns:p="cython:parsetree">
       <condition>
-        <name name="a"/>
+        <p:name name="a"/>
       </condition>
       <body>
-        <pass>
+        <p:statlist>
+            <stats>
+                <p:pass>
+            </stats>
+        </p:statlist>
       </body>
-    </if>
+    </p:if>
 
 Then one can do:
 
@@ -77,12 +88,12 @@ Then one can do:
     import cython.dom as d
     
     class MyTransform(TemplateMatchTransform):
-      @template("if_node[parent::*/parent:module]")
+      @template("p:module/body/p:if")
       def if_tests_in_module_scope(self, node, name):
           ...
     
     
-      @template("funcdef_node//funcdef_node")
+      @template("p:funcdef//p:funcdef")
       def inner_functions(self, node, name):
           ...
     
@@ -103,13 +114,14 @@ which would be this in XPath (playing with the idea of letting functions acts as
 ::
 
     #!python
-    @template('forin_node[iterator/iterator_node/sequence/simplecall_node/function/name_node[@name = "range"]]')
+    @template('p:forin[iterator/p:iterator/sequence/p:simplecall/function/p:name[@name = "range"]]', ns={"p": "cython:pyrextree"})
     def forin_to_forfrom(node):
       ...
 
 Pros:
  * Convenient for more complex matches
  * The W3C DOM can also be used to for instance use [http://www.logilab.org/859 : xmldiff] in order to compare two parse trees, making writing tests easy (for testing purposes, so speed doesn't matter)
+ * XML serialization comes automatically (useful for debugging, won't be used for production purposes!)
  * One can optimize compiler performance by using a good XPath engine, which is a well studied problem, so we don't have to reinvent the wheel for some of the most complex queries (where we'd probably implement a suboptimal algorithm)
 
 This is a naive XPath 2 implementation written entirely in Python: http://sourceforge.net/projects/webpath
