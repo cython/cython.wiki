@@ -2,7 +2,7 @@
 Generic tree visitors
 ^^^^^^^^^^^^^^^^^^^^^
 
-Abstract
+Overview
 ^^^^^^^^
 
 In the future, we might have both an Abstract Syntax Tree (AST) and a bit later in the compilation phase, a tree that contains the (remains of the) current Cython compiler which I'll call the Pyrex tree (since it is mostly a legacy from the Pyrex implementation).
@@ -108,12 +108,13 @@ which would be this in XPath (playing with the idea of letting functions acts as
       ...
 
 Pros:
- * Very convenient for more complex matches
+ * Convenient for more complex matches
+ * The W3C DOM can also be used to for instance use [http://www.logilab.org/859 : xmldiff] in order to compare two parse trees, making writing tests easy (for testing purposes, so speed doesn't matter)
  * One can optimize compiler performance by using a good XPath engine, which is a well studied problem, so we don't have to reinvent the wheel for some of the most complex queries (where we'd probably implement a suboptimal algorithm)
 
 This is a naive XPath 2 implementation written entirely in Python: http://sourceforge.net/projects/webpath
 
-Some quick testing makes me very confident that making this work with any tree we come up with is very little work, the only problem would be performance. In order to hack something like XSLT "match", one would select a nodeset and check on node id on traversal (possibly setting manual priorities, or extend the XPath lib to compute expression complexity according to XSLT spec).
+Some quick testing makes me very confident that making this work with any tree we come up with is very little work, the "only" problem would be performance. In order to hack something like XSLT "match", one would select a nodeset and check on node id on traversal (possibly setting manual priorities, or extend the XPath lib to compute expression complexity according to XSLT spec).
 
 Discussion
 ^^^^^^^^^^
