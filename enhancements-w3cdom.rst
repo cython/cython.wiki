@@ -2,8 +2,25 @@
 W3C DOM access to trees
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Tree implementors
-^^^^^^^^^^^^^^^^^
+Introduction
+^^^^^^^^^^^^
+
+This facility can be used to put a subset of the W3C DOM (created for XML documents) on trees consisting of Python objects. The subset is:
+
+ * Read-only. Changes to the tree must be done by "normal" Python access to the object (so ifnode.body.append(something) might be ok and is outside of the DOM, but ifnode.insertAfter etc. is not supported)
+ * Only exports a Document, Elements, and Attributes, so that other DOM stuff like comments, processing instructions and so on doesn't come into it
+
+Why?
+^^^^
+
+ * Generic XPath implementations that can use any DOM can also use this
+ * xmldiff can be used for unit-testing purposes (ie one can use tools designed for DOMs and XML to see if two threes corresponds in the right way)
+ * For debugging purposes, it is possible to very easily use any DOM serializer to serialize the tree and have a peek at the contents
+
+Also, if write support is added it means that any XML transformation can be used - but that will probably not happen.
+
+Adding DOM support to a tree
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In order to provide DOM access to your tree, these steps must be followed:
 
