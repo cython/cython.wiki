@@ -4,6 +4,9 @@
 a new Parser for Cyhon
 ^^^^^^^^^^^^^^^^^^^^^^
 
+ * ([:enhancements/Parser/Status: Status])
+ * [:enhancements/Parser/Grammar: Cython Grammar File]
+
 The idea is to genereate the parser starting from the Python standard definition Grammar
 
 ::
