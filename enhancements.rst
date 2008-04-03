@@ -1,6 +1,6 @@
 This is a list of some of the stuff that we'd like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1] or perhaps even as [http://wiki.python.org/moin/SummerOfCode Google Summer of Code] projects.
 
-These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
+CEPs are isolated ideas and concepts. They do not need to be full specifications; once it is believed that a concept is understood in enough detail that it won't be refactored into other pieces it is a good candidate for a CEP. However as CEPs are implemented they should develop towards a higher level of specificity (and eventually serve as documentation of the feature).
 
 CEP 1xx - User experience
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -70,8 +70,3 @@ Changes in the internal Cython implementation.
  * [:enhancements/Parser: CEP 902 - Build parser from grammar file]
  * [:enhancements/Ast: CEP 903 - Abstract syntax treeAST]
  * [:enhancements/FlowGraph: CEP 904 - Control flow graph]
-
-Better forgotten
-^^^^^^^^^^^^^^^^
-
- * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
