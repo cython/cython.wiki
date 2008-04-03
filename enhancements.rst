@@ -31,6 +31,7 @@ These are by no means mutually exclusive. One common theme is perhaps moving muc
  * Distribution of [:declaration: declaration files]
  * [:enhancements/numpy: Better NumPy support]
  * [:enhancements/overloading: Function overloading]
+ * [:enhancements/syntaxhighlighting: Syntax highlighting] of Cython code in wiki
 
 Optimizations
 ^^^^^^^^^^^^^
