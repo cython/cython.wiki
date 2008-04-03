@@ -125,14 +125,14 @@ So if we convert each of these to function pointers and stick them in our extern
     cdef extern from "Rectangle.h":
         ctypedef struct c_Rectangle "Rectangle":
             int x0, y0, x1, y1
-            int (*getLength)()
-            int (*getHeight)()
-            int (*getArea)()
-            void (*move)(int dx, int dy)
+            int getLength()
+            int getHeight()
+            int getArea()
+            void move(int dx, int dy)
         c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
         void del_Rectagle "delete" (c_Rectangle *rect)
 
-Here, we have each of the methods declared as a function pointer, which will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
+This will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
 
 ----
 
@@ -210,6 +210,33 @@ It might take some experimenting by others (you?) to find the most elegant ways 
 
 Advanced C++ features
 ^^^^^^^^^^^^^^^^^^^^^
+
+Exceptions
+^^^^^^^^^^
+
+Cython cannot trow C++ exceptions, or catch them with a try-except statement,
+but it is possible to declare a function as potentially raising an C++ exception and converting
+it into a Python exception. For example,
+
+::
+
+    cdef extern from "some_file.h":
+        cdef int foo() except +
+
+This will translate try and the C++ error into an appropriate Python exception (currently an ``IndexError`` on ``std::out_of_range`` and a ``RuntimeError`` otherwise (preserving the ``what()`` message).
+
+::
+
+        cdef int bar() except +MemoryError
+
+This will catch any C++ error and raise a Python MemoryError in its place. (Any Python exception is valid here.)
+
+::
+
+        cdef int raise_py_error()
+        cdef int something_dangerous() except +raise_py_error
+
+If ``something_dangerous`` raises a C++ exception then ``raise_py_error`` will be called, which allows one to do custom C++ to Python error "translations." If ``raise_py_error`` does not actually raise an exception a RuntimeError will be raised.
 
 Templates
 ^^^^^^^^^
