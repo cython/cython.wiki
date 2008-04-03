@@ -2,45 +2,76 @@ This is a list of some of the stuff that we'd like to see in Cython, and hopeful
 
 These are by no means mutually exclusive. One common theme is perhaps moving much of the code-generation logic into the type objects themselves.
 
- * Framework for writing [:enhancements/parsetreetransforms: encapsulated code tree transforms], to help with doing all the rest (prototype working, mostly done if wanted)
- * More automated [:enhancements/picking: picking]
- * Improved [:enhancements/cpp: C++ support]
- * Basic [:enhancements/typeinference: Type inference]
- * Support for [:enhancements/operators: operator overloading]
- * [:enhancements/typeparameters: Type arguments]
+CEP 1xx - User experience
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Improvement for specific usecases or libraries. These are bigger end-goals driving the development priorities and depends on other CEPs for the details.
+
+ * CEP 101 - Full Python 2.x syntax support (this is a 1.0 goal)
+ * [:enhancements/3000: CEP 102 - Full Python 3000 support]
+ * [:enhancements/cpp: CEP 103 - Improved C++ support]
+ * [:enhancements/numpy: CEP 104 - Better NumPy support]
+ * [:enhancements/syntaxhighlighting: CEP 105 - Syntax highlighting for common editors]
+ * [:declaration: CEP 106 - Package pxds for common libraries with Cython]
+
+CEP 2xx - Frontend
+^^^^^^^^^^^^^^^^^^
+
+Build system, command-line interface, library interface
+
+ * [:enhancements/build: CEP 201 - build system]
+ * CEP 202 - Plugin framework
+
+CEP 3xx - Pure Python support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Supporting more features for pure Python code (without Cython syntax extensions)
+
+ * [:enhancements/import: CEP 301 - from blah import *]
+ * [:enhancements/with: CEP 302 - with statements]
+ * [:enhancements/closures: CEP 303 - closures]
+ * [:enhancements/decorators: CEP 304 - decorators]
+ * [:enhancements/scope: CEP 305 - semantically correct scope]
+ * [:enhancements/locals: CEP 306 - better local variable handling]
+
+CEP 4xx - Support for wrapping C/C++ libraries
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Improved support for features in C/C++ code that is wrapped, often through extensions in the Cython declaration language.
+
+CEP 5xx - Cython language features
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Development of Cython as a language that is not covered by the 3xx or 4xx series.
+ * [:enhancements/pure: CEP 501 - Embedding Cython language extensions in valid Python syntax]
+ * [:enhancements/overloading: CEP 502 - Function overloading]
+ * [:enhancements/operators: CEP 503 - Compile-time operator overloading]
+ * [:enhancements/pickling: CEP 504 - Easier pickling of cdef classes]
+ * [:enhancements/typeinference: CEP 505 - Type inference]
+ * [:enhancements/typeparameters: CEP 506 - Parametrized types]
+ * [:enhancements/builtins: CEP 507 - Typing variables as Python builtin types]
+ * [:enhancements/inlining: CEP 508 - Compile-time computation/unrolling of functions]
+ * [:enhancements/methodtemplates: CEP 509 - Method templates]
+ * [:enhancements/inlineable: CEP 510 - Inlineable code in .pxd-files]
+
+CEP 6xx - Optimizations
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Generating smarter output C code.
+
+ * [:enhancements/switch: CEP 601 - Generate C switch statements]
+
+CEP 9xx - Cython internals
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Changes in the internal Cython implementation.
+
+ * [:enhancements/parsetreetransforms: CEP 901 - Seperate code tree transforms]
+ * [:enhancements/Parser: CEP 902 - Build parser from grammar file]
+ * [:enhancements/Ast: CEP 903 - Abstract syntax treeAST]
+ * [:enhancements/FlowGraph: CEP 904 - Control flow graph]
+
+Better forgotten
+^^^^^^^^^^^^^^^^
+
  * [:CodeGeneratorPluginArchitecture: Pluggable] type architecture
- * New Compiler's design
-   * [:enhancements/Parser: Parser]([:enhancements/Parser/Status: Status])
-      * [:enhancements/Parser/Grammar: Cython Grammar File]
-   * [:enhancements/Ast: AST]([:enhancements/Ast/Status: Status])
-      * [:enhancements/Ast/Visitor: Visitor Interface]
-      * [:enhancements/Ast/Mutator: Mutator Interface]
-   * [:enhancements/FlowGraph: FlowGraph]([:enhancements/FlowGraph/Status: Status])
- * Full Python syntax support (this is a 1.0 goal)
-  * from blah [:enhancements/import: import *]
-  * [:enhancements/with: with] statements
-  * [:enhancements/closures: closures]
-  * [:enhancements/decorators: decorators]
-  * semantically correct [:enhancements/scope: scope]
-  * more?
- * [:enhancements/pure: Pure] Python syntax support
- * [:enhancements/builtins: builtin types]
- * better [:enhancements/locals: local variable] handling
- * [:enhancements/build: build] system
- * [:enhancements/3000: Python 3000]
- * Distribution of [:declaration: declaration files]
- * [:enhancements/numpy: Better NumPy support]
- * [:enhancements/overloading: Function overloading]
- * [:enhancements/syntaxhighlighting: Syntax highlighting] of Cython code in wiki
-
-Optimizations
-^^^^^^^^^^^^^
-
- * [:enhancements/switch: Generate C switch statements]
-
-Brainstorming
-^^^^^^^^^^^^^
-
- * [:enhancements/inlining: Compile-time computation/unrolling of functions] - As a (simpler?) alternative to C++ template metaprogramming
- * [:enhancements/inlineable: Inlineable code in .pxd-files]
- * [:enhancements/methodtemplates: Method templates]
