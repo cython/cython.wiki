@@ -15,3 +15,5 @@ Comments
 ^^^^^^^^
 
 DagSverreSeljebotn: Would it be expensive to insert code at module startup to basically try to resolve all builtin functions used towards *-imports, and if they succeed then fail hard?
+
+ robertwb: No, I don't think this would be overly expensive. I think printing out a warning would be enough.
