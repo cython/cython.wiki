@@ -219,3 +219,19 @@ with corresponding ``.pyx`` file
             print "C", x, k
 
 Note: this also demonstrates how cpdef functions can override cdef functions.
+
+C++ Exception handling
+^^^^^^^^^^^^^^^^^^^^^^
+
+(Thanks to Felix Wu)
+
+cdef functions can now be declared as
+
+::
+
+    cdef int foo(...) except +
+    cdef int foo(...) except +TypeError
+    cdef int foo(...) except +python_error_raising_function
+
+in which case a Python exception will be raised when a C++ error is caught.
+See [[WrappingCPlusPlus]] for more details.
