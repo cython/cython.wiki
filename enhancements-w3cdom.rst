@@ -77,32 +77,33 @@ I currently have this running:
     
     dumpxml(A)
 
-using the standard Cython parser, yielding (ie no attributes yet)
+using the standard Cython parser, yielding
 
 ::
 
+    <?xml version='1.0' encoding='UTF-8'?>
     <pyr:ModuleNode xmlns:pyr='cython:pyrextree'>
       <body>
         <pyr:StatListNode>
           <stats>
             <pyr:SingleAssignmentNode>
               <lhs>
-                <pyr:NameNode/>
+                <pyr:NameNode name='a'/>
               </lhs>
               <rhs>
-                <pyr:BoolNode/>
+                <pyr:BoolNode value='True'/>
               </rhs>
             </pyr:SingleAssignmentNode>
             <pyr:IfStatNode>
               <if_clauses>
                 <pyr:IfClauseNode>
                   <condition>
-                    <pyr:NameNode/>
+                    <pyr:NameNode name='a'/>
                   </condition>
                   <body>
                     <pyr:PrintStatNode>
                       <args>
-                        <pyr:StringNode/>
+                        <pyr:StringNode value='Hello'/>
                       </args>
                     </pyr:PrintStatNode>
                   </body>
