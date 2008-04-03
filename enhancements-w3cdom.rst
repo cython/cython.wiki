@@ -60,3 +60,57 @@ Example:
     
 
 BTW, this is all easily implemented using a metaclass creating property accessors...
+
+Example/current progress
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+I currently have this running:
+
+::
+
+    #!python
+    A = parse_string_to_pyrex_tree("""
+    a = True
+    if a:
+        print "Hello"
+    """)
+    
+    dumpxml(A)
+
+using the standard Cython parser, yielding (ie no attributes yet)
+
+::
+
+    <pyr:ModuleNode xmlns:pyr='cython:pyrextree'>
+      <body>
+        <pyr:StatListNode>
+          <stats>
+            <pyr:SingleAssignmentNode>
+              <lhs>
+                <pyr:NameNode/>
+              </lhs>
+              <rhs>
+                <pyr:BoolNode/>
+              </rhs>
+            </pyr:SingleAssignmentNode>
+            <pyr:IfStatNode>
+              <if_clauses>
+                <pyr:IfClauseNode>
+                  <condition>
+                    <pyr:NameNode/>
+                  </condition>
+                  <body>
+                    <pyr:PrintStatNode>
+                      <args>
+                        <pyr:StringNode/>
+                      </args>
+                    </pyr:PrintStatNode>
+                  </body>
+                </pyr:IfClauseNode>
+              </if_clauses>
+            </pyr:IfStatNode>
+          </stats>
+        </pyr:StatListNode>
+      </body>
+    </pyr:ModuleNode>
+
