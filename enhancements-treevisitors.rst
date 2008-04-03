@@ -16,6 +16,37 @@ One might filter it (input and output have same basic format but some changes ar
  * One has some tree or graph in one form or another that one wants to operate on.
  * In a lot of cases, it is natural to talk about input and output because they have different formats (like, Pyrex tree -> C source code, or AST -> control flow graph). In other cases, one might, but often it is cleaner and more easily testable to work with input and output.
 
+Efficient tree transform processes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This is a bit complicated (impossible?) to follow, I need to braindump it for now.
+
+In many places it is likely to have many small, decoupled algorithms/changes to the tree. For instance, consider the post-parsing phase: Lots of small changes are likely to happen all over the tree.
+
+One is left with three possibilities:
+ * Do a full tree traversal for every single syntax change
+ * Have all changes for a phase within the same module
+ * Simply assign priorites to changes, and have all changes combined into one transform automatically.
+
+The rest is about doing the last one.
+
+Some of the changes might trigger simply on node type, which is what Fabrizio's examples for the "with" transform etc. does. However other changes, such as "for in => for from" has a lot more complex criteria. Therefore the second option above might mean that one should look into basically have a node match state machine traversal of the tree, namely:
+
+ * For each phase in the compiler, the aggregate of the match selections of the transforms/tree changes that should happen make up a state machine coupling a tree traversal state to a Python function that makes a change in the tree. Also the order of the transformations are kept.
+ * A tree traversal happens, updating our state in the tree as we move along. Some states (ie set of current future matches within this subtree) might contain predicates, in that case we fork a sub-traversal to resolve the status of the predicate without really changing our position.
+ * For each position in the tree, start a transform process:
+  1. Set CT to point to the first transformation.
+  2. Look in the state machine to see if a transformation with order >= CT applies for this node.
+  3. If so, run the transform on the node and take the result and put it in the tree. Also backtrack the state machine one node and "revisit" this node again, but with an incremented CT.
+
+Keeping track of CT rules out infinite cycles (a with transform changes to a for changes to a with changes to a ...).
+
+The result should be idistinguishable from running the transforms in order on the tree, but one only needs to traverse it once. (This also means than rather than actually implementing the mess above, one can stub it by applying the transforms one after another, but make sure the API is up to the job.)
+
+If our position indicates a match, it will contain a list of transforms to apply. The
+
+I believe that heavy hacking of webpath mentioned below can provide such a state machine. If not, one might simply drop this.
+
 Visitor pattern
 ^^^^^^^^^^^^^^^
 
