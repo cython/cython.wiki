@@ -235,3 +235,8 @@ cdef functions can now be declared as
 
 in which case a Python exception will be raised when a C++ error is caught.
 See [[WrappingCPlusPlus]] for more details.
+
+Synonyms
+^^^^^^^^
+
+``cdef import from`` means the same thing as ``cdef extern from``
