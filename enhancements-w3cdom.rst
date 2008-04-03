@@ -26,11 +26,13 @@ Adding DOM support to a tree
 
 In order to provide DOM access to your tree, these steps must be followed:
 
- * Inherit from PyDOMNode (or, within Cython, CythonNode)
- * Somehow declare a nodeName attribute (though it will default to the class name)
+ * Inherit from PyObjDOMNode (or, within Cython, CythonNode)
+ * Somehow declare a localName attribute (though it will default to the class name)
  * Somehow declare a namespaceUri attribute (though it will default to the empty string)
-
-**Children:** Define ``__childattrs__`` as a list containing the attribute names of the children nodes. This **must** be defined directly in the class body and not set on the instance; however it is possible to use the *class method* ``__getchildattrs__`` instead.
+ * Somehow declare a prefix attribute (or set to None if no prefix is wanted)
+ * Do not use any DOM-reserved names. Currently provided automatically (must not collide): nodeName, tagName, isSameNode, parentNode, ownerDocument, childNodes
+ * Define ``__domchildattrs__`` as a list containing the attribute names of the children nodes. All attributes listed here must either be a PyObjDOMNode itself, or a list of such (a node directly is treated like a list with one item). Any objects assigned to the attribute or inserted into a list assigned to the attribute will automatically have its parentNode and ownerDocument updated accordingly ``__domchildattrs__`` is read by a metaclass so it must be set on the class, on the object instance.
+ * Define ``__domvalueattrs__``. These are attributes that should be exported as DOM attributes on the node. They will be run through ``str`` conversion (to have custom formatting for the DOM, simply define a readable property that does the string conversion). A more complex conversion facility may be added...
 
 The children can then be accessed as normal attributes, however the assigned object's ``parentNode`` will automatically be updated on assignment and set to None when something else is assigned instead. It is ok to assign lists to the attributes, if so, the parentNode of all the items in the list (which are assumed to also be nodes) are updated as they are added to or removed from the list.
 
