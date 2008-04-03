@@ -5,6 +5,7 @@ Control Flow Graph
 
  * Author: [:FabrizioM: FabrizioM]
  * Status: Prototype/Unpublished
+ * ([:enhancements/FlowGraph/Status: Status])
 
 This document describes the flow graph structure and some of the issues that it resolves:
 
