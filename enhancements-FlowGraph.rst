@@ -3,7 +3,7 @@
 Control Flow Graph
 ^^^^^^^^^^^^^^^^^^
 
- * **Community status:** Accepted
+ * **Status:** Wanted
  * **Implementation status:** Prototyped (not published)
  * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
  * [:enhancements/FlowGraph/Status: Test status]
