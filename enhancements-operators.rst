@@ -1,5 +1,5 @@
 
-CEP 503 - Compile-time pperator overloading
+CEP 503 - Compile-time operator overloading
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted
