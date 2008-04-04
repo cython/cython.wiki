@@ -2,7 +2,7 @@
 CEP 903 - Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Community status:** Accepted
+ * **Community status:** Wanted
  * **Implementation status:** Prototyped
  * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
  * [:enhancements/Ast/Status: Test status]
