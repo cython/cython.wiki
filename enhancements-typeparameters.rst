@@ -1,9 +1,10 @@
 
-Proposal: Type arguments
-^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 506 - Parametrized types
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Prototype patch supplied (parsing only)
+ * **Status:** Wanted
+ * **Implementation status:** Not started
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 Description
 ^^^^^^^^^^^
