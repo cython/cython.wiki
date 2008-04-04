@@ -1,9 +1,12 @@
 [[TableOfContents(2)]]
 
-An Abstract Syntax Tree for Cython (AST)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 903 - Abstract Syntax Tree
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * ([:enhancements/Ast/Status: Status])
+ * **Community status:** Wishlist
+ * **Implementation status:** Prototyped
+ * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
+ * [:enhancements/Ast/Status: Test status]
 
 This Page describes the idea of introducing an Abstract Syntax Tree in Cython.
 
