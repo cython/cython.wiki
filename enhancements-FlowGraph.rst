@@ -3,9 +3,10 @@
 Control Flow Graph
 ^^^^^^^^^^^^^^^^^^
 
- * Author: [:FabrizioM: FabrizioM]
- * Status: Prototype/Unpublished
- * ([:enhancements/FlowGraph/Status: Status])
+ * **Community status:** Accepted
+ * **Implementation status:** Prototyped (not published)
+ * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
+ * [:enhancements/FlowGraph/Status: Test status]
 
 This document describes the flow graph structure and some of the issues that it resolves:
 
