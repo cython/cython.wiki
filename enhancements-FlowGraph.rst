@@ -1,7 +1,7 @@
 ## page was renamed from enhancements/Ast/FlowGraph
 
-Control Flow Graph
-^^^^^^^^^^^^^^^^^^
+CEP904 - Control Flow Graph
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted
  * **Implementation status:** Prototyped (not published)
