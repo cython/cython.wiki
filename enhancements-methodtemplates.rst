@@ -1,9 +1,10 @@
 
-Methods templates
-^^^^^^^^^^^^^^^^^
+CEP 509 - Method templates
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Idea
+ * **Status:** Wanted
+ * **Implementation status:** Not started
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 This is about "template methods": Methods that have a set of compile-time parameters (types and constants) and are duplicated once for each used combination of parameters.
 
