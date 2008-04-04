@@ -1,9 +1,10 @@
 
-Inlineable code in .pxd files
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP510 - Inlineable code in .pxd files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Idea
+ * **Status:** Wanted
+ * **Implementation status:** Not started
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 Warning: The author has no experience with the differences between pxd and pyx file and is making big assumptions all over the place. Somebody should look over this and remove this note if things are ok.
 
