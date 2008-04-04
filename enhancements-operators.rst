@@ -2,8 +2,9 @@
 Operator overloading
 ^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Idea
+ * **Status:** Wanted
+ * **Implementation status:** Not started
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 What could one want to do with operator overloading in Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
