@@ -2,7 +2,9 @@
 Function overloading
 ^^^^^^^^^^^^^^^^^^^^
 
- * Status: Idea
+ * **Status:** Wanted
+ * **Implementation status:** Not started
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 Function/method overloading is about calling different functions depending on the types of the arguments:
 
