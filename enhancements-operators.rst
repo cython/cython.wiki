@@ -1,6 +1,6 @@
 
-Operator overloading
-^^^^^^^^^^^^^^^^^^^^
+CEP 503 - Compile-time pperator overloading
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted
  * **Implementation status:** Not started
