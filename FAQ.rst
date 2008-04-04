@@ -1,10 +1,12 @@
+[[TableOfContents(2)]]
 
 Cython FAQ
 ^^^^^^^^^^
 
-QUESTION: What is the relation between Cython and Pyrex? Are the barriers between the two based on technical direction? Differing goals?
+What is the relation between Cython and Pyrex? Are the barriers between the two based on technical direction? Differing goals?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Somewhat. Cython is much more open to extensions than Pyrex. Greg usually says
 that he's still "designing" Pyrex as a language, so he will sometimes reject
 patches for design reasons that solve practical problems in a practical way,
@@ -40,22 +42,25 @@ immediately when it incorporates the changes of a new Pyrex version.
 
 -------------------------------------------------------------------------
 
-QUESTION: Can Cython generate C code for classes?
+Can Cython generate C code for classes?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Yes, these classes become fully fledged Python classes.
 
 -------------------------------------------------------------------------
 
-QUESTION: Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
+Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER: [:/cdef_derive: Yes it is]. The only exception is the type PyStringObject (str), which can only be subtyped by Python classes (not cdef classes). However, you can subtype PyUnicodeObject instead.
+**Answer**: [:/cdef_derive: Yes it is]. The only exception is the type PyStringObject (str), which can only be subtyped by Python classes (not cdef classes). However, you can subtype PyUnicodeObject instead.
 
 -------------------------------------------------------------------------
 
-QUESTION: Can I place the output under the BSD licence, or does it have to be the python-licence as well?
+Can I place the output under the BSD licence, or does it have to be the python-licence as well?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 You can use the output of Pyrex/Cython however you like (and lincense
 it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
 
@@ -75,7 +80,8 @@ they would like.
 
 -------------------------------------------------------------------------
 
-QUESTION: *Why does ** on int literals not work (as it seems to do in Pyrex)?*
+''Why does ** on int literals not work (as it seems to do in Pyrex)?''
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much
 discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
@@ -84,9 +90,10 @@ This is the only case I can think of that valid Pyrex is not valid Cython.
 
 -------------------------------------------------------------------------
 
-QUESTION: How to pass buffers that may contain 0 to Cython?
+How to pass buffers that may contain 0 to Cython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 There currently is no way of doing this directly into C code. You will have to
 accept the string buffer as an object. For efficient work with it, through a
 char *data, int size pair, you need to cimport Python C/API.
@@ -108,9 +115,10 @@ See the following example code:
 
 -------------------------------------------------------------------------
 
-QUESTION: Can Cython create objects or apply operators to locally created  objects as pure C code?
+Can Cython create objects or apply operators to locally created  objects as pure C code?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
 
 If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
@@ -127,9 +135,10 @@ for an example of very fast class creation (even without ``__init__`` call).
 
 -------------------------------------------------------------------------
 
-QUESTION: Why does Cython not always give errors for uninitialized variables?
+Why does Cython not always give errors for uninitialized variables?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Cython does some static checks for variable initialization before use during
 compile time, but these are very basic, as Cython has no definite knowledge
 what paths of code will be taken at runtime:
@@ -160,44 +169,49 @@ This is considered a BUG and will change in the future.
 
 -------------------------------------------------------------------------
 
-QUESTION: How well is Unicode supported?
+How well is Unicode supported?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 The support for Unicode is as good as CPythons, as long as you are using
 Unicode. But there is no C type available for Unicode strings and treating
 them as char * is not going to be correct.
 
 -------------------------------------------------------------------------
 
-QUESTION: Can I use builtins like len() with the C type char *?
+Can I use builtins like len() with the C type char *?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Yes you can. But the generated code will be inefficient, as len() only works
 on Python strings, so a temporary object needs to be created. It's better to
 use strlen() instead.
 
 -------------------------------------------------------------------------
 
-QUESTION: How can I interface numpy arrays using Cython?
+How can I interface numpy arrays using Cython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Follow the example: http://wiki.cython.org/WrappingNumpy
 
 -------------------------------------------------------------------------
 
-QUESTION: Is it possible to call my Python code form C?
+Is it possible to call my Python code form C?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
 
 -------------------------------------------------------------------------
 
-QUESTION: What is the difference between a .pxd and .pxi file? When should either be used?
+What is the difference between a .pxd and .pxi file? When should either be used?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-SHORT ANSWER:
+SHORT **Answer**:
 A .pxd file is associated to a specific Python module, a .pxi file is not.
 
-LONG ANSWER:
+LONG **Answer**:
 A .pxd file is a declaration file, and is used to declare classes, methods, etc. in a C extension module, (typically as implemented in a .pyx file of the same name). It can contain declarations only, i.e. no executable statements. One can ``cimport`` things from .pxd files just as one would import things in Python. Two separate modules cimporting from the same .pxd file will receive identical objects.
 
 A .pxi file is an include file and is textually included (similar to the C ``#include`` directive) and may contain any valid Cython code at the given point in the program. It may contain implementations (e.g. common cdef inline functions) which will be copied into both files. For example, this means that if I have a class A declared in a.pxi, and both b.pyx and c.pyx do ``include a.pxi`` then I will have two distinct classes b.A and c.A. Interfaces to C libraries (including the Python/C API) are usually declared in .pxi files (as they are not associated to a specific module).
@@ -206,9 +220,10 @@ Note that for technical reasons one cannot ``(c)import *``, so all names from a 
 
 -------------------------------------------------------------------------
 
-QUESTION: How do I access native Python file objects?
+How do I access native Python file objects?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ANSWER:
+**Answer**:
 See this small example of how to access Python file objects:
 
 ::
@@ -239,6 +254,17 @@ with simple test:
     import file_example
     x = file_example.ExampleUsingFile()
     x.printSomething(sys.stdout, "hello world!\n")
+
+----
+
+How do I declare a global variable?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:
+
+::
+
+    global variable
 
 ----
 
