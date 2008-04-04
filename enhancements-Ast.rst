@@ -1,4 +1,3 @@
-[[TableOfContents(2)]]
 
 CEP 903 - Abstract Syntax Tree
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -7,6 +6,8 @@ CEP 903 - Abstract Syntax Tree
  * **Implementation status:** Prototyped
  * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
  * [:enhancements/Ast/Status: Test status]
+
+[[TableOfContents(2)]]
 
 This Page describes the idea of introducing an Abstract Syntax Tree in Cython.
 
