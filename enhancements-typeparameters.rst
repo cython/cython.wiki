@@ -3,7 +3,7 @@ CEP 506 - Parametrized types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted
- * **Implementation status:** Not started
+ * **Implementation status:** Played with a bit...
  * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 Description
