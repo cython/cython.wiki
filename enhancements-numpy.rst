@@ -1,9 +1,9 @@
 
-NumPy integration
-^^^^^^^^^^^^^^^^^
+Improved NumPy integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn (though the ideas seems to have been around a long time)
- * Status: Idea
+ * **Status:** Wanted
+ * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 Accessing through the Python API is too slow, so with Cython one would like an additional API for NumPy access so that C code can be generated that operates directly on the internal NumPy structure.
 
