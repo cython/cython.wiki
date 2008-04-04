@@ -4,7 +4,7 @@
 CEP 902 - Build parser from grammar file
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Community status:** Wanted
+ * **Status:** Wanted
  * **Implementation status:** Prototyped
  * **Comments:** This is part of FabrizioM's GSoC 2008 project proposal
 
