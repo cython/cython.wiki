@@ -1,9 +1,9 @@
 
-Compile time unrolling
-^^^^^^^^^^^^^^^^^^^^^^
+CEP 508 - Compile time unrolling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Suggestion/brainstorming
+ * **Status:** Idea
+ * **Implementation status:** Not started
 
 This is a proposal for creating a code tree transform that will take a normal code-tree and perform compile-time unrolling, calculations etc. The purpose is not to be an optimizing compiler, but have a quick way of allowing some of the same programming techniques that C++ templates allow for.
 
