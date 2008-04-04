@@ -4,12 +4,9 @@
 CEP 902 - Build parser from grammar file
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Community status: Wishlist
- * Implementation status: Working prototype
- * Comments: This is part of FabrizioM's GSoC 2008 project proposal
-
- * ([:enhancements/Parser/Status: Status])
- * [:enhancements/Parser/Grammar: Cython Grammar File]
+ * **Community status:** Wishlist
+ * **Implementation status:** Prototyped
+ * **Comments:** This is part of FabrizioM's GSoC 2008 project proposal
 
 The idea is to genereate the parser starting from the Python standard definition Grammar
 
@@ -37,3 +34,6 @@ You generate the parser from a grammar file
     parser = build_parser ('Python24.gra')
 
 All this machinery is already done.
+
+ * ([:enhancements/Parser/Status: Status])
+ * [:enhancements/Parser/Grammar: Cython Grammar File]
