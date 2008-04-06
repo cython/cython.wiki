@@ -1,7 +1,7 @@
 Dynamic memory allocation is mostly a non-issue in Python.
 The simplest example is that of lists, which can grow to any required size.
 
-In Cython, on the other hand, this must be dealt with in a similar way to the usual C language: namely by using **malloc**,**realloc**and, importantly, **free**.
+In Cython, on the other hand, this must be dealt with in a similar way to the usual C language: namely by using **malloc**, **realloc** and, importantly, **free**.
 
 One can get a feeling for this need by studying the example contained in primes.pyx: the return array has a fixed, maximum length, which is hard coded in the script. This length cannot be changed at run time, to change it one has to recompile.
 
