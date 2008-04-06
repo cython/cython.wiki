@@ -5,7 +5,7 @@ CEP 903 - Abstract Syntax Tree
  * **Community status:** Wanted
  * **Implementation status:** Prototyped
  * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
- * [:enhancements/Ast/Status: Test status]
+ * [:enhancements/Ast/Status: Completion Status]
 
 [[TableOfContents(2)]]
 
@@ -102,9 +102,15 @@ Where the ast.For in the last line is:
         def accept(self, visitor):
             return visitor.visitFor(self)
 
-Notice here the visit Method. The AstNodes support the [:enhancements:/Ast/Visitor: VisitorPattern]
+Notice here the visit Method. Ast's Nodes support the [:enhancements/Ast/Visitor: VisitorPattern]
 
-Once you create the AST to convert it to the Cython actual representation you create a CythonVisitor:
+Creating the current Expression Tree from an AST
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The steps to generate the current Cython Expression Tree are:
+ 1. Create the AST by parsing the source file
+ 1. Create a CythonVisitor
+ 1. Visit the Ast with the CythonVisitor
 
 ::
 
@@ -172,7 +178,9 @@ at a high level should look like:
 
 Right now, handling the logic for different versions will involve to plug obscure if in the parser.
 
-More AST features:
+More AST features
+^^^^^^^^^^^^^^^^^
+
 On fly code injection
 For the example supporting the with statement ([:enhancements/with: an other proposal] will be easy:
 You simply detect the WithNode in the generate AST and replace it with an new generate AstNodes:
@@ -217,6 +225,55 @@ The above code is only a vision of how it would operate the With Transform, more
 
 For a complete FUNCTIONAL test case look at: /CythonVisitorTest
 
+Design changes
+^^^^^^^^^^^^^^
+
+Cython's current steps, for code transformation, are the following:
+
+ 1. analyse_declarations
+ 1. analyse_expressions
+ 1. generate_code
+
+analyse_declarations
+^^^^^^^^^^^^^^^^^^^^
+
+      current::
+            Make symbol table entries for all declarations at the current
+            level, both explicit (def, cdef, etc.) and implicit (assignment
+            to an otherwise undeclared name).
+      new::
+           this will be done in the CythonVisitor, after constructing the AST, it will be optimized
+           with all the transformation that does not require type or flow information.
+
+analyse_expressions
+^^^^^^^^^^^^^^^^^^^
+
+     current::
+             Determine the result types of expressions and fill in the
+             'type' attribute of each ExprNode. Insert coercion nodes into the
+             tree where needed to convert to and from Python objects.
+             Allocate temporary locals for intermediate results. Fill
+             in the 'result_code' attribute of each ExprNode with a C code
+             fragment.
+     new::
+          for each function will be constructed a [:enhancements/FlowGraph: FlowGraph].
+          By visiting its structure we can infer the types of local variables and modify the graph where needed.
+          After all the possible transformations are applied to the graph, the graph will be converted back to an aST subtree
+          and attacched to the main tree.
+
+generate_code
+^^^^^^^^^^^^^
+
+     current::
+         Emit C code for all declarations, statements and expressions.
+         Recursively applies the 3 processing phases to the bodies of
+         functions.
+    new::
+         this phase should be just a simple visitor that flattens the AST structure, or creates the DOM structure.
+
+Comments
+^^^^^^^^
+
 Pros
 ^^^^
 
@@ -234,9 +291,6 @@ Cons
 Thanks for reading! (and Sorry for the BAD English)
 
 -----
-
-Comments
-^^^^^^^^
 
 robertwb: Could you please write an example mutator for the visitWithNode? Re-creating and re-parsing a huge string is a bad idea on several levels (efficiency, loosing line number information, indentation woes, etc.)
 
