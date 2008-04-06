@@ -53,6 +53,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [:enhancements/inlining: CEP 508 - Compile-time computation/unrolling of functions]
  * [:enhancements/methodtemplates: CEP 509 - Method templates]
  * [:enhancements/inlineable: CEP 510 - Inlineable code in .pxd-files]
+ * [:enhancements/metaprogramming: CEP 511 - Metaprogramming support]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
