@@ -217,7 +217,7 @@ struct Bits {
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Indexing into a multi-dimension array, as in example 4.
- * Creating a custom cache function given a list of arguments and their sizes in bits.
+ * Creating a custom hash function given a list of arguments and their sizes in bits.
  * Given a set of values that can be computed, the functions that compute them, and the values needed by those functions, a transform could write a function which takes a value and calls just the needed functions in the necessary order to compute them.  QPX's XML output works that way: at runtime, it looks at the requested output elements, and does the minimum amount of computation needed to provide it.
 
 4. Simplifying syntax
@@ -225,7 +225,40 @@ struct Bits {
 
 If there's some idiom you find yourself using, rather than typing it out over and over again, you can create a transform to insert it for you.
  * An iterator which binds isFirst, isLast and index as well as the value.
- * when_debugging: a transform which takes a string and a block of code, and only compiles the code when the string is in a given list.  Used to not even compile debugging code when its not being used.
+ * when_debugging: a transform which takes a string and a block of code, and only compiles the code when the string is in a given list.  Used to not even compile debugging code when its not being used.  For example:
+ . {{{#!python numbers=no
+
+@compiletime
+names_to_ids = {}
+
+# Exists during compile time, then final value is used as initializer
+# in the C source, so it's available at runtime.
+@compileAndRuntime
+num_ids = 0
+
+# Only exists at runtime, so initializer runs on program startup.
+beingDebugged = [False] * num_ids  # Ideally this would be a C array.
+
+def getid(name):
+   if name in names_to_ids:
+      return names_to_ids[name]
+   else:
+      id = num_ids
+      names_to_ids[name] = id
+      num_ids += 1
+      return id
+
+deftrans when_debugging(name, *args):
+   id = getid(name)
+   return "if beingDebugged[$id]: when_debugging_internal($id, $name, *$args)"
+
+deftrans start_debugging(name):
+   return "beingDebugged[$getid(name)] = True"
+
+deftrans stop_debugging(name):
+   return "beingDebugged[$getid(name)] = False"
+
+This assumes some features I haven't described yet, like the ability for compile time variables to be saved then restored at runtime, and the ability to return statements when a transform is called as the top level of a statement expression.
 
 5. Other optimization
 ^^^^^^^^^^^^^^^^^^^^^
