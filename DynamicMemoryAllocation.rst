@@ -32,8 +32,8 @@ A very simple example of malloc usage is the following:
         cdef double *my_array = <double *>malloc(number * sizeof(double))
         cdef int i
         ran = random.normalvariate
-        for i from 0 <= i < num_steps:
+        for i from 0 <= i < number:
             my_array[i]=ran(0,1)
-        return [my_array[i] for i from 0 <= i < num_steps]
+        return [my_array[i] for i from 0 <= i < number]
 
 TODO: add comment on freeing the memory.
