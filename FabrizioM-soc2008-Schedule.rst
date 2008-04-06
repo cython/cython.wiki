@@ -1,14 +1,37 @@
+[[TableOfContents(2)]]
+
+Status: **Draft/Planning**
+
+Features
+^^^^^^^^
+
+Parser
+^^^^^^
+
+|| Infer and Write in BNF Cython's Grammar || 1-4 days||
+|| Create Cython's Parser Actions || 1-4 days||
+
+AST
+^^^
+
+|| Generate AST tree structure || 1 days||
+|| Extend basic python AST with CDefs || 3 days ||
+|| Match AST tree structure with the existing Expr Tree || 4-10 days||
+
+FlowGraph
+^^^^^^^^^
+
+|| Create FlowGraph Structure || 1 days ||
+|| Create Modifiers || 1 days ||
 
 Schedule
 ^^^^^^^^
-
-[[TableOfContents(2)]]
 
 May
 ^^^
 
 ||<-2:99%:#80C9FF> **Week 1**   ||
-|| **Stories** || ||
+|| **Stories** || **Effort** ||
 
 ||**May 26**||<#FFF2BF>Students begin coding for their GSoC projects ||
 
