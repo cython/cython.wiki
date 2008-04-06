@@ -9,7 +9,10 @@ Parser
 ^^^^^^
 
 || Infer and Write in BNF Cython's Grammar || 1-4 days||
-|| Create Cython's Parser Actions || 1-4 days||
+|| Create Cython's Parser Actions: Python has ~50 action methods of about ~15 lines of code
+I takes something like 1.5 h to test and implement a new action
+I assume that will be ~40/30 rules: 60 h of work, that is working for 6h a day ...
+|| best:7.5  worst:10 days ||
 
 AST
 ^^^
