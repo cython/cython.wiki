@@ -24,6 +24,7 @@ Quick Links
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
  * **Cython Installers**
    * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
+   * [:InstallingOnWindows: Installing Cython on Windows]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
  * [:Unsupported: Unsupported Python features] (aka TODO list)
  * [:enhancements: Enhancement proposals]
