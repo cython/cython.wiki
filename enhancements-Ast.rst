@@ -228,6 +228,8 @@ For a complete FUNCTIONAL test case look at: /CythonVisitorTest
 Design changes
 ^^^^^^^^^^^^^^
 
+**DRAFT**
+
 Cython's current steps, for code transformation, are the following:
 
  1. analyse_declarations
@@ -256,10 +258,11 @@ analyse_expressions
              in the 'result_code' attribute of each ExprNode with a C code
              fragment.
      new::
-          for each function will be constructed a [:enhancements/FlowGraph: FlowGraph].
-          By visiting its structure we can infer the types of local variables and modify the graph where needed.
+          for each function will be constructed a [:enhancements/FlowGraph: FlowGraph] by visiting it with a FlowGraphBuilder(Visitor).
+          The graph will be analyzed with well know standard techniques, with the objective of infer every variable's type, and apply transformation where needed.
+          (i.e. dead code removal)
           After all the possible transformations are applied to the graph, the graph will be converted back to an aST subtree
-          and attacched to the main tree.
+          and attached to the main tree.
 
 generate_code
 ^^^^^^^^^^^^^
@@ -268,6 +271,15 @@ generate_code
          Emit C code for all declarations, statements and expressions.
          Recursively applies the 3 processing phases to the bodies of
          functions.
+
+         1. **generate_function_definitions**
+            Emit C code for the definitions of any structs,
+            unions, enums and functions defined in the current
+            scope-block.
+
+         1. **generate_execution_code**
+            Emit C code for executable statements.
+
     new::
          this phase should be just a simple visitor that flattens the AST structure, or creates the DOM structure.
 
