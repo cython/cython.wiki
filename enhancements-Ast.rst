@@ -283,6 +283,39 @@ generate_code
     new::
          this phase should be just a simple visitor that flattens the AST structure, or creates the DOM structure.
 
+With the current implementation, the code generation and the type inference are mixed in the same place, look for example at
+         {{{
+#!python
+#
+class FuncDefNode(Node):
+# ...
+def generate_function_definitions(self, env, code, transforms):
+        code.mark_pos(self.pos)
+
+        # XXX A code generator should know anything about a Program Scope!
+        genv = env.global_scope()
+        lenv = LocalScope(name = self.entry.name, outer_scope = genv)
+        lenv.return_type = self.return_type
+        code.init_labels()
+        self.declare_arguments(lenv)
+        # XXX
+
+        # XXX This Phase should not be here!
+        transforms.run('before_analyse_function', self, env=env, lenv=lenv, genv=genv)
+        self.body.analyse_declarations(lenv)
+        self.body.analyse_expressions(lenv)
+        transforms.run('after_analyse_function', self, env=env, lenv=lenv, genv=genv)
+        # XXX
+
+        # Just this
+        self.generate_interned_num_decls(lenv, code)
+        self.generate_interned_name_decls(lenv, code)
+        self.generate_py_string_decls(lenv, code)
+        self.generate_cached_builtins_decls(lenv, code)
+        self.generate_const_definitions(lenv, code)
+
+All this enhancements will be applied GRADUALLY.
+
 Comments
 ^^^^^^^^
 
