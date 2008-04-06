@@ -9,27 +9,31 @@ To gain access to these function is very easy: just include "stdlib.pxi".
 
 At the present time, this amounts to including the following lines:
 
-cdef extern from "stdlib.h":
-    ctypedef unsigned long size_t
-    void free(void *ptr)
-    void *malloc(size_t size)
-    void *realloc(void *ptr, size_t size)
-    size_t strlen(char *s)
-    char *strcpy(char *dest, char *src)
+::
+
+    cdef extern from "stdlib.h":
+        ctypedef unsigned long size_t
+        void free(void *ptr)
+        void *malloc(size_t size)
+        void *realloc(void *ptr, size_t size)
+        size_t strlen(char *s)
+        char *strcpy(char *dest, char *src)
 
 This directly imports the required functions from C standard library.
 
 A very simple example of malloc usage is the following:
 
-import random
-include "stdlib.pxi"
+::
 
-def random_noise(int number=1):
-    cdef double *my_array = <double *>malloc(number * sizeof(double))
-    cdef int i
-    ran = random.normalvariate
-    for i from 0 <= i < num_steps:
-        my_array[i]=ran(0,1)
-    return [my_array[i] for i from 0 <= i < num_steps]
+    import random
+    include "stdlib.pxi"
+    
+    def random_noise(int number=1):
+        cdef double *my_array = <double *>malloc(number * sizeof(double))
+        cdef int i
+        ran = random.normalvariate
+        for i from 0 <= i < num_steps:
+            my_array[i]=ran(0,1)
+        return [my_array[i] for i from 0 <= i < num_steps]
 
 TODO: add comment on freeing the memory.
