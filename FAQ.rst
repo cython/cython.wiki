@@ -123,15 +123,36 @@ No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calli
 
 If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
 
-For the ``__new__`` technique in use, see the PY_NEW macro here:
+To get an equivalent of the ``__new__()`` technique, you can define this PY_NEW macro in a C header file ("theheader.h"):
 
-http://codespeak.net/svn/lxml/trunk/src/lxml/etree_defs.h
+::
 
-and its usage at the bottom of this source file:
+    /* in FILE "theheader.h" */
+    
+    #define PY_NEW(T) \
+         (((PyTypeObject*)(T))->tp_new( \
+                 (PyTypeObject*)(T), __pyx_empty_tuple, NULL))
 
-http://codespeak.net/svn/lxml/trunk/src/lxml/dtd.pxi
+and then define it as a Cython function as follows:
 
-for an example of very fast class creation (even without ``__init__`` call).
+::
+
+    cdef class ExampleClass:
+        cdef int _value
+        def __init__(self):
+            raise TypeError("This class cannot be instantiated from Python")
+    
+    cdef extern from "theheader.h":
+        # macro call to 't->tp_new()' for fast instantiation
+        cdef ExampleClass NEW_EXAMPLE_CLASS "PY_NEW" (object t)
+    
+    cdef ExampleClass _factory():
+        cdef ExampleClass instance
+        instance = NEW_EXAMPLE_CLASS(MyClass)
+        instance._value = 1
+        return instance
+
+This is the fastest way to instantiate an extension class, even without a call to ``__init__``. Note: while all Python class members will be initialised to None, you have to take care to initialise the C members. A factory function is a good place to do so.
 
 -------------------------------------------------------------------------
 
