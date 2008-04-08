@@ -4,6 +4,8 @@ Uneval psuedo-function
 
 Background: This is the result of a discussion between DagSverreSeljebotn and MartinCMartin; [:enhancements/uneval/emails: see here]. Long-term it would be an approach to unify [:enhancements/metaprogramming: CEP 511 (macro meta-programming)] with [:enhancements/inlining: CEP 508 (compile-time unrolling meta-programming)]. (The latter is a bit poorly explained in the wiki, however if you are really interested read the emails linked to for a better explanation.)
 
+The word macro everywhere refers to the LISP meaning (not the much less ambitious C meaning, which is basically covered by inline functions).
+
 In the below I'll assume
 
 ::
