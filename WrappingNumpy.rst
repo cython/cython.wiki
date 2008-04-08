@@ -52,7 +52,7 @@ use like
 Alternative
 ^^^^^^^^^^^
 
-One can also cimport the numpy types from the c_numpy.pxd file.
+One can also cimport the numpy types from the c_numpy.pxd file (for example in Debian it is located at /usr/share/doc/python-numpy/pyrex/c_numpy.pxd).
 
 Discussion
 ^^^^^^^^^^
