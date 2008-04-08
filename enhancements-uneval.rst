@@ -52,7 +52,9 @@ The code tree should overload str in order to provide nice formatting.
     >>> print str(tree)
     a = 23
     b = a ** global_var - sin(23)
+    b
 
+(Or "return b"...not sure...)
 Note that this is a "reformatting" of the tree so might not be identical with the input code snippet.
 
 tree.eval()
