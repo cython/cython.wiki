@@ -134,7 +134,7 @@ Note that the above would remove any side-effects coming from expressions that a
 ::
 
     #!python
-    deriv(x**3 + sin(34))
+    deriv(x**3 + sin(34), "x")
 
 Here, sin is never even called. In order to always have side-effects run, one can insert an extra node.eval() before modifying the tree (in the case above, one would insert "node.eval()" lines before returning 1 and 0, in order to fire off side-effects but discard the results, since that is when nodes are dropped).
 
