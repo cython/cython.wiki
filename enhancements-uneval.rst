@@ -95,7 +95,7 @@ On eval(), side-effects will be fired again up to the first named node in the tr
     Hello 3
     4
 
-*Note:* In macros below, it is actually wanted to have side-effects run one level further down, ie basically ignore that the root node is named. This must be solved somehow (a parameter "param=True" in the tree would do, but perhaps one can do better).
+*Note:* In macros below, it is actually wanted to have side-effects run one level further down, ie basically ignore that the root node is named. This must be solved somehow (a parameter "param=True" in the root would do, but perhaps one can do better).
 
 Real use: Macros
 ^^^^^^^^^^^^^^^^
