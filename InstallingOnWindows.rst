@@ -48,22 +48,47 @@ python setup.py build_ext --inplace
 now start up python and import primes
 and you're done :-)
 
-What to do if you are using older versions of Python
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Troobleshooting
+^^^^^^^^^^^^^^^
 
-To compile the .pyx files you need a .a version of the python library. Luckily,
-Python 2.5 (but not all the previous versions)
-comes with a libpython25.a file in the PythonXX\libs dir (the same folder of python25.lib).
-In case the version you are using doesn't already contains the file, you need to produce it, starting from the dll.
-Namely, you want to create the libpythonXX.a file from the pythonXX.dll file in the windows\system folder.
+To compile the .pyx files you need a .a version of the python library.
 
-For this you can use pexports, http://www.emmestech.com/software/cygwin/cygwin-progs.html to dump
-the def file from the dll:
+Luckily, Python 2.5 (but not all the previous versions)
+comes with a libpython25.a file in the Python25\libs dir (the same folder of python25.lib).
+(FabrizioM: also python25 x64 version is missing the libpython25.a file ... )
 
-C:\pexports-0.43\bin>pexports.exe c:\WINDOWS\system32\python25.dll > python25.def
+but if you recive an error like
 
-Now create the .a file with the dlltool utility from MinGW:
-C:\pexports-0.43\bin>dlltool --dllname c:\windows\system32\python25.dll --def python25.def --output-lib libpython25.a
+::
 
-and copy libpython25.a in the same dir of python25.lib.
-Again, note that the libpython25.a file is ALREADY present in the 2.5 distribution, so you shouldn't need this step.
+    (.text+0x91): undefined reference to `_imp___Py_NoneStruct'
+    (.text+0x538): undefined reference to `_imp__PyExc_RuntimeError'
+    (.text+0x5c9): undefined reference to `_imp__PyString_Type'
+    (.text+0x5d0): undefined reference to `_imp__PyString_Type'
+    (.text+0x9a1): undefined reference to `_imp__PyInt_Type'
+    ...
+
+then your box is missing the required libpythonXX.a file and you need to create it.
+
+Here it is how to do it:
+
+In this procedure we will assume:
+  1. Python version is 2.4 and is installed on C:/Python24/ (default)
+  1. Mingw Is allready setup
+  1. dlltool works (dlltool is part of MinGW utilities)
+Same steps applies to different python version, just change 24 to your XX version.
+
+Procedure:
+   1. Download [http://www.emmestech.com/software/pexports-0.43/download_pexports.html pexport]
+   1. Get python24.dll (somewhere in your hardrive, search for python24.dll).
+   1. Run : pexports python24.dll > python24.def
+      This will extract all symbols from python24.dll and write them into python24.def.
+   1. Run : dlltool --dllname python24.dll --def python24.def --output-lib libpython24.a
+      This will create libpython24.a
+   1. Copy libpython24.a to c:\python25\libs\ (in the same directory as python24.lib).
+
+ Note::
+      Sometimes pexport does not works (eg on x64). To skip the first step and continue the procedure for Python25 you can use the attached attachment:python25.def file.
+
+ Note::
+       libpython25.a is ALREADY present in the Python 2.5 distribution, so you shouldn't need this procedure.
