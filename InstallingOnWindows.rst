@@ -88,7 +88,10 @@ Procedure:
    1. Copy libpython24.a to c:\python25\libs\ (in the same directory as python24.lib).
 
  Note::
-      Sometimes pexport does not works (eg on x64). To skip the first step and continue the procedure for Python25 you can use the attached attachment:python25.def file.
+      If for whatever reason pexport does not works on your box(eg on x64), you can skip the first step and continue the procedure by using the attached defs:
+       * attachment:python25.def  (XXX this is not so clean but works :) )
+       * attachment:python24.def
+       * attachment:python23.def
 
  Note::
        libpython25.a is ALREADY present in the Python 2.5 distribution, so you shouldn't need this procedure.
