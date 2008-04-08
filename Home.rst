@@ -13,7 +13,7 @@ Development of Cython is mainly motivated by the needs of [http://www.sagemath.o
 
 ----
 
- * [http://www.cython.org/Cython-0.9.6.13.zip Download Cython 0.9.6.13] (released 2008-04-04; Python Software Foundation License)
+ * [http://www.cython.org/Cython-0.9.6.13.1.zip Download Cython 0.9.6.13.1] (released 2008-04-08; Python Software Foundation License)
 
 Quick Links
 ^^^^^^^^^^^
