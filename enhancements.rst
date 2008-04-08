@@ -76,3 +76,4 @@ Exploring new concepts
 ^^^^^^^^^^^^^^^^^^^^^^
 
  * [:enhancements/treevisitors: Common tree visitor APIs for different trees]
+ * [:enhancements/uneval: The uneval psuedo-function (unifying metaprogramming approaches)]
