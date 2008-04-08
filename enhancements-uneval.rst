@@ -139,3 +139,5 @@ Note that the above would remove any side-effects coming from expressions that a
 Here, sin is never even called. In order to always have side-effects run, one can insert an extra node.eval() before modifying the tree (in the case above, one would insert "node.eval()" lines before returning 1 and 0, in order to fire off side-effects but discard the results, since that is when nodes are dropped).
 
 This gets much more complicated as one starts adding expressions that can only be known run-time into the macros. For the full version, please read the mentioned [:enhancements/uneval/emails: emails] first for much more discusssion about this.
+
+At least it is clear that if, for instance, instead of "x" above a string that is only known run-time is passed, a compile-time error must be raised.
