@@ -17,7 +17,7 @@ It is a compile-time code introspection tool. Basically, it takes an expression 
 
 This kind of behaviour cannot happen at any time though. For now the suggestion is to only allow use within macros as described in the next section, however limited support could be added for use within functions as well. For now, I'll use the cython.macro keyword to specify a macro.
 
-For demonstration purposes only, consider however the following code-snippet:
+For demonstration purposes only, consider however the following code-snippet (while completely ignoring feasability, which is the subject of the next section!):
 
 ::
 
