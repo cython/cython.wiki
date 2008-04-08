@@ -10,6 +10,7 @@ In the below I'll assume
 
 ::
 
+    #!python
     from cython.meta import uneval, codenode, PLUS, EXP, VALUE, VAR, CALL, MULTIPLY
 
 What is the uneval psuedo-function?
