@@ -1,4 +1,4 @@
-Update: this can not be handled automatically (and more selectively) via an option. See http://wiki.cython.org/DifferencesFromPyrex
+Update: this can now be handled automatically (and more selectively) via an option. See http://wiki.cython.org/DifferencesFromPyrex
 
 Imagine this simple file:
 
