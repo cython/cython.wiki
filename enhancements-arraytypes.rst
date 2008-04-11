@@ -11,6 +11,8 @@ Things that could be improved:
        cdef int a[size]
    }}}
 
+   The generated code would call malloc() internally to allocate an array of the requested size and call free() at function exit.
+
  * array iteration and Python type coercion. Example:
 
    {{{#!python
@@ -18,3 +20,9 @@ Things that could be improved:
    # fill a
    l = list(a)
    }}}
+
+   This might require some kind of generic iteration support, possibly an extension class that coerces each array entry to the respective Python type.
+
+Optimisations:
+
+ * in functions that hold the GIL (i.e. that are not declared "nogil") this could use Python's own malloc functions instead of a plain system malloc(), as it is usually faster for small amounts of memory.
