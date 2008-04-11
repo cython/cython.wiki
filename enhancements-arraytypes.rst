@@ -23,6 +23,16 @@ Things that could be improved:
 
    This might require some kind of generic iteration support, possibly an extension class that coerces each array entry to the respective Python type.
 
+   One could also support the array type as a more integral part of the language, with
+   {{{#!python
+   def foo(L)
+       cdef int a[len(L)]
+       a = L         # unpacking code generated
+       for x in a:   # for loop and indexing generated
+           print a
+       L = a         # python list created and filled
+   }}}
+
 Optimisations:
 
  * in functions that hold the GIL (i.e. that are not declared "nogil") this could use Python's own malloc functions instead of a plain system malloc(), as it is usually faster for small amounts of memory.
