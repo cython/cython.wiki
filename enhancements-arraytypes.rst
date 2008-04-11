@@ -71,3 +71,16 @@ def foo(sequence):
    }}}
 
 It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar). The returned object would be a special array type, assignable only to arrays of the same type, recounted, with fast (1-dimensional) indexing, iteration, etc. It would be much more lightweight (but potentially faster and fewer dependancies) then using, for example, NumPy.
+
+Discussion
+^^^^^^^^^^
+
+What about:
+
+::
+
+    #!python
+    cdef inline void* __arraymalloc__(int bytes): return sage_malloc(bytes)
+    cdef inline void* __arrayfree__(int bytes): return sage_free(bytes)
+
+at the top-level Cython module scope in order to override the malloc-er and use sage_malloc instead?
