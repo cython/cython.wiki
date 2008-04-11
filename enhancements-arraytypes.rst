@@ -1,4 +1,6 @@
-C arrays deserve better language support.
+
+C arrays deserve better language support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Original proposal by [http://comments.gmane.org/gmane.comp.python.cython.devel/984?set_lines=100000 Brian Granger].
 
@@ -33,8 +35,12 @@ Things that could be improved:
        L = a         # python list created and filled
    }}}
 
-Optimisations:
+Optimizations:
 
  * in functions that hold the GIL (i.e. that are not declared "nogil") this could use Python's own malloc functions instead of a plain system malloc(), as it is usually faster for small amounts of memory.
+
+Cons:
+ * Arrays declared in this manner are allocated at declaration time (which currently means not inside a block) and cannot be resized.
+ * The behavior of such arrays is as if they were allocated on the stack. This makes life much simpler, and is consistent with constant-sized arrays, but means they cannot be returned, assigned, etc.
 
 See discussion at http://codespeak.net/pipermail/cython-dev/2008-April/000411.html and http://codespeak.net/pipermail/cython-dev/2008-April/000385.html
