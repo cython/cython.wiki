@@ -43,4 +43,31 @@ Cons:
  * Arrays declared in this manner are allocated at declaration time (which currently means not inside a block) and cannot be resized.
  * The behavior of such arrays is as if they were allocated on the stack. This makes life much simpler, and is consistent with constant-sized arrays, but means they cannot be returned, assigned, etc.
 
+The general consensus is that, especially as we support constant-sized arrays with this syntax, this will be a good thing to have.
+
 See discussion at http://codespeak.net/pipermail/cython-dev/2008-April/000411.html and http://codespeak.net/pipermail/cython-dev/2008-April/000385.html
+
+Array objects
+^^^^^^^^^^^^^
+
+It is natural to want to pass arrays around, assign them to variables, etc. as if they were atomic objects rather than pointers. Currently one has to manually use ``malloc`` and ``free`` (which is often done incorrectly, especially in the case of error recovery). The obvious way to do this is to tie into the Python memory management system. An example of this is given by Lisandro Dalcin:
+
+   {{{#!python
+cdef extern from "Python.h":
+    object PyString_FromStringAndSize(char*,Py_ssize_t)
+    char* PyString_AS_STRING(object)
+
+cdef inline object pyalloc_i(int size, int **i):
+    if size < 0: size = 0
+    cdef Py_ssize_t n = size * sizeof(int)
+    cdef object ob = PyString_FromStringAndSize(NULL, n)
+    i[0] = <int*> PyString_AS_STRING(ob)
+    return ob
+
+def foo(sequence):
+    cdef int size = len(sequence),
+    cdef int *buf = NULL
+    cdef object tmp = pyalloc_i(size, &buf)
+   }}}
+
+It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar).
