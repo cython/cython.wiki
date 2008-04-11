@@ -70,4 +70,4 @@ def foo(sequence):
     cdef object tmp = pyalloc_i(size, &buf)
    }}}
 
-It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar).
+It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar). The returned object would be a special array type, assignable only to arrays of the same type, recounted, with fast (1-dimensional) indexing, iteration, etc. It would be much more lightweight (but potentially faster and fewer dependancies) then using, for example, NumPy.
