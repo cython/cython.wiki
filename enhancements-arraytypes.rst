@@ -32,7 +32,7 @@ Things that could be improved:
        a = L         # unpacking code generated
        for x in a:   # for loop and indexing generated
            print a
-       L = a         # python list created and filled
+       L = a         # python list created and filled - StefanBehnel: while I like the rest, this should better be list(a)
    }}}
 
 Optimizations:
