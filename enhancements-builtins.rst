@@ -1,3 +1,9 @@
+
+CEP 507 - Compile-time binding of Python types
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * See also: [:enhancements/unifiednamespace: CEP 513]
+
 Currently, Cython does runtime checking for certain types (e.g. lists and tuples) for things like fast indexing. This speeds things up immensely. However, sometimes it would be nice to declare a type so the fast methods would always be used. With type inference, this could be especially useful (e.g. ``[]`` would know it's a list which would be propigated when one calls ``append``).
 
 I (robertwb) propose that
