@@ -55,6 +55,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [:enhancements/inlineable: CEP 510 - Inlineable code in .pxd-files]
  * [:enhancements/metaprogramming: CEP 511 - Metaprogramming support]
  * [:enhancements/arraytypes: CEP 512 - C arrays as first class types]
+ * [:enhancements/unifiednamespace: CEP 513 - Unified Python and Cython namespaces]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
