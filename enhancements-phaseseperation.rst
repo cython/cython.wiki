@@ -68,7 +68,9 @@ This seems to give a lot more flexibility: If one decides that one has to split 
 
 DagSverreSeljebotn: +1, especially if the recursion can be made consistent with respect to preorder/postorder
 
-== Strategy 3 -
+Strategy 3
+^^^^^^^^^^
+
  * Move the phases that are refactored entirely into visitors.
 
 Perhaps avoid some duplicate work if one moves C generation to visitors, but in the meantime, code will be spread in two places and it won't be obvious where to look.
