@@ -35,6 +35,8 @@ Details
 
 The most important change is that ``ModuleNode.generate_c_code`` should drive the entire process. In general, for each phase transition, the tree first obeys a certain spec ("all type attributes set to None"), a phase is run on the tree ("do type analysis"), and then all nodes in the tree obeys another spec ("all type attributes are correctly set").
 
+(Note: generate_c_code might not be the "perfect spot" for this. The idea is that that method is "sufficiently far up" to allow refactoring of stuff beneath it in the call chain; after things are ok there, one can think about moving the phase control further up, perhaps all the way to Main.py).
+
 Other than that, changes should be kept at a minimum.
 
  1. Split up ``generate_function_definitions`` to its component phases, each callable entirely from ModuleNode. This affects about 15 functions in Nodes.py.
