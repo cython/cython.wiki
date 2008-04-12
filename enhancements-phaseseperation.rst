@@ -12,12 +12,23 @@ The idea is to split up the control flow of the Cython compiler slightly. Curren
  * Type analysis and coercion happens in the same phase
  * Phases do not happen on a module-level basis. This has disadvantages in some specific example (see case study)
 
-Case study: Inner functions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Case study 1: Inner functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In order to implement inner functions, one appealing strategy is to use tree transformation to lift out inner functions to global module scope (as well as making the necessary changes to the function and the references to it in the parent function); that way using transforms to make the tree incrementally more similar to the output C structure.
 
 This cannot currently be done, because in order to generate an efficient context for closures one should know the type of the variables referenced in the parent scope, however the types of the variables within functions aren't done until in the code generation phase of the function, at which point it is too late to lift out the function.
+
+Case study 2: NumPy support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+    #!python
+    cdef numpy.ndarray(2) arr = numpy.zeros([2,2])
+    cdef object val = arr[1,1]
+
+Whatever happens, it is clear that a) one needs to know the type of ``arr`` before one can invoke a NumPy-specific []-operator, b) the result of the []-operator must be subject to coercion. So whatever one does to speed up NumPy, it needs to happen in between those phases. QED.
 
 Details
 ^^^^^^^
