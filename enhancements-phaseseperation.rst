@@ -7,7 +7,7 @@ CEP 905 - Phase separation
 What should be done?
 ^^^^^^^^^^^^^^^^^^^^
 
-The idea is to split up the control flow of the Cython compiler slightly. Currently, some
+The idea is to split up the control flow of the Cython compiler slightly. Currently,
 
  * Type analysis and coercion happens in the same phase
  * Phases do not happen on a module-level basis. This has disadvantages in some specific example (see case study)
