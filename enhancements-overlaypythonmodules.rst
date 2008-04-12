@@ -38,7 +38,7 @@ In addition to the current operation, one is also allowed to use pxd files as Cy
 
 robertwb: This is an interesting idea. One drawback may be that any change to a cimported .pxd (direct or indirect) requires a recompile of the module, and if this graph is auto-generated to be maximal it may greatly increase compile times. (In other words, there are times when I want to import even though I could cimport.)
 
-DagSverreSeljebotn: I don't think this is a blocker though -- one can have command-line options or #pragma-like psuedo-functions, and with time automatic precompiled headers. C++ and to some extend C already has this problem and has their solutions.
+DagSverreSeljebotn: I don't think this is a blocker though -- one can have command-line options or #pragma-like psuedo-functions to disable auto-pxd-importing, and with time automatic precompiled headers. C++ and to some extend C already has this problem and has their solutions.
 
 Functions
 ^^^^^^^^^
