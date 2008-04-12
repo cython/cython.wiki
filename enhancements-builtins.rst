@@ -82,6 +82,11 @@ This can work even if Python classes are only available run-time. Here's some ex
 
 What happens here is that the Cython compiler, when it hits the "Rational" in a type context, will predeclare it as a Python object (much like other Python symbols in runtime contexts). And that is in fact enough to resolve function overloading etc. Meanwhile, inside sqrt(Rational) the necesarry methods of Rational can be resolved at module load time so that a working run-time optimization is in place.
 
+Finer points
+^^^^^^^^^^^^
+
+In the discussion above, ``object`` ends up being an exception (variables with this type can be assigned to descendants as well). This will never create problems as one won't instantiate ``object``, however for pedagogical reasons one could introduce an additional keyword in type context only; ``any``. So rather than ``cdef object x`` one would say ``cdef any x``, where ``any`` basically means ``descendants(object)``.
+
 Make C types available in runtime context
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
