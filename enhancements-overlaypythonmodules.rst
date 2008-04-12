@@ -25,7 +25,7 @@ ends up being very ineffective because the Python sqrt is called, meaning conver
     cdef double my_sqrt(double x):
        return libc.math.sqrt(x)
 
-...meaning that the user must start to learn the C library.
+...meaning that the user must start to learn the C library. (Before Cython starts shipping such a library, the situation is even worse.)
 
 Note that while in many situations requring the user to get to know the "libc module" is perfectly ok, this is all about gradually adding user-friendliness one function after another.
 
