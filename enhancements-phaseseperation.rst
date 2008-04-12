@@ -2,7 +2,7 @@
 CEP 905 - Phase separation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Community status: Most people seem to think this is a good idea
+ * Community status: Idea (I think dagss, robertwb and stefan has noted approval of the general goal)
 
 What should be done?
 ^^^^^^^^^^^^^^^^^^^^
