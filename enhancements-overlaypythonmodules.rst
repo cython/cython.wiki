@@ -33,7 +33,7 @@ Note that while in many situations requring the user to get to know the "libc mo
 A possible solution
 ^^^^^^^^^^^^^^^^^^^
 
-In addition to the current operation, one is also allowed to use pxd files as Cython "mixins" to Python modules. This does not replace current operation modes but is an additional feature. This means:
+In addition to the current operation, one is also allowed to use pxd files as Cython "overlays" to Python modules. This does not replace current operation modes but is an additional feature. This means:
 
  * When an import statement is encountered, Cython searches it's path for a pxd file that would match the package (using same structure), and if so, imports it as well. For instance, if the file ``os/path.pxd`` or ``os/path/__init__.pxd`` exists in CYTHONPATH (or equivalent), then ``import os.path`` automatically cimports this pxd file as well.
 
