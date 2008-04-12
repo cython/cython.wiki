@@ -1,4 +1,3 @@
-## page was renamed from enhancements/unifiednamespace
 
 CEP 513 - pxd overlays on Python modules
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -80,6 +79,7 @@ For instance, optimizations for the list type might be done list this in ``__bui
 
 ::
 
+    #!python
     import cpython.listobject # Cython distribution of listobject.h
     
     cdef inline int len(list l):
@@ -90,7 +90,7 @@ For instance, optimizations for the list type might be done list this in ``__bui
         cdef inline int append(list self, object o):
             return cpython.listobject.PyList_Append(self, o)
 
-Again, anything member found in the ``typemixin`` would be looked up the usual way (through the type dict). Also, nothing in the ``typemixin`` is considered if it is not safe (the conditions under which it is safe is a subject for [:enhancements/builtins: CEP 507], basically, one must have a typed variable that has the exact type without the methods in question being overriden in the dict).
+Again, calling a member not found in the ``typemixin`` would be looked up the usual way (through the type dict). Also, nothing in the ``typemixin`` is considered if it is not safe (the conditions under which it is safe is a subject for [:enhancements/builtins: CEP 507], basically, one must have a typed variable that has the exact type without the methods in question being overriden in the dict).
 
 However, also pure Python implemented classes can have a "Cython optimization layer" in the same way, as a way of providing a Cython optimizations when used from Cython.
 
