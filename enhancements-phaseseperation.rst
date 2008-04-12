@@ -60,7 +60,7 @@ Strategy 2 - Newly added phases are controlled by visitors, but live in nodes
 
  * Remove recursive calls to ``analyse_control_flow, analyse_declarations, analyse_expressions``. When called on a node, these functions should take care of that node itself, and can assume that the children are analysed at the right time (probably before, see note)
  * Add tree visitors that visits the tree and calls these functions on the nodes in the right order where applicable.
- * Have ``ModuleNode.generate_c_code``
+ * Have ``ModuleNode.generate_c_code`` initiate the visitor.
 
 Note: If one cannot be consistent with calling the phase functions in preorder or postorder traversal, this is more complicated; especially if some node requires infix traversal. But stuff like this isn't too hard to get around.
 
