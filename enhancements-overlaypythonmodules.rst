@@ -74,7 +74,7 @@ Which basically means that without any explicit fiddling in Cython compiler core
 Classes
 ^^^^^^^
 
-Some support might be added for the same regarding classes. **Important**: Such behaviour would only be used when the type of the object is known exactly, i.e. if the Python object is stored in a Python-typed variables as per ``:enhancements/builtins: CEP 507``.
+Some support might be added for the same regarding classes. **Important**: Such behaviour would only be used when the type of the object is known exactly, i.e. if the Python object is stored in a Python-typed variables as per [:enhancements/builtins: CEP 507].
 
 For instance, optimizations for the list type might be done list this in ``__builtin__.pxd``:
 
@@ -90,7 +90,7 @@ For instance, optimizations for the list type might be done list this in ``__bui
         cdef inline int append(list self, object o):
             return cpython.listobject.PyList_Append(self, o)
 
-Again, anything member found in the ``typemixin`` would be looked up the usual way (through the type dict). Also, nothing in the ``typemixin`` is considered if it is not safe (the conditions under which it is safe is a subject for ``:enhancements/builtins: CEP 507``, basically, one must have a typed variable that has the exact type without the methods in question being overriden in the dict).
+Again, anything member found in the ``typemixin`` would be looked up the usual way (through the type dict). Also, nothing in the ``typemixin`` is considered if it is not safe (the conditions under which it is safe is a subject for [:enhancements/builtins: CEP 507], basically, one must have a typed variable that has the exact type without the methods in question being overriden in the dict).
 
 However, also pure Python implemented classes can have a "Cython optimization layer" in the same way, as a way of providing a Cython optimizations when used from Cython.
 
