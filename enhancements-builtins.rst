@@ -55,7 +55,7 @@ This follows the pattern Robert proposes above. For any Python type ``T``, allow
  * For all types, a runtime exception is thrown if the assigned object is of the wrong type (checks for ``__class__`` identity). (In future, one might consider extending this by first try to invoke any ``__coerce__`` operators.).
  * For builtins like ``list``, the approach above will be taken for optimizations.
  * For extension types, one might be able to provide similar optimizations.
- * For Python-defined types, one might just leave it initially. However there is still a potential for optional optimization: Look up the method in the class definition at module load time and store the non-bound method, rather than looking up a bound method in the object.
+ * For Python-defined types, one might just leave it initially. However there is still a potential for optional optimization: Look up the method in the class definition at module load time and store the non-bound method, rather than looking up a method in the object.
 
 Especially the last one might not bring huge gains, but even without any optimizations I feel it gives a cleaner language to let all types be available in type contexts.
 
