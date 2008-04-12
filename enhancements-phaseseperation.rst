@@ -9,8 +9,8 @@ What should be done?
 
 The idea is to split up the control flow of the Cython compiler slightly. Currently,
 
- * Type analysis and coercion happens in the same phase
- * Phases do not happen on a module-level basis. This has disadvantages in some specific example (see case study)
+ * Phases do not happen on a module-level basis. Instead, for each function all phases are run locally in isolation and code output. See case 1.
+ * Type analysis and coercion happens in the same phase. See case 2.
 
 Case study 1: Inner functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
