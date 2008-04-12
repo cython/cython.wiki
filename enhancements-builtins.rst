@@ -57,6 +57,8 @@ This follows the pattern Robert proposes above. For any Python type ``T``, allow
  * For extension types, one might be able to provide similar optimizations.
  * For Python-defined types, one might just leave it initially. However there is still a potential for optional optimization: Look up the method in the class definition at module load time and store the non-bound method, rather than looking up a method in the object.
 
+Especially the last one might not bring huge gains, but even without any optimizations I feel it gives a cleaner language to let all types be available in type contexts.
+
 robertwb: Cython already handles ``cdef T a = x``, and I believe it does so in the correct way.
 
 DagSverreSeljebotn: I just tested this in the most recent Cython. What you can do is this for any extension types  that are declared in pxd files, however you cannot do something like:
@@ -79,8 +81,6 @@ It just won't compile. Similarily, can't do this either:
         cdef sets.Set x = sets.Set()
 
 It complains that sets is not cimported.
-
-Especially the last one might not bring huge gains, but even without any optimizations I feel it gives a cleaner language to let all types be available in type contexts.
 
 Why this will work
 ^^^^^^^^^^^^^^^^^^
