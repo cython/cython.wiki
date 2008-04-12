@@ -106,3 +106,22 @@ To be entirely consistent, one could have registered type objects with some info
     <native C type 'double'>
 
 But this is not particularily important.
+
+Issue: Parametrized types
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parametrized types with () can potentially be confusing. Does ``numpy.ndarray(2)`` mean an array with 2 dimensions, or attempting to pass 2 to the ndarray constructor? Depends on context. And what to do if wanting to pass something to the constructor of a parametrized type?
+
+Options:
+ * Use double (), like this: ``myarray(int)(4, 4)``. The first () resolves the type, and the second () goes to the constructor. For empty type parameter list, one still has to call (), i.e. ``type_with_optional_params()(4,4)``.
+ * Use [] instead for type arguments. This is in line with disucssions in the Python community on generic types (and comed from Guido blogging using the [] for syntax example). So one could allocate using ``myarray[int](4,4)``. A consequence is that cdef variables use [] instead:
+
+::
+
+    cdef numpy.ndarray[numpy.int64, 2] myarr = numpy.ndarray([2,2])
+
+I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
+
+Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641
+
+robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. I'll have to give this more thought.
