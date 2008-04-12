@@ -63,7 +63,7 @@ and then the first code snippet in the introduction will work as the user expect
 
     #!python
     cdef inline int max(int a, int b): return a if a <= b a else b
-    cdef inline double max(int a, int b): return a if a <= b a else b
+    cdef inline double max(double a, double b): return a if a <= b a else b
     
     # Or, if templates gets added to Cython, simply
     cdef inline T max(T a, T b) [T]: return a if a <= b a else b
