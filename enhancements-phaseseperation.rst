@@ -66,6 +66,33 @@ Note: If one cannot be consistent with calling the phase functions in preorder o
 
 This seems to give a lot more flexibility: If one decides that one has to split a refactored phase even more, one doesn't have to worry about control flow in the compiler, only splitting the phase in a very "local" scope. I would really prefer this prior to doing anything about splitting analyse_declarations.
 
+Examples:
+
+Stuff like
+
+::
+
+    #!python
+        def analyse_expressions(self, env):
+            for declarator in self.declarators:
+                declarator.analyse_expressions(env)
+
+disappears.
+
+Stuff like
+
+::
+
+    #!python
+        def analyse_types(self, env):
+            self.dup = self.create_dup_node(env) # re-assigns lhs to a shallow copy
+            self.rhs.analyse_types(env)
+            self.lhs.analyse_target_types(env)
+            if Options.incref_local_binop and self.dup.type.is_pyobject:
+                self.dup = self.dup.coerce_to_temp(env)
+
+are modified so that ``self.rhs.analyse_types`` is removed; it is simply assumed to be called by the visitor.
+
 DagSverreSeljebotn: +1, especially if the recursion can be made consistent with respect to preorder/postorder
 
 Strategy 3
