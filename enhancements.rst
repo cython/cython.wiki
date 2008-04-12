@@ -73,6 +73,7 @@ Changes in the internal Cython implementation.
  * [:enhancements/Parser: CEP 902 - Build parser from grammar file]
  * [:enhancements/Ast: CEP 903 - Abstract syntax treeAST]
  * [:enhancements/FlowGraph: CEP 904 - Control flow graph]
+ * [:enhancements/phaseseperation: CEP 905 - Seperate phases]
 
 Exploring new concepts
 ^^^^^^^^^^^^^^^^^^^^^^
