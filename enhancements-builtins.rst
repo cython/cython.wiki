@@ -59,6 +59,27 @@ This follows the pattern Robert proposes above. For any Python type ``T``, allow
 
 robertwb: Cython already handles ``cdef T a = x``, and I believe it does so in the correct way.
 
+DagSverreSeljebotn: I just tested this in the most recent Cython. What you can do is this for any extension types  that are declared in pxd files, however you cannot do something like:
+
+::
+
+    #!python
+    class A: pass
+    
+    def foo():
+        cdef A x = A()
+
+It just won't compile. Similarily, can't do this either:
+
+::
+
+    #!python
+    import sets
+    def foo():
+        cdef sets.Set x = sets.Set()
+
+It complains that sets is not cimported.
+
 Especially the last one might not bring huge gains, but even without any optimizations I feel it gives a cleaner language to let all types be available in type contexts.
 
 Why this will work
