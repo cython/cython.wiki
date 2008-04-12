@@ -17,7 +17,7 @@ Case study 1: Inner functions
 
 In order to implement inner functions, one appealing strategy is to use tree transformation to lift out inner functions to global module scope (as well as making the necessary changes to the function and the references to it in the parent function); that way using transforms to make the tree incrementally more similar to the output C structure.
 
-This cannot currently be done, because in order to generate an efficient context for closures one should know the type of the variables referenced in the parent scope, however the types of the variables within functions aren't done until in the code generation phase of the function, at which point it is too late to lift out the function.
+This cannot currently be done, because in order to generate an efficient context for closures one should know the type of the variables referenced in the parent scope, however the types of the variables within functions aren't known until in the code generation phase of the function, at which point it is too late (or at least, kludgy) to lift out the function.
 
 Case study 2: NumPy support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
