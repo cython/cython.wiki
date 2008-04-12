@@ -33,7 +33,8 @@ Whatever happens, it is clear that a) one needs to know the type of ``arr`` befo
 Details
 ^^^^^^^
 
-The most important change is that ``ModuleNode.generate_c_code`` should drive the entire process. After each "phase", the entire module tree should.
+The most important change is that ``ModuleNode.generate_c_code`` should drive the entire process. In general, for each phase transition, the tree first obeys certain invariants ("all type attributes set to None"), a phase is run on the tree ("do type analysis"), and then all nodes in the tree obeys another set of invariants ("all type attributes are correctly set").
+
 Other than that, changes should be kept at a minimum.
 
  1. Split up ``generate_function_definitions`` to its component phases, each callable entirely from ModuleNode. This affects about 15 functions in Nodes.py.
