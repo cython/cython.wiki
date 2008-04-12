@@ -51,7 +51,7 @@ This follows the pattern Robert proposes above. For any Python type ``T``, allow
     cdef T a = x
 
  * With the exception of ``object``, *subtype instances can not be assigned*. ``x`` has to be exactly of the type ``T``. Some extension syntax (``descendants(T)`` or similar) can be added later, but it doesn't seem like a normal usecase.
- * Also, *objects with overriden methods* can not be assigned (ie the dict is checked at assignment time if the dict is mutable).
+ * Also, *objects with instance-overriden methods* can not be assigned (ie the dict is checked at assignment time if the dict is mutable).
  * For all types, a runtime exception is thrown if the assigned object is of the wrong type (checks for ``__class__`` identity). (In future, one might consider extending this by first try to invoke any ``__coerce__`` operators.).
  * For builtins like ``list``, the approach above will be taken for optimizations.
  * For extension types, one might be able to provide similar optimizations.
