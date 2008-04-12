@@ -1,0 +1,62 @@
+
+CEP 905 - Phase separation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Community status: Most people seem to think this is a good idea
+
+What should be done?
+^^^^^^^^^^^^^^^^^^^^
+
+The idea is to split up the control flow of the Cython compiler slightly. Currently, some
+
+ * Type analysis and coercion happens in the same phase
+ * Phases do not happen on a module-level basis. This has disadvantages in some specific example (see case study)
+
+Case study: Inner functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In order to implement inner functions, one appealing strategy is to use tree transformation to lift out inner functions to global module scope (as well as making the necessary changes to the function and the references to it in the parent function); that way using transforms to make the tree incrementally more similar to the output C structure.
+
+This cannot currently be done, because in order to generate an efficient context for closures one should know the type of the variables referenced in the parent scope, however the types of the variables within functions aren't done until in the code generation phase of the function, at which point it is too late to lift out the function.
+
+Details
+^^^^^^^
+
+The most important change is that ``ModuleNode.generate_c_code`` should drive the entire process. After each "phase", the entire module tree should.
+Other than that, changes should be kept at a minimum.
+
+ 1. Split up ``generate_function_definitions`` to its component phases, each callable entirely from ModuleNode. This affects about 15 functions in Nodes.py.
+ 2. Split up ``analyse_declarations`` in the same way. This change goes deeper in the tree and affects ExprNodes.py.
+
+As one adds new phases, it can be an idea to create a recursive tree visitor for applying the changes rather than making new recursive functions, so that it is easier.
+
+Possible strategies
+^^^^^^^^^^^^^^^^^^^
+
+The important thing is to find the balance between future flexibility and allowing the codebase to slowly evolve...
+
+Strategy 1 - Add new recursive phases directly in the nodes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Add the ExprNode's phases ``analyse_control_flow, analyse_declarations, analyse_expressions`` to FuncDefNode and some other classes, with recursive calls to children.
+ * Then have ``ModuleNode.generate_c_code`` call these.
+
+This is very in line with current code.
+
+Strategy 2 - Newly added phases are controlled by visitors, but live in nodes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Remove recursive calls to ``analyse_control_flow, analyse_declarations, analyse_expressions``. When called on a node, these functions should take care of that node itself, and can assume that the children are analysed at the right time (probably before, see note)
+ * Add tree visitors that visits the tree and calls these functions on the nodes in the right order where applicable.
+ * Have ``ModuleNode.generate_c_code``
+
+Note: If one cannot be consistent with calling the phase functions in preorder or postorder traversal, this is more complicated; especially if some node requires infix traversal. But stuff like this isn't too hard to get around.
+
+This seems to give a lot more flexibility: If one decides that one has to split a refactored phase even more, one doesn't have to worry about control flow in the compiler, only splitting the phase in a very "local" scope. I would really prefer this prior to doing anything about splitting analyse_declarations.
+
+DagSverreSeljebotn: +1, especially if the recursion can be made consistent with respect to preorder/postorder
+
+== Strategy 3 -
+ * Move the phases that are refactored entirely into visitors.
+
+Perhaps avoid some duplicate work if one moves C generation to visitors, but in the meantime, code will be spread in two places and it won't be obvious where to look.
