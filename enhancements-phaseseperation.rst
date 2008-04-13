@@ -54,8 +54,8 @@ Problems
 
 Any problems we foresee coming from this, and their solutions.
 
-1. Functions needs type information of other functions prior to type analysis
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Problem 1: Functions needs type information of other functions prior to type analysis
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The problem is with this code snippet:
 
