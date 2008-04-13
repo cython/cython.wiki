@@ -80,11 +80,11 @@ Also, if inner class support gets added to Cython (I don't think it is now? but 
     cdef int foo():
         return A.B.something
     
-    class A:
-        class B:
+    cdef class A:
+        cdef class B:
             cdef int field = foo()
 
-However, Python specifies that code within class definitions is run at class definition time, meaning there isn't a problem here: It would be illegal to move the definition of foo() to below class A.
+However, Python specifies that code within class definitions is run at class definition time, meaning there isn't a problem here: It would be illegal to move the definition of foo() to below class A. (However, current Cython does not follow Python rules here).
 
 Still, this example points to how complicated this can be -- from 10 minutes of experimentation, a working ruleset for this seems to be:
  1. In module scope, handle functions breadth-first but recurse depth-first into classes.
