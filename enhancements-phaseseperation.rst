@@ -72,11 +72,30 @@ The problem is with this code snippet:
 
 Here, the type analysis phase inside bar() should know that foo(), however analysis hasn't reached this point yet.
 
-**Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases. The problem is that if inner functions, inner classes etc. are left inside the function until after type analysis (they probably should be), then one has the same problem; one can't add a phase for each level in the tree in general.
+Luckily, this problem doesn't "recurse": Inner functions and classes has to be declared before they are used.
+
+**Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases.
 
 **Solution 2:** Probably preferred, however strategy 2 or 3 below is mandatory for this: In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
 
-Perhaps in some cases the analysis flow needs to be tuned even further, and solution 2 should be able to handle any rules we can come up with. Note that very many typed languages has syntax rules for avoiding problems like this; for instance one has to predeclare in C/C++. There are some limits to what it is possible to do, however luckily inner functions/classes must be defined before usage so it looks like emulating Python will work with the simple rules above.
+Note that very many typed languages has syntax rules for avoiding problems like this; for instance one has to predeclare in C/C++. For a worse problem, consider allowing inner classes and do something this:
+
+::
+
+    #!python
+    def bar():
+        print foo()
+    
+    class A:
+        class B:
+            cdef int something = 42
+            cdef int field = foo()
+    
+    cdef int foo():
+        return A.B.something
+    
+
+Dealing (or how not to deal with) stuff like this is not the current discussion though -- I simply note that solution 2 should be flexible enough to do whatever is possible to do (which in some cases isn't that much). For instance, breadth-first in module-scope except when hitting classes which are processed immedeately, then depth-first within functions and classes, could go a long way.
 
 Possible strategies
 ^^^^^^^^^^^^^^^^^^^
