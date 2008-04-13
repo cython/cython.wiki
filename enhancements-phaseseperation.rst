@@ -70,32 +70,33 @@ The problem is with this code snippet:
         return 42
     
 
-Here, the type analysis phase inside bar() should know that foo(), however analysis hasn't reached this point yet.
+Here, the type analysis phase inside bar() should know that foo() returns an int, however analysis hasn't reached this point yet.
 
 Luckily, this problem doesn't "recurse": Inner functions and classes has to be declared before they are used.
 
 **Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases.
 
-**Solution 2:** Probably preferred, however strategy 2 or 3 below is mandatory for this: In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
+**Solution 2:** (Strategy 2 or 3 below is mandatory for this): In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
 
-Note that very many typed languages has syntax rules for avoiding problems like this; for instance one has to predeclare in C/C++. For a worse problem, consider allowing inner classes and do something this:
+Considering the following example:
 
 ::
 
     #!python
-    def bar():
-        print foo()
-    
-    class A:
-        class B:
-            cdef int something = 42
-            cdef int field = foo()
-    
     cdef int foo():
         return A.B.something
     
+    class A:
+        class B:
+            cdef int field = foo()
 
-Dealing (or how not to deal with) stuff like this is not the current discussion though -- I simply note that solution 2 should be flexible enough to do whatever is possible to do (which in some cases isn't that much). For instance, breadth-first in module-scope except when hitting classes which are processed immedeately, then depth-first within functions and classes, could go a long way.
+It looks like analysis should go like this with inner classes:
+ 1. In module scope, handle functions breadth-first but recurse depth-first into classes.
+ 2. Deal with the functions, doing depth-first of inner functions and classes.
+
+This emulates the Python behaviour (it would be illegal to move the definition of foo to below the class in Python).
+
+dagss: +1 for 2. Since this is a bit complicated to get right, solution 2 seems to allow more explicitly programming the right control flow for type analysis, and do necesarry tuning etc.
 
 Possible strategies
 ^^^^^^^^^^^^^^^^^^^
