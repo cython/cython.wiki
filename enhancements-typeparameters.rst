@@ -148,8 +148,8 @@ In most cases considered, this is not a problem for Cython, as there is a differ
 Also, from a pure usability perspective, perhaps the () is more difficult to learn as it looks like constructor syntax? When using the () syntax in an example for the NumPy community, the initial response was that the ``numpy.ndarray`` constructor should take the same arguments as usual (though after explaining about it being in a type context, the person in question were perfectly ok with it).
 
 Options:
- * Use double (), like this: ``myarray(int)(4, 4)``. The first () resolves the type, and the second () goes to the constructor. For empty type parameter list, one still has to call (), i.e. ``type_with_optional_params()(4,4)``.
- * Use [] instead for type arguments. This is in line with disucssions in the Python community on generic types (and comes from Guido blogging using the [] for syntax example. However, this is not an official Python direction, see below). So one could allocate using ``myarray[int](4,4)``. A consequence is that cdef variables use [] instead:
+ 1. Use double (), like this: ``myarray(int)(4, 4)``. The first () resolves the type, and the second () goes to the constructor. For empty type parameter list, one still has to call (), i.e. ``type_with_optional_params()(4,4)``.
+ 2. Use [] instead for type arguments. This is in line with disucssions in the Python community on generic types (and comes from Guido blogging using the [] for syntax example. However, this is not an official Python direction, see below). So one could allocate using ``myarray[int](4,4)``. A consequence is that cdef variables use [] instead:
 
 ::
 
@@ -157,7 +157,7 @@ Options:
 
 Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641 followed up with http://www.artima.com/weblogs/viewpost.jsp?thread=87182
 
-I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
+DagSverreSeljebotn: I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
 
 robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. I'll have to give this more thought.
 
