@@ -24,9 +24,12 @@ All arguments are named and have an order (this is forward-compatible with keywo
 
 ::
 
+    #!python
     DEF ND = 4
     def foo(numpy.ndarray(float, ND) bar1):
         cdef cpp.map(str, int) my_cppmap
+
+See also "Syntax discussion" below.
 
 Syntax declarator side
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -35,6 +38,7 @@ By simply adding new keywords etc liberally one can end up with something like t
 
 ::
 
+    #!python
     cdef class Foo:
         cdef int objectvar
     
@@ -61,6 +65,7 @@ Some rules must be made with respect to how it is possible to convert types. The
 
 ::
 
+    #!python
     def myfunc(foo(a=2,b=4) arg): ...
     
     cdef foo(a=2) myfoo
@@ -82,6 +87,7 @@ Since, in Cython, ``self`` is a parameter to member functions, one could by impl
 
 ::
 
+    #!python
     cdef class Allocator:
         typearguments:
             int strategy
@@ -98,6 +104,7 @@ Since, in Cython, ``self`` is a parameter to member functions, one could by impl
 
 ::
 
+    #!python
     >>> cdef Allocator(1) x
     >>> x = Allocator("instance A")
     >>> x.newobj()
@@ -130,6 +137,29 @@ Hierarchy
 Robertwb:
 Note that there are different levels of type specification. For example, if I have a numpy array, I may know just the type, or the type and dimension, or the type and dimension and size at compile time. We should be able to handle all of these cases.
 (Essentially, we can think of this as ``numpy.ndarray(numpy.uint8)``, ``numpy.ndarray(numpy.uint8, dim=2)``, and ``numpy.ndarray(numpy.uint8, 2, 10)`` are distinct types.)
+
+Syntax discussion
+^^^^^^^^^^^^^^^^^
+
+Parametrized types with () can potentially be confusing. Does ``numpy.ndarray(2)`` mean an array with 2 dimensions, or attempting to pass 2 to the ndarray constructor? Depends on context. And what to do if wanting to pass something to the constructor of a parametrized type?
+
+In most cases considered, this is not a problem for Cython, as there is a difference between "type context" and "runtime context". However it could become a problem if for instance C++ templates are wrapped; how would one call the constructor of a C++ vector of ints, specifying 10 elements? ``cpp.vector(int)(10)``?
+
+Also, from a pure usability perspective, perhaps the () is more difficult to learn as it looks like constructor syntax? When using the () syntax in an example for the NumPy community, the initial response was that the ``numpy.ndarray`` constructor should take the same arguments as usual (though after explaining about it being in a type context, the person in question were perfectly ok with it).
+
+Options:
+ * Use double (), like this: ``myarray(int)(4, 4)``. The first () resolves the type, and the second () goes to the constructor. For empty type parameter list, one still has to call (), i.e. ``type_with_optional_params()(4,4)``.
+ * Use [] instead for type arguments. This is in line with disucssions in the Python community on generic types (and comes from Guido blogging using the [] for syntax example. However, this is not an official Python direction, see below). So one could allocate using ``myarray[int](4,4)``. A consequence is that cdef variables use [] instead:
+
+::
+
+    cdef numpy.ndarray[numpy.int64, 2] myarr = numpy.ndarray([2,2])
+
+Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641 followed up with http://www.artima.com/weblogs/viewpost.jsp?thread=87182
+
+I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
+
+robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. I'll have to give this more thought.
 
 Work so far
 ^^^^^^^^^^^
