@@ -150,6 +150,6 @@ Options:
 
 I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
 
-Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641
+Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641 followed up with http://www.artima.com/weblogs/viewpost.jsp?thread=87182
 
 robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. I'll have to give this more thought.
