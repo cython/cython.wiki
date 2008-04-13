@@ -49,6 +49,35 @@ Other than that, changes should be kept at a minimum.
 
 As one adds new phases, it can be an idea to create a recursive tree visitor for applying the changes rather than making new recursive functions, so that it is easier.
 
+Problems
+^^^^^^^^
+
+Any problems we foresee coming from this, and their solutions.
+
+1. Functions needs type information of other functions prior to type analysis
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The problem is with this code snippet:
+
+::
+
+    #!python
+    def bar():
+        cdef int x = foo()
+        print x
+    
+    cdef int foo():
+        return 42
+    
+
+Here, the type analysis phase inside bar() should know that foo(), however analysis hasn't reached this point yet.
+
+**Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases. The problem is that if inner functions, inner classes etc. are left inside the function until after type analysis (they probably should be), then one has the same problem; one can't add a phase for each level in the tree in general.
+
+**Solution 2:** Probably preferred, however strategy 2 or 3 below is mandatory for this: In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
+
+Perhaps in some cases the analysis flow needs to be tuned even further, and solution 2 should be able to handle any rules we can come up with. Note that very many typed languages has syntax rules for avoiding problems like this; for instance one has to predeclare in C/C++. There are some limits to what it is possible to do, however luckily inner functions/classes must be defined before usage so it looks like emulating Python will work with the simple rules above.
+
 Possible strategies
 ^^^^^^^^^^^^^^^^^^^
 
