@@ -70,15 +70,9 @@ The problem is with this code snippet:
         return 42
     
 
-Here, the type analysis phase inside bar() should know that foo() returns an int, however analysis hasn't reached this point yet.
+Here, the type analysis phase inside bar() should know that foo() returns an int, however analysis hasn't reached this point yet. Luckily, this problem doesn't "recurse": Inner functions and classes has to be declared before they are used.
 
-Luckily, this problem doesn't "recurse": Inner functions and classes has to be declared before they are used.
-
-**Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases.
-
-**Solution 2:** (Strategy 2 or 3 below is mandatory for this): In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
-
-Considering the following example:
+Also, if inner class support gets added to Cython (I don't think it is now? but not 100% sure), then this presents a possible problem:
 
 ::
 
@@ -90,11 +84,15 @@ Considering the following example:
         class B:
             cdef int field = foo()
 
-It looks like analysis should go like this with inner classes:
+However, Python specifies that code within class definitions is run at class definition time, meaning there isn't a problem here: It would be illegal to move the definition of foo() to below class A.
+
+Still, this example points to how complicated this can be -- from 10 minutes of experimentation, a working ruleset for this seems to be:
  1. In module scope, handle functions breadth-first but recurse depth-first into classes.
  2. Deal with the functions, doing depth-first of inner functions and classes.
 
-This emulates the Python behaviour (it would be illegal to move the definition of foo to below the class in Python).
+**Solution 1:** The naive approach: Have two type analysis passes, one at module level and one at function level. These can be seperate phases, both controlled from the top level. Basically that is the same approach as today, but more explicitly and with better control over phases.
+
+**Solution 2:** (Strategy 2 or 3 below is mandatory for this): In the type analysis controller visitor, one can embed custom rules for the flow. So basically one starts off visiting the tree breadth-first rather than depth-first in module scope; while within functions, one should do depth-first to properly process inner functions and classes.
 
 dagss: +1 for 2. Since this is a bit complicated to get right, solution 2 seems to allow more explicitly programming the right control flow for type analysis, and do necesarry tuning etc.
 
