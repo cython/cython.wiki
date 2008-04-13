@@ -9,8 +9,8 @@ What should be done?
 
 The idea is to split up the control flow of the Cython compiler slightly. Currently,
 
- * Phases do not happen on a module-level basis. Instead, for each function all phases are run locally in isolation and code output. See case 1.
- * Type analysis and coercion happens in the same phase. See case 2.
+ * Phases do not happen on a module-level basis. Instead, for each function all phases are run locally in isolation and code output. This is done because function bodies should have access to (fully typed) module-level symbols. See case 1.
+ * Type analysis and coercion happens in the same phase. See case 2 and 3.
 
 Case study 1: Inner functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -29,6 +29,11 @@ Case study 2: NumPy support
     cdef object val = arr[1,1]
 
 Whatever happens, it is clear that a) one needs to know the type of ``arr`` before one can invoke a NumPy-specific []-operator, b) the result of the []-operator must be subject to coercion. So whatever one does to speed up NumPy, it needs to happen in between those phases. QED.
+
+Case study 3: Type inference
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+One needs to do type inference after type analysis is done but before coercion nodes are inserted.
 
 Details
 ^^^^^^^
