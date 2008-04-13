@@ -51,10 +51,19 @@ This follows the pattern Robert proposes above. For any Python type ``T``, allow
     cdef T a = x
 
  * With the exception of ``object``, *subtype instances can not be assigned*. ``x`` has to be exactly of the type ``T``. Some extension syntax (``descendants(T)`` or similar) can be added later, but it doesn't seem like a normal usecase.
+
+*robertwb*: This is inconsistent with how Extension types work, and (IMHO) unpythonic. In fact I think it goes against the grain of OO programing in general. The cases of builtins are exceptional because there are enormous savings to be made and rarely does one subclass them.
+
  * Also, *objects with instance-overriden methods* can not be assigned (ie the dict is checked at assignment time if the dict is mutable).
+
+*robertwb*: All dicts are mutable. One would have to check that the dict of the object didn't contain anything that overrode anything in any superclasse's dicts.
+
  * For all types, a runtime exception is thrown if the assigned object is of the wrong type (checks for ``__class__`` identity). (In future, one might consider extending this by first try to invoke any ``__coerce__`` operators.).
  * For builtins like ``list``, the approach above will be taken for optimizations.
  * For extension types, one might be able to provide similar optimizations.
+
+*robertwb*: Great pains are taken to make cdef methods overrideable (especially see cpdef methods, optional arguments, etc). If S is a subtype of T, and a (of type S) is declared to be type T, things should just work.
+
  * For Python-defined types, one might just leave it initially. However there is still a potential for optional optimization: Look up the method in the class definition at module load time and store the non-bound method, rather than looking up a method in the object.
 
 Especially the last one might not bring huge gains, but even without any optimizations I feel it gives a cleaner language to let all types be available in type contexts.
@@ -81,6 +90,8 @@ It just won't compile. Similarily, can't do this either:
         cdef sets.Set x = sets.Set()
 
 It complains that sets is not cimported.
+
+*robertwb*: This is the difference between ``import`` and ``cimport``. I can see maybe why you would want this to work for consistency, but I think this in general is unpythonic and don't see what one would want to declare types for except for type checking (which is easy enough to do) and function overloading (which is not implemented, and I'm not convinced we want to add that, as it's not the Python way to do things (though it might be useful to add function overloading for C types--wrapping C libraries would be easier for one thing.
 
 Why this will work
 ^^^^^^^^^^^^^^^^^^
