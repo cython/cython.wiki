@@ -75,7 +75,7 @@ Which basically means that without any explicit fiddling in Cython compiler core
 Classes
 ^^^^^^^
 
-Some support might be added for the same regarding classes. **Important**: Such behaviour would only be used when the type of the object is known exactly, i.e. if the Python object is stored in a Python-typed variables as per [:enhancements/builtins: CEP 507].
+Some support might be added for the same regarding classes.
 
 For instance, optimizations for the list type might be done list this in ``__builtin__.pxd``:
 
@@ -95,6 +95,8 @@ For instance, optimizations for the list type might be done list this in ``__bui
 Again, calling a member not found in the ``typemixin`` would be looked up the usual way (through the type dict). Also, nothing in the ``typemixin`` is considered if it is not safe (the conditions under which it is safe is a subject for [:enhancements/builtins: CEP 507], basically, one must have a typed variable that has the exact type without the methods in question being overriden in the dict).
 
 However, also pure Python implemented classes can have a "Cython optimization layer" in the same way, as a way of providing a Cython optimizations when used from Cython.
+
+There is a problem here with inheritance. One way to do it is to declare that any functions declared like this will always take precedence (i.e. they will be like "final" methods in Java, except for no compiler errors...). The other option is to check for overriden functions in the object first, and if it is not overriden, call the overlay function. If doing the latter then the first must be allowed through special syntax because classes like numpy.ndarray needs the speed they can get (one could have a "notoverridden" keyword or decorator for the method for instance; meaning that the coder takes the consequences and Cython just generates direct calls).
 
 In time: Helping type inference
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
