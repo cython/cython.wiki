@@ -1,6 +1,6 @@
 
-Wrapping C++ Clases in Pyrex/Cython
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Wrapping C++ Classes in Pyrex/Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ----
 
@@ -104,7 +104,7 @@ We now need to expose a constructor and destructor into the Pyrex/Cython namespa
         ctypedef struct c_Rectangle "Rectangle":
             int x0, y0, x1, y1
         c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
-        void del_Rectagle "delete" (c_Rectangle *rect)
+        void del_Rectangle "delete" (c_Rectangle *rect)
 
 Add class methods
 ^^^^^^^^^^^^^^^^^
@@ -130,7 +130,7 @@ So if we convert each of these to function pointers and stick them in our extern
             int getArea()
             void move(int dx, int dy)
         c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
-        void del_Rectagle "delete" (c_Rectangle *rect)
+        void del_Rectangle "delete" (c_Rectangle *rect)
 
 This will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
 
@@ -214,7 +214,7 @@ Advanced C++ features
 Exceptions
 ^^^^^^^^^^
 
-Cython cannot trow C++ exceptions, or catch them with a try-except statement,
+Cython cannot throw C++ exceptions, or catch them with a try-except statement,
 but it is possible to declare a function as potentially raising an C++ exception and converting
 it into a Python exception. For example,
 
@@ -260,7 +260,7 @@ now we can use the vector like this:
 Overloading
 ^^^^^^^^^^^
 
-To support function overloading simply add different alias to each signature, so if you have e.g.
+To support function overloading simply add a different alias to each signature, so if you have e.g.
 
 ::
 
