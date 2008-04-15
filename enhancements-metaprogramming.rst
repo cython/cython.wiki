@@ -6,7 +6,7 @@ Enhancement proposal: Metaprogramming support
  . *The thoughtful use of macros leads to programs which are marvels of clarity and elegance.*
   . — Paul Graham, *On Lisp*
  * **Author:** MartinCMartin
- * **Status:** Basic version implemented, many details to be worked out.
+ * **Status:** Basic version implemented, many details to be worked out. *It is still unclear if such structures should be added to Cython (distancing it from Python) or as part of a hypothetical Cython+.*
 
 Description
 ^^^^^^^^^^^
