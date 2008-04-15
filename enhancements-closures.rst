@@ -21,3 +21,5 @@ Implementation
 ^^^^^^^^^^^^^^
 
 I started working on generator support during [http://wiki.sagemath.org/days5 Sage days 5] but never found the time to finish it. Since then I understand the issues and scope of this proposal much better.
+
+dagss: I have a basic prototype working for this (inner functions only, not generators); however it can only store Python objects and not typed values in the closure. It will remain like that until CEP 905 is done; and so I won't work on finishing the implementation until after that (but if anyone are interested I can give them the prototype).  (The current prototype works by binding methods to a tuple; instead, they should be bound to a cdef class which can have typed members. Also the prototype attempts to figure out used local and external symbols itself; but it should attempt use the Scope objects instead.)
