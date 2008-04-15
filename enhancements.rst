@@ -1,4 +1,4 @@
-This is a list of some of the stuff that we'd like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1] or perhaps even as [http://wiki.python.org/moin/SummerOfCode Google Summer of Code] projects.
+This is a list of some of the stuff that we'd may like to see in Cython, and hopefully will be some of the coding sprints at [http://wiki.sagemath.org/dev1] or perhaps even as [http://wiki.python.org/moin/SummerOfCode Google Summer of Code] projects.
 
 CEPs are isolated ideas and concepts. They do not need to be full specifications; once it is believed that a concept is understood in enough detail that it won't be refactored into other pieces it is a good candidate for a CEP. However as CEPs are implemented they should develop towards a higher level of specificity (and eventually serve as documentation of the feature).
 
