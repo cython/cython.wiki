@@ -129,6 +129,8 @@ Note: If one cannot be consistent with calling the phase functions in preorder o
 
 This seems to give a lot more flexibility: If one decides that one has to split a refactored phase even more, one doesn't have to worry about control flow in the compiler, only splitting the phase in a very "local" scope. I would really prefer this prior to doing anything about splitting analyse_declarations.
 
+**Note:** The newly written ``analyse_control_flow`` is has too complex flow for this approach (or rather, it must record information which is deeply coupled with the recursive structure) and so that phase is not a candidate for strategy 2 (must take 1 or 3).
+
 Examples:
 
 Stuff like
