@@ -80,7 +80,7 @@ What about:
 ::
 
     #!python
-    cdef inline void* __arraymalloc__(int bytes): return sage_malloc(bytes)
-    cdef inline void* __arrayfree__(int bytes): return sage_free(bytes)
+    cdef inline void* __malloc__(int bytes): return sage_malloc(bytes)
+    cdef inline void __free__(void* ptr): return sage_free(ptr)
 
 at the top-level Cython module scope in order to override the malloc-er and use sage_malloc instead?
