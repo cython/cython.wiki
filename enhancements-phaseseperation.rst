@@ -166,3 +166,30 @@ Strategy 3
  * Move the phases that are refactored entirely into visitors.
 
 Perhaps avoid some duplicate work if one moves C generation to visitors, but in the meantime, code will be spread in two places and it won't be obvious where to look.
+
+Notes
+^^^^^
+
+This is notes as I explore in more detail a strategy 2/strategy 1 mix.
+
+The goal is to get rid of the first few lines of FuncDefNode.generate_function_definitions (everything that has to do with creating the scope and analyse_*). This should instead be done before the function is called; with the scope being available at self.env. From there everything should be as before.
+
+scope allocation
+^^^^^^^^^^^^^^^^
+
+A CreateScopes transform was created that allocates function scopes. Probably other kinds of scopes will be added as I discover them and need to refactor them...
+
+analyse_control_flow
+^^^^^^^^^^^^^^^^^^^^
+
+This was simply handled by having a visitor invoke the existing recursive structure from 1st level function nodes:
+
+::
+
+    class AnalyseControlFlow(VisitorTransform):
+        def pre_FuncDefNode(self, node):
+            lenv = node.env
+            node.body.analyse_control_flow(lenv)
+            return False # do not recurse beyond first function level
+
+It didn't affect regression but then again I'm not sure if this is tested anywhere...
