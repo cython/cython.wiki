@@ -177,7 +177,7 @@ For analyse_control_flow this proved to be a good solution.
 Notes
 ^^^^^
 
-This is notes as I explore in more detail a strategy 2/strategy 4 mix.
+This is notes as I explore in more detail a strategy 2/strategy 4 mix. (I'm setting aside about half an hour a day on average, filling my in-between gaps, for this, so progress will be a bit slow. It's not really a big job, perhaps 5-6 hours...)
 
 The goal is to get rid of the first few lines of FuncDefNode.generate_function_definitions (everything that has to do with creating the scope and analyse_*). This should instead be done before the function is called; with the scope being available at self.env. From there everything should be as before.
 
