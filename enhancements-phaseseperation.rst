@@ -158,8 +158,6 @@ Stuff like
 
 are modified so that ``self.rhs.analyse_types`` is removed; it is simply assumed to be called by the visitor.
 
-DagSverreSeljebotn: +1, especially if the recursion can be made consistent with respect to preorder/postorder
-
 Strategy 3
 ^^^^^^^^^^
 
@@ -167,10 +165,19 @@ Strategy 3
 
 Perhaps avoid some duplicate work if one moves C generation to visitors, but in the meantime, code will be spread in two places and it won't be obvious where to look.
 
+Strategy 4
+^^^^^^^^^^
+
+Use visitors to the first function-level, and from there, invoke the existing recursive structure. This means no new in-tree methods are added, while minimal changes happen.
+
+A problem here is with phases that modify the scope, because having scope creating both in a visitor and in the in-tree methods would be a problem. One can eitherdo 2 for "scope-creating" phases (analyse_declarations), or try to refactor out the scope-creation but leave the rest.
+
+For analyse_control_flow this proved to be a good solution.
+
 Notes
 ^^^^^
 
-This is notes as I explore in more detail a strategy 2/strategy 1 mix.
+This is notes as I explore in more detail a strategy 2/strategy 4 mix.
 
 The goal is to get rid of the first few lines of FuncDefNode.generate_function_definitions (everything that has to do with creating the scope and analyse_*). This should instead be done before the function is called; with the scope being available at self.env. From there everything should be as before.
 
