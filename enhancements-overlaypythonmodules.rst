@@ -27,6 +27,8 @@ ends up being very ineffective because the Python sqrt is called, meaning conver
 
 ...meaning that the user must start to learn the C library. (Before Cython starts shipping such a library, the situation is even worse.)
 
+*robertwb*: I'm not sure it's worse, because there is much more documentation on math.h then there will ever be on "libc.math"
+
 Note that while in many situations requring the user to get to know the "libc module" is perfectly ok, this is all about gradually adding user-friendliness one function after another.
 
 A possible solution
@@ -76,6 +78,9 @@ Classes
 ^^^^^^^
 
 Some support might be added for the same regarding classes.
+
+*robertwb* http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/extension_types.html#ExternalExtTypes
+ does not seem to be considered here.
 
 For instance, optimizations for the list type might be done list this in ``__builtin__.pxd``:
 
