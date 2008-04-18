@@ -4,6 +4,8 @@ CEP 513 - pxd overlays on Python modules
 
  * Status: Idea
 
+*This proposal can basically be boiled down to (1) auto cimport and (2) function overloading (covered elsewhere). It will be cleaned up and simplified.*
+
 The problem
 ^^^^^^^^^^^
 
