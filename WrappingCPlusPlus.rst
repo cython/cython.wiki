@@ -297,3 +297,5 @@ Conclusion
 A great many existing C++ classes can be wrapped using these techniques, in a way much easier than writing a large messy C shim module. There's a bit of manual work involved, and an annoying maintenance burden if the C++ library you're wrapping is frequently changing, but this recipe should hopefully keep the discomfort to a minimum.
 
 If you do have any problems, I'd be happy to hear from you: rebirth_REMOVETHISPART@orcon.net.nz
+
+The full examples used on this page are [attachment:Setup.py], [attachment:cpp_rect.cpp], [attachment:cpp_rect.h], and [attachment:rectangle.pyx].
