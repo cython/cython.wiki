@@ -2,7 +2,7 @@
 CEP 502 - Function overloading
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Wanted
+ * **Status:** ...not sure...
  * **Implementation status:** Not started
  * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
