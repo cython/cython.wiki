@@ -289,6 +289,28 @@ How do I declare a global variable?
 
 ----
 
+How do I use 'const'?
+^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:
+Cython doesn't support const directly but you can get it to compile it into the C source code:
+
+::
+
+    cdef extern from *:
+        ctypedef char* const_char_ptr "const char*"
+    
+    cdef public void foo_c(const_char_ptr s):
+        print s
+
+Will generate this C code:
+
+::
+
+    __PYX_EXTERN_C  DL_EXPORT(void) foo_c(const char* __pyx_v_s);
+
+----
+
 Does anyone have a good FAQ format to suggest for this page?
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
  * To accompany the bug tracker: https://answers.launchpad.net/cython/
