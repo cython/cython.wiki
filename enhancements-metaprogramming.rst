@@ -74,9 +74,9 @@ it is translated at compile time to:
 2. Symbolic Differentiation with Templates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Generating nodes by explicitly calling the constructor of Node subclasses is verbose and tedious, and therefore error prone.  All existing metaprogramming facilities that I'm aware of (C++, Common Lisp, Scheme, Dylan, R) allow the programmer to write a template where expressions can be substituted.
+Generating nodes by explicitly calling the constructor of Node subclasses is verbose and tedious, and therefore error prone.  All existing metaprogramming facilities that I'm aware of (C++, Common Lisp, Scheme, Dylan, R, Boo) allow the programmer to write a template where expressions can be substituted.
 
-The proof-of-concept implementation has a simple template mechanism: each node is represented as a list, where the first element represents the node type, and the remaining ones the children.  Using this mechanism, the above transform can be written:
+The proof-of-concept implementation has a simple template mechanism: each node is represented as a list, where the first element represents the node type, and the remaining ones the children.  A better idea is [http://jira.codehaus.org/browse/BOO-95 the one proposed by Boo,] but the one here is easier to implement, so its used in the proof-of-concept implementation.  Using this mechanism, the above transform can be written:
 
 ::
 
@@ -272,6 +272,8 @@ Design Issues
 
 1. Template format
 ^^^^^^^^^^^^^^^^^^
+
+I think the best way to go is the way proposed by [http://jira.codehaus.org/browse/BOO-95 Boo.]
 
 2. How to make this as natural as possible by avoiding explicit trees as much as possible
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
