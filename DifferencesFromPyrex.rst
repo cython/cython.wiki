@@ -1,3 +1,4 @@
+[[TableOfContents(3)]]
 
 Differences between Cython and Pyrex
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
