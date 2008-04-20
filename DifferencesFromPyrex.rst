@@ -168,6 +168,9 @@ A.foo(x) # will call A's implementation whether overridden or not
 (Optional) automatic range conversion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ {{{
+ $cython --convert-range
+ }}}
  This will convert statements of the form ``for i in range(...)``
  to ``for i from ...`` when i is any cdef'd integer type, and the direction
  (i.e. sign of step) can be determined.
