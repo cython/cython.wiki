@@ -134,6 +134,8 @@ So if we convert each of these to function pointers and stick them in our extern
 
 This will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
 
+In Pyrex you must explicitly declare these as function pointers, i.e. ``(int *getArea)()``.
+
 ----
 
 Create Pyrex wrapper class
