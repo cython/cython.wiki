@@ -224,6 +224,11 @@ with corresponding ``.pyx`` file
 
 Note: this also demonstrates how cpdef functions can override cdef functions.
 
+Function pointers in structs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Functions declared in structs are automatically converted to function pointers for convenience.
+
 C++ Exception handling
 ^^^^^^^^^^^^^^^^^^^^^^
 
