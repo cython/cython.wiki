@@ -31,11 +31,13 @@ A very simple example of malloc usage is the following:
     def random_noise(int number=1):
         cdef double *my_array = <double *>malloc(number * sizeof(double))
         cdef int i
-        ran = random.normalvariate
-        for i from 0 <= i < number:
-            my_array[i]=ran(0,1)
-        L = [my_array[i] for i from 0 <= i < number]
-        free(my_array)
+        try:
+            ran = random.normalvariate
+            for i from 0 <= i < number:
+                my_array[i]=ran(0,1)
+            L = [my_array[i] for i from 0 <= i < number]
+        finally:
+            free(my_array)
         return L
 
 One important thing to remember is that blocks of memory obtained with malloc **must** be manually released with free when one is done with them or it won't be reclaimed until the python process exits. This is called a memory leak.
