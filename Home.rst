@@ -28,6 +28,7 @@ Quick Links
    * [:InstallingOnWindows: Installing Cython on Windows]
  * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
  * [:Unsupported: Unsupported Python features] (aka TODO list)
+ * [:HackerGuide: Hacker-Guide: How to work on the Cython compiler itself]
  * [:enhancements: Enhancement proposals]
  * Tips and Tricks
   * [:quickstart: Getting started]
