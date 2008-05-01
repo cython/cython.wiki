@@ -9,4 +9,5 @@ Projects using Cython
  * [http://staff.get-e.org/ Python-EFL] Python-EFL (under e17/proto/python-efl)
  * [http://plasticity.googlecode.com Plasticity] Synaptic Modification in Rate-Based Neurons (simulation package)
  * [http://www.astro.rug.nl/~gipsy GIPSY] Interactive package for the processing and display of astronomical data
+ * [http://github.com/retep/tuke/tree/master Tuke] an electrical design automation library
  * others...
