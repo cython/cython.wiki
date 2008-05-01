@@ -44,7 +44,7 @@ Tests
 
 This is valid Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
 
-Runnable tests in the "tests/run/" directory usually start with a module docstring that contains a doctest, as the following example:
+Runnable tests in the "tests/run/" directory start with a module docstring that contains a doctest, as the following example:
 
 ::
 
