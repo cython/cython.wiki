@@ -19,3 +19,48 @@ A very good place to start understanding Cython is the [http://hg.cython.org/cyt
     python runtests.py}}}
     To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions.
     
+
+Tests
+^^^^^
+
+    
+    The test suite is split over three different directories:
+    
+     * compile: tests that are only compiled, not run
+     * errors:  tests that check for compile errors
+     * run:     tests that are compiled and run using doctest
+    
+    A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
+    
+
+::
+
+    cdef extern from *:
+        void foo(void)
+    
+    _ERRORS = """
+    2:13:Use spam() rather than spam(void) to declare a function with no arguments.
+    """
+
+This is valid Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
+
+Runnable tests in the "tests/run/" directory usually start with a module docstring that contains a doctest, as the following example:
+
+::
+
+    __doc__ = """
+        >>> 1 + 2
+        3
+        >>> f()
+        3
+        >>> b
+        3
+    """
+    
+    def f():
+        a = 1 + 2
+        return a
+    
+    b = 1 + 2
+
+The important thing to know here is that the doctest in ``__doc__`` will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
