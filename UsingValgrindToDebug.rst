@@ -10,3 +10,14 @@ From the [http://valgrind.org/ valgrind] home page:
 *The Valgrind distribution currently includes four tools: a memory error detector, a cache (time) profiler, a call-graph profiler, and a heap (space) profiler. It runs on the following platforms: X86/Linux, AMD64/Linux, PPC32/Linux, PPC64/Linux.*
 
 [[AttachList]]
+
+Here is a suppression file that you can use with Cython modules:
+
+http://codespeak.net/svn/lxml/trunk/valgrind-python.supp
+
+You can use this command line to run the Python interpreter under valgrind control:
+
+::
+
+    valgrind --tool=memcheck --leak-check=full --num-callers=30 --suppressions=valgrind-python.supp python myprogram.py
+
