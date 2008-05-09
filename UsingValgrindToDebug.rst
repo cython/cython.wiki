@@ -21,3 +21,5 @@ You can use this command line to run the Python interpreter under valgrind contr
 
     valgrind --tool=memcheck --leak-check=full --num-callers=30 --suppressions=valgrind-python.supp python myprogram.py
 
+This page explains some of the PyMalloc issues:
+ http://svn.python.org/projects/python/trunk/Misc/README.valgrind
