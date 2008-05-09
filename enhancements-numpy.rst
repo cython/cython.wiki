@@ -84,6 +84,19 @@ but it seems to be beyond our reach for some time. Once automatic type inference
 Functions
 ^^^^^^^^^
 
+One should probably start having a set of more easily inlineable function available. For instance, if one is already in a tight inner for-loop then calling ``dot`` rather than writing the loop manually *does* have a significant overhead (I certainly noticed the Python function call overhead when it was called within a 2000^2 loop).
+
+So one could for instance provide a template like this (using [] template syntax for demonstration purposes):
+
+::
+
+    cdef dot(ndarray(dtype=T nd=1) a, ndarray(dtype=T, nd=1) b) [T]:
+        # implement 1-D loop yielding dot product
+
+and have a nicely inlineable C function rather than a Python function.
+
+Some sort of convention should be found so that NumPy and SciPy functions that are implemented in Cython can be called directly from Cython code (cdef rather than def), potentially with template-based code. This is simply a matter of exporting the functionality in pxd files.
+
 Advanced iteration
 ^^^^^^^^^^^^^^^^^^
 
