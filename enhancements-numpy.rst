@@ -50,58 +50,20 @@ If access mode is c_numpy.ND then access of the data happens by passing one coor
 
 If the access mode is C or FORTRAN then only one coordinate should be passed, ie the buffer is accessed directly.
 
-Experiments
-^^^^^^^^^^^
+*Comment*: One should think a bit about the "mode" parameter; enforcing dimension ordering is potentially useful outside of a 1-D context. An alternative:
 
-Some discussion of the kind of code GCC will generate for multi-dimensional array access is [:enhancements/numpy/gcc: here].
-
-Current access method
-^^^^^^^^^^^^^^^^^^^^^
-
-The following code manipulates a single pixel in a 2-D array with bounds checking, allowing negative indices.
+ * Drop **mode** as described above. Instead, add **ndindexing**, defaulting to True -- if False, the [] operates one-dimensionally. This only aids code generation (no requirement on array content).
+ * Add **order** -- a tuple containing a requested/enforced ordering of the dimensions. This can be used in a lot of situations to speed up things -- for instance, consider the following example:
 
 ::
 
     #!python
-    def invert_grayscale_pixel(c_numpy.ndarray img, int i, int j):
-      if img.nd != 2:
-        raise ValueError("Array is not 2-dimensional")
-      if img.dtype != numpy.dtype(numpy.uint8):
-        raise ValueError("Array does not contain numpy.uint8 elements")
-      cdef int d_i, d_j, len_i, len_j, i, j
-    
-      d_i = arr.strides[0] / sizeof(c_numpy.npy_uint8)
-      d_j = arr.strides[1] / sizeof(c_numpy.npy_uint8)
-      len_i = arr.dimension[0]
-      len_j = arr.dimension[0]
-    
-      if i < 0:
-        i = len_i + i
-        if i < 0: raise IndexError("Array index out of bounds")
-      elif i >= len_i:
-        raise IndexError("Array index out of bounds")
-    
-      if j < 0:
-        j = len_j + j
-        if j < 0: raise IndexError("Array index out of bounds")
-      elif j >= len_j:
-        raise IndexError("Array index out of bounds")
-    
-      cdef c_numpy.npy_uint8* buf = <c_numpy.npy_uint8*>img.data
-      buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
-    
+    cdef ndarray(dtype=float64, order=(0, 1, 2)) a = ...
+    # Implement arr[i,j,k] = i + j ** k in for-loop
+    for idx, value in ndenumerate(arr):
+       arr[idx] = idx[0] + idx[1] ** idx[2]
 
-For contrast, the corresponding (must less efficient) Python code is this:
-
-::
-
-    #!python
-    def invert_grayscale_pixel(img, i, j):
-     img[i, j] = 255 - img[i, j]
-
-The goal is automated translation of the **easy to read and write** code to the **fast code** above when a little bit of typing information is provided.
-
-(of course this is not entirely fair - most of the code is a constant overhead for accessing the array, so accessing more than one pixel would even it out a little bit.)
+Now, the for loop could at least in theory (see advanced iteration below) be expanded into multiple per-dimension for-loops in C. And then **order** could determine in what order the for-loops are nested to get the optimal code. (GCC might take care of this though so that we don't need to bother -- not sure.). When combined with templates this could be very useful, as each different array ordering could generate a new template instantiation and a new optimal for-loop ordering.
 
 Slices, picking etc.
 ^^^^^^^^^^^^^^^^^^^^
@@ -118,6 +80,9 @@ The alternative to this would be to provide for generating plain C for loops to 
             print cell
 
 but it seems to be beyond our reach for some time. Once automatic type inference is in place, one can return a subclass of ndarray containing compile-time information about the slicing one is performing, but this is very advanced. (Of course, a manual parse tree transform doing this specific case is possible but hardly worth it either.)
+
+Functions
+^^^^^^^^^
 
 Advanced iteration
 ^^^^^^^^^^^^^^^^^^
@@ -168,3 +133,55 @@ Anyway, this can only be performed by a parse tree transform for now. Looking ah
     cdef inline object ndenumerate(ndarray(nd=ND) arr) [ND]:
         return ndenumerate_helper([], arr)
 
+Current access method
+^^^^^^^^^^^^^^^^^^^^^
+
+The following code manipulates a single pixel in a 2-D array with bounds checking, allowing negative indices.
+
+::
+
+    #!python
+    def invert_grayscale_pixel(c_numpy.ndarray img, int i, int j):
+      if img.nd != 2:
+        raise ValueError("Array is not 2-dimensional")
+      if img.dtype != numpy.dtype(numpy.uint8):
+        raise ValueError("Array does not contain numpy.uint8 elements")
+      cdef int d_i, d_j, len_i, len_j, i, j
+    
+      d_i = arr.strides[0] / sizeof(c_numpy.npy_uint8)
+      d_j = arr.strides[1] / sizeof(c_numpy.npy_uint8)
+      len_i = arr.dimension[0]
+      len_j = arr.dimension[0]
+    
+      if i < 0:
+        i = len_i + i
+        if i < 0: raise IndexError("Array index out of bounds")
+      elif i >= len_i:
+        raise IndexError("Array index out of bounds")
+    
+      if j < 0:
+        j = len_j + j
+        if j < 0: raise IndexError("Array index out of bounds")
+      elif j >= len_j:
+        raise IndexError("Array index out of bounds")
+    
+      cdef c_numpy.npy_uint8* buf = <c_numpy.npy_uint8*>img.data
+      buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
+    
+
+For contrast, the corresponding (must less efficient) Python code is this:
+
+::
+
+    #!python
+    def invert_grayscale_pixel(img, i, j):
+     img[i, j] = 255 - img[i, j]
+
+The goal is automated translation of the **easy to read and write** code to the **fast code** above when a little bit of typing information is provided.
+
+(of course this is not entirely fair - most of the code is a constant overhead for accessing the array, so accessing more than one pixel would even it out a little bit.)
+
+Experiments
+^^^^^^^^^^^
+
+Some discussion of the kind of code GCC will generate for multi-dimensional array access is [:enhancements/numpy/gcc: here].
