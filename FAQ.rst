@@ -26,7 +26,8 @@ Today, cython is an advanced version of Pyrex that has several additions already
            3. Optimized looping (for blah in blah: is much faster in Cython)
            4. Better support for module imports: import a.b.cython_module
 
-The intention is to make it a drop-in replacement for existing Pyrex code.
+The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that
+existing code may have to be made.
 
 To you as a user this means that if you use Cython today, you can write your
 code a lot cleaner and simpler now as you can rely on Cython to optimise it
