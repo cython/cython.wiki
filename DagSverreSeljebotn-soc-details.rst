@@ -119,6 +119,8 @@ In the end, NumPy support should be possible by declaring something similar to t
                 # This big function will be unrolled/computed into much simpler statements by the
                 # unroller at compile time.
                 #
+                # Not all cases are handled (ellipsis etc.) but it should give an idea.
+    
                 if len(index) != nd: raise ValueError("Needs exactly %d indices" % nd)
                 cdef int bufidx
                 if not isinstance(index, tuple):
