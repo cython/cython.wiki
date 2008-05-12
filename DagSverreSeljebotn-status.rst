@@ -4,6 +4,8 @@ Dag Sverre's status
 
 Worklog, my blockers, todos, what I'm working on...
 
+The full plan is [:DagSverreSeljebotn/soc/details: here], but I plan to keep a shorter, more updated plan below.
+
 Log
 ^^^
 
@@ -24,12 +26,23 @@ Blockers for my GSoC project
  * Finish discussion: Type argument features.
  * Finish discussion: Type of visitors to use.
 
-TODO
-^^^^
+Blockers I can do something about myself
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Should start discussion of [:enhancements/runtimectypes: this] when things settle down.
+ * Should n-ail down semantics of "inlineable code in pxd" (probably easier in person on dev1)
 
 Things which are not blocked and which I can start on
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Hmm...
+
+Plan
+^^^^
+
+This section is TODO too.
+ * Seperating phases: Code whatever I can be efficient about and bug people about the things I cannot be efficient about (though likely not a part of my GSoC as such)
+ * Inlineable code in pxd files
+ * Make sure type arguments in some form are working
+ * Make sure compile-time operator overloading
+ * Work towards the necesarry minimum of inlining and unrolling to make ``ndarray.__getitem__`` efficient.
