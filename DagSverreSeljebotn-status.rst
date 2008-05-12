@@ -20,7 +20,7 @@ Future
 Blockers for my GSoC project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Seperate type analysis and type coercion phases. Hopefully this will be done by dev1. Not doing this first would be like cutting my available time in half...
+ * Seperate type analysis and type coercion phases. Hopefully this will be done by end of dev1. Not doing this first would be like cutting my available time in half...
  * Finish discussion: Type argument features.
  * Finish discussion: Type of visitors to use.
 
