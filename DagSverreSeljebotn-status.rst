@@ -15,6 +15,7 @@ Future
 ^^^^^^
 
  * My last exam is June 12th but I think I'll have some time for coding in-between.
+ * Robert's general exam is May 20th
  * June 12th to 23rd I'll be attending SAGE dev1 in Seattle.
  * Last week of June I'll be more or less unavailable.
  * Then I can mostly work until end of GSoC in August (with some days off in-between)
