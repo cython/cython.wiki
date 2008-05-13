@@ -79,7 +79,7 @@ This is based on a common argument against this; which goes like this: If you wr
     class A:
         __typearguments__ = ["T", "N"]
 
-then you are really "lying", since the right-hand expression cannot be any run-time expression but has to follow a stricter format than the syntax implies. The first answer to that is that I don't care (so it might be taste). Raise a compiler error telling the user that any argument.
+then you are really "lying", since the right-hand expression cannot be any run-time expression but has to follow a stricter format than the syntax implies. The first answer to that is that I don't care (so it might be taste). Raise a compiler error telling the user that it is illegal to have run-time expressions on the right-hand side.
 
 However, the same aspect does leave the way open for some limited compile time macros. We don't have to do it, but we don't have to change the Cython language if we do (and this comes as an automatic side-effect)! I.e., perhaps the Cython compiler in some time really can detect at compile-time that this:
 
