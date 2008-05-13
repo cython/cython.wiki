@@ -6,18 +6,7 @@ Mapping between runtime types and C/compile-time types
 
 *This is just Dag Sverre's draft for now; I'll start a discussion on the mailing list when it is a better time for it (type arguments should be resolved first).*
 
-This aims to solve these problems:
-
- * There are situations where one would like to have run-time representations of C types available.
- * Some Python modules provide basic "primitive" types (as Python objects) that closely resembles C types, notably ``ctypes`` and ``numpy``. For user convenience it would be nice to allow this:
-
-::
-
-    cdef numpy.float64 x = 0.34
-    cdef ctypes.c_float y = 0.43
-
- While the right typedefs in a pxd-file can solve this, relying on "name collisions" seems possibly fragile and confusing.
- * Providing a good and flexible enough way to pass types as type arguments
+This is a feature which helps bridge the gap between C types and Python types in instances where the *entire state of the object can be accurately represented by a variable of a native C type*. The primary use case is with the ``ctypes`` module as well as the datatypes declared in ``numpy``.
 
 Description
 ^^^^^^^^^^^
