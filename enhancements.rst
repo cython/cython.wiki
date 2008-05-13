@@ -81,4 +81,4 @@ Exploring new concepts
  * [:enhancements/treevisitors: Common tree visitor APIs for different trees]
  * [:enhancements/uneval: The uneval psuedo-function (unifying metaprogramming approaches)]
  * [:enhancements/runtimectypes: An approach to ctypes/types in numpy]
- * [:enhancements/pxdinitializationcode: Module initialization code in pxds]
+ * [:enhancements/assumptions: Assumptions]
