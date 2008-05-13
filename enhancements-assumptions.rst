@@ -38,6 +38,8 @@ On the assignment, it is checked (by normal iteration) that x is already sorted,
 
 then Cython might be able to simply remove line (a) when inlining. On the other hand, if the assumption wasn't made, "self.strictly_increasing" would default to False and the call to sort would happen.
 
+(Note: Cython-inlineable function in pxd file is not yet a feature in Cython, so this is hypothetically.)
+
 Declaring possible assumptions for your class
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
