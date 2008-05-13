@@ -54,6 +54,7 @@ One option for this is to have new keywords:
 
 ::
 
+    #!python
     cdef class Array:
         cdef can_make_assumptions int len
         cdef can_make_assumptions compile_time_only strictly_increasing = False
@@ -64,6 +65,7 @@ Another option:
 
 ::
 
+    #!python
     cdef class Array:
         cdef int len
         assumables: # or something to that effect
@@ -101,11 +103,11 @@ is translated into
     x.__unassume__(len=10)
     x = None
 
-``__assume__`` then has the possibility to raise a ``AssumptionError`` if ``len`` is not 10, which will always mean that the assignment to x will not happen. Note that ``x.len`` also got replaced.
+``__assume__`` then has the possibility to raise an ``AssumptionError`` if ``len`` is not 10, which will always mean that the assignment to x will not happen. Note that ``x.len`` also got replaced.
 
-While in lot of cases ``__assume__`` could be generated automatically (mostly all where an assumption has the same name as a runtime attribute), for "virtual attributes" (assumptions which do not have a corresponding run-time attribute) it can not and needs a function.
+While in lot of cases ``__assume__`` could be generated automatically (mostly all where an assumption has the same name as a runtime attribute), for "virtual attributes" (assumptions which do not have a corresponding run-time attribute) it can not and needs a function. It seems more simple and consistent (as well as a reminder to the class author) to simply demand that all assumptions are checked manually in ``__assume__``, though another option is to have a default implementation that simply compares the parameters using ``==`` with object attributes.
 
-The class author must guarantee that the runtime value of an attribute that is passed to ``__assume__`` does not change before a corresponding ``__unassume__`` is called. Normally the fields will be constant for the life-time of the object, but the class also has the option of reference-counting the assumptions and freeze certain mutable operations.
+The object must guarantee that the runtime value of an attribute that is passed to ``__assume__`` does not change before a corresponding ``__unassume__`` is called. Normally the fields will be constant for the life-time of the object, but the object also has the option of reference-counting the assumptions and freeze certain mutable operations (or queue them and commit on unassume, if that is a natural mode of operation).
 
 Types
 ^^^^^
