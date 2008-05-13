@@ -1,0 +1,106 @@
+
+Assumptions
+^^^^^^^^^^^
+
+This is a draft for a new language feature in Cython.
+
+It loosely fills the same role as "templates" does in other languages, however it does not result in seperate types in a type system, but rather constitute assumptions made on a *per-object* basis.
+
+Example 1:
+
+::
+
+    #!python
+    cdef Array(len=10) x = get_my_array()
+    print x.len
+
+Here, ``x`` is declared as holding "an Array object with has the len attribute set to 10". The assignment to ``x`` will fail if the object returned from ``get_my_array()`` does not have a len attribute
+
+Example 2:
+
+::
+
+    #!python
+    cdef Array(stricty_increasing=True) x = get_my_array()
+    x.binary_search(3)
+
+Here, ``x.strictly_increasing`` is not a field that is available run-time, but rather is a name for an assumption contract. I.e., ``x.strictly_increasing`` can only be resolved compile-time. Such assumptions must always have a default value (in this case False) which is used by the Cython compiler if no assumptions are placed on it.
+
+On the assignment, it is checked (by normal iteration) that x is already sorted, and if not an exception is raised and the assignment doesn't happen. Then, if ``binary_search`` is an inlineable function (in pxd file):
+
+::
+
+    cdef Array:
+        cdef binary_search(self, needle):
+            if not self.strictly_increasing: self.sort() # line (a)
+            return self._search_sorted(needle)
+
+then Cython might be able to simply remove line (a) when inlining. On the other hand, if the assumption wasn't made, "self.strictly_increasing" would default to False and the call to sort would happen.
+
+Declaring possible assumptions for your class
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Declaring assumption attributes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+One option for this is to have new keywords:
+
+::
+
+    cdef class Array:
+        cdef can_make_assumptions int len
+        cdef can_make_assumptions compile_time_only strictly_increasing = False
+
+(exact strings/names are not final of course). The latter statement acts more or less like a constant declaration and doesn't result in run-time code.
+
+Another option:
+
+::
+
+    cdef class Array:
+        cdef int len
+        assumables: # or something to that effect
+            len
+            strictly_increasing = False
+
+The advantages to this seem to be (?) that it could potentially also be used for non-cdef fields in normal Python classes etc.? Or is that impossible anyway? Also it makes it easy to have a default order, so that assumptions does not have to be named (using a default order from the order of the cdef field declarations is asking for trouble tough).
+
+The assume/unassume special functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The functions ``__assume__`` and ``__unassume__`` are normal methods on the object, which are called when the object is (dis)assigned to variables on which assumptions has been placed.
+
+Basically, the following:
+
+::
+
+    #!python
+    cdef MyObj(len=10) x
+    o = MyArray(10)
+    x = o
+    print x.len
+    x = None
+
+is translated into
+
+::
+
+    #!python
+    cdef MyArray x
+    o = MyArray(10)
+    o.__assume__(len=10)
+    x = o
+    print 10
+    x.__unassume__(len=10)
+    x = None
+
+``__assume__`` then has the possibility to raise a ``AssumptionError`` if ``len`` is not 10, which will always mean that the assignment to x will not happen. Note that ``x.len`` also got replaced.
+
+While in lot of cases ``__assume__`` could be generated automatically (mostly all where an assumption has the same name as a runtime attribute), for "virtual attributes" (assumptions which do not have a corresponding run-time attribute) it can not and needs a function.
+
+The class author must guarantee that the runtime value of an attribute that is passed to ``__assume__`` does not change before a corresponding ``__unassume__`` is called. Normally the fields will be constant for the life-time of the object, but the class also has the option of reference-counting the assumptions and freeze certain mutable operations.
+
+Types
+^^^^^
+
+Robert thought the issue of type assumptions are orthogonal and I agree, so let's solve this first. But if still you want to discuss it, [:enhancements/runtimectypes: here's my current thoughts].
