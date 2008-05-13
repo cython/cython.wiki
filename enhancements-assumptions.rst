@@ -113,3 +113,8 @@ Types
 ^^^^^
 
 Robert thought the issue of type assumptions are orthogonal and I agree, so let's solve this first. But if still you want to discuss it, [:enhancements/runtimectypes: here's my current thoughts].
+
+Problems
+^^^^^^^^
+
+What to do with "None"? I.e., ``x.len`` can probably not be replaced by ``10`` but have to be replaced by ``10 if x is not None else <raise error>``.
