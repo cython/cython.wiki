@@ -77,7 +77,7 @@ The advantages to this seem to be (?) that it could potentially also be used for
 The assume/unassume special functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The functions ``__assume__`` and ``__unassume__`` are normal methods on the object, which are called when the object is (dis)assigned to variables on which assumptions has been placed.
+The functions ``__assume__`` and ``__unassume__`` are normal methods on the object, which are called when the object is assigned to/removed from variables on which assumptions has been placed.
 
 Basically, the following:
 
