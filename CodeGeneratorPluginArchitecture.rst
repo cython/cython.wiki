@@ -1,8 +1,4 @@
-
-Note: This document is outdated
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The goals of this document remains, however the overall approach is superseded by a combination of many other specs.
+**Note: This document is heavily outdated!** The goals of this document remains, however the overall approach is superseded by a combination of many other specs.
 
 Introduction
 ^^^^^^^^^^^^
