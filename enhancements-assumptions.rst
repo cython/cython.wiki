@@ -131,7 +131,7 @@ This doesn't fully solve the needs of NumPy. For instance, it is very much desir
         __cythoncanassume__ = [
             attribute_assumption("ndim"),
             attribute_assumption("shape",
-                provides={"ndim": (lambda shape: return len(lambda))}
+                provides={"ndim": (lambda shape: return len(shape))}
             )
         ]
 
