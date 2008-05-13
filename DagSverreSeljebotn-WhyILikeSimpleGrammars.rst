@@ -64,9 +64,9 @@ Having a very simple parser is *very* Pythonic by the way.
 3. Python compatability
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-There is an outspoken wish and direction (though when nobody knows) that Cython can eventually have a mode where Cython code can (mostly for interactive testing purposes) run in pure Python. Special Cython fields might not do anything when that happens, but at least it is rendered into noops rather than syntax errors.
+On the Cython wishlist I think more than myself has a mode where Cython-compilable code can run in a pure Python interpreter (mostly for interactive testing purposes). "Syntax" like ``__typearguments__`` above might not do anything in such a mode, but at least it is rendered into noops rather than producing syntax errors. (And some syntax might be emulated by run-time code too.)
 
-This in itself (which we, at the present stage, don't even know for sure if will happen) shouldn't override other considerations, but if two syntaxes seem about equally good then I think this can be considered.
+If this is one direction one is going in, why add new syntax that we know might have to be complemented with a Python-compatible syntax later on, if we can simply use the latter on right away?
 
 4. Flexibility for macros
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -79,9 +79,9 @@ This is based on a common argument against this; which goes like this: If you wr
     class A:
         __typearguments__ = ["T", "N"]
 
-then you are really "lying", since this. The first answer is that I don't care :-) Raise a compiler error telling the user that any argument. Perhaps this is a matter of taste.
+then you are really "lying", since the right-hand expression cannot be any run-time expression but has to follow a stricter format than the syntax implies. The first answer to that is that I don't care (so it might be taste). Raise a compiler error telling the user that any argument.
 
-However, it does leave the way open for compile time macros. We don't have to do it, but we don't have to change the Cython language if we do! I.e., perhaps the Cython compiler in some time really can detect at compile-time that this:
+However, the same aspect does leave the way open for some limited compile time macros. We don't have to do it, but we don't have to change the Cython language if we do (and this comes as an automatic side-effect)! I.e., perhaps the Cython compiler in some time really can detect at compile-time that this:
 
 ::
 
@@ -96,7 +96,7 @@ However, it does leave the way open for compile time macros. We don't have to do
     class B:
         __typearguments__ = construct_typeargs(["T", "meh"])
 
-...is compile-time evaluatable. This doesn't seem completely impossible. You need much better (explicit) macro support to do that with a more custom syntax.
+...is compile-time evaluatable and just fine. This doesn't seem completely impossible. You need much better (and more explicit, non-Python-compatible) macro support to do that with a more custom syntax.
 
 Counter-arguments
 ^^^^^^^^^^^^^^^^^
