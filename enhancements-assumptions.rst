@@ -4,7 +4,7 @@ Assumptions
 
 This is a draft for a new language feature in Cython.
 
-It loosely fills the same role as "templates" does in other languages, however it does not result in seperate types in a type system, but rather constitute assumptions made on a *per-object* basis.
+It loosely fills the same role as "templates" does in other languages, however it does not result in seperate types in a type system, but rather constitute assumptions made on a *per-variable* basis.
 
 Example 1:
 
