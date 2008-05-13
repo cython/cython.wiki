@@ -68,11 +68,14 @@ Another option:
     #!python
     cdef class Array:
         cdef int len
-        assumables: # or something to that effect
-            len
-            sorted = False
+        __cythoncanassume__ = [
+            attribute_assumption("len"),
+            virtual_assumption("sorted")
+        ]
 
-The advantages to this seem to be (?) that it could potentially also be used for non-cdef fields in normal Python classes etc.? Or is that impossible anyway? Also it makes it easy to have a default order, so that assumptions does not have to be named (using a default order from the order of the cdef field declarations is asking for trouble tough).
+Please, *first* read [:DagSverreSeljebotn/WhyILikeSimpleGrammars: Why I Like Simple Grammars], *then* recoil in disgust. Also consider that this is something that will be written in for a select few, special classes -- verbosity (as in number of keystrokes) is not an issue at all (clarity is though).
+
+The advantages to this seem to be that it could potentially also be used for non-cdef fields in normal Python classes. Also it makes it easy to have a default order, so that assumptions does not have to be named. More attributes might be needed for each assumption (see "Problems" section below). And finally, assumptions is something that definitely can carry over to Cython code one tries to run in the Python interpreter (where it would simply do a noop, and no harm).
 
 The assume/unassume special functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -125,8 +128,10 @@ This doesn't fully solve the needs of NumPy. For instance, it is very much desir
 
     #!python
     cdef class ndarray:
-        ...
-        assumable:
-            ndim
-            shape [provides={"ndim" : lambda shape: len(shape)}]
+        __cythoncanassume__ = [
+            attribute_assumption("ndim"),
+            attribute_assumption("shape",
+                provides={"ndim": (lambda shape: return len(lambda))}
+            )
+        ]
 
