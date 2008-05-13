@@ -118,3 +118,15 @@ Problems
 ^^^^^^^^
 
 What to do with "None"? I.e., ``x.len`` can probably not be replaced by ``10`` but have to be replaced by ``10 if x is not None else <raise error>``.
+
+This doesn't fully solve the needs of NumPy. For instance, it is very much desired that ``ndarray(shape=(2,3,4))`` automatically implies ``ndarray(shape=(2,3,4),ndim=3)``. One way to tackle this would be to allow compile-time expressions in the syntax -- as it is a relatively limited usecase it shouldn't matter if it is a temporary solution and somewhat unstable... something along the lines of:
+
+::
+
+    #!python
+    cdef class ndarray:
+        ...
+        assumable:
+            ndim
+            shape [provides={"ndim" : lambda shape: len(shape)}]
+
