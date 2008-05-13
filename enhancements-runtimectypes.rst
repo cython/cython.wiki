@@ -93,12 +93,12 @@ Define a class taking type arguments:
 
 ::
 
+    #!python
     cdef MyArray:
-        cdef type dtype
-        cdef __assume__(self, dtype):
+        cdef can_make_assumptions compile_time_only type dtype
+        cdef inline __assume__(self, dtype):
             if dtype != self.dtype: raise AssumptionFailed(...)
             print "Assuming %r" % dtype
-            return {"dtype" : dtype}
 
 And then:
 
