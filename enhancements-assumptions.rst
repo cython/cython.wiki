@@ -14,7 +14,9 @@ Example 1:
     cdef Array(len=10) x = get_my_array()
     print x.len
 
-Here, ``x`` is declared as holding "an Array object with has the len attribute set to 10". The assignment to ``x`` will fail if the object returned from ``get_my_array()`` does not have a len attribute
+Here, ``x`` is declared as holding "an Array object with has the len attribute set to 10". The effects are:
+ * The assignment to ``x`` will fail if the object returned from ``get_my_array()`` does not have a len attribute set to 10.
+ * Any reference to ``x.len`` in code below will be replaced compile-time with 10.
 
 Example 2:
 
@@ -24,7 +26,7 @@ Example 2:
     cdef Array(sorted=True) x = get_my_array()
     x.binary_search(3)
 
-Here, ``x.sorted`` is not a field that is available run-time, but rather is a name for an assumption contract. I.e., ``x.sorted`` can only be resolved compile-time. Such assumptions must always have a default value (in this case False) which is used by the Cython compiler if no assumptions are placed on it.
+Here, ``x.sorted`` is not a field that is available run-time, but rather is a name for an assumption contract. I.e., ``x.sorted`` can only be resolved compile-time. Such "virtual attributes" must always have a default value (in this case False) which is used by the Cython compiler if no assumptions are placed on it.
 
 On the assignment, it is checked (by normal iteration) that x is already sorted, and if not an exception is raised and the assignment doesn't happen. Then, if ``binary_search`` is an inlineable function (in pxd file):
 
@@ -36,9 +38,9 @@ On the assignment, it is checked (by normal iteration) that x is already sorted,
             if not self.sorted: self.sort() # line (a)
             return self._search_sorted(needle)
 
-then Cython might be able to simply remove line (a) when inlining. On the other hand, if the assumption wasn't made, "self.sorted" would default to False and the call to sort would happen.
+then Cython might be able to simply remove line (a) when inlining. On the other hand, if the assumption wasn't made, "self.sorted" would default to False and the call to sort would happen, as one cannot know whether it is sorted.
 
-Note that this is *not* a matter of optimizing away the if-test on line (a) -- it is rather a way of moving the expensive check to the place where the assignment to ``x`` happen. (And yes, this example is contrived.)
+Note that this is *not* a matter of optimizing away the if-test on line (a) -- it is rather a way of moving the expensive check to the place where the assignment to ``x`` happen, allowing syntax candy for "reusing" a check and keeping track of a condition. (Of course, this example is a little contrived and doesn't quite work, as it would be better to sort manually first and calling search_sorted manually too).
 
 (Note: Cython-inlineable function in pxd file is not yet a feature in Cython, so this is hypothetically.)
 
