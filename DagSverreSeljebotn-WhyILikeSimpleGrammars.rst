@@ -26,21 +26,21 @@ has the nice quality. Well, here's why I like the former: It doesn't change the 
 
 Take metaclasses as an example. They are a very fundamental (every class uses one), very cool (=you can do crazy stuff with it :-) ) feature that changes Python in many ways.
 
-And what is the syntax for setting the metaclass of a class in Python? Is it
+And what is the syntax for setting the metaclass of a class in Python? Is it this?:
 
 ::
 
     #!python
     class B(A; metaclass=mymeta): ...
 
-? Is it
+Is it this?:
 
 ::
 
     #!python
     class B(A) {metaclass=mymeta} : ...
 
-? No, it is the almost insultingly simple
+No, it is the almost insultingly simple
 
 ::
 
@@ -50,7 +50,7 @@ And what is the syntax for setting the metaclass of a class in Python? Is it
 
 As a result:
  * Syntax highlighters don't have to change
- * Code analysis tools in Python IDEs doesn't have to change (unless they care very much about metaclasses)
+ * Code analysis tools in Python IDEs don't have to change (unless they care very much about metaclasses)
  * Code prettifiers don't have to change
 and so on. If Cython is as popular as we hope, Cython might have all of the above -- and any effort to keep the grammar simple has the same benefits.
 
