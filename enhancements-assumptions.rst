@@ -57,7 +57,7 @@ One option for this is to have new keywords:
     #!python
     cdef class Array:
         cdef can_make_assumptions int len
-        cdef can_make_assumptions compile_time_only strictly_increasing = False
+        cdef can_make_assumptions compile_time_only sorted = False
 
 (exact strings/names are not final of course). The latter statement acts more or less like a constant declaration and doesn't result in run-time code.
 
@@ -70,7 +70,7 @@ Another option:
         cdef int len
         assumables: # or something to that effect
             len
-            strictly_increasing = False
+            sorted = False
 
 The advantages to this seem to be (?) that it could potentially also be used for non-cdef fields in normal Python classes etc.? Or is that impossible anyway? Also it makes it easy to have a default order, so that assumptions does not have to be named (using a default order from the order of the cdef field declarations is asking for trouble tough).
 
