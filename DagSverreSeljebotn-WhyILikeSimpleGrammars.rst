@@ -24,7 +24,7 @@ has the nice quality. Well, here's why I like the former: It doesn't change the 
 1. Guido does it!
 ^^^^^^^^^^^^^^^^^
 
-Take metaclasses as an example. They are a very fundamental (every class uses one), very cool (=you can do crazy stuff with it :-) ) feature that changes Python in many ways.
+Take metaclasses as an example. It is a very fundamental (every class uses one) feature that changes Python in many ways.
 
 And what is the syntax for setting the metaclass of a class in Python? Is it this?:
 
