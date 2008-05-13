@@ -30,6 +30,7 @@ On the assignment, it is checked (by normal iteration) that x is already sorted,
 
 ::
 
+    #!python
     cdef Array:
         cdef binary_search(self, needle):
             if not self.strictly_increasing: self.sort() # line (a)
