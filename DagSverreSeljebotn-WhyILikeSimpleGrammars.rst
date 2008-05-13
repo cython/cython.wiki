@@ -64,9 +64,9 @@ Having a very simple parser is *very* Pythonic by the way.
 3. Python compatability
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-On the Cython wishlist I think more than myself has a mode where Cython-compilable code can run in a pure Python interpreter (mostly for interactive testing purposes). "Syntax" like ``__typearguments__`` above might not do anything in such a mode, but at least it is rendered into noops rather than producing syntax errors. (And some syntax might be emulated by run-time code too.)
+It would be nice to have a mode where Cython-compilable code can run in a pure Python interpreter (mostly for interactive testing purposes). "Syntax" like ``__typearguments__`` above might not do anything in such a mode, but at least it is rendered into noops rather than producing syntax errors. (And some syntax might be emulated by run-time code too.)
 
-If this is one direction one is going in, why add new syntax that we know might have to be complemented with a Python-compatible syntax later on, if we can simply use the latter on right away?
+If this is one direction one might want to go in, why add new syntax that we know might have to be complemented with a Python-compatible syntax later on, if we can simply use the latter on right away?
 
 4. Flexibility for macros
 ^^^^^^^^^^^^^^^^^^^^^^^^^
