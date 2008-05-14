@@ -6,10 +6,29 @@ Worklog, my blockers, todos, what I'm working on...
 
 The full plan is [:DagSverreSeljebotn/soc/details: here], but I plan to keep a shorter, more updated plan below.
 
+Plans for next week(s)
+^^^^^^^^^^^^^^^^^^^^^^
+
+ * Continue work on transform utilities and niceties -- get test framework polished and accepted.
+ * Small refactorings in Main.py to have it pipeline-driven (with one or none phases though)
+ * Perhaps a "class-construction-time-snippet-parser" which could allow you to do this for super-easy transform writing:
+
+::
+
+    #!python
+    class A(VisitorTransform):
+        snippet = """
+    if $x: print "Hello"
+    elif $y: print "Other"
+    """
+    
+        def process_Foo(node):
+            return self.snippet.substitute(x=node.lhs, y=node.rhs)
+
 Log
 ^^^
 
-Doing now: Just discussing and thinking, not much coding. (Well, it is still "community bonding period").
+ * 2008-05-14: Today I did 80% working transform test framework. Also an 80% ``for ... in enumerate``-optimization, but that was mostly to test the test framework...
 
 Future
 ^^^^^^
