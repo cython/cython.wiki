@@ -54,7 +54,7 @@ As a result:
  * Syntax highlighters don't have to change
  * Code analysis tools in Python IDEs don't have to change (unless they care very much about metaclasses)
  * Code prettifiers don't have to change
-and so on. If Cython is as popular as we hope, Cython might have all of the above -- and any effort to keep the grammar simple has the same benefits. Even syntax that is introduced now (when we don't have an IDE inspecting Cython code...) can be handled correctly with *less work* by future tools if the syntax is "embedded" in simpler constructs.
+and so on. If Cython becomes as popular as we hope, Cython might get all of the above -- and any effort to keep the grammar simple has the same benefits.
 
 2. Parser
 ^^^^^^^^^
