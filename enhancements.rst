@@ -82,3 +82,4 @@ Exploring new concepts
  * [:enhancements/uneval: The uneval psuedo-function (unifying metaprogramming approaches)]
  * [:enhancements/runtimectypes: An approach to ctypes/types in numpy]
  * [:enhancements/assumptions: Assumptions]
+ * [:enhancements/forin: (will be CEP 602?) - Optimizing various for..in-constructs]
