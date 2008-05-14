@@ -21,6 +21,8 @@ And this is shot down as not being as nice, while presumably
 
 has the nice quality. Well, here's why I like the former: It doesn't change the language grammar.
 
+(Note: This doesn't mean that I'm in favor of pure Python syntax only -- I think my ideal grammar would be something like the intersection of Python and C, with a few necesarry utilities thrown in. It is when creating rather exotic, Cython-only features that I think one should consider hard whether one can embed it naturally into the existing grammar.)
+
 1. Guido does it!
 ^^^^^^^^^^^^^^^^^
 
