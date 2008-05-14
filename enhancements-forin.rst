@@ -4,6 +4,8 @@ Optimizing for..in constructs
 
 This page is created mostly to note down some thoughts coming from prototyping an enumerate transform.
 
+There's a thread on this called "Re: [Cython] [Pyrex]  Language stability" from May 2008.
+
 enumerate
 ^^^^^^^^^
 
