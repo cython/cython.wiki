@@ -40,7 +40,7 @@ By a single pass (keeping track of names assigned to in AssignmentNodes and refe
     tmp5 = tmp3()
     
     def f(y):
-        return x(y) # Python semantics is to keep x=tmp6 here now, and not replace with tmp4? Transform can work either way
+        return tmp6(y) # Python semantics is to keep x=tmp6 here now, and not tmp4 which is x at definition time? Transform can work either way.
     
     def tmp6(z):
         return 4
