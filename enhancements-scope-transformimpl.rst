@@ -1,5 +1,7 @@
 This is to answer the question: How to solve the scoping problem using a simple transform? (This might not be the proper solution, just investigating. I know too little about why the current variable scoping is broken.)
 
+(Btw there's some rationale for doing this: It would closely emulate how the Python parser works when interpreting the module scope -- almost simulate running the module-level code (though with an eye only for the namespace handling). This kind of stuff (emulating the simple Python parser) is imnsho *much* easier to do with a visitor than in a recursive process.)
+
 What one does: Transform every variable assignment, and reference, but the last one, to a temporary. I.e:
 
 ::
