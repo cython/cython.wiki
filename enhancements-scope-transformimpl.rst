@@ -21,8 +21,6 @@ What one does: Transform every variable assignment, and reference, but the last 
     
     def x(z):
         return 4
-    
-    del x
 
 By a single pass (keeping track of names assigned to in AssignmentNodes and references to them in NameNode in dicts and lists) one can without much pain (= ~50 lines of "interesting but not really challenging code") transform this to (where each tmpx variable is a TempNode that doesn't name-clash with variables named tmpx, of course. Also the tmpx variables does not enter the module dict):
 
@@ -40,7 +38,7 @@ By a single pass (keeping track of names assigned to in AssignmentNodes and refe
     tmp5 = tmp3()
     
     def f(y):
-        return tmp6(y) # Python semantics is to keep x=tmp6 here now, and not tmp4 which is x at definition time? Transform can work either way.
+        return x(y) # Python semantics is to keep x here now, and not tmp4 which is x at definition time? Transform can work either way.
     
     def tmp6(z):
         return 4
