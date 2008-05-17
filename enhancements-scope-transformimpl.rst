@@ -42,8 +42,6 @@ By a single pass (keeping track of names assigned to in AssignmentNodes and refe
     
     def tmp6(z):
         return 4
-    
-    # since x is deleted, never assign to it in the first place
 
 This will in turn cause static linking in the correct way everywhere.
 
