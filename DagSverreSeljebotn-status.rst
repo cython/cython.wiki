@@ -6,6 +6,13 @@ Worklog, my blockers, todos, what I'm working on...
 
 The full plan is [:DagSverreSeljebotn/soc/details: here], but I plan to keep a shorter, more updated plan below.
 
+Pingqueue
+^^^^^^^^^
+
+Documents I have written and intend to ping people about when the time is ripe:
+ * [:enhancements/scope/transformimpl: Scope solved by transforms]
+ * [:enhancements/compiledducktyping: Compile-time duck typing]
+
 Plans for next week(s)
 ^^^^^^^^^^^^^^^^^^^^^^
 
