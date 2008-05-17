@@ -14,7 +14,7 @@ A solution
 
 I have a very definite proposal for syntax that I'm going to be persistent about, but that is a seperate discussion which should be dealt with seperately. For the sake of the discussion I'll therefore introduce the keyword **duckdef**.
 
-``duckdef`` operates the same way as ``def``, except that *the parameters or return type cannot be typed*. Rather, the parameters and return values gets the exaact types of the *caller*.
+``duckdef`` operates the same way as ``def``, except that *the parameters or return type cannot be typed*. Rather, the parameters and return values gets the exact types used by the *call*.
 
 This is implemented by creating a duplicate of the method (and mangle the names) for each combination of parameter types and return values. It would be possible to inline the contents of the function instead, however I strongly believe this is a seperate issue that should be treated orthogonally to this one (ask for a full explanation; I did think this through.)
 
