@@ -90,11 +90,12 @@ One crucial part of a nice implementation of this scheme is therefore to give th
 
 The appropriate analogy at this time is how this would happen with Python code -- a run-time error would have happened somewhere, and if that was deep in a chain and happened because an object of wrong type was passed in a long way up, one has the call stack to look at. So, compile-time errors in duckdef's should return the entire "instantiation stack" that led to the error. (There might be several such stacks in a program in principle, but one of them will be compiled first and stop the compiler.)
 
-The second line use of max will not raise a compile-time error of course, but a run-time error will result because the objects passed to max
+The second line use of max will not raise a compile-time error of course, but a run-time error will result because the object max tried to return cannot. This is how Python does it and it is fine.
 
-With nested duckdef calls, one might have to print a typed version of the entire "call stack" since the problem could be anywhere. (This is no worse challenge for the programmer than Python though! But in Python the problem would come run-time instead; and one gets a call stack.)
+Combinatorics...
+^^^^^^^^^^^^^^^^
 
-Obviously, one could allow ``inline`` keywords etc. on the duckdef which would then be propagated to the corresponding cdefs.
+As noted above, the combinatorial effect in the parameters will work recursively for duckdefs calling duckdefs. Still I believe it should be manageable because C++ compilation works, and C++ has had this kind of combinatoric effects with templates for ages (which has slowed down compiling times, but it's still very far from an unmanageable problem -- people *do* compile C++ code; and time is better spent on creating compiler caches than worry about this I think).
 
 More complicated duckdef functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -107,37 +108,155 @@ In C++ one might write code such as:
         return check_handle_exists(handle)...
     }
     
-    boolean file_exists(const std::string& filename) {
+    boolean file_exists(char* filename) {
         return file_exists(get_file_handle(filename));
     }
 
-for *convenient*. This kind of overloading can be had simply by regular *instanceof* (or an equivalent but compile-time-safe function, though I hope we can call this instanceof :-) ):
+for convenience. This kind of overloading can be had simply by some kind of *instanceof*:
 
 ::
 
     #!python
     duckdef file_exists(x):
-        if instanceof(x, str):
+        if instanceof(x, char*): # yes, this is psuedo-code, such type issues are orthogonal to this suggestion
             x = get_file_handle(x)
         return check_handle_exists(handle)
 
-Of course, when this is instantiated into "boolean
+Of course, when this is instantiated into "cdef boolean file_exists(char* x)" the instanceof check can with some optimizations be stripped away (not particularily clever optimization either), giving the exact same effect as in C++ (and same syntax as in Python).
 
-This means that the *combinatorial effect in the parameter will work recursively*. Still I believe it should be manageable because C++ compilation works, and C++ has had this kind of combinatoric effects with templates for ages (which has slowed down compiling times, but it's still very far from an unmanageable problem -- people *do* compile C++ code; and time is better spent on creating compiler caches than worry about this I think).
+Finally, it might be required to create typed variables. A ``typeof`` or similar should be provided for this. It would be "keyword", not a function, as it is used in compilation-time type-context. I.e:
 
-Combinatorial explosions?
-^^^^^^^^^^^^^^^^^^^^^^^^^
+::
 
-There are obviously problems here.
+    #!python
+    duckdef some_func(x, y):
+        cdef typeof(x) tmp
+        tmp = x + y
+        return tmp
 
-There are probably ways
-
-How many functions could be made by this?
-
-Basically, I think the feature should be so use
+``typeof(x)`` is exactly what it says in the signature on the instantiated function (and might very well be ``object``).
 
 Complicating it: Assumptions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Note**: With this addition, ``duckdef`` is probably Turing-complete, because one can create looping constructs etc.
+In addition to creating new function instances on different types, new function instances should be created for different [:enhancements/assumptions: assumptions] as well. I.e:
 
+::
+
+    #!python
+    
+    duckdef sum(arr):
+        if arr.len == 1:
+            return arr[0]
+        elif arr.len == 2:
+            return arr[0] + arr[1]
+        else:
+            # Hmm, len is big, ok with function dispatch
+            return real_sum(arr)
+    
+    def clientcode():
+        cdef Array[len=1] arr1 = ...
+        cdef Array[len=2] arr2 = ...
+        cdef Array[len=5] arr3 = ...
+        cdef Array[len=10] arr4 = ...
+        cdef Array arr5 = ...
+        print sum(arr1), sum(arr2), sum(arr3), arr(4), arr(5)
+
+Here, if one instance of sum is created per assumption combination as well as type combination, then the optimizations applicable to assumptions (optimizing away that if-test) can carry over across duckdef call boundaries. In principle, five instances of the sum function above will hit C : One for each case where len is known (only carrying the instruction) and one where it is not known (carrying the whole if-test).
+
+Of course, the third and fourth instantiation are redundant. I propose that this fact should not alter the design of this mechanism, but be noted as a possible compiler optimization (ie detecting that the cases overlap and treat them together; if nothing else then by comparing the resulting function parse-trees to create less C code...).
+
+Cross-module duckdefs
+^^^^^^^^^^^^^^^^^^^^^
+
+First solution is of course "pxd inlineable duckdefs", that's trivial.
+
+One step up in modularity would be predeclaring a list of possible overloads (ie types and assumptions) in an associated pxd file. Something like this:
+
+::
+
+    #!python
+    
+    # utils.pxd
+    duckdef int max(int, int)
+    duckdef float max(float, float)
+    duckdef float64 sum(Array[dtype=float64])
+    duckdef int4 sum(Array[dtype=int4])
+    duckdef int8 sum(Array[dtype=int4])
+    duckdef int8 sum(Array[dtype=int8])
+    
+    # utils.pyx
+    duckdef max(a, b): return a if a >= b else b
+
+Then, they can be instantiated and the name mangling can either be connected to the order of the functions in the pxd file (with big warnings about changing the order -- C++ binary compatability of vtables has the same issue...); or one can have explicit mangling syntax:
+
+::
+
+    #!python
+    
+    # utils.pxd
+    duckdef int8 sum(Array[dtype=int8]) mangle "sum_int8"
+
+(Something in the same street is needed if one wants to wrap C++ templates in a sane way BTW.)
+
+However, there's a final, and much more important, solution. It requires that one drops assumptions though, so let's focus on types. If so, one can simply use ``object`` across modules (but not inside modules)! However, one would not cast "unsigned char" to Python int, but to a Python object emulating the correct overflow semantics. (ctypes comes very close, and does overflow wrapping, but unfortunately does not implement the required operator overloads.)
+
+Rounding it up
+^^^^^^^^^^^^^^
+
+With that last suggestion in mind, you can perhaps see where I'm heading -- "duckdef" is of course the good old "def" in disguise! The approach above would make a "compiled Python, duck-typed def" walk and talk exactly like Python "def".
+
+Unfortunately, in Cython, the behaviour of "def" is changed slightly in that it automatically converts to object, and "unsigned char" converts to Python, non-wrappable int. With the above approach, we want:
+
+::
+
+    def f(x):
+        return x * 4
+    
+    cdef char n = 100
+    print f(n) # should print -112
+
+There is a backwards-compatible solution here:
+ * Make "def" behave exactly like the "duckdef" described above (except that an "object-for-all-parameters"-version is always created and exported as a "def" of today; instantiations are created as "cdef")
+ * The old C types, when used as parameters to a "def/duckdef", are coerced to object for backwards compatability.
+ * Introduce a new set of type identifiers that coerces to Python objects emulating the native behaviour. These are treated like described above with respect to "duckdef".
+
+I.e:
+
+::
+
+    #!python
+    def f(x):
+        return x * 4
+    
+    cdef char n = 100
+    print f(n) # same as print <object>f(<object>n)
+    
+    cdef ctypes.c_char n = 100
+    print f(n) # creates new overload of f function, "cdef object f(ctypes.c_char)"
+
+Appendix: More sophisticated assumption techniques
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+By even the most trivial mechanisms, one can allow one assumption to be based on another one. Like this:
+
+::
+
+    #!python
+    duckdef some_matrix_func(x, y):
+        cdef ndarray[shape=x.shape + y.shape, dtype=x.dtype] result
+
+There are real reasons for wanting to do something like the above. Calling the function without assumptions placed on ``x.shape`` and ``y.shape`` will simply result in errors, so there's no complex inference here.
+
+This step doesn't have to be taken at once; but I think it is a natural step after the above is sorted out. When this is added though (and probably not before) you get Turing-completeness in this scheme. I hope this is not looked upon as a problem in itself. It does mean that people can quite simply write code that halts the compiler:
+
+::
+
+    #!python
+    duckdef infinite_recursion_in_compiler(arr):
+        cdef Array[len=arr.len+1] tmp = ...
+        infinite_recursion_in_compiler(tmp)
+
+but maximum recursion limits and so on takes care of this.
+
+Most importantly: People don't have to misuse the feature, even if it is there :-)
