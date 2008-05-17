@@ -23,7 +23,7 @@ it doesn't do the same things as Python either.
 
 We should probably at least simulate the correct behavior, without sacrificing the compile-time linking of module-level functions.
 
-[:scope/transformimpl: One approach to implementation]
+[:enhancements/scope/transformimpl: One approach to implementation]
 
 ----
 
