@@ -35,7 +35,7 @@ Example:
         max(x, j)          # void, float, int
         print max(x, i)    # object, float, int
 
-This will have more or less the behaviour of the code below:
+This will have almost exactly the behaviour of the code below (ie with the exception of variable namespaces):
 
 ::
 
@@ -51,8 +51,6 @@ This will have more or less the behaviour of the code below:
         return
     
     cdef object max_4(float a, int b): return a if a > b else b
-    cdef char* max_5(int a, int b): return a if a > b else b
-    cdef char* max_6(object a, object b): return a if a > b else b
     
     ...
     cdef clientcode()
@@ -86,7 +84,7 @@ One crucial part of a nice implementation of this scheme is therefore to give th
 
 The appropriate analogy at this time is how this would happen with Python code -- a run-time error would have happened somewhere, and if that was deep in a chain and happened because an object of wrong type was passed in a long way up, one has the call stack to look at. So, compile-time errors in duckdef's should return the entire "instantiation stack" that led to the error. (There might be several such stacks in a program in principle, but one of them will be compiled first and stop the compiler.)
 
-The second line use of max will not raise a compile-time error of course, but a run-time error will result because the object max tried to return cannot. This is how Python does it and it is fine.
+The second line use of max will not raise a compile-time error of course, but a run-time error will result because the object max tried to return cannot be converted to char*.
 
 Combinatorics...
 ^^^^^^^^^^^^^^^^
@@ -108,13 +106,13 @@ In C++ one might write code such as:
         return file_exists(get_file_handle(filename));
     }
 
-for convenience. This kind of overloading can be had simply by some kind of *instanceof*:
+for convenience. This kind of overloading can be had simply by some kind of *isinstance*:
 
 ::
 
     #!python
     duckdef file_exists(x):
-        if instanceof(x, char*): # yes, this is psuedo-code, such type issues are orthogonal to this suggestion
+        if isinstance(x, char*): # yes, this is psuedo-code, such type issues are orthogonal to this suggestion
             x = get_file_handle(x)
         return check_handle_exists(handle)
 
@@ -156,7 +154,7 @@ In addition to creating new function instances on different types, new function 
         cdef Array[len=5] arr3 = ...
         cdef Array[len=10] arr4 = ...
         cdef Array arr5 = ...
-        print sum(arr1), sum(arr2), sum(arr3), arr(4), arr(5)
+        print sum(arr1), sum(arr2), sum(arr3), sum(arr4), sum(arr5)
 
 Here, if one instance of sum is created per assumption combination as well as type combination, then the optimizations applicable to assumptions (optimizing away that if-test) can carry over across duckdef call boundaries. In principle, five instances of the sum function above will hit C : One for each case where len is known (only carrying the instruction) and one where it is not known (carrying the whole if-test).
 
