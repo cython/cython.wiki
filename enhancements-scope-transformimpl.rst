@@ -24,7 +24,7 @@ What one does: Transform every variable assignment, and reference, but the last 
     
     del x
 
-By a single pass (keeping track of names assigned to in AssignmentNodes and references to them in NameNode in a dict) one can without much pain (= ~50 lines of "interesting but not really challenging code") transform this to (where each tmpx variable is a TempNode that doesn't name-clash with variables named tmpx, of course):
+By a single pass (keeping track of names assigned to in AssignmentNodes and references to them in NameNode in a dict) one can without much pain (= ~50 lines of "interesting but not really challenging code") transform this to (where each tmpx variable is a TempNode that doesn't name-clash with variables named tmpx, of course. Also the tmpx variables does not enter the module dict):
 
 ::
 
