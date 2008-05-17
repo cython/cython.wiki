@@ -2,10 +2,6 @@
 Compiled duck typing
 ^^^^^^^^^^^^^^^^^^^^
 
-Lately, we were tied into, and then a simpler solution without using types was presented (by Robert).
-
-This is my attempt to do the same for overloaded functions and methods, treating the question of Cython inlining at the same time.
-
 The problems
 ^^^^^^^^^^^^
 
