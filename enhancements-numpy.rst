@@ -2,68 +2,82 @@
 Improved NumPy integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Wanted
- * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
+ * **Status:** Wanted/planning
+ * **Assigned to:** Dag Sverre Seljebotn (as a Google Summer of Code 2008 project)
 
-Accessing through the Python API is too slow, so with Cython one would like an additional API for NumPy access so that C code can be generated that operates directly on the internal NumPy structure.
+NumPy support is already present in Cython, however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs as well as C but is much harder to learn and use. The proposal below tries to describe how this can be solved (from a user's perspective in order to recieve feedback).
 
-Description
-^^^^^^^^^^^
+Basic example
+^^^^^^^^^^^^^
 
-The exact names for arguments, constants etc. used are only suggestions and will probably change. The c_numpy module represents the current state of Cython module imports, being able to write "numpy" instead belong to a seperate document.
-
-NumPy arrays are very flexible -- each array object can have any number of dimensions, the data can be ordered in different ways, and the array can contain data of many different types. In order to be able to compile efficient C code the properties of an array must however be known compile-time.
-
-The solution to this is using [:enhancements/typeparameters: type arguments] to specify a "subtype" of a c_numpy.ndarray, like this:
+In Python one can write code like this:
 
 ::
 
     #!python
-    c_numpy.ndarray(c_numpy.uint64, 3) # three-dimensional unsigned 64-bit int
-    c_numpy.ndarray(dtype=c_numpy.float, nd=1) # one-dimensional float array
-    c_numpy.ndarray(c_numpy.int32, mode=numpy.FORTRAN) # 32-bit int, number of dimensions not known compile-time, Fortran-contigous style
+    import numpy as np
+    def myfunc(n):
+        result = np.zeros((n,n), dtype=np.float64)
+        for i in xrange(n):
+            for j in xrange(n):
+                result[i, j] = 2.4 * i ** 2 + 3.2 * i * j
+        return result
 
-Possible type arguments:
+However, the loops and the access to the array will be very slow (also when compiled in Python). In order
 
-**dtype**: The type of the data in the array. This is mandatory, as one cannot otherwise know the type of the data to be put into/retrieved from the array. (In time, C++-style template programming might be supported in Cython, but from the perspective of NumPy integration the type would still be strictly specified.) If dynamic type knowledge is needed, one should either code manually against the NumPy data structures or use the Python API for access.
+Typing the variables is a first step. However, knowing that ``result`` is a NumPy ``ndarray`` doesn't help that much, because without knowing the number of dimensions and datatype it's impossible to generate efficient.
 
- If an array object containing a different runtime dtype is assigned to a variable declared with a mismatching dtype then a TypeError is raised:
-
-::
-
-    #!python
-    cdef c_numpy.ndarray(c_numpy.float, 2) x
-    x = numpy.zeros([10, 10], dtype=numpy.int) # Raises an exception
-
-**mode**: Access mode, which specifies how data is ordered. Default value is c_numpy.ND, making no assumptions about how the data is ordered. Other possible values are c_numpy.C and c_numpy.FORTRAN specifying that the data is C or FORTRAN contiguous.
-
-If there is a mismatch between the mode of the declared variable and the object assigned to it, an exception will be raised runtime. Often a function will then fall back to copying the array instead, or reorder the array. (If needed, a "copy" argument could be added.)
-
-**nd**: The number of dimensions. Can be any positive integer if **mode** is numpy.ND, *must* be 1 otherwise.
-
-If access mode is c_numpy.ND then access of the data happens by passing one coordinate for each dimension:
+On proposal for the syntax will make the above example look like this (the syntax under discussion here is the brackets after ``ndarray``, everything else is existing Cython syntax):
 
 ::
 
     #!python
-    arr[3, 4, 5] = 10 # nd parameter of arr is 3, mode is c_numpy.ND
+    import numpy as np
+    def myfunc(int n):
+        cdef np.ndarray[ndim=2, dtype=np.float64] result = np.zeros((n,n), dtype=np.float64)
+        cdef int i, j
+        for i in range(n):
+            for j in range(n):
+                result[i, j] = 2.4 * i ** 2 + 3.2 * i * j
+        return result
 
-If the access mode is C or FORTRAN then only one coordinate should be passed, ie the buffer is accessed directly.
-
-*Comment*: One should think a bit about the "mode" parameter; enforcing dimension ordering is potentially useful outside of a 1-D context. An alternative:
-
- * Drop **mode** as described above. Instead, add **ndindexing**, defaulting to True -- if False, the [] operates one-dimensionally. This only aids code generation (no requirement on array content).
- * Add **order** -- a tuple containing a requested/enforced ordering of the dimensions. This can be used in a lot of situations to speed up things -- for instance, consider the following example:
+Basically, this makes sure that anything assigned to ``result`` will . It's perfectly ok to do this:
 
 ::
 
     #!python
-    cdef ndarray(dtype=float64, order=(0, 1, 2)) a = ...
-    # Implement arr[i,j,k] = i + j ** k in for-loop
-    for idx, value in ndenumerate(arr):
-       arr[idx] = idx[0] + idx[1] ** idx[2]
+    cdef np.ndarray[ndim=2, dtype=np.float64] arr = np.zeros((n,n), dtype=np.float64)
+    arr = arr ** 2 / 3.4 + another_arr
 
-Now, the for loop could at least in theory (see advanced iteration below) be expanded into multiple per-dimension for-loops in C. And then **order** could determine in what order the for-loops are nested to get the optimal code. (GCC might take care of this though so that we don't need to bother -- not sure.). When combined with templates this could be very useful, as each different array ordering could generate a new template instantiation and a new optimal for-loop ordering.
+and so on, however something like this:
+
+::
+
+    #!python
+    cdef np.ndarray[ndim=2, dtype=np.float64] arr = np.zeros((n), dtype=np.float64)
+
+will fail with a *run-time* exception, stating that the assumptions placed upon ``arr`` fails to hold.
+
+So:
+ * First, assumptions are placed on the NumPy arrays. These are checked at run-time.
+ * Then, code is generated (compile-time) which make use of those assumptions in order to
+
+Possible ``ndarray`` assumptions can be added as needed. At least, ``ndim``, ``dtype`` and probably also ``shape`` will be added. In addition, dimension ordering information and contiguous information could be useful for optimal loop placement in ``ndenumerate`` and friends (see below on that).
+
+What will be optimized?
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The goal of this project is optimizing single-item array indexing. All NumPy indexing operations will be supported as usual, but slicing etc. will be handled differently and fall back to regular NumPy code rather than any direct buffer access. Figuring out whether one indexes a single item or not will of course happen compile-time.
+
+This is the important case; and more than this is unlikely in the short run. On the "idea" account, it could be possible to optimize this:
+
+::
+
+    #!python
+    for (x, y, z), value in ndenumerate(arr[n:m, p:q, r:s]):
+        ...
+
+at compile-time into a triple for-loop in C going from n to m, p to q, and r to s. If contiguous-information/dimension ordering was provided one could even figure out the optimal nesting of the loops at compile-time.
 
 Slices, picking etc.
 ^^^^^^^^^^^^^^^^^^^^
