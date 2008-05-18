@@ -78,7 +78,7 @@ Let's do this:
         cdef char* r1 = max(i, j) # char*, int, int
         cdef char* r2 = max(o, p) # char*, object, object
 
-Now, the first line obviously will raise a compile-time error. Specifically, it will complain about the possibility of returning "a" (an int) as a char*. However, the real problem is in the calling function (the writer of "max" didn't intend for "char*" to be a possible return type).
+Now, the first call will obviously result in a compile-time error; specifically the return statement in max will complain because the expression can not be coerced to char*. However, the actual problem is in the calling function (the writer of "max" didn't intend for "char*" to be a possible return type).
 
 One crucial part of a nice implementation of this scheme is therefore to give this error message in a nice way, indicating that the problem could both be in the callsite and function definition site.
 
@@ -158,7 +158,7 @@ In addition to creating new function instances on different types, new function 
 
 Here, if one instance of sum is created per assumption combination as well as type combination, then the optimizations applicable to assumptions (optimizing away that if-test) can carry over across duckdef call boundaries. In principle, five instances of the sum function above will hit C : One for each case where len is known (only carrying the instruction) and one where it is not known (carrying the whole if-test).
 
-Of course, the third and fourth instantiation are redundant. I propose that this fact should not alter the design of this mechanism, but be noted as a possible compiler optimization (ie detecting that the cases overlap and treat them together; if nothing else then by comparing the resulting function parse-trees to create less C code...).
+Of course, the third and fourth instantiations will be identical. I propose that this fact should not alter the design of this mechanism, but be noted as a possible compiler optimization (ie detecting that the cases overlap and treat them together; if nothing else then by comparing the resulting function parse-trees to create less C code...).
 
 Cross-module duckdefs
 ^^^^^^^^^^^^^^^^^^^^^
@@ -175,9 +175,9 @@ One step up in modularity would be predeclaring a list of possible overloads (ie
     duckdef int max(int, int)
     duckdef float max(float, float)
     duckdef float64 sum(Array[dtype=float64])
-    duckdef int4 sum(Array[dtype=int4])
-    duckdef int8 sum(Array[dtype=int4])
-    duckdef int8 sum(Array[dtype=int8])
+    duckdef int32 sum(Array[dtype=int8])
+    duckdef int32 sum(Array[dtype=int32])
+    duckdef int64 sum(Array[dtype=int64])
     
     # utils.pyx
     duckdef max(a, b): return a if a >= b else b
@@ -198,9 +198,9 @@ However, there's a final, and much more important, solution. It requires that on
 Rounding it up
 ^^^^^^^^^^^^^^
 
-With that last suggestion in mind, you can perhaps see where I'm heading -- "duckdef" is of course the good old "def" in disguise! The approach above would make a "compiled Python, duck-typed def" walk and talk exactly like Python "def".
+With that last suggestion in mind, you can perhaps see where I'm heading -- "duckdef" is of course the good old "def" in disguise! The approach above would make a "compiled duck-typed def" walk and talk exactly like Python "def".
 
-Unfortunately, in Cython, the behaviour of "def" is changed slightly in that it automatically converts to object, and "unsigned char" converts to Python, non-wrappable int. With the above approach, we want:
+Unfortunately, in Cython, the behaviour of "def" is to fill in "object" as a default, and "unsigned char" converts to Python, non-wrappable int. With the above approach, we want:
 
 ::
 
@@ -228,6 +228,8 @@ I.e:
     
     cdef ctypes.c_char n = 100
     print f(n) # creates new overload of f function, "cdef object f(ctypes.c_char)"
+
+I stress again the reason this is wanted: If ``f`` is instantiated and efficiently compiled as ``cdef object f(char x)`` then the ``x`` variable will overflow. The point is then that if ``char`` (or ``ctypes.c_char``) coerces not to a Python int, but to an object that wraps, the code will have the exact same effect whether or not ``f`` is compile-time-typed!
 
 Appendix: More sophisticated assumption techniques
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
