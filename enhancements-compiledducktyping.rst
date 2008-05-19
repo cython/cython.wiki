@@ -14,7 +14,7 @@ A solution
 
 I have a very definite proposal for syntax that I'm going to be persistent about, but that is a seperate discussion which should be dealt with seperately. For the sake of the discussion I'll therefore introduce the keyword **duckdef**.
 
-``duckdef`` operates the same way as ``cdef``, except for when a type is not specified (for a parameter or the return value). While the default type for ``cdef`` and ``def`` is ``object``, leaving the type unspecified for ``duckdef`` basically means "fill inn whatever is needed"; i.e. the caller of the function decides the types.
+``duckdef`` operates the same way as ``cdef``, except for when a type is not specified (for a parameter or the return value). While the default type in ``cdef`` and ``def`` signatures is ``object``, leaving the type unspecified for ``duckdef`` basically means "fill inn whatever is needed"; i.e. the caller of the function decides the types.
 
 This is implemented by creating a duplicate of the method (and mangle the names) for each combination of parameter types and return values. It would be possible to inline the contents of the function instead, however I strongly believe this is a seperate issue that should be treated orthogonally to this one (ask for a full explanation; I did think this through.)
 
