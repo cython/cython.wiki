@@ -182,16 +182,7 @@ One step up in modularity would be predeclaring a list of possible overloads (ie
     # utils.pyx
     duckdef max(a, b): return a if a >= b else b
 
-Then, they can be instantiated and the name mangling can either be connected to the order of the functions in the pxd file (with big warnings about changing the order -- C++ binary compatability of vtables has the same issue...); or one can have explicit mangling syntax:
-
-::
-
-    #!python
-    
-    # utils.pxd
-    duckdef int8 sum(Array[dtype=int8]) mangle "sum_int8"
-
-(Something in the same street is needed if one wants to wrap C++ templates in a sane way BTW.)
+Then, the overloads listed can be instantiated by using some standard name mangling scheme like C++ does (failing that, add syntax to manually mangle the names).
 
 However, there's a final, and much more important, solution. It requires that one drops assumptions though, so let's focus on types. If so, one can simply use ``object`` across modules (but not inside modules)! However, one would not cast "unsigned char" to Python int, but to a Python object emulating the correct overflow semantics. (ctypes comes very close, and does overflow wrapping, but unfortunately does not implement the required operator overloads.)
 
