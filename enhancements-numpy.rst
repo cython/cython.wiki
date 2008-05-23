@@ -1,16 +1,16 @@
 
-Improved NumPy integration
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+Project for improved NumPy integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted/planning
  * **Assigned to:** Dag Sverre Seljebotn (as a Google Summer of Code 2008 project)
 
-NumPy support is already present in Cython, however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs as well as C but is much harder to learn and use. The proposal below tries to describe how this can be solved (from a user's perspective in order to recieve feedback).
+NumPy support is already present in Cython (by using a proper numpy include file), however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs as well as C but is much harder to learn and use. This document explores how one should be able to use NumPy from Cython code. The resulting features will likely be implemented this summer as part of a Google Summer of Code project.
 
-Basic example
-^^^^^^^^^^^^^
+Array indexing and assumptions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Python one can write code like this:
+It is possible to write code like this:
 
 ::
 
@@ -20,14 +20,14 @@ In Python one can write code like this:
         result = np.zeros((n,n), dtype=np.float64)
         for i in xrange(n):
             for j in xrange(n):
-                result[i, j] = 2.4 * i ** 2 + 3.2 * i * j
+                result[i, j] = 1 + i + j
         return result
 
-However, the loops and the access to the array will be very slow (also when compiled in Python). In order
+However, the loops and the access to the array will be very slow.
 
-Typing the variables is a first step. However, knowing that ``result`` is a NumPy ``ndarray`` doesn't help that much, because without knowing the number of dimensions and datatype it's impossible to generate efficient.
+Typing the variables is a first step towards increased speed. However, knowing that ``result`` is a NumPy ``ndarray`` doesn't help that much, because without knowing the number of dimensions and datatype it's impossible to generate efficient code for the indexing operation.
 
-On proposal for the syntax will make the above example look like this (the syntax under discussion here is the brackets after ``ndarray``, everything else is existing Cython syntax):
+One proposal for the syntax will make the above example look like this (the syntax under discussion here is the brackets after ``ndarray``, everything else is existing Cython syntax):
 
 ::
 
@@ -41,28 +41,43 @@ On proposal for the syntax will make the above example look like this (the synta
                 result[i, j] = 2.4 * i ** 2 + 3.2 * i * j
         return result
 
-Basically, this makes sure that anything assigned to ``result`` will . It's perfectly ok to do this:
+What the []-syntax means is that a constraint is set on the ``result`` variable so that anything assigned to ``result`` will satisfy ``result.ndim == 2 and result.dtype == np.float64``. It's perfectly ok to re-assign to ``arr`` as long as this constraint is satisfied, while assigning an array object with different type and/or number of dimensions will result in a run-time error.
+
+Possible syntax
+^^^^^^^^^^^^^^^
+
+The syntax above seems to be the preferred one currently; though it is not settled whether or not the keywords should be optional and a default order imposed, so that one could write ``np.ndarray(2, np.float64``. Thoughts on this, as well as which order the arguments should have, is welcome.
+
+Other syntax options include:
+ * ``np.ndarray(ndim=2, dtype=np.float64)``. While visually "cleaner" and more in line with general Python code, this potentially looks confusing as it looks like the constructor of ``ndarray`` is being called.
+ * Angle brackets, ``np.ndarray<2, np.float64>``. This will be confusing to C++ and Java users since placing assumptions is *not* the same thing as creating a specialized type of a generic/template.
+ * A seperate keyword, something like
 
 ::
 
     #!python
-    cdef np.ndarray[ndim=2, dtype=np.float64] arr = np.zeros((n,n), dtype=np.float64)
-    arr = arr ** 2 / 3.4 + another_arr
+    cdef np.ndarray arr = np.zeros(...) assume(dtype=np.float64, ndim=2)
 
-and so on, however something like this:
+or
 
 ::
 
     #!python
-    cdef np.ndarray[ndim=2, dtype=np.float64] arr = np.zeros((n), dtype=np.float64)
+    cdef assume(np.ndarray, ndim=2, dtype=float.64) arr = np.zeros(...)
 
-will fail with a *run-time* exception, stating that the assumptions placed upon ``arr`` fails to hold.
+All of the suggestions above could also work in function argument lists, meaning that one can conveniently declare ones assumptions about function arguments directly in the function declaration. If one lets go of this, there are other options:
+ * Some form of seperate calls to a special function, i.e. something like
 
-So:
- * First, assumptions are placed on the NumPy arrays. These are checked at run-time.
- * Then, code is generated (compile-time) which make use of those assumptions in order to
+::
 
-Possible ``ndarray`` assumptions can be added as needed. At least, ``ndim``, ``dtype`` and probably also ``shape`` will be added. In addition, dimension ordering information and contiguous information could be useful for optimal loop placement in ``ndenumerate`` and friends (see below on that).
+    #!python
+    from cython import assume
+    ...
+    arr = assume(np.zeros((n, n), dtype=np.float64), np.ndarray, ndim=2, dtype=np.float64)
+
+This has the advantage that it is parseable with plain Python (which could simply do the checks, but of course not do the optimizations). The disadvantage is that it is very difficult/impossible for Cython to make this match Python semantics exactly, because Python variables are not scoped in the same way as in C (consider placing the code above inside an if-test...)
+
+Other thoughts?
 
 What will be optimized?
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -95,120 +110,6 @@ The alternative to this would be to provide for generating plain C for loops to 
 
 but it seems to be beyond our reach for some time. Once automatic type inference is in place, one can return a subclass of ndarray containing compile-time information about the slicing one is performing, but this is very advanced. (Of course, a manual parse tree transform doing this specific case is possible but hardly worth it either.)
 
-Functions
+Iteration
 ^^^^^^^^^
 
-One should probably start having a set of more easily inlineable function available. For instance, if one is already in a tight inner for-loop then calling ``dot`` rather than writing the loop manually *does* have a significant overhead (I certainly noticed the Python function call overhead when it was called within a 2000^2 loop).
-
-So one could for instance provide a template like this (using [] template syntax for demonstration purposes):
-
-::
-
-    cdef dot(ndarray(dtype=T nd=1) a, ndarray(dtype=T, nd=1) b) [T]:
-        # implement 1-D loop yielding dot product
-
-and have a nicely inlineable C function rather than a Python function.
-
-Some sort of convention should be found so that NumPy and SciPy functions that are implemented in Cython can be called directly from Cython code (cdef rather than def), potentially with template-based code. This is simply a matter of exporting the functionality in pxd files.
-
-Advanced iteration
-^^^^^^^^^^^^^^^^^^
-
-ndenumerate
-^^^^^^^^^^^
-
-It would be nice to have support for turning this:
-
-::
-
-    #!python
-    ndarray(3, numpy.int) arr = ...
-    cdef int i, j, k, value
-    for i, j, k, value in ndenumerate(arr):
-        ...
-
-into
-
-::
-
-    #!python
-    ndarray(3, numpy.int) arr = ...
-    cdef int i, j, k, value
-    for i in range(arr.shape[0]):
-        for j in range(arr.shape[1]):
-            for k in range(arr.shape[2]):
-                value = arr[i,j,k]
-        ...
-
-which can be compiled to very efficient C.
-
-Another option is to generate a different order automatically when the array is not C-ordered, but this either requires a combinatorial explosion in the generated code according to the number of dimensions or a while-loop with some if-tests to create the right indices for each iteration. Depending on CPU caching some if-tests might be faster than jumping too much around in memory, but it really is a border case. So I'll leave this aside for now.
-
-Anyway, this can only be performed by a parse tree transform for now. Looking ahead, one could (very hypothetically) implement something like compile-time optimization of generators: Functions using the yield keyword are when iterated directly in a for loop (and only then) turned into functions taking a callback closure, and the whole thing is then unrolled and inlined, basically replacing the original for-statement with the called function and the body of the original for-loop at every yield. Then something like this might work, doing the transformation above by compile-time unrolling and inlining (but I am really pushing it here and this is years ahead, if ever):
-
-::
-
-    #!python
-    @cython.unroll(recursively=True)
-    cdef object ndenumerate_helper(indices, ndarray(nd=ND) arr) [ND]:
-        if len(indices) == ND:
-            yield tuple(indices + [arr[*indices]])
-        else:
-            for i in arr.shape[len(indices)]:
-                for x in ndenumerate_helper(indices + [i], arr): yield x
-    
-    cdef inline object ndenumerate(ndarray(nd=ND) arr) [ND]:
-        return ndenumerate_helper([], arr)
-
-Current access method
-^^^^^^^^^^^^^^^^^^^^^
-
-The following code manipulates a single pixel in a 2-D array with bounds checking, allowing negative indices.
-
-::
-
-    #!python
-    def invert_grayscale_pixel(c_numpy.ndarray img, int i, int j):
-      if img.nd != 2:
-        raise ValueError("Array is not 2-dimensional")
-      if img.dtype != numpy.dtype(numpy.uint8):
-        raise ValueError("Array does not contain numpy.uint8 elements")
-      cdef int d_i, d_j, len_i, len_j, i, j
-    
-      d_i = arr.strides[0] / sizeof(c_numpy.npy_uint8)
-      d_j = arr.strides[1] / sizeof(c_numpy.npy_uint8)
-      len_i = arr.dimension[0]
-      len_j = arr.dimension[0]
-    
-      if i < 0:
-        i = len_i + i
-        if i < 0: raise IndexError("Array index out of bounds")
-      elif i >= len_i:
-        raise IndexError("Array index out of bounds")
-    
-      if j < 0:
-        j = len_j + j
-        if j < 0: raise IndexError("Array index out of bounds")
-      elif j >= len_j:
-        raise IndexError("Array index out of bounds")
-    
-      cdef c_numpy.npy_uint8* buf = <c_numpy.npy_uint8*>img.data
-      buf[i * di + j * dj] = 255 - buf[i * di + j * dj]
-    
-
-For contrast, the corresponding (must less efficient) Python code is this:
-
-::
-
-    #!python
-    def invert_grayscale_pixel(img, i, j):
-     img[i, j] = 255 - img[i, j]
-
-The goal is automated translation of the **easy to read and write** code to the **fast code** above when a little bit of typing information is provided.
-
-(of course this is not entirely fair - most of the code is a constant overhead for accessing the array, so accessing more than one pixel would even it out a little bit.)
-
-Experiments
-^^^^^^^^^^^
-
-Some discussion of the kind of code GCC will generate for multi-dimensional array access is [:enhancements/numpy/gcc: here].
