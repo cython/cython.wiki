@@ -2,9 +2,7 @@
 Optimizing for..in constructs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This page is created mostly to note down some thoughts coming from prototyping an enumerate transform.
-
-There's a thread on this called "Re: [Cython] [Pyrex]  Language stability" from May 2008.
+This page is created mostly to note down some thoughts coming from prototyping an enumerate transform. They were noted in a [http://comments.gmane.org/gmane.comp.python.cython.devel/1532?set_lines=100000 mailing list discussion] in May 2008.
 
 enumerate
 ^^^^^^^^^
