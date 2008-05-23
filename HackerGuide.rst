@@ -12,7 +12,7 @@ The obvious place to start is the [http://hg.cython.org/cython-devel/ source rep
 The test suite
 ^^^^^^^^^^^^^^
 
-A very good place to start understanding Cython is the [http://hg.cython.org/cython-devel/file/tip/tests/ test suite], which lives in the "tests" directory of the source repository. It contains lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [http://nedbatchelder.com/code/modules/coverage.html code coverage tool] or debugger to see what happens. You run the test suite with this command:
+A very good place to start understanding Cython is the [http://hg.cython.org/cython-devel/file/tip/tests/ test suite], which lives in the "tests" directory of the source repository.  The tests in runtests.py extend the [http://docs.python.org/lib/module-unittest.html unittest module] of Python.  It contains lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [http://nedbatchelder.com/code/modules/coverage.html code coverage tool] or debugger to see what happens. You run the test suite with this command:
 
 ::
 
