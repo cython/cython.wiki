@@ -39,8 +39,7 @@ This is inside an cdef class ndarray block in a pxd file.
 
 ::
 
-    #!
-    ...
+    #!python
     
     # Use "generic" (parameter polymorphism) in order to avoid certain typing issues
     # that will be explained as we go. "index" will have to be compile-time optimized
