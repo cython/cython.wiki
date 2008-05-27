@@ -30,7 +30,7 @@ Using the ``yield`` keywords. (work in progress) This relies on functional closu
 Support for builtin types
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Support for statically declaring types such as ``list`` and ``dict`` and ``sequence`` should provided, and optimized code produced.
+Support for statically declaring types such as ``list`` and ``dict`` and ``sequence`` should be provided, and optimized code produced.
 
 This needs to be well thought-out, and I think Pyrex has some plans along these lines as well.
 
