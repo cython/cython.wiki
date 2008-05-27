@@ -6,6 +6,11 @@ Worklog, my blockers, todos, what I'm working on...
 
 The full plan is [:DagSverreSeljebotn/soc/details: here], but I plan to keep a shorter, more updated plan below.
 
+Mercurial Repository
+^^^^^^^^^^^^^^^^^^^^
+
+http://hg.cython.org/cython-dagss/
+
 Plans for next week(s)
 ^^^^^^^^^^^^^^^^^^^^^^
 
