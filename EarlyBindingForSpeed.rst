@@ -52,7 +52,7 @@ However, in Pyrex, it is possible to eliminate a lot of this overhead in cases w
         rect = Rectangle(x0, y0, x1, y1)
         return rect._area()
 
-Here, in the Rectangle extension class, we have defined two different area calculation methods, the efficient ``_area`` C method, and the Python-callable ``area`` method which serves as a thin wrapper around ``_area``. Note also in the function ``rectArea`` how we 'early bind' by declaring the local variable ``rect`` which is explicitly given the type ``Rectangle``. By using this declaration, instead of just dynamically assigning to ``rect``, we gain the ability to access the much more efficient C-callable ``_rect`` method.
+Here, in the Rectangle extension class, we have defined two different area calculation methods, the efficient ``_area`` C method, and the Python-callable ``area`` method which serves as a thin wrapper around ``_area``. Note also in the function ``rectArea`` how we 'early bind' by declaring the local variable ``rect`` which is explicitly given the type ``Rectangle``. By using this declaration, instead of just dynamically assigning to ``rect``, we gain the ability to access the much more efficient C-callable ``_area`` method.
 
 But Cython offers us more simplicity again, by allowing us to declare dual-access methods - methods that can be efficiently called at C level, but can also be accessed from pure Python code at the cost of the Python access overheads. Consider this code:
 
