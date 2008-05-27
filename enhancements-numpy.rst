@@ -46,7 +46,7 @@ What the []-syntax means is that a constraint is set on the ``result`` variable 
 Possible syntax
 ^^^^^^^^^^^^^^^
 
-The syntax above seems to be the preferred one currently; though it is not settled whether or not the keywords should be optional and a default order imposed, so that one could write ``np.ndarray(2, np.float64``. Thoughts on this, as well as which order the arguments should have, is welcome.
+The syntax above seems to be the preferred one currently; though it is not settled whether or not the keywords should be optional and a default order imposed, so that one could write ``np.ndarray(2, np.float64)``. Thoughts on this, as well as which order the arguments should have, is welcome.
 
 Other syntax options include:
  * ``np.ndarray(ndim=2, dtype=np.float64)``. While visually "cleaner" and more in line with general Python code, this potentially looks confusing as it looks like the constructor of ``ndarray`` is being called.
