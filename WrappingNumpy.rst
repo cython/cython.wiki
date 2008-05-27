@@ -66,6 +66,12 @@ Other examples are in the numpy upstream tarball in the directory:
 
 ::
 
+    numpy/doc/cython
+
+and the soon to be deprecated:
+
+::
+
     numpy/doc/pyrex
 
 You can also browse the sources of Sage, which is a production usage of Cython.
