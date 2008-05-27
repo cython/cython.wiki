@@ -149,8 +149,8 @@ if type(self) has a __dict__:
  null for instance classes. If the dictionary exists, it does a single
  attribute lookup and can tell (by comparing pointers) whether or not
  the returned result is actually a new function. If, and only if, it
- is a new function, then the arguments packed into a tuple and the
- method called. This is all very fast.
+ is a new function, then the arguments are packed into a tuple and the
+ method is called. This is all very fast.
 
  A flag is set so this lookup does not occur if one
  calls the method on the class directly, e.g.
