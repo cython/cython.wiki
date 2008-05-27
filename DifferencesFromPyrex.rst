@@ -86,7 +86,7 @@ Assignment on declaration (e.g. "cdef int spam = 5")
 Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boolean)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- In c, ints are used for truth values. In python, any object can be used as a truth value (using the ``__nonzero__`` method, but the canonical choices are the two boolean objects True and False. The ``bint`` of "boolean int" object is compiled to a c int, but get coerced to and from Cython as booleans. The return type of comparisons and several builtins is a bint as well. This allows one to avoid having to wrap things in bool().
+ In c, ints are used for truth values. In python, any object can be used as a truth value (using the ``__nonzero__`` method), but the canonical choices are the two boolean objects True and False. The ``bint`` of "boolean int" object is compiled to a c int, but get coerced to and from Cython as booleans. The return type of comparisons and several builtins is a bint as well. This allows one to avoid having to wrap things in bool().
  For example, one can write
  {{{
  def is_equal(x):
