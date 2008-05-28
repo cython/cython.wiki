@@ -5,20 +5,16 @@ Create ``matrix.pyx``:
 ::
 
     cdef extern from "arrayobject.h":
-    
         ctypedef int intp
-    
         ctypedef extern class numpy.ndarray [object PyArrayObject]:
             cdef char *data
             cdef int nd
             cdef intp *dimensions
             cdef intp *strides
             cdef int flags
-    
     def mysum(ndarray a):
         cdef double *p = <double *>a.data
         cdef int dim = a.dimensions[0]
-    
         cdef double s=0
         for i from 0 <= i < dim:
             s += p[i]
@@ -74,4 +70,4 @@ and the soon to be deprecated:
 
     numpy/doc/pyrex
 
-You can also browse the sources of Sage, which is a production usage of Cython.
+You can also browse the sources of [http://www.sagemath.org/download.html Sage], which is a production usage of Cython.
