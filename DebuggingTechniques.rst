@@ -14,7 +14,7 @@ The approach uses [http://www.gnu.org/software/ddd/ GNU DDD] (Data Display Debug
 Prerequisites
 ^^^^^^^^^^^^^
 
-To use this approach, you will need to ahve installed ddd and gdb, both of which are available on the feeds of all decent Linux/BSD distributions.
+To use this approach, you will need to have installed ddd and gdb, both of which are available on the feeds of all decent Linux/BSD distributions.
 
 Debugger-Friendly Compilation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
