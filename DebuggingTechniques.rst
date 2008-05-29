@@ -131,7 +131,7 @@ With many of the C-level variables, you should be able to hover your mouse above
 For Windows Users
 ^^^^^^^^^^^^^^^^^
 
-For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is a popular (but proprietary) choice for visual C-level debugging. You should be able to traanslate the steps in this page to those needed for the MS IDEs.
+For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is a popular (but proprietary) choice for visual C-level debugging. You should be able to translate the steps in this page to those needed for the MS IDEs.
 
 (Can anyone offer some wisdom here for debugging Cython/Pyrex with the MinGW Dev-C++ IDE?)
 
