@@ -122,6 +122,20 @@ Problems
 
 What to do with "None"? I.e., ``x.len`` can probably not be replaced by ``10`` but have to be replaced by ``10 if x is not None else <raise error>``.
 
+A problem in NumPy is that, for instance, ``x.shape`` can be assigned to, at which point assumptions should ideally be rechecked (either that, or NumPy must be changed to raise exceptions if shape is assigned to while under assumption, but not chaning ndarray is a goal...). One could do something like:
+
+::
+
+    #!python
+    cdef class ndarray:
+        __cythoncanassume__ = [
+            attribute_assumption("ndim", invalidated_by=("shape",))
+        ]
+
+If "reshape" did inplace modification (it returns a new array instead, so that's no problem, but *if* it did) then you'd add "reshape" to invalidated_by. Any calls to methods or assignments to attributes whose names are listed in invalidated_by would then be treated like a reassignment (triggering reevaluation of assumptions).
+
+Unfortunately, this principle means that one would have to also reevaluate assumptions after passing the object as an argument to other functions, which might kill performance in some cases. So perhaps changing NumPy (or allowing undefined/inconsistent behaviour if manually changing shape) is the only way to go...
+
 This doesn't fully solve the needs of NumPy. For instance, it is very much desired that ``ndarray(shape=(2,3,4))`` automatically implies ``ndarray(shape=(2,3,4),ndim=3)``. One way to tackle this would be to allow compile-time expressions in the syntax -- as it is a relatively limited usecase it shouldn't matter if it is a temporary solution and somewhat unstable... something along the lines of:
 
 ::
