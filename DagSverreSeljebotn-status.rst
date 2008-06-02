@@ -57,9 +57,24 @@ Tentative plan of the contents of my GSoC project:
  1. Add "final" keyword to disable polymorphism
  1. Inline "final inline" methods directly in Cython and allow them in pxd files
  1. Assumptions!
+ 1. Also look into runtime types vs non-runtime types and whether we can have a duality between them with respect to assumptions...
  1. Support compile-time operator overloading, especially of ``__getitem__`` (probably through ``__getsingleitem1__``, ``__getsingleitem2__``).
  1. Start on a simple optimizer which can for now contain a single optimization: Drop unecesarry coercions from ``<int><object><int>x`` (especially useful when the result comes from a final, inlined method).
  1. (If there seems to be time for it, look into generic method overloading on function arguments and get rid of the number in the above methods)
+ 1. In order to lift lookups into the strides array out of loops, look into ways of optimizing it (in particular, one will have somehow declare/detect the strides array "nonoverlapping" with any other memory -- either a keyword, or build the fact that they don't change into the assumptions machinery somehow (a "can-be-cached"-result as a function of the assumptions made, i.e. if ndim and dtype is assumed then strides can be cached at object assignment time:
+
+::
+
+    #!python
+    cdef class ndarray ... :
+        # Allow ndarray[ndim=2, dtype=float64]; also
+        # specify that "strides" is constant if operating
+        # under the assumptions of ndim and dtype
+        __cythoncanassume__ = [
+            manual_attribute_assumption("ndim"),
+            manual_attribute_assumption("dtype"),
+            can_cache("strides", if_assumed=("ndim", "dtype"))
+        ]
 
 In addition, I'll likely bug people about using more transforms and relax the 1:1 dependency in structure between our parse tree representation of Cython source and the C output. Particularily work on seperating phases somewhat.
 
