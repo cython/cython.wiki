@@ -30,6 +30,7 @@ Ideas here and there
 
  * [:enhancements/scope/transformimpl: Scope solved by transforms]
  * Calling known generators in the context of a "for-in" construct could be reversed; turning the body of the for-loop into a callback closure that is passed to a (different instantiation of) the generator; then the callback is called for every yield, and finally the end variable state is updated with the result of the last yield. (I can describe this in further details). This could be used to create *very* efficient ``ndenumerate`` using only standard Cython features and a pxd file.
+ * Assigning to "arr.ndim" should not be allowed; assigning to "arr.shape" must always go through the Python assignment rather than any C struct fields, and so on. A way to do this might be to add a keyword readonly and declare the C fields as such. Any assignments (to the attribute itself or to any sub-items in the case of pointerarrays) would then be delegated to the Python layer, which can in turn raise a run-time exception if wanted.
 
 Future
 ^^^^^^
