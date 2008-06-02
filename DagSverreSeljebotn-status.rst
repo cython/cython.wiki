@@ -14,10 +14,9 @@ http://hg.cython.org/cython-dagss/
 Plans for next week(s)
 ^^^^^^^^^^^^^^^^^^^^^^
 
- * Rework visitor/transform base classes etc.
- * Work on getting my code accepted
- * Try to make and get accepted refactorings in Main.py to have the process driven by a top-level pipeline list/specification
- * (Read for my exams!)
+ * (Read for and take my exams! If I actually do any work on Cython (which I will) it's pure procrastination...)
+ * Start looking at how to implement "final"
+ * Try to make and get accepted refactorings in Main.py to have the process driven by a top-level pipeline list/specification (can wait with this until dev1...)
 
 Done:
 ^^^^^
@@ -55,9 +54,13 @@ Plan
 ^^^^
 
 Tentative plan of the contents of my GSoC project:
- * Seperating phases somewhat: Code whatever I can be efficient about and bug people about the things I cannot be efficient about (though likely not a part of my GSoC as such)
- * Inlineable code in pxd files ("final" keyword?)
- * Support custom non-tuple-packed overloading of ``__getitem__`` (or ``__getsingleitem__``); perhaps some more generic compile-time operator overloading
- * Assumptions
+ 1. Add "final" keyword to disable polymorphism
+ 1. Inline "final inline" methods directly in Cython and allow them in pxd files
+ 1. Assumptions!
+ 1. Support compile-time operator overloading, especially of ``__getitem__`` (probably through ``__getsingleitem1__``, ``__getsingleitem2__``).
+ 1. Start on a simple optimizer which can for now contain a single optimization: Drop unecesarry coercions from ``<int><object><int>x`` (especially useful when the result comes from a final, inlined method).
+ 1. (If there seems to be time for it, look into generic method overloading on function arguments and get rid of the number in the above methods)
 
-Once that is done, I suggest looking at efficient generators and ``ndenumerate``.
+In addition, I'll likely bug people about using more transforms and relax the 1:1 dependency in structure between our parse tree representation of Cython source and the C output. Particularily work on seperating phases somewhat.
+
+Further steps after this project may be looking at efficient generators and ``ndenumerate``.
