@@ -3,7 +3,7 @@ Generate C switch if possible
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Just a thought
+ * Status: Implemented but not enabled: http://hg.cython.org/cython-devel/rev/1d29f9d0611f
 
 This is easily implemented, but then again the gains are probably small as well.
 
