@@ -83,3 +83,4 @@ Exploring new concepts
  * [:enhancements/runtimectypes: An approach to ctypes/types in numpy]
  * [:enhancements/assumptions: Assumptions]
  * [:enhancements/forin: (will be CEP 602?) - Optimizing various for..in-constructs]
+ * [:enhancements/buffer: Native buffer interface syntax support]
