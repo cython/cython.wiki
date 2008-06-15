@@ -76,6 +76,11 @@ Background
 
 ::
 
+    On Mar 12, 2008, at 11:32 AM, Simon Burton wrote:
+    
+    > > Does anyone know if gcc can optimise a switch done with nested if's
+    > > as well as it optimises a real switch ? (eg. using computed-gotos)
+    
     I did some experiments with this, and the results seemed to indicated
     it does not. Also, nested ifs performed poorly compared to a flat
     list of ifs (for a medium-sized (5-50) set of conditions).
@@ -85,9 +90,4 @@ Background
     peps/pep-3103/
     
     - Robert
-    
-    On Mar 12, 2008, at 11:32 AM, Simon Burton wrote:
-    
-    > > Does anyone know if gcc can optimise a switch done with nested if's
-    > > as well as it optimises a real switch ? (eg. using computed-gotos)
 
