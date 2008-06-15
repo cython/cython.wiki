@@ -6,6 +6,8 @@ Buffer syntax support
 
 A feature will be added to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way (for Python <= 2.5, the same end-result will be faked in some way; perhaps through explicitly shipping an implementation for the buffer API that knows about NumPy and Imaging and so on).
 
+There's a seperate [:enhancements/buffer/syntax: syntax discussion page].
+
 Overview
 ^^^^^^^^
 
