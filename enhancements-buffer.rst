@@ -36,11 +36,11 @@ is turned into
     #!python
     cdef ndarray arr
     arr = x
-    cdef float* $1 = # acquire a buffer view of x on assignment to arr
-    $2 = # and unpack it into many variables
-    $3 = ...
+    cdef float* _1 = # acquire a buffer view of x on assignment to arr
+    _2 = # and unpack it into many variables
+    _3 = ...
     # Then, do the [] operators using these variables
-    $1[$2 * 3 + $3 * 4] = 4
+    _1[_2 * 3 + _3 * 4] = 4
 
 Object attribute example
 ^^^^^^^^^^^^^^^^^^^^^^^^
