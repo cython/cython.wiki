@@ -1,0 +1,63 @@
+
+Pex
+^^^
+
+[http://pexlang.sourceforge.net: Pex] is a preprocessor for Cython developed at PnyLab LLC.
+
+Numerics
+^^^^^^^^
+
+Pex provides important experience and Cython will provide almost identical capabilities, but through a more general mechanism: [:enhancements/buffer: Supporting the buffer PEP natively].
+
+Auto-pickling and dictionary coercion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Automatically generating ``__reduce__`` and ``__setstate__`` is a Cython goal and is already done by Pex.
+
+Dictionary coercion is a nice idea that Cython should copy:
+ * Pointers cannot be represented into dicts. Pex has a concept of a "modest class" which doesn't have pointers or structs, which can then be represented as dicts. In Cython we may opt for simply ignoring attrs that cannot be represented in a dict, or present a run-time error.
+ * structs are not represented in dicts in Pex, although we could in time do this in Cython by creating wrapper objects around the structs on fly
+
+Pragmas
+^^^^^^^
+
+Pex has a pragma syntax that Cython will probably not adopt; although the feature seems to be very valuable. One can either polish the syntax a bit, or fine some subset of module header comments, decorators and with statements. Command-line pragmas should of course be supported. (Config files?)
+
+Useful pragmas for safer mode:
+ * Bounds checking on buffer interface
+ * Check for uninitialized variable when doing C attribute/method access
+ * (Cycle detection?)
+
+For speed:
+ * Drop type-checking when accessing typed Python object buffers
+
+Exception handling
+^^^^^^^^^^^^^^^^^^
+
+Dan made a very good point that exceptions should always be propagated, at least by default, rather than strange behaviour being the default. We'll look into this.
+
+Faster serialization
+^^^^^^^^^^^^^^^^^^^^
+
+Pex is able to automatically create fast dump/load methods for simple classes. While useful, this seems to be more in the application domain than language domain because it is so tightly coupled with trade-offs determined by the type of data, type of inter-object references etc.. At the same time, it's a very useful feature. Ways this can be handled:
+
+ * FastIO (from Pex) can perhaps be ported as a Cython plugin module
+ * Metaprogramming would solve this in a generic way, allowing one to have multiple kinds of such serialization
+ * One could look into existing C libraries for this and provide hooks at the right API level
+
+pxd generation
+^^^^^^^^^^^^^^
+
+Pex has a simpler module concept: All files as "px" files which serves the role both as pxds and pyxs for a Cython module. In Cython we'd like to tweak that into this:
+ * If no pxd file is present, we auto-generate one (in memory, not written out) from the pyx file
+ * (If this is not efficient, the user can always continue to provide one)
+ * One could for instance only export symbols declared "public" or "api" into this auto-pxd
+
+Automatic str, cmp and eq overloads
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython didn't reach a conclusion; it's the kind of things that are nice to have while they don't fit into emulating Python. Metaprogramming would solve this too ("compile-time metaclass support"?)
+
+Build system
+^^^^^^^^^^^^
+
