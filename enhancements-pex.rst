@@ -61,3 +61,11 @@ Cython didn't reach a conclusion; it's the kind of things that are nice to have 
 Build system
 ^^^^^^^^^^^^
 
+Pex has system that mimics the Python import statement; one can simply invoke pex on a px sourcefile (or use the pex module from Python to import a px file) and pex will automatically rebuild the appropriate files and import them.
+
+There could be potential for direct code reuse in this area.
+
+Build path control
+^^^^^^^^^^^^^^^^^^
+
+Sourcefiles in pex can carry information about their include paths. Cython may provide something similar but in a much more declarative syntax.
