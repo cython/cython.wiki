@@ -50,13 +50,18 @@ pxd generation
 
 Pex has a simpler module concept: All files as "px" files which serves the role both as pxds and pyxs for a Cython module. In Cython we'd like to tweak that into this:
  * If no pxd file is present, we auto-generate one (in memory, not written out) from the pyx file
- * (If this is not efficient, the user can always continue to provide one)
+ * (If this is not efficient, the user can always continue to provide one, and this can be disabled from a flag)
  * One could for instance only export symbols declared "public" or "api" into this auto-pxd
 
 Automatic str, cmp and eq overloads
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Cython didn't reach a conclusion; it's the kind of things that are nice to have while they don't fit into emulating Python. Metaprogramming would solve this too ("compile-time metaclass support"?)
+We would phase out cimport, letting cimport automatically be an import if the pxd (or, as above, pyx) file can be located.
+
+Automatic str, cmp and eq overloads
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython didn't reach a conclusion; it's the kind of things that are nice to have while they don't fit into emulating Python. Metaprogramming would solve this too ("compile-time metaclass support"?) or a method generator of sorts
 
 Build system
 ^^^^^^^^^^^^
