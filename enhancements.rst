@@ -84,3 +84,5 @@ Exploring new concepts
  * [:enhancements/assumptions: Assumptions]
  * [:enhancements/forin: (will be CEP 602?) - Optimizing various for..in-constructs]
  * [:enhancements/buffer: Native buffer interface syntax support]
+
+ * [:enhancements/pex: If and how to intregrate stuff from PEX]
