@@ -65,6 +65,9 @@ Pex has system that mimics the Python import statement; one can simply invoke pe
 
 There could be potential for direct code reuse in this area.
 
+ * The modules gets hooks added to do sanity checks for .so file time stamps, so that Python import won't coredump if there's a build problem.
+ * The Python pex module does magic stack inspection in order to do the right import, might want to look at that
+
 Build path control
 ^^^^^^^^^^^^^^^^^^
 
