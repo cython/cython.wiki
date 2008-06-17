@@ -10,7 +10,7 @@ For Python versions who do not support any buffer API directly, the same end-res
 
 There's a seperate [:enhancements/buffer/syntax: syntax discussion page]. In this document, a bracket syntax on the type will be used.
 
-See also the [:http://www.python.org/dev/peps/pep-3118/: Python buffer API].
+See also the [http://www.python.org/dev/peps/pep-3118/: Python buffer API].
 
 Overview
 ^^^^^^^^
