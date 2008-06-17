@@ -2,24 +2,34 @@
 Buffer syntax support
 ^^^^^^^^^^^^^^^^^^^^^
 
- * Status: General approach agreed on for Dag Sverre's GSOC project during dev1
+ * Status: Draft
 
 A feature will be added to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way (for Python <= 2.5, the same end-result will be faked in some way; perhaps through explicitly shipping an implementation for the buffer API that knows about NumPy and Imaging and so on).
 
-There's a seperate [:enhancements/buffer/syntax: syntax discussion page].
+There's a seperate [:enhancements/buffer/syntax: syntax discussion page]. In this document, a bracket syntax on the type will be used.
+
+See the [:http://www.python.org/dev/peps/pep-3118/: Python buffer API].
 
 Overview
 ^^^^^^^^
 
 This is involved:
- * One can somehow specify that variables (both local and class attributes) should support the buffer API
- * The same variables gets information about at least number of dimensions and datatype, perhaps more (bounds checking etc.)
- * more comes later...
+ * One can somehow specify that variables (both local and class attributes) should support the buffer API. At the same time one specifies the any parameters that should be passed to the buffer API. E.g. something like
 
-Example
-^^^^^^^
+::
 
-Note: Syntax is not decided on.
+    cdef class A:
+        cdef object[dtype=float, ndim=3] myattr
+        cdef myfunc(self):
+            cdef Image[dtype=unsigned char, ndim=2, c_contiguous=True] img
+            ...
+    }}}.
+    
+     * Whenever the indexing operator with and ``ndim`` number of integer indices are used on a bufferized variable in a function, a buffer is acquired whenever assigning to said variable (including storing quite a few support variables for this in the local scope transparently). The buffer is in the same way released when exiting from the scope.
+    
+     *
+    
+    
 
 Local variable example
 ^^^^^^^^^^^^^^^^^^^^^^
