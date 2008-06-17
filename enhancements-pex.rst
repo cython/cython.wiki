@@ -2,7 +2,7 @@
 Pex
 ^^^
 
-[http://pexlang.sourceforge.net: Pex] is a preprocessor for Cython developed at PnyLab LLC.
+[http://pexlang.sourceforge.net Pex] is a preprocessor for Cython developed at PnyLab LLC.
 
 Numerics
 ^^^^^^^^
