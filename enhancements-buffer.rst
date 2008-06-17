@@ -75,7 +75,7 @@ is turned into
 Object attribute example
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Things become more complicated when attributes are used -- any call out of the local scope means that a check must be made if the object is reassigned afterwards.
+Things become more complicated when attributes or global variables are used -- any call out of the local scope means that a check must be made if the object is reassigned afterwards.
 
 ::
 
@@ -94,17 +94,7 @@ Things become more complicated when attributes are used -- any call out of the l
     def some_function():
         a.arr = zeros((10, 10), float)
 
-This is solved by something like this:
-
-::
-
-    #!python
-    $origattribute = self.arr
-    ...
-    some_function()
-    if self.arr is not $origattribute:
-        # release buffer view and acquire new one
-    ...
+This is solved by storing a pointer to the Python object for which a buffer is acquired together with the buffer temporaries, and then do a check (and potentially reload) after every time control leaves the local scope.
 
 Other stuff
 ^^^^^^^^^^^
