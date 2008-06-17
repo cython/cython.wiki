@@ -42,7 +42,7 @@ If one assigns "None" to a buffer variable, no buffer can be acquired. It is unn
     x = someobj
     x[2,3] = 4
 
-but too expensive to check on every operation using the buffer.
+but too expensive to check on every operation using the buffer. However some limited control flow analysis could get us far here.
 
 The right syntax (something else than the [] type decoration) could potentially solve this. ("with buffer(...):...).
 
