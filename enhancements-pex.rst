@@ -15,7 +15,7 @@ Auto-pickling and dictionary coercion
 Automatically generating ``__reduce__`` and ``__setstate__`` is a Cython goal and is already done by Pex.
 
 Dictionary coercion is a nice idea that Cython should copy:
- * Pointers cannot be represented into dicts. Pex has a concept of a "modest class" which doesn't have pointers or structs, which can then be represented as dicts. In Cython we may opt for simply ignoring attrs that cannot be represented in a dict, or present a run-time error.
+ * Pointers cannot be represented into dicts. Pex has a concept of a "modest class" which doesn't have pointers or structs, which can then be represented as dicts. In Cython we may opt for simply ignoring classes that cannot be represented in a dict, or present a run-time error, or provide a mechanism for classes to present pickleable versions of the attributes (e.g. via the property interface).
  * structs are not represented in dicts in Pex, although we could in time do this in Cython by creating wrapper objects around the structs on fly
 
 Pragmas
