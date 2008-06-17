@@ -21,7 +21,7 @@ Dictionary coercion is a nice idea that Cython should copy:
 Pragmas
 ^^^^^^^
 
-Pex has a pragma syntax that Cython will probably not adopt; although the feature seems to be very valuable. One can either polish the syntax a bit, or fine some subset of module header comments, decorators and with statements. Command-line pragmas should of course be supported. (Config files?)
+Pex has a pragma syntax that Cython will probably not adopt; although the feature seems to be very valuable. One can either polish the syntax a bit, or fine some subset of module header comments, decorators and with statements. Command-line pragmas should of course be supported. (Config files? Isn't that what setup.py is?)   Perhaps syntax similar to specifying the encoding [http://www.python.org/dev/peps/pep-0263/ PEP 263]
 
 Useful pragmas for safer mode:
  * Bounds checking on buffer interface
