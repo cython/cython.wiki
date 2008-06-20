@@ -10,6 +10,6 @@ The big lines:
  * While working with Robert I've got a much clearer picture of the Cython code base, which I'll make use of the rest of the summer
 
 Concrete results:
- * The "with" statement is supported
+ * Added support for the "with" statement
  * I think the transform framework has proven itself as a principle (and we now end up routinely using them), while we saw that compromises will always be needed for transforms
  * A few internal changes that don't give immedeate results
