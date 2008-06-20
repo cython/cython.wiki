@@ -5,7 +5,7 @@ What Dag did during dev1
 (This page is written as part of the dev1 days status reports)
 
  * Lots of discussions about Cython feature set (especially with respect to the stuff in Pex) and future directions
- * Fleshed out what I will do for the GSoC. In some places we did a 180 degree turn, and this fact makes the dev days very valuable to me
+ * Fleshed out what I will do for the GSoC. In some places we did a 180 degree turn, and this fact makes the dev days very valuable to my GSoC project
  * While working with Robert I've gotten a much clearer picture of the Cython code base
 
 Concrete results:
