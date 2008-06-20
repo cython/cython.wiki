@@ -7,7 +7,7 @@ What Dag did during dev1
 The big lines:
  * Lots of discussions about Cython feature set (especially with respect to the stuff in Pex) and future directions
  * Fleshed out what I will do for the GSoC. In some places we did a 180 degree turn, and this fact makes the dev days very valuable to my GSoC project
- * While working with Robert I've got a much clearer picture of the Cython code base, which I'll make use of the rest of the summer
+ * While working with Robert I've got a much clearer picture of the Cython code base, which I'll make use of the rest of the summer. "Reducing the bus factor".
 
 Concrete results:
  * Added support for the "with" statement. The main code: http://hg.cython.org/cython-dagss/file/d42300d0b345/Cython/Compiler/ParseTreeTransforms.py ; implementing http://www.python.org/dev/peps/pep-0343/
