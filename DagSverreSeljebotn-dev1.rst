@@ -13,3 +13,6 @@ Concrete results:
  * Added support for the "with" statement
  * I think the transform framework has proven itself as a principle (and we now end up routinely using them), while we saw that compromises will always be needed for transforms
  * A few internal changes that don't give immediate results
+
+"In progress" by the end of dev1:
+ * Closures and generators
