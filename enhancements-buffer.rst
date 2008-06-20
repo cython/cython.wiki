@@ -31,20 +31,7 @@ Gotchas
 
 When a variable is declared as a buffer, negative integer indices won't work (bounds-checking will complain, or if that is turned off one will get a segfault at best). This is not nice, but we haven't found a way to get around it without sacrificing performance (when bounds-checking is turned on it wouldn't cost anything extra, however one should be able to turn bounds-checking off and one should be consistent).
 
-Outstanding problems
-^^^^^^^^^^^^^^^^^^^^
-
-If one assigns "None" to a buffer variable, no buffer can be acquired. It is unnatural to raise an exception for code like this after the None assignment
-
-::
-
-    cdef object[int, 2] x = None
-    x = someobj
-    x[2,3] = 4
-
-but too expensive to check on every operation using the buffer. However some limited control flow analysis could get us far here.
-
-The right syntax (something else than the [] type decoration) could potentially solve this. ("with buffer(...):...).
+If one assigns "None" to a buffer variable, no buffer can be acquired. In that case the buffer access will segfault. (This is the same behaviour as for accessing fields in cdef classes -- we can add support for safer&slower modes of access, some limited control flow etc., but this question is orthogonal to the buffer interface).
 
 Examples
 ^^^^^^^^
