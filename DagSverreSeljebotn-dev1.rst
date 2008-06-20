@@ -10,7 +10,7 @@ The big lines:
  * While working with Robert I've got a much clearer picture of the Cython code base, which I'll make use of the rest of the summer
 
 Concrete results:
- * Added support for the "with" statement. The main code: http://hg.cython.org/cython-dagss/file/d42300d0b345/Cython/Compiler/ParseTreeTransforms.py
+ * Added support for the "with" statement. The main code: http://hg.cython.org/cython-dagss/file/d42300d0b345/Cython/Compiler/ParseTreeTransforms.py ; implementing http://www.python.org/dev/peps/pep-0343/
  * I think the transform framework has proven itself as a principle (and we now end up routinely using them), while we saw that compromises will always be needed for transforms
  * A few internal changes that don't give immediate results
 
