@@ -52,6 +52,7 @@ Pex has a simpler module concept: All files as "px" files which serves the role 
  * If no pxd file is present, we auto-generate one (in memory, not written out) from the pyx file
  * (If this is not efficient, the user can always continue to provide one, and this can be disabled from a flag)
  * One could for instance only export symbols declared "public" or "api" into this auto-pxd
+ * Optional import = cimport
 
 Automatic str, cmp and eq overloads
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
