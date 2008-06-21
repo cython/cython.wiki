@@ -102,4 +102,4 @@ Due to Rahul Garg What about adapting proposal 5 to :
 Proposal 7:
 ^^^^^^^^^^^
 
-Look at pyprocessing.
+Look at pyprocessing. Does not seem applicable to the use case of numpy array iteration.
