@@ -61,4 +61,8 @@ Very elegant. But I do not see how to do serial implementation that runs as a lo
 Proposal 6:
 
 What about adapting proposal 5 to :
-for i in thread_each(iterator,threadlocal=...):#loop body goes here
+
+::
+
+    for i in thread_each(iterator,threadlocal=...):#loop body goes here
+
