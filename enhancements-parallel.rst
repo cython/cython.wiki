@@ -75,3 +75,7 @@ What about adapting proposal 5 to :
     #!python
     for i in thread_each(iterator,threadlocal=...):#loop body goes here
 
+Proposal 7:
+^^^^^^^^^^^
+
+Look at pyprocessing.
