@@ -2,7 +2,8 @@ This page describes potential support for parallel execution of code blocks in C
 
 The idea is introduce parallel looping constructs similar to OpenMP but modified to suit a Python. The design constraints is that it should have a well defined serial semantics and implementation on CPython interpreter.  Another design constraint is that the construct should be extensible to include future enhancements like threadlocal variables or reduction variables. We are not proposing any synchronization primitives as of now.
 
-Originally,
+Ideally we would like to take any iterator and loop in parallel over it.  A producer thread will iterate over an iterator and keep producing values. (This producer-consumer scenario was proposed by Stefan Behnel).  Multiple worker threads will consume them. Its also possible to have a more restricted proposal where we only have parallel C style for loops.
+
 The following are proposals so far :
 
 Proposal 1 :
