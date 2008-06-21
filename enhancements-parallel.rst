@@ -41,14 +41,20 @@ Downside is that it requires an implementation of parallel() which will return a
 It also adds one level of nesting which may be good or bad depending on point of view.
 
 Proposal 4:
-for i in prange(i):#loop body goes here.
+
+::
+
+    for i in prange(i):#loop body goes here.
+
 Easy to use,understand. Extensible through keyword arguments.
 Implementation required. Will work only with xrange() style of loops and no consideration given to other iterators.
 
 Proposal 5:
 Due to Stefan Brehnel.
 
-with thread_each(iterator,threadlocal=...):#loop body
+::
+
+    with thread_each(iterator,threadlocal=...):#loop body
 
 Very elegant. But I do not see how to do serial implementation that runs as a loop on interpreter?
 
