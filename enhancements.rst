@@ -86,3 +86,5 @@ Exploring new concepts
  * [:enhancements/buffer: Native buffer interface syntax support]
 
  * [:enhancements/pex: If and how to intregrate stuff from PEX]
+
+ * [:enhancements/parallel: Parallel execution support]
