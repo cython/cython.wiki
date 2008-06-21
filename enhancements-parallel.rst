@@ -8,16 +8,22 @@ We are not proposing any synchronization primitives as of now.
 The following are proposals so far :
 
 Proposal 1 :
-"pragma parallel for"
-for i in xrange(m):#loop body goes here
+
+::
+
+    "pragma parallel for"
+    for i in xrange(m):#loop body goes here
 
 The upside is that its easy to understand and use particularly for people familiar with OpenMP. Its also easy to extend. It also does not affect semantics when running on interpreter. The downside is that representing annotations as strings does not look very Pythonic and follows its own mini-grammar.
 
 Proposal 2:
 Due to Stefan vanderWalt on numpy-discussion.
 
-#pragma: parallel for
-for i in xrange(m):#loop body follows
+::
+
+    #pragma: parallel for
+    for i in xrange(m):#loop body follows
+
 Easy to understand, use, extend. Not pythonic. Annotations should not be comments.
 
 Proposal 3:
@@ -48,4 +54,3 @@ Proposal 6:
 
 What about adapting proposal 5 to :
 for i in thread_each(iterator,threadlocal=...):#loop body goes here
-
