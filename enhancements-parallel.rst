@@ -29,8 +29,10 @@ Easy to understand, use, extend. Not pythonic. Annotations should not be comment
 Proposal 3:
 Adapted from Ipython1 and "with nogil" from Cython.
 
-with parallel():
-   for i in xrange(m):#loop body follows
+::
+
+    with parallel():
+       for i in xrange(m):#loop body follows
 
 Can also use nogil() ?
 
