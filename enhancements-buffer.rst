@@ -24,6 +24,8 @@ The writable flag is not set explicitly -- if the function that acquires the buf
 
 Once the buffer access is set up on a variable, it is used for indexing operators which has exactly the right number of integer indices. If the number of integer indices are different, or slices or non-integer objects are involved, one falls back to normal Python behaviour.
 
+When a variable is reassigned, the old buffer is released and a new one acquired.
+
 The buffer is always acquired within local function scope (upon entering and whenever the buffer variable is reassigned). Also, when exiting function scope (calling another function) all buffers in global variables or that are accessed as object attributes are re-acquired if the pointer to their objects has changed. For local variables no such check is needed (though checking them for None may still be needed, see below).
 
 Gotchas
