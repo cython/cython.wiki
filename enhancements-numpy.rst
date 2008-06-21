@@ -2,13 +2,15 @@
 Project for improved NumPy integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Wanted/planning
- * **Assigned to:** Dag Sverre Seljebotn (as a Google Summer of Code 2008 project)
+ * **Status:** Wanted
+ * **Assigned to:** Dag Sverre Seljebotn/Google Summer of Code 2008 project
 
 NumPy support is already present in Cython (by using a proper numpy include file), however one currently has to make a choice between an interface that is easy to use but lacks runtime performance, and an interface that performs as well as C but is much harder to learn and use. This document explores how one should be able to use NumPy from Cython code. The resulting features will likely be implemented this summer as part of a Google Summer of Code project.
 
-Array indexing and assumptions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This document is somewhat outdate. [:enhancements/buffer: The buffer interface] contains the most recent documentation for this.
+
+Array indexing / the buffer interface
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 It is possible to write code like this:
 
