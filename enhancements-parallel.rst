@@ -2,10 +2,13 @@ This page describes potential support for parallel execution of code blocks in C
 
 The idea is introduce parallel looping constructs similar to OpenMP but modified to suit a Python. The design constraints is that it should have a well defined serial semantics and implementation on CPython interpreter.  Another design constraint is that the construct should be extensible to include future enhancements like threadlocal variables or reduction variables. We are not proposing any synchronization primitives as of now.
 
+Originally,
 The following are proposals so far :
 
 Proposal 1 :
 ^^^^^^^^^^^^
+
+Due to Rahul Garg
 
 ::
 
@@ -46,6 +49,8 @@ Easy to understand. Can be extended by introducing keyword arguments to parallel
 Proposal 4:
 ^^^^^^^^^^^
 
+Due to Rahul Garg
+
 ::
 
     #!python
@@ -68,6 +73,7 @@ Very elegant. But I do not see how to do serial implementation that runs as a lo
 Proposal 6:
 ^^^^^^^^^^^
 
+Due to Rahul Garg
 What about adapting proposal 5 to :
 
 ::
