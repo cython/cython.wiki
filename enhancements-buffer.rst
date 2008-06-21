@@ -2,7 +2,7 @@
 Buffer syntax support
 ^^^^^^^^^^^^^^^^^^^^^
 
- * Status: Draft
+ * Status: In Dag Sverre's Google Summer of Code 2008
 
 It is proposed to add a feature to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary).
 
