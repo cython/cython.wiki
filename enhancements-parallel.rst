@@ -1,6 +1,6 @@
 This page describes potential support for parallel execution of code blocks in Cython and unPython.
 
-The idea is introduce parallel looping constructs similar to OpenMP but modified to suit a Python. The design constraints is that it should have a well defined serial semantics and implementation on CPython interpreter.  Another design construct is that the construct should be extensible to include future enhancements like threadlocal variables or reduction variables. We are not proposing any synchronization primitives as of now.
+The idea is introduce parallel looping constructs similar to OpenMP but modified to suit a Python. The design constraints is that it should have a well defined serial semantics and implementation on CPython interpreter.  Another design constraint is that the construct should be extensible to include future enhancements like threadlocal variables or reduction variables. We are not proposing any synchronization primitives as of now.
 
 The following are proposals so far :
 
