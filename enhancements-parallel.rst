@@ -47,8 +47,6 @@ The downside is that representing annotations as strings does not look very Pyth
 Proposal 2:
 ^^^^^^^^^^^
 
-Due to Stefan van der Walt on numpy-discussion.
-
 ::
 
     #!python
