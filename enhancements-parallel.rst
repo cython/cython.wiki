@@ -38,7 +38,7 @@ Due to Rahul Garg
     #!python
     "pragma parallel for"
     for i in xrange(m):
-        # loop body goes here
+        # parallel body goes here
 
 The upside is that its easy to understand and use particularly for people familiar with OpenMP. Its also easy to extend. It also does not affect semantics when running on interpreter.
 
@@ -54,7 +54,7 @@ Due to Stefan van der Walt on numpy-discussion.
     #!python
     #pragma: parallel for
     for i in xrange(m):
-        # loop body follows
+        # parallel body follows
 
 Easy to understand, use, extend.
 
@@ -70,7 +70,7 @@ Adapted from Ipython1 and "with nogil" from Cython.
     #!python
     with parallel():
        for i in xrange(m):
-           # loop body follows
+           # parallel body follows
 
 Can also use nogil() ?
 
@@ -87,7 +87,7 @@ Due to Rahul Garg
 
     #!python
     for i in prange(i):
-        # loop body goes here.
+        # parallel body goes here.
 
 Easy to use and understand. Extensible through keyword arguments. Implementation required. Will work only with xrange() style of loops and no consideration given to other iterators.
 
@@ -100,7 +100,7 @@ Due to Stefan Behnel.
 
     #!python
     with thread_each(iterator,threadlocal=...):
-        # loop body
+        # parallel body
 
 It only requires one level of nesting and makes it clear that what is supposed to happen is not a sequential loop but a parallel operation on the code block.
 
@@ -117,6 +117,24 @@ What about mergin the proposals 4 and 5 to:
 
     #!python
     for i in thread_each(iterator,threadlocal=...):
-        # loop body goes here
+        # parallel body goes here
 
 Compared to proposal 5, this makes it less obvious that things happen in parallel. The thing that is iterated over influences the way the loop is executed, i.e. it changes the semantics of the "for" keyword.
+
+Proposal 7
+^^^^^^^^^^
+
+Use decorated inline functions.
+
+::
+
+    #!python
+    @parallel(type="OpenMP")
+    cdef inline doit(item) nogil:
+        # parallel body goes here
+    
+    doit(iterable)
+
+The main advantage is that this would work without special syntax support and still makes it clear what happens.
+
+The downside of this is that calling a function requires passing all required state into that function. This disadvantage is alleviated by the introduction of closures, however, this would result in additional overhead for the code execution.
