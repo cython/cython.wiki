@@ -89,7 +89,7 @@ Due to Rahul Garg
 
 Easy to use and understand. Extensible through keyword arguments. Implementation required. Will work only with xrange() style of loops and no consideration given to other iterators.
 
-**Note from Rahul : This will be implemented in unPython**
+**Note from Rahul : prange will be implemented in unPython.**
 
 Proposal 5:
 ^^^^^^^^^^^
