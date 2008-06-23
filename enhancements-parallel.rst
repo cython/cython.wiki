@@ -9,6 +9,7 @@ Parallel loops are important in most contexts but they are particularly importan
 
 ::
 
+    #!python
     for i in xrange(m):
         # C loop body goes here
 
@@ -23,7 +24,6 @@ The design constraints are
  1. It should match Python syntax and be executable in CPython. Since this deals with non-Python code, however, this is not a requirement.
  1. The construct should be extensible to include future enhancements like threadlocal variables or reduction variables.
  1. Nested parallelism should be easy.
-
 Ideally, the implementation would accept any iterator and loop over it in parallel.  A producer thread will iterate over an iterator and keep producing values. (This producer-consumer scenario was proposed by Stefan Behnel).  Multiple worker threads will consume them. Its also possible to have a more restricted proposal where we only have parallel C style for loops.
 
 The following are the proposals so far :
@@ -89,6 +89,8 @@ Due to Rahul Garg
 
 Easy to use and understand. Extensible through keyword arguments. Implementation required. Will work only with xrange() style of loops and no consideration given to other iterators.
 
+**Note from Rahul : This will be implemented in unPython**
+
 Proposal 5:
 ^^^^^^^^^^^
 
@@ -130,7 +132,6 @@ Use decorated inline functions.
     @parallel(type="OpenMP")
     cdef inline doit(item) nogil:
         # parallel body goes here
-    
     doit(iterable)
 
 The main advantage is that this would work without special syntax support and still makes it clear what happens.
