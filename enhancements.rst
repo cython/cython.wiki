@@ -56,6 +56,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [:enhancements/metaprogramming: CEP 511 - Metaprogramming support]
  * [:enhancements/arraytypes: CEP 512 - C arrays as first class types]
  * [:enhancements/overlaypythonmodules: CEP 513 - pxd overlays on Python modules]
+ * [:enhancements/buffer: CEP 514 - Native buffer interface syntax support]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -83,7 +84,6 @@ Exploring new concepts
  * [:enhancements/runtimectypes: An approach to ctypes/types in numpy]
  * [:enhancements/assumptions: Assumptions]
  * [:enhancements/forin: (will be CEP 602?) - Optimizing various for..in-constructs]
- * [:enhancements/buffer: Native buffer interface syntax support]
 
  * [:enhancements/pex: If and how to intregrate stuff from PEX]
 
