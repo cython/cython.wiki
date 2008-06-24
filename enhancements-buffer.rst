@@ -4,6 +4,9 @@ Buffer syntax support
 
  * Status: In Dag Sverre's Google Summer of Code 2008
 
+Overview
+^^^^^^^^
+
 It is proposed to add a feature to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary).
 
 For Python versions who do not support any buffer API directly, the same end-result will be faked in some way; perhaps through explicitly shipping an implementation for the buffer API that knows about NumPy and Imaging and so on (either in the C file or shipped as a seperate C extension to Python that is automatically imported).
@@ -12,8 +15,8 @@ There's a seperate [:enhancements/buffer/syntax: syntax discussion page]. In thi
 
 See also the [http://www.python.org/dev/peps/pep-3118/ Python buffer API].
 
-Overview
-^^^^^^^^
+Details
+^^^^^^^
 
 A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the any parameters that is necesarry to do this, including:
  * **ndim** -- The number of dimensions. If > 1, the PyBUF_ND flag is set for buffers access.
@@ -28,12 +31,25 @@ When a variable is reassigned, the old buffer is released and a new one acquired
 
 The buffer is always acquired within local function scope (upon entering and whenever the buffer variable is reassigned). Also, when exiting function scope (calling another function) all buffers in global variables or that are accessed as object attributes are re-acquired if the pointer to their objects has changed. For local variables no such check is needed (though checking them for None may still be needed, see below).
 
-Gotchas
-^^^^^^^
+Bounds checking
+^^^^^^^^^^^^^^^
 
-When a variable is declared as a buffer, negative integer indices won't work (bounds-checking will complain, or if that is turned off one will get a segfault at best). This is not nice, but we haven't found a way to get around it without sacrificing performance (when bounds-checking is turned on it wouldn't cost anything extra, however one should be able to turn bounds-checking off and one should be consistent).
+There will be an optional bounds-checking mode, in which each access to a buffer will be checked. For performance reasons it will be possible to turn this off; illegal indexes will then either corrupt/return wrong data or (if you have better luck) segfault the process. Bounds checking can be switched on or off globally through command-line switches and top-of-file comment pragmas; other more local pragmas will be considered as well.
 
-If one assigns "None" to a buffer variable, no buffer can be acquired. In that case the buffer access will segfault. (This is the same behaviour as for accessing fields in cdef classes -- we can add support for safer&slower modes of access, some limited control flow etc., but this question is orthogonal to the buffer interface).
+Negative indices
+^^^^^^^^^^^^^^^^
+
+Negative indices will be supported; through a check for whether the index is negative or not. This has almost no extra real
+if bounds checking is turned off; otherwise this has a real performance penalty.
+
+Short term, one will be able to explicitly disable the negative index check by explicitly using an ``unsigned`` data-type for indexing.
+
+Long term, general compiler smartness can remove the need for the check in some cases (by tracking whether variables will be known to be positive).
+
+Buffers on "None" references
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If one assigns "None" to a buffer variable, no buffer can be acquired. In that case the buffer access will segfault in most cases. (This is the same behaviour as for accessing fields in cdef classes -- we can add support for safer&slower modes of access, some limited control flow etc., but this question is orthogonal to the buffer interface).
 
 Examples
 ^^^^^^^^
