@@ -39,8 +39,7 @@ There will be an optional bounds-checking mode, in which each access to a buffer
 Negative indices
 ^^^^^^^^^^^^^^^^
 
-Negative indices will be supported; through a check for whether the index is negative or not. This has almost no extra real
-if bounds checking is turned off; otherwise this has a real performance penalty.
+Negative indices will be supported; through a check for whether the index is negative or not. This has almost no extra cost if bounds checking is turned off; otherwise this has a real performance penalty.
 
 Short term, one will be able to explicitly disable the negative index check by explicitly using an ``unsigned`` data-type for indexing.
 
