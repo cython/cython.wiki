@@ -53,6 +53,18 @@ If one assigns "None" to a buffer variable, no buffer can be acquired. In that c
 Examples
 ^^^^^^^^
 
+General demo
+^^^^^^^^^^^^
+
+::
+
+    #!python
+    def inplace_negative_grayscale_image(ndarray[unsigned char, 2] image):
+        cdef int i, j
+        for i in range(arr.shape[0]):
+            for j in range(image.shape[1]):
+                arr[i, j] = 255 - arr[i, j]
+
 Local variable example
 ^^^^^^^^^^^^^^^^^^^^^^
 
