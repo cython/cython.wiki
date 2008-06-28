@@ -53,7 +53,7 @@ Mailing Lists
 
 We often use the [http://lists.copyleft.no/mailman/listinfo/pyrex Pyrex] mailing list.
 
-Our primary mailing list [http://codespeak.net/mailman/listinfo/cython-dev cython-dev] is hosted at [http://codespeak.net/codespeak.net].
+Our primary mailing list [http://codespeak.net/mailman/listinfo/cython-dev cython-dev] is hosted at [http://codespeak.net/ codespeak.net].
 
 In the past we also used a [http://groups.google.com/group/cython Google group] and a list at [https://lists.berlios.de/mailman/listinfo/cython-dev BerliOS Developer]. You can still read [http://blog.gmane.org/gmane.comp.python.cython.devel the archives at Gmane].
 
