@@ -13,7 +13,7 @@ Development of Cython is mainly motivated by the needs of [http://www.sagemath.o
 
 ----
 
- * [http://www.cython.org/Cython-0.9.6.14.zip Download Cython 0.9.6.14] (released 2008-05-01; Python Software Foundation License)
+ * [http://www.cython.org/Cython-0.9.8.zip Download Cython 0.9.8] (released 2008-06-12; Python Software Foundation License)
 
 Quick Links
 ^^^^^^^^^^^
@@ -46,7 +46,7 @@ Quick Links
 People
 ^^^^^^
 
-[http://www.behnel.de Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], [http://wstein.org William Stein], Gary Furnish, Dag Seljebotn.
+[http://www.behnel.de/ Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], [http://wstein.org William Stein], Gary Furnish, Dag Seljebotn.
 
 Mailing Lists
 ^^^^^^^^^^^^^
