@@ -20,7 +20,7 @@ Quick Links
 
  * [:FAQ: The Cython FAQ]
  * RecentChanges to this wiki
- * [https://launchpad.net/cython Bug and Feature Tracker]
+ * [http://trac.cython.org/cython_trac/ Bug and Feature Tracker]
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
  * **Cython Installers**
    * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
