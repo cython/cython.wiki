@@ -23,21 +23,19 @@ A very good place to start understanding Cython is the [http://hg.cython.org/cyt
 Tests
 ^^^^^
 
-    
     The test suite is split over three different directories:
     
      * compile: tests that are only compiled, not run
      * errors:  tests that check for compile errors
      * run:     tests that are compiled and run using doctest
-    
     A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
     
 
 ::
 
+    #!python
     cdef extern from *:
         void foo(void)
-    
     _ERRORS = """
     2:13:Use spam() rather than spam(void) to declare a function with no arguments.
     """
@@ -48,6 +46,7 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
 
 ::
 
+    #!python
     __doc__ = """
         >>> 1 + 2
         3
@@ -56,11 +55,14 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
         >>> b
         3
     """
-    
     def f():
         a = 1 + 2
         return a
-    
     b = 1 + 2
 
 The important thing to know here is that the doctest in ``__doc__`` will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
+
+Running the CPython test suite
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To test the compatibility with CPython (the standard Python distribution), you can copy the directory ``Lib/test`` in the Python source distribution over to the directory ``tests/pyregr`` (not *into* this directory, *as* this directory!) in the Cython source tree. The test runner will then compile all unit test modules with Cython and run them.
