@@ -38,3 +38,27 @@ Context blocks
 ^^^^^^^^^^^^^^
 
 Using the ``with`` keyword as documented in [http://www.python.org/dev/peps/pep-0343/ PEP 343]
+
+Modulo '%' operation on floats
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+    a = b%c
+
+where b and c are floats will raise the error "Invalid operand types for '%' (float; float)"
+
+This can currently be worked around by putting
+
+::
+
+    cdef extern from "math.h":
+        double fmod(double x, double y)
+
+somewhere is the source file and then using
+
+::
+
+    a = fmod(b,c)
+
+See http://lists.copyleft.no/pipermail/pyrex/2007-May/002372.html
