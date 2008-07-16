@@ -54,8 +54,8 @@ Pex has a simpler module concept: All files as "px" files which serves the role 
  * One could for instance only export symbols declared "public" or "api" into this auto-pxd
  * Optional import = cimport
 
-Automatic str, cmp and eq overloads
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimport vs. import
+^^^^^^^^^^^^^^^^^^
 
 We would phase out cimport, letting cimport automatically be an import if the pxd (or, as above, pyx) file can be located.
 
