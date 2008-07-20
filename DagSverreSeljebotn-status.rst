@@ -11,72 +11,36 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
-Plans for next week(s)
-^^^^^^^^^^^^^^^^^^^^^^
+Up next
+^^^^^^^
 
- * (Read for and take my exams! If I actually do any work on Cython (which I will) it's pure procrastination...)
- * Start looking at how to implement "final"
- * Try to make and get accepted refactorings in Main.py to have the process driven by a top-level pipeline list/specification (can wait with this until dev1...)
+I should at least get a clearer picture of what B involves, now that I've got a picture of what A involves. That might involve actually just doing B. I've got a feeling that B can be done in a matter of hours but will bite me on the more advanced features (non-local buffers) but I should explore it.
 
-Done:
-^^^^^
+Strategy
+^^^^^^^^
 
- * TreeFragment -- use Cython parser module with strings, and use resulting trees in transforms and unit tests
- * Started CodeWriter to serialize trees back to Cython code (will work on it on as-needed basis)
- * Transform unit test framework
+Currently looking at two different paths. My opinion: First one is better but will not have time for a full version, need a hack somewhere or go for the second one.
 
-Ideas here and there
-^^^^^^^^^^^^^^^^^^^^
-
- * [:enhancements/scope/transformimpl: Scope solved by transforms]
- * Calling known generators in the context of a "for-in" construct could be reversed; turning the body of the for-loop into a callback closure that is passed to a (different instantiation of) the generator; then the callback is called for every yield, and finally the end variable state is updated with the result of the last yield. (I can describe this in further details). This could be used to create *very* efficient ``ndenumerate`` using only standard Cython features and a pxd file.
- * Assigning to "arr.ndim" should not be allowed; assigning to "arr.shape" must always go through the Python assignment rather than any C struct fields, and so on. A way to do this might be to add a keyword readonly and declare the C fields as such. Any assignments (to the attribute itself or to any sub-items in the case of pointerarrays) would then be delegated to the Python layer, which can in turn raise a run-time exception if wanted.
-
-Future
+Path A
 ^^^^^^
 
- * My last exam is June 12th but I think I'll have some time for coding in-between.
- * June 12th to 23rd I'll be attending SAGE dev1 in Seattle.
- * Last week of June I'll be more or less unavailable.
- * Then I can mostly work until end of GSoC in August (with some days off in-between)
+ * **buffers** -- Getting buffers working, depends on **temps** and **assignments**.
+ * **assignments** -- Reducing number of ways assignments can happen (mailing list post about this). *Dependencies*: **temps**. *Side-effects*: Cleaning up ForInStatNode.
+ * **temps** -- allocate_temps is run during analysis, meaning temp allocation is not robust against post-analysis transforms. I'm pretty sure that post-analysis transforms would be a good thing to have. A nice unified temp handling approach could be have if only **result_code*(dependency) was refactored (I'll describe what I have in mind if somebody asks). *Side effects*: Fix TryExceptNode so that only the right temps are decref-ed, with options for even more efficient strategies.
+ * **result_code** -- Have result_code generated at code generation time, while anything that is saved before that should be saved as Entry references (i.e. the temporary result could be a temp_result_entry attribute etc.). *Side effects*: Working closures.
 
-Blockers for my GSoC project
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Possible hacks: Temporaries could perhaps be hacked for the buffer case only by modifying Nodes.py to store just the temps I need in the relevant AssignmentNodes or IndexNodes. This is a bit ugly, but would mean I'm only left with **buffers** and **assignments** to get GSoC working, and then the rest (which need to happen at some point IMO, especially the last one, Pyrex is also going in that direction) can be done later.
 
- * Seperate type analysis and type coercion phases. Hopefully this will be done by end of dev1.
+Path B
+^^^^^^
 
-Blockers I can do something about myself
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Add buffer-specific code to IndexNode and NameNode. I've explored this in rather less detail, but it wouldn't require any large-scale refactoring but neither will it make post-analysis transforms a reality (see ForInStatNode for why such transforms would be Very Neat).
 
- * Should start discussion of [:enhancements/runtimectypes: this] when things settle down.
- * Should n-ail down semantics of "inlineable code in pxd" (probably easier in person on dev1)
+Tasklist
+^^^^^^^^
 
-Plan
-^^^^
-
-Tentative plan of the contents of my GSoC project:
- 1. Add "final" keyword to disable polymorphism
- 1. Inline "final inline" methods directly in Cython and allow them in pxd files
- 1. Assumptions!
- 1. Also look into runtime types vs non-runtime types and whether we can have a duality between them with respect to assumptions...
- 1. Support compile-time operator overloading, especially of ``__getitem__`` (probably through ``__getsingleitem1__``, ``__getsingleitem2__``).
- 1. Start on a simple optimizer which can for now contain a single optimization: Drop unecesarry coercions from ``<int><object><int>x`` (especially useful when the result comes from a final, inlined method).
- 1. (If there seems to be time for it, look into generic method overloading on function arguments and get rid of the number in the above methods)
- 1. In order to lift lookups into the strides array out of loops, look into ways of optimizing it (in particular, one will have somehow declare/detect the strides array "nonoverlapping" with any other memory -- either a keyword, or build the fact that they don't change into the assumptions machinery somehow (a "can-be-cached"-result as a function of the assumptions made, i.e. if ndim and dtype is assumed then strides can be cached at object assignment time:
-
-::
-
-    #!python
-    cdef class ndarray ... :
-        # Allow ndarray[ndim=2, dtype=float64]; also
-        # specify that "strides" is constant if operating
-        # under the assumptions of ndim and dtype
-        __cythoncanassume__ = [
-            manual_attribute_assumption("ndim"),
-            manual_attribute_assumption("dtype"),
-            can_cache("strides", if_assumed=("ndim", "dtype"))
-        ]
-
-In addition, I'll likely bug people about using more transforms and relax the 1:1 dependency in structure between our parse tree representation of Cython source and the C output. Particularily work on seperating phases somewhat.
-
-Further steps after this project may be looking at efficient generators and ``ndenumerate``.
+ 1. Get buffers working for all kinds of assignments
+ 2. Bounds checking (easy once temps are in place)
+ 3. Non-local buffers (track scope exits etc.)
+ 4. Struct buffers.
+ 5. Documentation and tutorial for numerical users.
