@@ -17,7 +17,9 @@ compile code for Python 3.0beta1, but it's well prepared so that when 3.0beta1
 finally comes out, we can provide a quick update to make your code compile
 with anything from Python 2.3 to 3.0.
 
-= 0.9.6.14
+0.9.6.14
+^^^^^^^^
+
 Date: 2008-05-02
 
 Cython 0.9.6.14 is out. This is mostly a bugfix release, however
