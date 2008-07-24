@@ -1,4 +1,4 @@
-There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version. please can someone link this into the main page.
+There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version.
 
 0.9.8
 ^^^^^
@@ -17,6 +17,9 @@ compile code for Python 3.0beta1, but it's well prepared so that when 3.0beta1
 finally comes out, we can provide a quick update to make your code compile
 with anything from Python 2.3 to 3.0.
 
+[http://www.cython.org/Cython-0.9.8.zip Cython-0.9.8.zip]
+[http://www.cython.org/Cython-0.9.8.tar.gz Cython-0.9.8.tar.gz]
+
 0.9.6.14
 ^^^^^^^^
 
@@ -31,6 +34,9 @@ there are several other improvements, notably:
  * Cdef variables may be declared python builtin types (CEP 507), though there is much more potential for optimization (Robert Bradshaw)
  * Enums declared "public" will get exported to the (python-accessible) module namespace (Robert Bradshaw)
  * Correct special float values (Christian Heimes/Stefan Behnel)
+
+[http://www.cython.org/Cython-0.9.6.14.zip Cython-0.9.6.14.zip]
+[http://www.cython.org/Cython-0.9.6.14.tar.gz Cython-0.9.6.14.tar.gz]
 
 0.9.6.13
 ^^^^^^^^
@@ -51,6 +57,9 @@ Bradshaw, Stefan Behnel, Jum Kleckner, and Chris Perkins. The
 compiler and package repositories have been merged, and while all
 history has been preserved it is a completely new repository now.
 
+[http://www.cython.org/Cython-0.9.6.13.1.zip Cython-0.9.6.13.1.zip]
+[http://www.cython.org/Cython-0.9.6.13.1.tar.gz Cython-0.9.6.13.1.tar.gz]
+
 0.9.6.12
 ^^^^^^^^
 
@@ -70,6 +79,9 @@ with regard to python function tuple unpacking) and bugfixes, and a
 much expanded testing framework.
 
 For more details, see the end of http://wiki.cython.org/DifferencesFromPyrex and the changelog at http://hg.cython.org/
+
+[http://www.cython.org/Cython-0.9.6.12.zip Cython-0.9.6.12.zip]
+[http://www.cython.org/Cython-0.9.6.12.tar.gz Cython-0.9.6.12.tar.gz]
 
 0.9.6.10
 ^^^^^^^^
