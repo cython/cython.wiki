@@ -19,6 +19,7 @@ Quick Links
 ^^^^^^^^^^^
 
  * [:FAQ: The Cython FAQ]
+ * [:ReleaseHistory: Release History] and older versions.
  * RecentChanges to this wiki
  * [http://trac.cython.org/cython_trac/ Bug and Feature Tracker]
  * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
