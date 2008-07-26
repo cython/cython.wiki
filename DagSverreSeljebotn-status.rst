@@ -12,6 +12,7 @@ I try to commit often and my worklog can pretty much be found there under commit
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ 1. Make GetBuffer use use_utility_code and not be used when not needed...
  1. Proper indirect indexing (!)
  1. Always include Includes/ so testcase can run without further setup. Ask if not Py_buffer should be removed from global scope then...
  1. Make it so that ``__cython__`` does not have to be included.
