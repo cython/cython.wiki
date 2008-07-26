@@ -2,49 +2,39 @@
 Dag Sverre's status
 ^^^^^^^^^^^^^^^^^^^
 
-Worklog, my blockers, todos, what I'm working on...
-
 Mercurial Repository
 ^^^^^^^^^^^^^^^^^^^^
 
 http://hg.cython.org/cython-dagss/
 
-Up next
-^^^^^^^
+I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
-*Update*: Hack #2 seems very promising, will have a look at that first, then B if hack #2 doesn't succeed right away. Added problem with B.
+TODOs in prioritized order
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-I should at least get a clearer picture of what B involves, now that I've got a picture of what A involves. That might involve actually just doing B. I've got a feeling that B can be done in a matter of hours but will bite me on the more advanced features (non-local buffers) but I should explore it.
+ 1. Proper indirect indexing (!)
+ 1. Always include Includes/ so testcase can run without further setup. Ask if not Py_buffer should be removed from global scope then...
+ 1. Make it so that ``__cython__`` does not have to be included.
+ 1. Some magic functions: ``cython.shape, cython.ndim`` at least
+ 1. Rewrite temp allocation to either use existing or a new Code.py-framework, depending on time, then remove my proposal for temps.
+ 1. Tutorial/docs
+ 1. Add more testcases as docs are written
+ 1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
 
-Strategy
-^^^^^^^^
+This is what I would myself consider critical for a stable release of this. If time allows, I can move on to either further improved buffers, or improving Cython design/code in related areas.
 
-Currently looking at two different paths. My opinion: First one is better but will not have time for a full version, need a hack somewhere or go for the second one.
+Improved buffers:
+ 1. Types being able to provide default buffer flags, and whether buffers should be auto-acquired for the types. I think this would be very useful.
+ 1. Complex numbers (a dependency on structs, perhaps).
+ 1. Structs
+ 1. Non-local buffers (might be done as a general self.attribute caching in local scope, which might tend to benefit from better transform support, so I'd sort of like to postpone this)
+ 1. Look at NumPy ndenumerate.
 
-Path A
-^^^^^^
+Related areas:
+ 1. Support for C99 complex type, with emulation (through macros) for other compilers.
+ 1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
 
- * **buffers** -- Getting buffers working, depends on **temps** and **assignments**.
- * **assignments** -- Reducing number of ways assignments can happen (mailing list post about this). *Dependencies*: **temps**. *Side-effects*: Cleaning up ForInStatNode.
- * **temps** -- allocate_temps is run during analysis, meaning temp allocation is not robust against post-analysis transforms. I'm pretty sure that post-analysis transforms would be a good thing to have. A nice unified temp handling approach could be have if only **result_code**(dependency) was refactored (I'll describe what I have in mind if somebody asks). *Side effects*: Fix TryExceptNode so that only the right temps are decref-ed, with options for even more efficient strategies.
- * **result_code** -- Have result_code generated at code generation time, while anything that is saved before that should be saved as Entry references (i.e. the temporary result could be a temp_result_entry attribute etc.). *Side effects*: Working closures.
+Notes
+^^^^^
 
-Possible hack #1: Temporaries could perhaps be hacked for the buffer case only by modifying Nodes.py to store just the temps I need in the relevant AssignmentNodes or IndexNodes. This is a bit ugly, but would mean I'm only left with **buffers** and **assignments** to get GSoC working, and then the rest (which need to happen at some point IMO, especially the last one, Pyrex is also going in that direction) can be done later.
-
-Possible hack #2: Start a new round of temporaries after analysis, mark nodes with the temps they use, and run a transform which modifies Try...Nodes prior to code generation to add cleanup code for these new temps.
-
-Path B
-^^^^^^
-
-Drop the transform approach, add buffer-specific code to IndexNode and NameNode, do all "figuring out stuff" at type analysis.
-
-The big problem I see here is once you start with non-local buffers ... doing support for non-local buffers without transforms is not something I'd like to touch. But if one simply reduce the scope and go for local buffers only then this could be a nice solution.
-
-Tasklist
-^^^^^^^^
-
- 1. Get buffers working for all kinds of assignments
- 2. Bounds checking (easy once temps are in place)
- 3. Non-local buffers (track scope exits etc.)
- 4. Struct buffers.
- 5. Documentation and tutorial for numerical users.
+ - What is the stuff about NULL passed to ``__getbuffer__``?
