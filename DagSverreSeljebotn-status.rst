@@ -34,6 +34,7 @@ Improved buffers:
 Related areas:
  1. Support for C99 complex type, with emulation (through macros) for other compilers.
  1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
+ 1. I still haven't unhacked multiple compilation, should be done
 
 Notes
 ^^^^^
