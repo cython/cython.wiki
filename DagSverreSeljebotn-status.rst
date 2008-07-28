@@ -9,13 +9,18 @@ http://hg.cython.org/cython-dagss/
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
+Done
+^^^^
+
+ 1. "Basic functionality"...something to polish got ready
+ 1. Make GetBuffer use use_utility_code and not be used when not needed...
+ 1. Always include Includes/ so testcase can run without further setup. Ask if not Py_buffer should be removed from global scope then...
+ 1. Make it so that ``__cython__`` does not have to be included.
+
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- 1. Make GetBuffer use use_utility_code and not be used when not needed...
  1. Proper indirect indexing (!)
- 1. Always include Includes/ so testcase can run without further setup. Ask if not Py_buffer should be removed from global scope then...
- 1. Make it so that ``__cython__`` does not have to be included.
  1. Some magic functions: ``cython.shape, cython.ndim`` at least
  1. Rewrite temp allocation to either use existing or a new Code.py-framework, depending on time, then remove my proposal for temps.
  1. Tutorial/docs
@@ -35,6 +40,7 @@ Related areas:
  1. Support for C99 complex type, with emulation (through macros) for other compilers.
  1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
  1. I still haven't unhacked multiple compilation, should be done
+ 1. Inline final functions
 
 Notes
 ^^^^^
