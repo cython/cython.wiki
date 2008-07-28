@@ -26,6 +26,7 @@ Done
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ 1. Polish what goes into the function body and what is stuck in reusable ``__Pyx``-functions.
  1. Some magic functions: ``cython.shape, cython.ndim`` at least
  1. Rewrite temp allocation to either use existing or a new Code.py-framework, depending on time, then remove my proposal for temps.
  1. Tutorial/docs
