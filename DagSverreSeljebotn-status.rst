@@ -9,6 +9,11 @@ http://hg.cython.org/cython-dagss/
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
+Doing now
+^^^^^^^^^
+
+Bug squashing...one segfault at the time.
+
 Done
 ^^^^
 
