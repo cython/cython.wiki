@@ -18,6 +18,7 @@ Open questions
 ^^^^^^^^^^^^^^
 
  1. Does any exceptions ``ReleaseBuffer`` might set matter? Should I start calling PyErr_Occurred?
+ 1. Should I check for None on buffer access in "safe mode"?
 
 Done
 ^^^^
