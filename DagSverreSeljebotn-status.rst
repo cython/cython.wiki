@@ -14,6 +14,11 @@ Doing now
 
 Finally done with segfault squashing. Will have to spend a few hours on fun stuff (= new features) to get back in shape, then I'll polish the last pieces and post to the mailing list for a merge of the basic functionality.
 
+Open questions
+^^^^^^^^^^^^^^
+
+ 1. Does any exceptions ``ReleaseBuffer`` might set matter? Should I start calling PyErr_Occurred?
+
 Done
 ^^^^
 
