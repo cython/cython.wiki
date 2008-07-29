@@ -18,7 +18,12 @@ Open questions
 ^^^^^^^^^^^^^^
 
  1. Does any exceptions ``ReleaseBuffer`` might set matter? Should I start calling PyErr_Occurred?
+
+      Don't call PyErr_Occurred, check the return value for -1 (which is what it is supposed to return on failure).
+
  1. Should I check for None on buffer access in "safe mode"?
+
+      Perhaps we should check all cdef access in "safe mode."
 
 Done
 ^^^^
