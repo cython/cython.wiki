@@ -41,6 +41,7 @@ TODOs in prioritized order
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
+ 1. Support ``object[object]``. This is a low-hanging fruit.
 
 This is what I would myself consider critical for a stable release of this. If time allows, I can move on to either further improved buffers, or improving Cython design/code in related areas.
 
