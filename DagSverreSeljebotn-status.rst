@@ -7,7 +7,7 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
-**Latest stable**: ``  886:f10bd0a6f58a  ``
+**Latest stable**: ``  8c789b655340 (tip) ``
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
@@ -32,13 +32,12 @@ Done
  1. Proper indirect indexing (!)
  1. Disallow buffers everywhere but in local function scope (as a temporary solution...that is sufficient for a lot of cases)
  1. Rewrite temp allocation to use a new Code.py-framework
+ 1. Should make optimized strided mode available: ``mode='strided'``
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- 1. Should make optimized strided mode available: ``mode='strided'``
- 1. Polish what goes into the function body and what is stuck in reusable ``__Pyx``-functions.
- 1. Some magic functions: ``cython.shape, cython.ndim`` at least
+ 1. Some buffer information getter functions: ``cython.buffer.shape`` at least
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
