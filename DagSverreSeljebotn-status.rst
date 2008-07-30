@@ -7,19 +7,15 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
+**Latest stable**: ``  886:f10bd0a6f58a  ``
+
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
 Doing now
 ^^^^^^^^^
 
-Finally done with segfault squashing. Will have to spend a few hours on fun stuff (= new features) to get back in shape, then I'll polish the last pieces and post to the mailing list for a merge of the basic functionality.
-
 Open questions
 ^^^^^^^^^^^^^^
-
- 1. Does any exceptions ``ReleaseBuffer`` might set matter? Should I start calling PyErr_Occurred?
-
-      Don't call PyErr_Occurred, check the return value for -1 (which is what it is supposed to return on failure).
 
  1. Should I check for None on buffer access in "safe mode"?
 
@@ -35,13 +31,14 @@ Done
  1. Make it so that ``__cython__`` does not have to be included.
  1. Proper indirect indexing (!)
  1. Disallow buffers everywhere but in local function scope (as a temporary solution...that is sufficient for a lot of cases)
+ 1. Rewrite temp allocation to use a new Code.py-framework
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ 1. Should make optimized strided mode available: ``mode='strided'``
  1. Polish what goes into the function body and what is stuck in reusable ``__Pyx``-functions.
  1. Some magic functions: ``cython.shape, cython.ndim`` at least
- 1. Rewrite temp allocation to either use existing or a new Code.py-framework, depending on time, then remove my proposal for temps.
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
@@ -61,8 +58,4 @@ Related areas:
  1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
  1. I still haven't unhacked multiple compilation, should be done
  1. Inline final functions
-
-Notes
-^^^^^
-
- - What is the stuff about NULL passed to ``__getbuffer__``?
+ 1. ``CCodeWriter.global.use_utility_code``
