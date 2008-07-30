@@ -18,10 +18,15 @@ See also the [http://www.python.org/dev/peps/pep-3118/ Python buffer API].
 Details
 ^^^^^^^
 
-A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the any parameters that is necesarry to do this, including:
- * **ndim** -- The number of dimensions. If > 1, the PyBUF_ND flag is set for buffers access.
+A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the arguments that are necesarry to do this. The arguments can be given by order or by name just like a Python function call, the "prototype" is currently
+
+::
+
+    cdef object[dtype, ndim, mode] buf
+
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
- * **contiguous** -- Can be set to either 'C', 'F', or 'ANY', and has the meaning of PyBUF_X_CONTIGUOUS. Strides will not be used. 'ANY' is accessed Cython side as 'C', but it doesn't raise an exception if the underlying data is really 'F' (this is ok for algorithms that want to work fast and can work without change on the transposed data).
+ * **ndim** -- The number of dimensions. Default value is 1. If set to 1, Cython can acquire non-ND access if wanted (but currently ND access is always required).
+ * **mode** -- Can currently be set to either "full" or "strided", with "full" being the default. If strided then the PyBUF_INDIRECT is not set in the flags and only the stride information is used to access the data.
 
 The writable flag is not set explicitly -- if the function that acquires the buffer only uses the read version of the indexing operator, read only access is all that is asked for, whereas if the buffer is ever written to in the function scope then PyBUF_WRITABLE is assumed.
 
