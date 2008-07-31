@@ -61,3 +61,10 @@ Related areas:
  1. I still haven't unhacked multiple compilation, should be done
  1. Inline final functions
  1. ``CCodeWriter.global.use_utility_code``
+
+General cleanup ideas
+^^^^^^^^^^^^^^^^^^^^^
+
+Because writing them here at least is less of a detour than actually doing anything about it:
+ 1. Revert Main.py/CmdLine.py relationship, use optparse
+ 1. ModuleNode should be split into ModuleNode and CodeGenerator, furthermore Main.py should be in control of the CCodeWriters and construct them and simply pass them down to CodeGenerator for better IoC.
