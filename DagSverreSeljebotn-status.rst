@@ -39,6 +39,7 @@ Done
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ 1. Pragmas for dropping bounds checking
  1. Some buffer information getter functions: ``cython.buffer.shape`` at least
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
