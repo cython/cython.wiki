@@ -7,12 +7,14 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
-**Latest stable**: ``  8c789b655340 (tip) ``
+**Latest stable**: ``  8c789b655340 ``
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
 Doing now
 ^^^^^^^^^
+
+Completely hung up in this "allow code from pxd thing". If it doesn't get better real soon I need to interleave every other day working on simpler stuff with faster results. But I think it will get better, seeing the end of the tunnel...I think. Again.
 
 Open questions
 ^^^^^^^^^^^^^^
@@ -68,3 +70,8 @@ General cleanup ideas
 Because writing them here at least is less of a detour than actually doing anything about it:
  1. Revert Main.py/CmdLine.py relationship, use optparse
  1. ModuleNode should be split into ModuleNode and CodeGenerator, furthermore Main.py should be in control of the CCodeWriters and construct them and simply pass them down to CodeGenerator for better IoC.
+
+Notes
+^^^^^
+
+ * [:DagSverreSeljebotn/buildingsage] wstein on building SAGE
