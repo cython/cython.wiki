@@ -33,6 +33,7 @@ Done
  1. Disallow buffers everywhere but in local function scope (as a temporary solution...that is sufficient for a lot of cases)
  1. Rewrite temp allocation to use a new Code.py-framework
  1. Should make optimized strided mode available: ``mode='strided'``
+ 1. ``CCodeWriter.globalstate.use_utility_code``
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -60,7 +61,6 @@ Related areas:
  1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
  1. I still haven't unhacked multiple compilation, should be done
  1. Inline final functions
- 1. ``CCodeWriter.global.use_utility_code``
 
 General cleanup ideas
 ^^^^^^^^^^^^^^^^^^^^^
