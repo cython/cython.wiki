@@ -16,7 +16,9 @@ I try to commit often and my worklog can pretty much be found there under commit
 Doing now
 ^^^^^^^^^
 
-NumPy testcase. Expect not to get any surprises but good to have a NumPy-specific testcase as well.
+ * Will go through building sage, perhaps look into any bugs in devel I see, and see if I then can build sage using my latest branch
+ * Pragmas for bounds checking is probably the next important feature
+ * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
 Open questions
 ^^^^^^^^^^^^^^
