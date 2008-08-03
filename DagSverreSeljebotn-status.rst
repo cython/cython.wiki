@@ -9,9 +9,15 @@ http://hg.cython.org/cython-dagss/
 
 **Latest stable**: ``  8c789b655340 `` (888 in cython-dagss). Please do *not* merge the tip.
 
-**Note**: I've found one bug (C compilation error on unused cdef buffer variable in a function). I'm reluctant yet to mark the tip as stable, but once the stable above is merged I can merge over just the bugfix.
-
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
+
+Bugs discovered after merge
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+I might patch these myself in cython-devel.
+
+ * C compilation error on unused cdef buffer variable in a function
+ * typestring attribute not defined to None on typedefs
 
 Links
 ^^^^^
