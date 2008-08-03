@@ -19,13 +19,13 @@ ctypes.pxd:
 
     #!python
     cdef class c_uint:
-        cdef inline unsigned int __tocvar__(object x):
+        cdef final inline unsigned int __tocvar__(object x):
             return <unsigned int>(c_uint(x).value)
-        cdef inline object __fromcvar__(unsigned int x):
+        cdef final inline object __fromcvar__(unsigned int x):
             return c_uint(x)
 
  * The functions should only be used if the *entire state of the object can be accurately represented by a variable of a native C type*. (This includes C++ classes used in "stack mode", i.e. not allocated on the heap).
- * These functions are considered static methods, and do not take the "self" parameter. Also they must be declared ``cdef`` (and, if implemented in a pxd file, ``inline``).
+ * These functions are considered static methods, and do not take the "self" parameter. Also they must be declared ``cdef`` (and, if implemented in a pxd file, ``final``).
  * ``__tocvar__`` should have a native C type (or a typedef of such) as the return type, and take an ``object`` as first parameter.
  * ``__fromcvar__`` is symmetric to this, it takes the same native C type as the first parameter and must have ``object`` as return type.
  * Both or none of the functions must be provided.
