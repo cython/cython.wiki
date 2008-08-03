@@ -80,4 +80,4 @@ This is equivalent to the following:
     print c_uint(x)
     print c_uint
 
-In the latter representation, c_uint always refers to the Python c_uint class object.
+Line 4 demonstrates how c_uint refers to the Python c_uint class object.
