@@ -11,7 +11,7 @@ This is a feature which helps bridge the gap between C types and Python types in
 Description
 ^^^^^^^^^^^
 
-cdef classes (or, cdef classes in pxd-files which overlay the names of Python counterpart classes?) can implement to new operator overloads, ``__tocvar__`` and ``__fromcvar__``.
+cdef classes (or, cdef classes in pxd-files which overlay the names of Python counterpart classes?) can implement two new operator overloads, ``__tocvar__`` and ``__fromcvar__``.
 
 ctypes.pxd:
 
