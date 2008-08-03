@@ -16,8 +16,11 @@ I try to commit often and my worklog can pretty much be found there under commit
 Doing now
 ^^^^^^^^^
 
+Hmm...
+
  * Will go through building sage, perhaps look into any bugs in devel I see, and see if I then can build sage using my latest branch
- * Pragmas for bounds checking is probably the next important feature
+ * Pragmas for bounds checking is probably the next important feature...
+ * ...but looking into numpy.int not blocking the runtime context is perhaps more in line with what I've been doing recently and could be smarter at this stage
  * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
 Open questions
