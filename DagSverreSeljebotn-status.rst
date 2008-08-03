@@ -7,7 +7,7 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
-**Latest stable**: ``  8c789b655340 ``
+**Latest stable**: ``  8c789b655340 `` (888 in cython-dagss). Please do *not* merge the tip.
 
 **Note**: I've found one bug (C compilation error on unused cdef buffer variable in a function). I'm reluctant yet to mark the tip as stable, but once the stable above is merged I can merge over just the bugfix.
 
@@ -16,7 +16,7 @@ I try to commit often and my worklog can pretty much be found there under commit
 Doing now
 ^^^^^^^^^
 
-Completely hung up in this "allow code from pxd thing". If it doesn't get better real soon I need to interleave every other day working on simpler stuff with faster results. But I think it will get better, seeing the end of the tunnel...I think. Again.
+NumPy testcase. Expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
 Open questions
 ^^^^^^^^^^^^^^
@@ -38,13 +38,13 @@ Done
  1. Rewrite temp allocation to use a new Code.py-framework
  1. Should make optimized strided mode available: ``mode='strided'``
  1. ``CCodeWriter.globalstate.use_utility_code``
+ 1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  1. Pragmas for dropping bounds checking
  1. Some buffer information getter functions: ``cython.buffer.shape`` at least
- 1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds. **Depends on** some kind of refactoring of module constants, so a bit tricky.
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
@@ -77,3 +77,8 @@ Notes
 ^^^^^
 
  * [:DagSverreSeljebotn/buildingsage] wstein on building SAGE
+
+Remind myself to
+^^^^^^^^^^^^^^^^
+
+ * Test and fix exceptions raised in ``__Pyx_InitGlobals``
