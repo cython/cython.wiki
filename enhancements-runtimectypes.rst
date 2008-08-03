@@ -4,7 +4,7 @@ Mapping between runtime types and C/compile-time types
 
  * Status: Idea
 
-*This is just Dag Sverre's draft for now; I'll start a discussion on the mailing list when it is a better time for it (type arguments should be resolved first).*
+*This is just Dag Sverre's draft for now; I'll start a discussion on the mailing list when it is a better time for it.*
 
 This is a feature which helps bridge the gap between C types and Python types in instances where the *entire state of the object can be accurately represented by a variable of a native C type*. The primary use case is with the ``ctypes`` module as well as the datatypes declared in ``numpy``.
 
@@ -81,38 +81,3 @@ This is equivalent to the following:
     print c_uint
 
 In the latter representation, c_uint always refers to the Python c_uint class object.
-
-Example 3
-^^^^^^^^^
-
-*This example is subject to change as the exact way type arguments will work is not decided yet.*
-
-However, this is the context where some advantages of the above proposal really shows.
-
-Define a class taking type arguments:
-
-::
-
-    #!python
-    cdef MyArray:
-        cdef can_make_assumptions compile_time_only type dtype
-        cdef inline __assume__(self, dtype):
-            if dtype != self.dtype: raise AssumptionFailed(...)
-            print "Assuming %r" % dtype
-
-And then:
-
-::
-
-    #!python
-    >>> cdef MyArray(dtype=c_uint) arr = MyArray(dtype=c_uint) # (a)
-    Assuming <class 'ctypes.c_uint'>
-    >>> cdef arr.dtype x = arr[34] # (b)
-    >>> print arr.dtype # (c)
-    <class 'ctypes.c_uint'>
-
-c_uint can be used consistently but takes on different roles depending on both context and the compile-time definition of MyArray:
- * Left-hand side of (a): The compiler just notes a reference to c_uint, the meaning is not resolved yet.
- * Right-hand side of (a): It is a reference to a runtime Python object.
- * (b): "arr.dtype" is assumed to be "c_uint", which in this context is treated as typing the variable as "unsigned int"
- * (c): Again, "arr.dtype" is assumed to be "c_uint", however in this context that means a reference to a runtime object (like in (a))
