@@ -58,7 +58,7 @@ TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  1. Pragmas for dropping bounds checking
- 1. Some buffer information getter functions: ``cython.buffer.shape`` at least
+ 1. Some buffer information getter functions: ``cython.buffer.shape`` at least. ["The way I'd like to do it is blocked by result_code refactoring."]
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
