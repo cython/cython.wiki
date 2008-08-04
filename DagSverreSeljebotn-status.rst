@@ -14,7 +14,7 @@ I try to commit often and my worklog can pretty much be found there under commit
 Bugs discovered after merge
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-I might patch these myself in cython-devel.
+I might patch these myself in cython-devel if we go for a release before the next merge.
 
  * C compilation error on unused cdef buffer variable in a function
  * typestring attribute not defined to None on typedefs
