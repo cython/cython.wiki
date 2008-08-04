@@ -97,3 +97,4 @@ Remind myself to
 ^^^^^^^^^^^^^^^^
 
  * Test and fix exceptions raised in ``__Pyx_InitGlobals``
+ * Robert wrote some code handling that pxds weren't transformed but now they are so the code should be redundant, fix that.
