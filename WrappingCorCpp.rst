@@ -90,4 +90,6 @@ Robin
 
 http://robin.python-hosting.com/
 
-Just saw this, seems like a good option, but haven't looked at it in detail.
+From the home page: "Robin is a framework that automatically generates Python bindings to C++ libraries. In addition to what other wrapping programs (like "Swig" or "SIP") can do, Robin puts stress on maximal useability and the tightest binding possible."
+
+Seems abandoned; no updates since 2006.
