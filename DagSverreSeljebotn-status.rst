@@ -53,15 +53,15 @@ Done
  1. Should make optimized strided mode available: ``mode='strided'``
  1. ``CCodeWriter.globalstate.use_utility_code``
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
+ 1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- 1. Pragmas for dropping bounds checking
+ 1. Pragmas for dropping bounds checking (needs buffer tests, decorators and with statements)
  1. Some buffer information getter functions: ``cython.buffer.shape`` at least. ["The way I'd like to do it is blocked by result_code refactoring."]
  1. Tutorial/docs
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
- 1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
  1. Support ``object[object]``. This is a low-hanging fruit.
  1. Try to treat positive int literals as unsigned in order to get optimization.
 
