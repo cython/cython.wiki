@@ -27,6 +27,7 @@ Links
 Doing now
 ^^^^^^^^^
 
+ * Fix ``from cython cimport boundscheck``
  * ``__cythonbufferdefaults__`` perhaps. Last missing NumPy-critical piece except for docs..
  * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
