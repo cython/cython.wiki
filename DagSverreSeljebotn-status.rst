@@ -27,9 +27,7 @@ Links
 Doing now
 ^^^^^^^^^
 
- * Writing 100 times on a blackboard: I will finish my sentences in mailing list emails.
- * Pragmas for bounds checking is probably the next important feature...
- * ...but looking into numpy.int not blocking the runtime context is perhaps more in line with what I've been doing recently and could be smarter at this stage
+ * ``__cythonbufferdefaults__`` perhaps. Last missing NumPy-critical piece except for docs..
  * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
 Open questions
@@ -54,13 +52,13 @@ Done
  1. ``CCodeWriter.globalstate.use_utility_code``
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
  1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
+ 1. Compiler options for dropping bounds checking
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- 1. Pragmas for dropping bounds checking (needs buffer tests, decorators and with statements)
- 1. Some buffer information getter functions: ``cython.buffer.shape`` at least. ("The way I'd like to do it is blocked by result_code refactoring.")
  1. Tutorial/docs
+ 1. ``__cythonbufferdefaults__``
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Support ``object[object]``. This is a low-hanging fruit.
  1. Try to treat positive int literals as unsigned in order to get optimization.
@@ -68,6 +66,7 @@ TODOs in prioritized order
 This is what I would myself consider critical for a stable release of this. If time allows, I can move on to either further improved buffers, or improving Cython design/code in related areas.
 
 Improved buffers:
+ 1. Some buffer information getter functions: ``cython.buffer.shape`` at least. ("The way I'd like to do it is blocked by result_code refactoring.")
  1. Types being able to provide default buffer flags, and whether buffers should be auto-acquired for the types. I think this would be very useful.
  1. Complex numbers (a dependency on structs, perhaps).
  1. Structs
