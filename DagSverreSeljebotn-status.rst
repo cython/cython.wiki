@@ -31,12 +31,8 @@ Doing now
  * ``__cythonbufferdefaults__`` perhaps. Last missing NumPy-critical piece except for docs..
  * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
-Open questions
-^^^^^^^^^^^^^^
-
- 1. Should I check for None on buffer access in "safe mode"?
-
-      Perhaps we should check all cdef access in "safe mode."
+Bugs..:
+ * Checking for Py_None before release is wrong/not enough, it could be exiting due to a failing conversion etc...
 
 Done
 ^^^^
