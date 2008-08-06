@@ -50,12 +50,12 @@ Done
  1. Make the GetBuffer fake for <=2.5 a bit more robust, try to get the NumPy ``__getbuffer__`` into the pxds.
  1. Should reset suboffets if they are set to ``__Pyx_minusones``, prior to release.
  1. Compiler options for dropping bounds checking
+ 1. ``__cythonbufferdefaults__`` (w/o dtype)
 
 TODOs in prioritized order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  1. Tutorial/docs
- 1. ``__cythonbufferdefaults__``
  1. Add more testcases as docs are written. All set/get-testcases should test all forms of get/set
  1. Support ``object[object]``. This is a low-hanging fruit.
  1. Try to treat positive int literals as unsigned in order to get optimization.
