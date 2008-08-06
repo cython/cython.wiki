@@ -64,7 +64,6 @@ This is what I would myself consider critical for a stable release of this. If t
 
 Improved buffers:
  1. Some buffer information getter functions: ``cython.buffer.shape`` at least. ("The way I'd like to do it is blocked by result_code refactoring.")
- 1. Types being able to provide default buffer flags, and whether buffers should be auto-acquired for the types. I think this would be very useful.
  1. Complex numbers (a dependency on structs, perhaps).
  1. Structs
  1. Non-local buffers (might be done as a general self.attribute caching in local scope, which might tend to benefit from better transform support, so I'd sort of like to postpone this)
