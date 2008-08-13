@@ -22,7 +22,9 @@ A new syntax will allow somehow specifying that variables (both local and class 
 
 ::
 
-    cdef object[dtype, ndim, mode] buf
+    cdef object[dtype, *, ndim, mode] buf
+
+The * signifies (like in Python 3) that the arguments after it must be given as keyword arguments. (This is done so that the best choice for second positional argument can be picked later).
 
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
  * **ndim** -- The number of dimensions. Default value is 1. If set to 1, Cython can acquire non-ND access if wanted (but currently ND access is always required).
@@ -95,7 +97,7 @@ Examples
 ::
 
     #!python
-    def inplace_negative_grayscale_image(ndarray[unsigned char, 2] image):
+    def inplace_negative_grayscale_image(ndarray[unsigned char, ndim=2] image):
         cdef int i, j
         for i in range(image.shape[0]):
             for j in range(image.shape[1]):
