@@ -1,6 +1,6 @@
 
-Buffer syntax support
-^^^^^^^^^^^^^^^^^^^^^
+Native Python buffer support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Status: Accepted
  * Implementation: Done by Dag Sverre Seljebotn during Google Summer of Code 2008
@@ -8,23 +8,28 @@ Buffer syntax support
 Overview
 ^^^^^^^^
 
-It is proposed to add a feature to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary).
+This is a feature which allow convenient use of the buffer API found in Python 3. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary). For Python 2, the same end-result is faked through a Cython-specific mechanism.
 
 See also the [http://www.python.org/dev/peps/pep-3118/ PEP-3118 (Python buffers)].
 
-For Python versions who do not support any buffer API directly, the same end-result is faked through a Cython-specific mechanism.
-
-Usage
-^^^^^
-
-A bracket syntac
-A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the arguments that are necesarry to do this. The arguments can be given by order or by name just like a Python function call, the "prototype" is currently
+The "prototype" for the syntax for declaring that a variable *buf* supports efficient buffer access is
 
 ::
 
-    cdef object[dtype, *, ndim, mode] buf
+    #!python
+    cdef sometype[dtype, *, ndim, mode] buf
 
 The * means that the arguments after it must be given as keyword arguments. (This is done so that the best choice for second positional argument can be picked later).
+
+Examples:
+
+::
+
+    #!python
+    # buf1 can hold any Python object with 1-dimensional int buffer access
+    cdef object[int] buf1
+    # buf2 can hold ndarrays with 2-dimensional float buffer access in strided mode
+    cdef MyType[float, ndim=2, mode="strided"] buf2
 
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
  * **ndim** -- The number of dimensions. Default value is 1. If set to 1, Cython can acquire non-ND access if wanted (but currently ND access is always required).
