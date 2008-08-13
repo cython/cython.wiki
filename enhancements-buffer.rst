@@ -37,7 +37,18 @@ Examples:
 
 The writable flag is not set explicitly -- if the function that acquires the buffer only uses the read version of the indexing operator, read only access is all that is asked for, whereas if the buffer is ever written to in the function scope then PyBUF_WRITABLE is passed.
 
-Once the buffer access is set up on a variable, it is used for indexing operators which has exactly the right number of integer indices. If the number of integer indices are different, or slices or non-integer objects are involved, one falls back to normal Python behaviour.
+Once the buffer access is set up on a variable, it is used for indexing operators which has exactly the right number of integer indices. If the number of integer indices are different, or slices or non-integer objects are involved, one falls back to normal Python behaviour. Example:
+
+::
+
+    #!python
+    def f(object[float, ndim=2] buf):
+        print buf[0] # Python indexing, no. of indices != 2
+        a = 2
+        print buf[a, a] # Python indexing, object indices
+        cdef int b = 3
+        print buf[b, 2] # Efficient buffer indexing: 2 int indices
+        print buf[2, :] # Python indexing: Object indices
 
 When a variable is reassigned, the old buffer is released and a new one acquired.
 
