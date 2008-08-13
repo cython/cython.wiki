@@ -7,7 +7,7 @@ Mercurial Repository
 
 http://hg.cython.org/cython-dagss/
 
-**Latest stable**: ``  8c789b655340 `` (888 in cython-dagss). Please do *not* merge the tip.
+**Latest stable:** ``960:  	d4fabc284d3d``
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
@@ -28,11 +28,7 @@ Doing now
 ^^^^^^^^^
 
  * Fix ``from cython cimport boundscheck``
- * ``__cythonbufferdefaults__`` perhaps. Last missing NumPy-critical piece except for docs..
  * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
-
-Bugs..:
- * Checking for Py_None before release is wrong/not enough, it could be exiting due to a failing conversion etc...
 
 Done
 ^^^^
