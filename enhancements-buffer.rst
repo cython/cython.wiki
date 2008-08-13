@@ -54,6 +54,8 @@ When a variable is reassigned, the old buffer is released and a new one acquired
 
 The buffer is always acquired within local function scope (upon entering and whenever the buffer variable is reassigned). Currently, only variables within local function scope can be buffers.
 
+``tests/run/bufaccess.pyx`` contains a lot more examples.
+
 Bounds checking
 ^^^^^^^^^^^^^^^
 
@@ -101,21 +103,22 @@ By adding two cimports, under Python 2 the code will work with objects from PIL 
 
 Here numpy.pxd and Imaging.pxd are assumed to have ``__getbuffer__`` defined *with an implementation body in the pxd file*.
 
-Examples
-^^^^^^^^
+Default buffer options
+^^^^^^^^^^^^^^^^^^^^^^
+
+A ``cdef class`` can if wanted provide a special ``__cythonbufferdefaults__`` field which will provide default buffer options for that specific class. Example:
 
 ::
 
     #!python
-    cdef object[float, 2] bo = x
-    bo[3, 5] = 23.2
+    cdef class MyArray:
+        cdef __cythonbufferdefaults__ = {"ndim": 2, "mode": "strided"}
+    
+    def f(MyArray[int] buf):
+        print buf[3, 4] # this is 2D strided buffer access
+    
+    def g(object[int] buf):
+        print buf[3, 4] # this is inefficient Python access, ...
+        # also when g is passed an instance of MyArray
 
-::
-
-    #!python
-    def inplace_negative_grayscale_image(ndarray[unsigned char, ndim=2] image):
-        cdef int i, j
-        for i in range(image.shape[0]):
-            for j in range(image.shape[1]):
-                arr[i, j] = 255 - arr[i, j]
-
+Unfortunately, the *dtype* parameter cannot be set by this mechanism presently; this can be considered a known bug.
