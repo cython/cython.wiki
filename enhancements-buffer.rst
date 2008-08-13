@@ -2,7 +2,8 @@
 Buffer syntax support
 ^^^^^^^^^^^^^^^^^^^^^
 
- * Status: Accepted and implemented by Dag Sverre Seljebotn during Google Summer of Code 2008
+ * Status: Accepted
+ * Implementation: Done by Dag Sverre Seljebotn during Google Summer of Code 2008
 
 Overview
 ^^^^^^^^
