@@ -15,8 +15,8 @@ There's a seperate [:enhancements/buffer/syntax: syntax discussion page]. In thi
 
 See also the [http://www.python.org/dev/peps/pep-3118/ Python buffer API].
 
-Details
-^^^^^^^
+Usage
+^^^^^
 
 A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the arguments that are necesarry to do this. The arguments can be given by order or by name just like a Python function call, the "prototype" is currently
 
@@ -52,6 +52,36 @@ Buffers on "None" references
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If one assigns "None" to a buffer variable, no buffer can be acquired. The buffer info is then set up so that 0 is always dereferenced on indexing, which should trigger a segfault.
+
+Buffer exporters and Python 2 compatability
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Under Python 3, the bf_getbuffer and bf_releasebuffer slots are called and that is the only mechanism used. Objects assigned to buffer variables must have bf_getbuffer filled in or otherwise a run-time exception is raised. See [http://www.python.org/dev/peps/pep-3118/ PEP-3118].
+
+For Python 2, the following method is used instead:
+ * At compile-time, all known types (whether in the pyx file or in cimported pxd files) are scanned for ``__getbuffer__``. The implementation bodies must be present (an exception is made so that such method bodies can be provided in pxd files -- the exact syntax used for this is currently considered unstable and may change).
+ * If it is present, the type is added to a list of buffer-supporting types.
+ * When acquiring a buffer from an object, the type of the object is checked
+
+**Gotcha:** Currently, inheritance may fail to work correctly for this mechanism. Don't rely on having more than one ``__getbuffer__`` in your hierarchy unless you are using Python 3.
+
+Note that you can create your own buffer exporters in Cython by implementing ``__getbuffer__`` and ``__releasebuffer__`` (see tests/run/buffer.pyx).
+
+For instance, the following pyx file works in Python 3 towards any buffer object, while it will not work for any parameters under Python 2:
+
+::
+
+    def f(object[unsigned char, ndim=2] a): print a[0,0]
+
+By adding two cimports, under Python 2 the code will work with objects from PIL and NumPy, but no other objects. For Python 3 it of course still works with any buffer object.
+
+::
+
+    cimport numpy
+    cimport Imaging
+    def f(object[unsigned char, ndim=2] a): print a[0,0]
+
+Here numpy.pxd and Imaging.pxd are assumed to have ``__getbuffer__`` defined *with an implementation body in the pxd file*.
 
 Examples
 ^^^^^^^^
