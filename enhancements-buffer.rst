@@ -2,29 +2,28 @@
 Buffer syntax support
 ^^^^^^^^^^^^^^^^^^^^^
 
- * Status: In Dag Sverre's Google Summer of Code 2008
+ * Status: Accepted and implemented by Dag Sverre Seljebotn during Google Summer of Code 2008
 
 Overview
 ^^^^^^^^
 
 It is proposed to add a feature to Cython that will facilitate using the buffer API found in Python 2.6/3 in a convenient way. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary).
 
-For Python versions who do not support any buffer API directly, the same end-result will be faked in some way; perhaps through explicitly shipping an implementation for the buffer API that knows about NumPy and Imaging and so on (either in the C file or shipped as a seperate C extension to Python that is automatically imported).
+See also the [http://www.python.org/dev/peps/pep-3118/ PEP-3118 (Python buffers)].
 
-There's a seperate [:enhancements/buffer/syntax: syntax discussion page]. In this document, a bracket syntax on the type will be used.
-
-See also the [http://www.python.org/dev/peps/pep-3118/ Python buffer API].
+For Python versions who do not support any buffer API directly, the same end-result is faked through a Cython-specific mechanism.
 
 Usage
 ^^^^^
 
+A bracket syntac
 A new syntax will allow somehow specifying that variables (both local and class attributes) will be accessed through the buffer API. At the same time one specifies the arguments that are necesarry to do this. The arguments can be given by order or by name just like a Python function call, the "prototype" is currently
 
 ::
 
     cdef object[dtype, *, ndim, mode] buf
 
-The * signifies (like in Python 3) that the arguments after it must be given as keyword arguments. (This is done so that the best choice for second positional argument can be picked later).
+The * means that the arguments after it must be given as keyword arguments. (This is done so that the best choice for second positional argument can be picked later).
 
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
  * **ndim** -- The number of dimensions. Default value is 1. If set to 1, Cython can acquire non-ND access if wanted (but currently ND access is always required).
