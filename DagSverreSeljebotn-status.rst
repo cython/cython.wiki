@@ -64,6 +64,7 @@ Improved buffers:
  1. Structs
  1. Non-local buffers (might be done as a general self.attribute caching in local scope, which might tend to benefit from better transform support, so I'd sort of like to postpone this)
  1. Look at NumPy ndenumerate.
+ 1. Fix overriding ``__getbuffer__``.
 
 Related areas:
  1. "Generic consumer tests"/seperating out MockBuffer as a library. Travis might be interested in this...
