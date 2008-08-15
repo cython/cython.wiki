@@ -18,10 +18,11 @@ Release notes for NumPy:
     - Experimental PEP-3118/NumPy syntax support:
     Allows for very efficient access to e.g. NumPy array objects. This feature is considered experimental in this release -- do not use it for production use unless you also inspect the generated C code.
 
-Bugs
-^^^^
+WONTFIX
+^^^^^^^
 
- 1. ``cdef object[object] buf; buf[2] += 3`` segfaults
+ 1. ``cdef object[object] buf; buf[2] += 3`` not supported (raises compilation error)
+ 1. Inplace operators on numeric types allocates a temp too much.
 
 Links
 ^^^^^
