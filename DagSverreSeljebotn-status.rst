@@ -73,6 +73,11 @@ Related areas:
  1. I still haven't unhacked multiple compilation, should be done
  1. Inline final functions
 
+Wontfix
+^^^^^^^
+
+ 1. ``cdef object[object] buf; buf[2] += 3`` is not allowed. It would be rather tricky to code, a seldom case, and transforming away inplace operators (into more "basic" primitive operations) will automatically take care of it later.
+
 General cleanup ideas
 ^^^^^^^^^^^^^^^^^^^^^
 
