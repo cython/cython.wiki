@@ -23,6 +23,7 @@ WONTFIX
 
  1. ``cdef object[object] buf; buf[2] += 3`` not supported (raises compilation error)
  1. Inplace operators on numeric types allocates a temp too much.
+ 1. For some versions of NumPy the testrunner (runtests.py) won't work -- I know the fix but don't have time to apply it.
 
 Links
 ^^^^^
