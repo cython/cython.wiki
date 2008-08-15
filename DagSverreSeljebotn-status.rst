@@ -11,24 +11,20 @@ http://hg.cython.org/cython-dagss/
 
 I try to commit often and my worklog can pretty much be found there under commits with my name on them. Also tests/run/bufaccess.pyx is a good place to get an idea of the status.
 
-Bugs discovered after merge
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Bugs
+^^^^
 
-I might patch these myself in cython-devel if we go for a release before the next merge.
-
- * C compilation error on unused cdef buffer variable in a function
- * typestring attribute not defined to None on typedefs
+ 1. ``cdef object[object] buf; buf[2] += 3`` segfaults
 
 Links
 ^^^^^
 
  * [[enhancements/buffer]]
 
-Doing now
-^^^^^^^^^
+TODO
+^^^^
 
  * Fix ``from cython cimport boundscheck``
- * NumPy testcase. I expect not to get any surprises but good to have a NumPy-specific testcase as well.
 
 Done
 ^^^^
@@ -72,11 +68,6 @@ Related areas:
  1. Clean up ForInStatNode with a transform, and develop transforms as much as needed for this.
  1. I still haven't unhacked multiple compilation, should be done
  1. Inline final functions
-
-Wontfix
-^^^^^^^
-
- 1. ``cdef object[object] buf; buf[2] += 3`` is not allowed. It would be rather tricky to code, a seldom case, and transforming away inplace operators (into more "basic" primitive operations) will automatically take care of it later.
 
 General cleanup ideas
 ^^^^^^^^^^^^^^^^^^^^^
