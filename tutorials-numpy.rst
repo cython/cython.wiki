@@ -131,20 +131,23 @@ This creates ``convolve1.so`` in the same directory, which is importable by Pyth
     In [20]: %timeit -n2 -r3 convolve1.naive_convolve(f, g)
     2 loops, best of 3: 1.57 s per loop
 
-There's not such a huge difference yet; because the C code still does exactly what the Python interpreter does (meaning, for instance, that a new object is allocated for each number used). Look for instance at ``s_from = max(smid - x, -smid)``, which turns into:
+There's not such a huge difference yet; because the C code still does exactly what the Python interpreter does (meaning, for instance, that a new object is allocated for each number used). Look at the generated html file and see what is needed for even the simplest statements you get the point quickly. We need to give Cython more information; we need to add types.
+
+Adding types
+^^^^^^^^^^^^
+
+To add types we use custom Cython syntax, so we are now breaking Python source compatability.
 
 ::
 
-          __pyx_3 = PyNumber_Subtract(__pyx_v_smid, __pyx_v_x); if (unlikely(!__pyx_3)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
-          __pyx_1 = PyNumber_Negative(__pyx_v_smid); if (unlikely(!__pyx_1)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
-          __pyx_8 = PyTuple_New(2); if (unlikely(!__pyx_8)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
-          PyTuple_SET_ITEM(__pyx_8, 0, __pyx_3);
-          PyTuple_SET_ITEM(__pyx_8, 1, __pyx_1);
-          __pyx_3 = 0;
-          __pyx_1 = 0;
-          __pyx_3 = PyObject_Call(__pyx_builtin_max, ((PyObject *)__pyx_8), NULL); if (unlikely(!__pyx_3)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
-          Py_DECREF(((PyObject *)__pyx_8)); __pyx_8 = 0;
-          Py_DECREF(__pyx_v_s_from);
-          __pyx_v_s_from = __pyx_3;
-          __pyx_3 = 0;
+    
 
+After building this and continuing my (very informal) benchmarks, I get
+
+::
+
+    In [21]: import convolve2
+    In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
+    2 loops, best of 3: 982 ms per loop
+
+To compare the generated code, especially have a look at the for loops: In convolve1, these are ~20 lines of C code to set up
