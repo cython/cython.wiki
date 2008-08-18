@@ -35,11 +35,12 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
     from __future__ import division
     import numpy as np
     
-    DTYPE = np.int64
+    DTYPE = np.int
     
     def naive_convolve(f, g):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
+        assert f.dtype == DTYPE and g.dtype == DTYPE
         # f is an image and is indexed by (v, w)
         # g is a filter kernel and is indexed by (s, t),
         #   it needs odd dimensions
@@ -84,7 +85,7 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
     
         return h
 
-Let us save this as two files, ``convolvepy.py`` (Python version) and ``convolve1.pyx`` (1st Cython version). Cython source files must have the ``.pyx`` suffix.
+(Note that I am enforcing a single dtype, this becomes important later.) Let us save this as two files, ``convolve_py.py`` (Python version) and ``convolve1.pyx`` (1st Cython version). Cython source files must have the ``.pyx`` suffix.
 
 Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
 
@@ -94,5 +95,56 @@ Then we compile the Cython source files in two steps (there are tools to do this
 
 This creates two output files: ``convolve1.c`` is the C source for a Python extension module, and ``convolve1.html`` which is a document that shows which Cython code translates to which C code line by line (the ``-a`` switch turns on generation of this file).
 
-Then we use gcc to compile the C file (your C compiler may vary):
+Then we compile the C file (your C compiler may vary; it should be built like other Python extensions (todo: find docs)). On Linux this means
+
+::
+
+    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o convolve1.so convolve1.c
+
+(``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similary you may need to pass another option for those).
+
+This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance:
+
+::
+
+    #!python
+    $ ipython
+    In[1]: import numpy as np
+    In[2]: import convolve_py
+    In[3]: convolve_py.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), np.array([[1],[2],[1]], dtype=np.int))
+    Out[3]:
+    array([[1, 1, 1],
+           [2, 2, 2],
+           [1, 1, 1]])
+    
+    In[4]: import convolve1
+    In[4]: convolve1.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), np.array([[1],[2],[1]], dtype=np.int))
+    Out[4]:
+    array([[1, 1, 1],
+           [2, 2, 2],
+           [1, 1, 1]])
+    In [11]: N = 100
+    In [12]: f = np.arange(N*N, dtype=np.int).reshape((N,N))
+    In [13]: g = np.arange(81, dtype=np.int).reshape((9, 9))
+    In [19]: %timeit -n2 -r3 convolve_py.naive_convolve(f, g)
+    2 loops, best of 3: 1.86 s per loop
+    In [20]: %timeit -n2 -r3 convolve1.naive_convolve(f, g)
+    2 loops, best of 3: 1.57 s per loop
+
+There's not such a huge difference yet; because the C code still does exactly what the Python interpreter does (meaning, for instance, that a new object is allocated for each number used). Look for instance at ``s_from = max(smid - x, -smid)``, which turns into:
+
+::
+
+          __pyx_3 = PyNumber_Subtract(__pyx_v_smid, __pyx_v_x); if (unlikely(!__pyx_3)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
+          __pyx_1 = PyNumber_Negative(__pyx_v_smid); if (unlikely(!__pyx_1)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
+          __pyx_8 = PyTuple_New(2); if (unlikely(!__pyx_8)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
+          PyTuple_SET_ITEM(__pyx_8, 0, __pyx_3);
+          PyTuple_SET_ITEM(__pyx_8, 1, __pyx_1);
+          __pyx_3 = 0;
+          __pyx_1 = 0;
+          __pyx_3 = PyObject_Call(__pyx_builtin_max, ((PyObject *)__pyx_8), NULL); if (unlikely(!__pyx_3)) {__pyx_filename = __pyx_f[0]; __pyx_lineno = 39; __pyx_clineno = __LINE__; goto __pyx_L1_error;}
+          Py_DECREF(((PyObject *)__pyx_8)); __pyx_8 = 0;
+          Py_DECREF(__pyx_v_s_from);
+          __pyx_v_s_from = __pyx_3;
+          __pyx_3 = 0;
 
