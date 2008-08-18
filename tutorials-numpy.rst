@@ -31,7 +31,6 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
 
 ::
 
-    #!python
     from __future__ import division
     import numpy as np
     
@@ -40,9 +39,11 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
     def naive_convolve(f, g):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
-        # f is one image and is indexed by (v, w)
-        # g is the other image is indexed by (s, t)
-        # h is the output image and is indexed by (x, y)
+        # f is an image and is indexed by (v, w)
+        # g is a filter kernel and is indexed by (s, t),
+        #   it needs odd dimensions
+        # h is the output image and is indexed by (x, y),
+        #   it is not cropped
     
         # smid and tmid are number of pixels between the center pixel
         # and the edge, ie for a 5x5 filter they will be 2.
@@ -80,5 +81,6 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
                         value += g[smid - s, tmid - t] * f[v, w]
                 h[x, y] = value
     
-        return h
+        return h#!python
+    
 
