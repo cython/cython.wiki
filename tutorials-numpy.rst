@@ -82,6 +82,17 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
                         value += g[smid - s, tmid - t] * f[v, w]
                 h[x, y] = value
     
-        return h#!python
-    
+        return h
+
+Let us save this as two files, ``convolvepy.py`` (Python version) and ``convolve1.pyx`` (1st Cython version). Cython source files must have the ``.pyx`` suffix.
+
+Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
+
+::
+
+    $ cython -a convolve1.pyx
+
+This creates two output files: ``convolve1.c`` is the C source for a Python extension module, and ``convolve1.html`` which is a document that shows which Cython code translates to which C code line by line (the ``-a`` switch turns on generation of this file).
+
+Then we use gcc to compile the C file (your C compiler may vary):
 
