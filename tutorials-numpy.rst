@@ -31,6 +31,7 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
 
 ::
 
+    #!python
     from __future__ import division
     import numpy as np
     
