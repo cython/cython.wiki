@@ -47,7 +47,7 @@ Quick Links
 People
 ^^^^^^
 
-[http://www.behnel.de/ Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], [http://wstein.org William Stein], Gary Furnish, Dag Seljebotn.
+[http://www.behnel.de/ Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], [http://wstein.org William Stein], Gary Furnish, [http://heim.ifi.uio.no/dagss/: Dag Seljebotn].
 
 Mailing Lists
 ^^^^^^^^^^^^^
