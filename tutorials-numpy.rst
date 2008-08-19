@@ -6,9 +6,9 @@ Cython for NumPy users
 
 **Note:** This tutorial is currently work in progress.
 
-This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some
+This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
 
-Furthermore, the main scenario considered is NumPy end-use rather than SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section (The future) for more information on this.
+The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section (The future) for more information on this.
 
 Cython at a glance
 ^^^^^^^^^^^^^^^^^^
@@ -27,7 +27,7 @@ Some Python constructs are not yet supported, though making Cython compile all P
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code.
+The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code (and I'll refer to it as both ``convolve_py.py``
 
 ::
 
@@ -140,6 +140,10 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     #!python
     from __future__ import division
     import numpy as np
+    
+    # "cimport" is used to import special compile-time information
+    # about the numpy module (this is stored in a file numpy.pxd which is
+    # currently part of the Cython distribution).
     cimport numpy as np
     
     # We now need to fix a datatype for our arrays. I've used the variable
@@ -147,25 +151,45 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     # type info object.
     DTYPE = np.int
     
-    # ctypedef assigns a corresponding compile-time type to DTYPE_t. For
+    # "ctypedef" assigns a corresponding compile-time type to DTYPE_t. For
     # every type in the numpy module there's a corresponding compile-time
     # type with a _t-suffix.
     ctypedef np.int_t DTYPE_t
     
     # The builtin min and max functions works with Python objects, and are
-    # so very slow. On the lines below:
+    # so very slow. So we create our own.
     #  - "cdef" declares a function which has much less overhead than a normal
     #    def function (but it is not Python-callable)
-    #  - "inline" telles
-    #
+    #  - "inline" is passed on to the C compiler which may inline the functions
+    #  - The C type "int" is chosen as return type and argument types
+    #  - Cython allows some newer Python constructs like "a if x else b", but
+    #    the resulting C file compiles with Python 2.3 through to Python 3.0 beta.
     
     cdef inline int int_max(int a, int b): return a if a >= b else b
     cdef inline int int_min(int a, int b): return a if a <= b else b
     
+    # "def" can type its arguments but not have a return type. The type of the
+    # arguments for a "def" function is checked at run-time when entering the
+    # function.
+    #
+    # The arrays f, g and h is typed as "np.ndarray" instances. The only effect
+    # this has is to a) insert checks that the function arguments really are
+    # NumPy arrays, and b) make some attribute access like f.shape[0] ''much''
+    # more efficient. (In this example this doesn't matter though.)
     def naive_convolve(np.ndarray f, np.ndarray g):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
         assert f.dtype == DTYPE and g.dtype == DTYPE
+    
+        # The "cdef" keyword is also used within functions to type variables. It
+        # can only be used at the top indendation level (there are non-trivial
+        # problems with allowing them in other places, though we'd love to see
+        # good and thought out proposals for it).
+        #
+        # For the indices, the "int" type is used. This corresponds to a C int,
+        # other C types (like "unsigned int") could have been used instead.
+        # Purists could use "Py_ssize_t" which is the proper Python type for
+        # array indices.
         cdef int vmax = f.shape[0]
         cdef int wmax = f.shape[1]
         cdef int smax = g.shape[0]
@@ -177,7 +201,17 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         cdef np.ndarray h = np.zeros([xmax, ymax], dtype=DTYPE)
     
         cdef int x, y, s, t, v, w
+    
+        # It is very important to type ALL your variables. You do not get any
+        # warnings if not, only much slower code (they are implicitly typed as
+        # Python objects).
         cdef int s_from, s_to, t_from, t_to
+    
+        # For the value variable, we want to use the same data type as is
+        # stored in the array, so we use "DTYPE_t" as defined above.
+        # NB! An important side-effect of this is that if "value" overflows its
+        # datatype size, it will simply wrap around like in C, rather than raise
+        # an error like in Python.
         cdef DTYPE_t value
     
         for x in range(xmax):
@@ -195,16 +229,10 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
                 h[x, y] = value
         return h
 
-To compare the generated code, especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
-
-Notes (the numbers correspond to comments in the source):
- 1. The ``cdef`` keyword is used to type variables. It can only be used at the top indendation level (there are non-trivial problems with allowing them in other places, though we'd love to see good and tought out proposals for it).
- * ``cimport numpy`` is used at the top to import special compile-time information about the numpy module (this is stored in a file ``numpy.pxd`` which is currently part of the Cython distribution).
- * There's a ``ctypedef`` which assigns a corresponding compile-time type to ``DTYPE_t``. For every type in the ``numpy`` module there's a corresponding compile-time type with a ``_t``-suffix.
- * For the indices, the ``int`` type is used. This corresponds to a C ``int``, other C types (like ``unsigned int``) could have been used instead. Purists could use ``Py_ssize_t`` which is the proper Python type for array indices.
- * For the ``value`` variable, we want to use the same data type as is stored in the array, so we use ``DTYPE_t``.
- * The arrays ``f``, ``g`` and ``h`` was typed as ``ndarray`` instances. The only effect this has is to a) insert checks that the function arguments really are NumPy arrays, and b) make the lookup of ``f.shape[0]`` *much* more efficient. (In this example this doesn't matter though.)
- * In the first draft of this tutorial, I forgot to type ``v`` and ``w``. There's no warning and it had catastrophic consequences for performance. So remember to check the generated C code!
+At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
+ * [attach:convolve1.html]
+ * [attach:convolve2.html]
+Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
 
@@ -215,7 +243,7 @@ After building this and continuing my (very informal) benchmarks, I get
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 911 ms per loop
 
-(The editing is rather irregular at the moment, I'm stealing moments now and then, but the programs are ready...)
+Note: If you were now to rebuild convolve2, you would have to restart the Python/IPython process to load the new module. [:http://www.sagemath.org:SAGE] provides an interactive environment where Cython files are dynamically recompiled and loaded.
 
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
