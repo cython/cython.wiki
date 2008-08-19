@@ -296,14 +296,18 @@ Negative indices are dealt with by ensuring Cython that the indices will be posi
 
 (In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necesarry; feedback on this is welcome.)
 
-And our final result is:
+The function call overhead now starts to play a role, so we compare the latter two examples with larger N (the old value was 100):
 
 ::
 
-    #!python
-    In [23]: import convolve4
-    In [24]: %timeit -n3 -r100 convolve4.naive_convolve(f, g)
-    3 loops, best of 100: 21.4 ms per loop
+    In [12]: N = 1000
+    In [13]: f = np.arange(N*N, dtype=np.int).reshape((N,N))
+    
+    In [14]: g = np.arange(81, dtype=np.int).reshape((9, 9))
+    In [17]: %timeit -n1 -r10 convolve3.naive_convolve(f, g)
+    1 loops, best of 10: 2.79 s per loop
+    In [18]: %timeit -n1 -r10 convolve4.naive_convolve(f, g)
+    1 loops, best of 10: 2.13 s per loop
 
 The future
 ^^^^^^^^^^
