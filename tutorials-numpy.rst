@@ -157,9 +157,9 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         cdef int tmid = tmax // 2
         cdef int xmax = vmax + 2*smid
         cdef int ymax = wmax + 2*tmid
-        cdef ndarray h = np.zeros([xmax, ymax], dtype=DTYPE)
+        cdef np.ndarray h = np.zeros([xmax, ymax], dtype=DTYPE)
     
-        cdef int x, y, s, t
+        cdef int x, y, s, t, v, w
         cdef DTYPE_t value
     
         for x in range(xmax):
@@ -187,6 +187,7 @@ Note that:
  * For the indices, the ``int`` type is used. This corresponds to a C ``int``, other C types (like ``unsigned int``) could have been used instead. Purists could use ``Py_ssize_t`` which is the proper Python type for array indices.
  * For the ``value`` variable, we want to use the same data type as is stored in the array, so we use ``DTYPE_t``.
  * The arrays ``f``, ``g`` and ``h`` was typed as ``ndarray`` instances. The only effect this has is to a) insert checks that the function arguments really are NumPy arrays, and b) make the lookup of ``f.shape[0]`` *much* more efficient. (In this example this doesn't matter though.)
+ * In the first draft of this tutorial, I forgot to type ``v`` and ``w``. There's no warning and it had catastrophic consequences for performance. So remember to check the generated C code!
 
 After building this and continuing my (very informal) benchmarks, I get
 
@@ -198,3 +199,78 @@ After building this and continuing my (very informal) benchmarks, I get
     2 loops, best of 3: 929 ms per loop
 
 (The editing is rather irregular at the moment, I'm stealing moments now and then, but the programs are ready...)
+
+Efficient indexing
+^^^^^^^^^^^^^^^^^^
+
+There's still a bottleneck killing performance, and that is the array lookups and assignments. The ``[]``-operator still uses full Python operations -- what we would like to do instead is to access the data buffer directly at C speed.
+
+What we need to do then is to type the contents of the ``ndarray`` objects. We do this with a special "buffer" syntax which must be told the datatype (first argument) and number of dimensions ("ndim" keyword-only argument). Showing the changes done to produce convolve3.pyx only:
+
+::
+
+    #!python
+    ...
+    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
+       ...
+       cdef np.ndarray[DTYPE_t, ndim=2] h = ...
+
+Usage:
+
+::
+
+    #!python
+    In [18]: import convolve3
+    In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
+    3 loops, best of 100: 43.4 ms per loop
+
+Now we're talking! (These benchmarks are only handwaving, but they should give the general idea.)
+
+**Gotcha:** This efficient indexing only affects certain index operations, namely those with exactly ``ndim`` number of typed integer indices. So if ``v`` for instance isn't typed, then the lookup ``f[v, w]`` isn't optimized. On the other hand this means that you can continue using Python objects for sophisticated dynamic slicing etc. just as when the array is not typed.
+
+Tuning indexing further
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The array lookups are still slowed down by two factors:
+ 1. Negative indices are checked for and handled correctly.
+ 2. Bounds checking is performed.
+
+The code above is explicitly coded so that it doesn't use negative indices, and it (hopefully) always access within bounds. We can add a decorator to tackle #2:
+
+::
+
+    #!python
+    ...
+    cimport cython
+    @cython.boundscheck(False) # turn of indexing for entire function
+    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
+       ...
+
+Now bounds checking is not performed dropped (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [:docs/compilerdirectives compiler directives] for more information.
+
+#1 is dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax:
+
+::
+
+    #!python
+        ...
+        cdef int s, t # !
+        cdef unsigned int x, y, v, w # !
+        cdef DTYPE_t value
+    
+        for x in range(xmax):
+            for y in range(ymax):
+                s_from = max(smid - x, -smid)
+                s_to = min((xmax - x) - smid, smid + 1)
+                t_from = max(tmid - y, -tmid)
+                t_to = min((ymax - y) - tmid, tmid + 1)
+                value = 0
+                for s in range(s_from, s_to):
+                    for t in range(t_from, t_to):
+                        v = <unsigned int>(x - smid + s) # !
+                        w = <unsigned int>(y - tmid + t) # !
+                        value += g[<unsigned int>(smid - s), <unsigned int>(tmid - t)] * f[v, w] # !
+                h[x, y] = value
+        ...
+
+(In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necesarry; feedback on this is welcome.)
