@@ -296,10 +296,11 @@ Negative indices are dealt with by ensuring Cython that the indices will be posi
 
 (In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necesarry; feedback on this is welcome.)
 
-The function call overhead now starts to play a role, so we compare the latter two examples with larger N (the old value was 100):
+The function call overhead now starts to play a role, so we compare the latter two examples with larger N:
 
 ::
 
+    #!python
     In [12]: N = 1000
     In [13]: f = np.arange(N*N, dtype=np.int).reshape((N,N))
     
