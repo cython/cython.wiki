@@ -13,21 +13,19 @@ The main scenario considered is NumPy end-use rather than NumPy/SciPy developmen
 Cython at a glance
 ^^^^^^^^^^^^^^^^^^
 
-Cython is a compiler which compiles Python-like code files to C code. Still, *Cython is not a Python to C translator*. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy "in-line" C coding).
+Cython is a compiler which compiles Python-like code files to C code. Still, *Cython is not a Python to C translator*. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code).
 
 This has two important consequences:
- * Speed. A typical NumPy program will normally not gain much speed at most of the time will be spend in functions which are written in C anyway. However low-level for-loop-style-programming can get C speed (whereas this style of programming is so slow in Python as to not be a realistic alternative). Informal tests indicate 30% saving for "typical" Python code, but numerical programs are not typical in this sense. (TODO: Find mailing list post))
+ * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will usually tend to either gain very little. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
 
- * Easy calling into C code. One of Cython's big purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
-
-This is especially important for numerical work as the "speed of the for loops" is the main obstacle to using Python for algorithms that cannot be efficiently expressed using higher-level operations.
+ * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
 
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code (and I'll refer to it as both ``convolve_py.py``
+The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code. I'll refer to it as both ``convolve_py.py`` for the Python version and ``convolve1.pyx`` for the Cython version -- Cython uses ".pyx" as its file suffix.
 
 ::
 
@@ -82,8 +80,6 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
                 h[x, y] = value
     
         return h
-
-Let us save this as two files, ``convolve_py.py`` (Python version) and ``convolve1.pyx`` (1st Cython version). Cython source files must have the ``.pyx`` suffix.
 
 Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
 
