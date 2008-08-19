@@ -254,9 +254,9 @@ Tuning indexing further
 
 The array lookups are still slowed down by two factors:
 
- 1. Negative indices are checked for and handled correctly.
  1. Bounds checking is performed.
-The code above is explicitly coded so that it doesn't use negative indices, and it (hopefully) always access within bounds. We can add a decorator to tackle #2:
+ 1. Negative indices are checked for and handled correctly.
+The code above is explicitly coded so that it doesn't use negative indices, and it (hopefully) always access within bounds. We can add a decorator to disable bounds checking:
 
 ::
 
@@ -269,7 +269,7 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
 
 Now bounds checking is not performed dropped (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see ["docs/compilerdirectives compiler directives"] for more information.
 
-#1 is dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax:
+Negative indices are dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax:
 
 ::
 
