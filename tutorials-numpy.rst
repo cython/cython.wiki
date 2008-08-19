@@ -103,12 +103,11 @@ Then we compile the C file (your C compiler may vary; it should be built like ot
 
 (``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similary you may need to pass another option for those).
 
-This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance:
+This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance (ipython session):
 
 ::
 
     #!python
-    $ ipython
     In[1]: import numpy as np
     In[2]: import convolve_py
     In[3]: convolve_py.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), np.array([[1],[2],[1]], dtype=np.int))
@@ -136,7 +135,7 @@ There's not such a huge difference yet; because the C code still does exactly wh
 Adding types
 ^^^^^^^^^^^^
 
-To add types we use custom Cython syntax, so we are now breaking Python source compatability.
+To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx:
 
 ::
 
@@ -150,4 +149,11 @@ After building this and continuing my (very informal) benchmarks, I get
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 982 ms per loop
 
-To compare the generated code, especially have a look at the for loops: In convolve1, these are ~20 lines of C code to set up
+To compare the generated code, especially have a look at the for loops: In convolve1, these are ~20 lines of C code to set up while in convolve2.pyx a normal C for loop is used.
+
+Some notes:
+ * The ``cdef`` keyword is used to type variables. It can only be used at the top indendation level (there are non-trivial problems with allowing them in other places, though we'd love to see good and tought out proposals for it).
+ * For the indices, the ``int`` type is used. This corresponds to a C ``int``, other C types (like ``unsigned int``) could have been used instead.
+ * For the ``value`` ...
+
+(The editing is rather irregular at the moment, I'm stealing moments now and then, but the programs are ready...)
