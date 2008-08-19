@@ -219,7 +219,7 @@ After building this and continuing my (very informal) benchmarks, I get
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 911 ms per loop
 
-Note: If you were now to rebuild convolve2, you would have to restart the Python/IPython process to load the new module. [:http://www.sagemath.org:SAGE] provides an interactive environment where Cython files are dynamically recompiled and loaded.
+Note: If you were now to rebuild convolve2, you would have to restart the Python/IPython process to load the new module. [http://www.sagemath.org:SAGE] provides an interactive environment where Cython files are dynamically recompiled and loaded.
 
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
