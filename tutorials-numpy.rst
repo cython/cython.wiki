@@ -133,7 +133,7 @@ There's not such a huge difference yet; because the C code still does exactly wh
 Adding types
 ^^^^^^^^^^^^
 
-To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx:
+To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx. *Read the comments.*
 
 ::
 
@@ -142,8 +142,25 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     import numpy as np
     cimport numpy as np
     
+    # We now need to fix a datatype for our arrays. I've used the variable
+    # DTYPE for this, which is assigned to the usual NumPy runtime
+    # type info object.
     DTYPE = np.int
+    
+    # ctypedef assigns a corresponding compile-time type to DTYPE_t. For
+    # every type in the numpy module there's a corresponding compile-time
+    # type with a _t-suffix.
     ctypedef np.int_t DTYPE_t
+    
+    # The builtin min and max functions works with Python objects, and are
+    # so very slow. On the lines below:
+    #  - "cdef" declares a function which has much less overhead than a normal
+    #    def function (but it is not Python-callable)
+    #  - "inline" telles
+    #
+    
+    cdef inline int int_max(int a, int b): return a if a >= b else b
+    cdef inline int int_min(int a, int b): return a if a <= b else b
     
     def naive_convolve(np.ndarray f, np.ndarray g):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
@@ -160,14 +177,15 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         cdef np.ndarray h = np.zeros([xmax, ymax], dtype=DTYPE)
     
         cdef int x, y, s, t, v, w
+        cdef int s_from, s_to, t_from, t_to
         cdef DTYPE_t value
     
         for x in range(xmax):
             for y in range(ymax):
-                s_from = max(smid - x, -smid)
-                s_to = min((xmax - x) - smid, smid + 1)
-                t_from = max(tmid - y, -tmid)
-                t_to = min((ymax - y) - tmid, tmid + 1)
+                s_from = int_max(smid - x, -smid)
+                s_to = int_min((xmax - x) - smid, smid + 1)
+                t_from = int_max(tmid - y, -tmid)
+                t_to = int_min((ymax - y) - tmid, tmid + 1)
                 value = 0
                 for s in range(s_from, s_to):
                     for t in range(t_from, t_to):
@@ -179,10 +197,9 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
 
 To compare the generated code, especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
-Note that:
- * The ``cdef`` keyword is used to type variables. It can only be used at the top indendation level (there are non-trivial problems with allowing them in other places, though we'd love to see good and tought out proposals for it).
+Notes (the numbers correspond to comments in the source):
+ 1. The ``cdef`` keyword is used to type variables. It can only be used at the top indendation level (there are non-trivial problems with allowing them in other places, though we'd love to see good and tought out proposals for it).
  * ``cimport numpy`` is used at the top to import special compile-time information about the numpy module (this is stored in a file ``numpy.pxd`` which is currently part of the Cython distribution).
- * We now need to fix a datatype for our arrays. I've used the variable ``DTYPE`` for this, which is assigned to the usual NumPy runtime type info object.
  * There's a ``ctypedef`` which assigns a corresponding compile-time type to ``DTYPE_t``. For every type in the ``numpy`` module there's a corresponding compile-time type with a ``_t``-suffix.
  * For the indices, the ``int`` type is used. This corresponds to a C ``int``, other C types (like ``unsigned int``) could have been used instead. Purists could use ``Py_ssize_t`` which is the proper Python type for array indices.
  * For the ``value`` variable, we want to use the same data type as is stored in the array, so we use ``DTYPE_t``.
@@ -196,7 +213,7 @@ After building this and continuing my (very informal) benchmarks, I get
     #!python
     In [21]: import convolve2
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
-    2 loops, best of 3: 929 ms per loop
+    2 loops, best of 3: 911 ms per loop
 
 (The editing is rather irregular at the moment, I'm stealing moments now and then, but the programs are ready...)
 
@@ -222,7 +239,7 @@ Usage:
     #!python
     In [18]: import convolve3
     In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
-    3 loops, best of 100: 32.5 ms per loop
+    3 loops, best of 100: 27.9 ms per loop
 
 Now we're talking! (These benchmarks are only handwaving, but they should give the general idea.)
 
@@ -283,5 +300,5 @@ And our final result is:
     #!python
     In [23]: import convolve4
     In [24]: %timeit -n3 -r100 convolve4.naive_convolve(f, g)
-    3 loops, best of 100: 24.7 ms per loop
+    3 loops, best of 100: 21.4 ms per loop
 
