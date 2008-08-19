@@ -9,6 +9,8 @@ This tutorial is aimed at NumPy users who have no experience with Cython at all.
 
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
+In addition to this tutorial, a good overview of Cython is given [http://cython.org/fast-cython-bis.pdf here]. Also see other documentation on the [http://cython.org Cython front page].
+
 Cython at a glance
 ^^^^^^^^^^^^^^^^^^
 
@@ -19,6 +21,20 @@ This has two important consequences:
  * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
  * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
+
+Your Cython environment
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Using Cython consists of these steps:
+ 1. Write a ``.pyx`` source file
+ 1. Run the Cython compiler to generate a C file
+ 1. Run a C compiler to generate a compiled library
+ 1. Run the Python interpreter and ask it to import the module
+
+However there are several options to automate these steps:
+ 1. The [http://sagemath.org SAGE] mathematics software system provides good support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica).
+ 1. pyximport
+ 1. manual..
 
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
