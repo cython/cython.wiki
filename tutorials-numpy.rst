@@ -314,4 +314,4 @@ These are some points to consider for further development. All points listed her
  1. Support for efficient access to complex floating point types in arrays. The main obstacle here is getting support for efficient complex datatypes in Cython.
  1. Calling NumPy/SciPy functions currently has a Python call overhead; it would be possible to take a short-cut from Cython directly to C. (This does however require some isolated and incremental changes to those libraries; mail the Cython mailing list for details).
  1. Efficient code that is generic with respect to. This can probably be done today by calling the NumPy C multi-dimensional iterator API directly; however it would be nice to have for-loops over ``enumerate`` and ``ndenumerate`` on NumPy arrays create efficient code.
- 1. A high-level construct for writing type-generic code, so that one can write functions that work simultaneously with many datatypes.
+ 1. A high-level construct for writing type-generic code, so that one can write functions that work simultaneously with many datatypes. Note however that a macro preprocessor language can help with doing this for now.
