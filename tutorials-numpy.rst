@@ -137,6 +137,7 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
 
 ::
 
+    #!python
     from __future__ import division
     import numpy as np
     cimport numpy as np
@@ -191,6 +192,7 @@ After building this and continuing my (very informal) benchmarks, I get
 
 ::
 
+    #!python
     In [21]: import convolve2
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 929 ms per loop
