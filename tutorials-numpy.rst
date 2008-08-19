@@ -172,7 +172,7 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     #
     # The arrays f, g and h is typed as "np.ndarray" instances. The only effect
     # this has is to a) insert checks that the function arguments really are
-    # NumPy arrays, and b) make some attribute access like f.shape[0] ''much''
+    # NumPy arrays, and b) make some attribute access like f.shape[0] much
     # more efficient. (In this example this doesn't matter though.)
     def naive_convolve(np.ndarray f, np.ndarray g):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
@@ -228,8 +228,8 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         return h
 
 At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
- * [attach:convolve1.html]
- * [attach:convolve2.html]
+ * Attach:convolve1.html
+ * Attach:convolve2.html
 Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
