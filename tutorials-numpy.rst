@@ -222,7 +222,7 @@ Usage:
     #!python
     In [18]: import convolve3
     In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
-    3 loops, best of 100: 43.4 ms per loop
+    3 loops, best of 100: 32.5 ms per loop
 
 Now we're talking! (These benchmarks are only handwaving, but they should give the general idea.)
 
@@ -254,8 +254,9 @@ Now bounds checking is not performed dropped (and, as a side-effect, if you *do*
 
     #!python
         ...
-        cdef int s, t # !
-        cdef unsigned int x, y, v, w # !
+        cdef int s, t                                                                            # changed
+        cdef unsigned int x, y, v, w                                                             # changed
+        cdef int s_from, s_to, t_from, t_to
         cdef DTYPE_t value
     
         for x in range(xmax):
@@ -267,10 +268,20 @@ Now bounds checking is not performed dropped (and, as a side-effect, if you *do*
                 value = 0
                 for s in range(s_from, s_to):
                     for t in range(t_from, t_to):
-                        v = <unsigned int>(x - smid + s) # !
-                        w = <unsigned int>(y - tmid + t) # !
-                        value += g[<unsigned int>(smid - s), <unsigned int>(tmid - t)] * f[v, w] # !
+                        v = <unsigned int>(x - smid + s)                                         # changed
+                        w = <unsigned int>(y - tmid + t)                                         # changed
+                        value += g[<unsigned int>(smid - s), <unsigned int>(tmid - t)] * f[v, w] # changed
                 h[x, y] = value
         ...
 
 (In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necesarry; feedback on this is welcome.)
+
+And our final result is:
+
+::
+
+    #!python
+    In [23]: import convolve4
+    In [24]: %timeit -n3 -r100 convolve4.naive_convolve(f, g)
+    3 loops, best of 100: 24.7 ms per loop
+
