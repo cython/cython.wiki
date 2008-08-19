@@ -3,7 +3,6 @@ Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: Dag Sverre Seljebotn
-
 **Note:** This tutorial is currently work in progress.
 
 This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
@@ -16,10 +15,9 @@ Cython at a glance
 Cython is a compiler which compiles Python-like code files to C code. Still, *Cython is not a Python to C translator*. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code).
 
 This has two important consequences:
+
  * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
-
  * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
-
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
 
 The first Cython program
@@ -32,36 +30,29 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
     #!python
     from __future__ import division
     import numpy as np
-    
     def naive_convolve(f, g):
         # f is an image and is indexed by (v, w)
         # g is a filter kernel and is indexed by (s, t),
         #   it needs odd dimensions
         # h is the output image and is indexed by (x, y),
         #   it is not cropped
-    
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
-    
         # smid and tmid are number of pixels between the center pixel
         # and the edge, ie for a 5x5 filter they will be 2.
         #
         # The output size is calculated by adding smid, tmid to each
         # side of the dimensions of the input image.
-    
         vmax = f.shape[0]
         wmax = f.shape[1]
         smax = g.shape[0]
         tmax = g.shape[1]
         smid = smax // 2
         tmid = tmax // 2
-    
         xmax = vmax + 2*smid
         ymax = wmax + 2*tmid
-    
         # Allocate result image.
         h = np.zeros([xmax, ymax], dtype=f.dtype)
-    
         # Do convolution
         for x in range(xmax):
             for y in range(ymax):
@@ -78,7 +69,6 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
                         w = y - tmid + t
                         value += g[smid - s, tmid - t] * f[v, w]
                 h[x, y] = value
-    
         return h
 
 Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
@@ -110,7 +100,6 @@ This creates ``convolve1.so`` in the same directory, which is importable by Pyth
     array([[1, 1, 1],
            [2, 2, 2],
            [1, 1, 1]])
-    
     In[4]: import convolve1
     In[4]: convolve1.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), \
     ...     np.array([[1],[2],[1]], dtype=np.int))
@@ -138,22 +127,18 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     #!python
     from __future__ import division
     import numpy as np
-    
     # "cimport" is used to import special compile-time information
     # about the numpy module (this is stored in a file numpy.pxd which is
     # currently part of the Cython distribution).
     cimport numpy as np
-    
     # We now need to fix a datatype for our arrays. I've used the variable
     # DTYPE for this, which is assigned to the usual NumPy runtime
     # type info object.
     DTYPE = np.int
-    
     # "ctypedef" assigns a corresponding compile-time type to DTYPE_t. For
     # every type in the numpy module there's a corresponding compile-time
     # type with a _t-suffix.
     ctypedef np.int_t DTYPE_t
-    
     # The builtin min and max functions works with Python objects, and are
     # so very slow. So we create our own.
     #  - "cdef" declares a function which has much less overhead than a normal
@@ -162,10 +147,8 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     #  - The C type "int" is chosen as return type and argument types
     #  - Cython allows some newer Python constructs like "a if x else b", but
     #    the resulting C file compiles with Python 2.3 through to Python 3.0 beta.
-    
     cdef inline int int_max(int a, int b): return a if a >= b else b
     cdef inline int int_min(int a, int b): return a if a <= b else b
-    
     # "def" can type its arguments but not have a return type. The type of the
     # arguments for a "def" function is checked at run-time when entering the
     # function.
@@ -178,7 +161,6 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
         assert f.dtype == DTYPE and g.dtype == DTYPE
-    
         # The "cdef" keyword is also used within functions to type variables. It
         # can only be used at the top indendation level (there are non-trivial
         # problems with allowing them in other places, though we'd love to see
@@ -197,21 +179,17 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         cdef int xmax = vmax + 2*smid
         cdef int ymax = wmax + 2*tmid
         cdef np.ndarray h = np.zeros([xmax, ymax], dtype=DTYPE)
-    
         cdef int x, y, s, t, v, w
-    
         # It is very important to type ALL your variables. You do not get any
         # warnings if not, only much slower code (they are implicitly typed as
         # Python objects).
         cdef int s_from, s_to, t_from, t_to
-    
         # For the value variable, we want to use the same data type as is
         # stored in the array, so we use "DTYPE_t" as defined above.
         # NB! An important side-effect of this is that if "value" overflows its
         # datatype size, it will simply wrap around like in C, rather than raise
         # an error like in Python.
         cdef DTYPE_t value
-    
         for x in range(xmax):
             for y in range(ymax):
                 s_from = int_max(smid - x, -smid)
@@ -228,8 +206,8 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         return h
 
 At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
- * [Attach:convolve1.html]
- * [Attach:convolve2.html]
+ * [attachment:convolve1.html]
+ * [attachment:convolve2.html]
 Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
@@ -275,9 +253,9 @@ Tuning indexing further
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 The array lookups are still slowed down by two factors:
- 1. Negative indices are checked for and handled correctly.
- 2. Bounds checking is performed.
 
+ 1. Negative indices are checked for and handled correctly.
+ 1. Bounds checking is performed.
 The code above is explicitly coded so that it doesn't use negative indices, and it (hopefully) always access within bounds. We can add a decorator to tackle #2:
 
 ::
@@ -289,7 +267,7 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
     def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
        ...
 
-Now bounds checking is not performed dropped (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [:docs/compilerdirectives compiler directives] for more information.
+Now bounds checking is not performed dropped (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see ["docs/compilerdirectives compiler directives"] for more information.
 
 #1 is dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax:
 
@@ -301,7 +279,6 @@ Now bounds checking is not performed dropped (and, as a side-effect, if you *do*
         cdef unsigned int x, y, v, w                                                             # changed
         cdef int s_from, s_to, t_from, t_to
         cdef DTYPE_t value
-    
         for x in range(xmax):
             for y in range(ymax):
                 s_from = max(smid - x, -smid)
