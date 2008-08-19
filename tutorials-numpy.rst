@@ -3,7 +3,7 @@ Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: Dag Sverre Seljebotn
-**Note:** This tutorial is currently work in progress.
+**Note:** This tutorial is currently work in progress, but should contain all the essentials. Any feedback very welcome!
 
 This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
 
