@@ -9,7 +9,7 @@ This tutorial is aimed at NumPy users who have no experience with Cython at all.
 
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
-In addition to this tutorial, a good overview of Cython is given [http://cython.org/fast-cython-bis.pdf here]. Also see other documentation on the [http://cython.org Cython front page].
+Also see other documentation on the [http://cython.org Cython front page].
 
 Cython at a glance
 ^^^^^^^^^^^^^^^^^^
