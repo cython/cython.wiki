@@ -228,8 +228,8 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         return h
 
 At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
- * Attach:convolve1.html
- * Attach:convolve2.html
+ * [Attach:convolve1.html]
+ * [Attach:convolve2.html]
 Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
