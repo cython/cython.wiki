@@ -16,7 +16,7 @@ Cython at a glance
 Cython is a compiler which compiles Python-like code files to C code. Still, *Cython is not a Python to C translator*. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code).
 
 This has two important consequences:
- * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will usually tend to either gain very little. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
+ * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
 
  * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 
@@ -60,7 +60,7 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
         ymax = wmax + 2*tmid
     
         # Allocate result image.
-        h = np.zeros([xmax, ymax], dtype=DTYPE)
+        h = np.zeros([xmax, ymax], dtype=f.dtype)
     
         # Do convolution
         for x in range(xmax):
@@ -104,14 +104,16 @@ This creates ``convolve1.so`` in the same directory, which is importable by Pyth
     #!python
     In[1]: import numpy as np
     In[2]: import convolve_py
-    In[3]: convolve_py.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), np.array([[1],[2],[1]], dtype=np.int))
+    In[3]: convolve_py.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), \
+    ...     np.array([[1],[2],[1]], dtype=np.int))
     Out[3]:
     array([[1, 1, 1],
            [2, 2, 2],
            [1, 1, 1]])
     
     In[4]: import convolve1
-    In[4]: convolve1.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), np.array([[1],[2],[1]], dtype=np.int))
+    In[4]: convolve1.naive_convolve(np.array([[1, 1, 1]], dtype=np.int), \
+    ...     np.array([[1],[2],[1]], dtype=np.int))
     Out[4]:
     array([[1, 1, 1],
            [2, 2, 2],
