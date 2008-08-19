@@ -36,6 +36,8 @@ However there are several options to automate these steps:
  1. pyximport
  1. manual..
 
+Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
+
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -234,8 +236,6 @@ After building this and continuing my (very informal) benchmarks, I get
     In [21]: import convolve2
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 911 ms per loop
-
-Note: If you were now to rebuild convolve2, you would have to restart the Python/IPython process to load the new module. [http://www.sagemath.org:SAGE] provides an interactive environment where Cython files are dynamically recompiled and loaded.
 
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
