@@ -312,9 +312,9 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
     def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
        ...
 
-Now bounds checking is not performed dropped (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [:docs/compilerdirectives: compiler directives] for more information.
+Now bounds checking is not performed (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [:docs/compilerdirectives: compiler directives] for more information.
 
-Negative indices are dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax:
+Negative indices are dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax. The code below is changed to use either unsigned ints or casting as appropriate:
 
 ::
 
