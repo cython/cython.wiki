@@ -248,7 +248,11 @@ Efficient indexing
 
 There's still a bottleneck killing performance, and that is the array lookups and assignments. The ``[]``-operator still uses full Python operations -- what we would like to do instead is to access the data buffer directly at C speed.
 
-What we need to do then is to type the contents of the ``ndarray`` objects. We do this with a special "buffer" syntax which must be told the datatype (first argument) and number of dimensions ("ndim" keyword-only argument). Showing the changes done to produce convolve3.pyx only:
+What we need to do then is to type the contents of the ``ndarray`` objects. We do this with a special "buffer" syntax which must be told the datatype (first argument) and number of dimensions ("ndim" keyword-only argument, if not provided then one-dimensional is assumed).
+
+More information on this syntax [:enhancements/buffer can be found here].
+
+Showing the changes needed to produce convolve3.pyx only:
 
 ::
 
@@ -267,7 +271,7 @@ Usage:
     In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
     3 loops, best of 100: 27.9 ms per loop
 
-Now we're talking! (These benchmarks are only handwaving, but they should give the general idea.)
+Now we're talking! (These benchmarks are only handwaving, especially the construction of the result array adds a constant offset, but they should give the general idea.)
 
 **Gotcha:** This efficient indexing only affects certain index operations, namely those with exactly ``ndim`` number of typed integer indices. So if ``v`` for instance isn't typed, then the lookup ``f[v, w]`` isn't optimized. On the other hand this means that you can continue using Python objects for sophisticated dynamic slicing etc. just as when the array is not typed.
 
@@ -331,6 +335,28 @@ The function call overhead now starts to play a role, so we compare the latter t
     1 loops, best of 10: 2.79 s per loop
     In [18]: %timeit -n1 -r10 convolve4.naive_convolve(f, g)
     1 loops, best of 10: 2.13 s per loop
+
+Warning!
+^^^^^^^^
+
+Speed comes with some cost. Especially it can be dangerous to set typed objects (like ``f``, ``g`` and ``h`` in our sample code) to None. Setting such objects to None is entirely legal, but all you can do with them is check whether they are None. All other use (attribute lookup or indexing) can potentially segfault or corrupt data (rather than raising exceptions as they would in Python).
+
+The actual rules are a bit more complicated but the main message is clear: Do not use typed objects without knowing that they are not set to None.
+
+More general code
+^^^^^^^^^^^^^^^^^
+
+It would be possible to do
+
+::
+
+    def naive_convolve(object[DTYPE_t, ndim=2] f, ...):
+
+i.e. use ``object`` rather than ``np.ndarray``. Under Python 3.0 this can allow your algorithm to work with any libraries supporting the buffer interface; and support for e.g. the Python Imaging Library may easily be added if someone is interested also under Python 2.x.
+
+There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided more and not in indirect mode).
+
+[:enhancements/buffer More information]
 
 The future
 ^^^^^^^^^^
