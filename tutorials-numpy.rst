@@ -346,9 +346,10 @@ The function call overhead now starts to play a role, so we compare the latter t
 ::
 
     #!python
+    In [11]: %timeit -n3 -r100 convolve4.naive_convolve(f, g)
+    3 loops, best of 100: 5.97 ms per loop
     In [12]: N = 1000
     In [13]: f = np.arange(N*N, dtype=np.int).reshape((N,N))
-    
     In [14]: g = np.arange(81, dtype=np.int).reshape((9, 9))
     In [17]: %timeit -n1 -r10 convolve3.naive_convolve(f, g)
     1 loops, best of 10: 1.16 s per loop
