@@ -163,7 +163,7 @@ There's not such a huge difference yet; because the C code still does exactly wh
 Adding types
 ^^^^^^^^^^^^
 
-To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx. *Read the comments.*
+To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx. **Read the comments!**
 
 ::
 
