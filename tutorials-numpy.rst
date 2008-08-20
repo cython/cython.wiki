@@ -356,7 +356,7 @@ i.e. use ``object`` rather than ``np.ndarray``. Under Python 3.0 this can allow 
 
 There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided more and not in indirect mode).
 
-[:enhancements/buffer More information]
+[:enhancements/buffer: More information]
 
 The future
 ^^^^^^^^^^
