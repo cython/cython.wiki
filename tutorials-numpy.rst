@@ -1,5 +1,4 @@
 
-
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
@@ -155,7 +154,7 @@ This should be compiled to produce ``yourmod.so`` (for Linux systems). We run a 
     In [19]: %timeit -n2 -r3 convolve_py.naive_convolve(f, g)
     2 loops, best of 3: 1.86 s per loop
     In [20]: %timeit -n2 -r3 convolve1.naive_convolve(f, g)
-    2 loops, best of 3: 1.57 s per loop
+    2 loops, best of 3: 1.41 s per loop
 
 There's not such a huge difference yet; because the C code still does exactly what the Python interpreter does (meaning, for instance, that a new object is allocated for each number used). Look at the generated html file and see what is needed for even the simplest statements you get the point quickly. We need to give Cython more information; we need to add types.
 
@@ -259,7 +258,7 @@ After building this and continuing my (very informal) benchmarks, I get
     #!python
     In [21]: import convolve2
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
-    2 loops, best of 3: 911 ms per loop
+    2 loops, best of 3: 828 ms per loop
 
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
@@ -287,7 +286,7 @@ Usage:
     #!python
     In [18]: import convolve3
     In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
-    3 loops, best of 100: 27.9 ms per loop
+    3 loops, best of 100: 11.6 ms per loop
 
 Now we're talking! (These benchmarks are only handwaving, especially the construction of the result array adds a constant offset, but they should give the general idea.)
 
@@ -350,9 +349,9 @@ The function call overhead now starts to play a role, so we compare the latter t
     
     In [14]: g = np.arange(81, dtype=np.int).reshape((9, 9))
     In [17]: %timeit -n1 -r10 convolve3.naive_convolve(f, g)
-    1 loops, best of 10: 2.79 s per loop
+    1 loops, best of 10: 1.16 s per loop
     In [18]: %timeit -n1 -r10 convolve4.naive_convolve(f, g)
-    1 loops, best of 10: 2.13 s per loop
+    1 loops, best of 10: 597 ms per loop
 
 Warning!
 ^^^^^^^^
