@@ -22,7 +22,7 @@ Cython is a compiler which compiles Python-like code files to C code. Still, *Cy
 
 This has two important consequences:
 
- * Speed. Informal tests indicate 30% saving for "typical" Python code (TODO: find post). Numerical programs are not typical in this sense though: They will tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude (and is so made possible as a realistic alternative).
+ * Speed. How much depends very much on the program involved though. Typical Python numerical programs would tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude, when typing information is added (and is so made possible as a realistic alternative).
  * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
 
