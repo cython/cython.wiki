@@ -1,15 +1,18 @@
 
+
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: [http://heim.ifi.uio.no/dagss/ Dag Seljebotn]
-**Note:** This tutorial is currently work in progress, but should contain all the essentials. Any feedback very welcome!
+ * Any contributions or cleanups of this tutorial welcome!
 
 This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
 
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
 Also see other documentation on the [http://cython.org Cython front page].
+
+**Note:** The fast array access documented below is a completely new feature, and there may be bugs waiting to be discovered. It might be a good idea to do a manual sanity check on the C code Cython generates before using this for serious purposes, at least until some months have passed.
 
 Cython at a glance
 ^^^^^^^^^^^^^^^^^^
@@ -39,6 +42,21 @@ However there are several options to automate these steps:
 
 Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
 
+Installation
+^^^^^^^^^^^^
+
+Unless you are used to some other automatic method: [http://cython.org/#download download Cython] (0.9.8.1.1 or later), unpack it, and run the usual
+``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
+
+As of this writing SAGE comes with an older release of Cython than required for this tutorial. So if using SAGE you should download the newest Cython and then execute
+
+::
+
+    $ cd path/to/cython-distro
+    $ path-to-sage/sage -python setup.py install
+
+This will install the newest Cython into SAGE.
+
 Manual compilation
 ^^^^^^^^^^^^^^^^^^
 
@@ -54,7 +72,7 @@ Then we compile the C file. This may vary according to your system, but the C fi
 
 ::
 
-    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o yourmod.so yourmod.c
+    $ gcc -shared -pthread -fPIC -fwrapv -O2 -Wall -fno-strict-aliasing -I/usr/include/python2.5 -o yourmod.so yourmod.c
 
 ``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similar you may need to pass another option for those.
 
