@@ -353,6 +353,8 @@ The function call overhead now starts to play a role, so we compare the latter t
     In [18]: %timeit -n1 -r10 convolve4.naive_convolve(f, g)
     1 loops, best of 10: 597 ms per loop
 
+(Also this is a mixed benchmark as the result array is allocated within the function call.)
+
 Warning!
 ^^^^^^^^
 
