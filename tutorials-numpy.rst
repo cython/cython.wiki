@@ -34,6 +34,7 @@ Using Cython consists of these steps:
 However there are several options to automate these steps:
  1. The [http://sagemath.org SAGE] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [http://www.sagemath.org/doc/prog/node40.html this documentation].
  1. A version of [http://www.prescod.net/pyximport/ pyximport] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
+ 1. Cython supports distutils so that you can create installation scripts which automate the process.
  1. Manual compilation (see below)
 
 Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
@@ -47,17 +48,17 @@ As it is always important to know what is going on, I'll describe the manual met
 
     $ cython yourmod.pyx
 
-This creates ``yourmod.c`` is the C source for a Python extension module, and ``convolve1.html`` which is a document that shows which Cython code translates to which C code line by line (the ``-a`` switch turns on generation of this file).
+This creates ``yourmod.c`` which is the C source for a Python extension module. A useful additional switch is ``-a`` which will generate a document (``yourmod.html``) that shows which Cython code translates to which C code line by line.
 
-Then we compile the C file (your C compiler may vary; it should be built like other Python extensions (todo: find docs)). On Linux this means
+Then we compile the C file. This may vary according to your system, but the C file should be built like Python was built. Python documentation for writing extensions should have some details. On Linux this often means something like
 
 ::
 
-    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o convolve1.so convolve1.c
+    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o yourmod.so yourmod.c
 
-(``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similary you may need to pass another option for those).
+``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similar you may need to pass another option for those.
 
-This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance (ipython session):
+This creates ``yourmod.so`` in the same directory, which is importable by Python by using a normal ``import yourmod`` statement.
 
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -110,7 +111,7 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
                 h[x, y] = value
         return h
 
-Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
+This should be compiled to produce ``yourmod.so`` (for Linux systems). We run a Python session to test both the Python version (imported from ``.py``-file) and the compiled Cython module.
 
 ::
 
