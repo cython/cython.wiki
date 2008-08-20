@@ -290,7 +290,7 @@ Usage:
     In [19]: %timeit -n3 -r100 convolve3.naive_convolve(f, g)
     3 loops, best of 100: 11.6 ms per loop
 
-Now we're talking!
+Note the importance of this change.
 
 **Gotcha:** This efficient indexing only affects certain index operations, namely those with exactly ``ndim`` number of typed integer indices. So if ``v`` for instance isn't typed, then the lookup ``f[v, w]`` isn't optimized. On the other hand this means that you can continue using Python objects for sophisticated dynamic slicing etc. just as when the array is not typed.
 
