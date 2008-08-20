@@ -269,7 +269,7 @@ There's still a bottleneck killing performance, and that is the array lookups an
 
 What we need to do then is to type the contents of the ``ndarray`` objects. We do this with a special "buffer" syntax which must be told the datatype (first argument) and number of dimensions ("ndim" keyword-only argument, if not provided then one-dimensional is assumed).
 
-More information on this syntax [:enhancements/buffer can be found here].
+More information on this syntax [:enhancements/buffer: can be found here].
 
 Showing the changes needed to produce convolve3.pyx only:
 
