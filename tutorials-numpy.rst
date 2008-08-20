@@ -32,11 +32,32 @@ Using Cython consists of these steps:
  1. Run the Python interpreter and ask it to import the module
 
 However there are several options to automate these steps:
- 1. The [http://sagemath.org SAGE] mathematics software system provides good support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica).
- 1. pyximport
- 1. manual..
+ 1. The [http://sagemath.org SAGE] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [http://www.sagemath.org/doc/prog/node40.html this documentation].
+ 1. A version of [http://www.prescod.net/pyximport/ pyximport] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
+ 1. Manual compilation (see below)
 
 Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
+
+Manual compilation
+^^^^^^^^^^^^^^^^^^
+
+As it is always important to know what is going on, I'll describe the manual method here. First Cython is run:
+
+::
+
+    $ cython yourmod.pyx
+
+This creates ``yourmod.c`` is the C source for a Python extension module, and ``convolve1.html`` which is a document that shows which Cython code translates to which C code line by line (the ``-a`` switch turns on generation of this file).
+
+Then we compile the C file (your C compiler may vary; it should be built like other Python extensions (todo: find docs)). On Linux this means
+
+::
+
+    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o convolve1.so convolve1.c
+
+(``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similary you may need to pass another option for those).
+
+This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance (ipython session):
 
 The first Cython program
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -90,22 +111,6 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
         return h
 
 Then we compile the Cython source files in two steps (there are tools to do this automatically but it is probably a good idea to do it manually once (TODO: Give links to distutils and pyximport)). First we compile the Cython source file into C:
-
-::
-
-    $ cython -a convolve1.pyx
-
-This creates two output files: ``convolve1.c`` is the C source for a Python extension module, and ``convolve1.html`` which is a document that shows which Cython code translates to which C code line by line (the ``-a`` switch turns on generation of this file).
-
-Then we compile the C file (your C compiler may vary; it should be built like other Python extensions (todo: find docs)). On Linux this means
-
-::
-
-    $ gcc -shared -fPIC -fno-strict-aliasing -I/usr/include/python2.5 -o convolve1.so convolve1.c
-
-(``gcc`` should have access to the NumPy C header files so if they are not installed at ``/usr/include/numpy`` or similary you may need to pass another option for those).
-
-This creates ``convolve1.so`` in the same directory, which is importable by Python by using a normal ``import`` statement; for instance (ipython session):
 
 ::
 
