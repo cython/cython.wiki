@@ -38,7 +38,7 @@ Using Cython consists of these steps:
 However there are several options to automate these steps:
  1. The [http://sagemath.org SAGE] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [http://www.sagemath.org/doc/prog/node40.html this documentation].
  1. A version of [http://www.prescod.net/pyximport/ pyximport] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
- 1. Cython supports distutils so that you can create installation scripts which automate the process.
+ 1. Cython supports distutils so that you can very easily create build scripts which automate the process, this is the preferred method for full programs.
  1. Manual compilation (see below)
 
 Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
