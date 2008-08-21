@@ -13,6 +13,7 @@ Improvement for specific usecases or libraries. These are bigger end-goals drivi
  * [:enhancements/numpy: CEP 104 - Better NumPy support]
  * [:enhancements/syntaxhighlighting: CEP 105 - Syntax highlighting for common editors]
  * [:declaration: CEP 106 - Package pxds for common libraries with Cython]
+ * [:enhancements/safetymode: CEP 107 - a special compilation mode that adds safety checks at various places]
 
 CEP 2xx - Frontend
 ^^^^^^^^^^^^^^^^^^
