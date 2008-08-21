@@ -11,7 +11,7 @@ This tutorial is aimed at NumPy users who have no experience with Cython at all.
 
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
-The style used in this tutorial will not fit everybody, so you can also consider:
+The style of this tutorial will not fit everybody, so you can also consider:
  * [http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz Slides on Cython for SciPy2008] (a higher-level and quicker introduction)
  * Basic Cython documentation (see [http://cython.org Cython front page]).
  * [:enhancements/buffer: Spec for the efficient indexing]
