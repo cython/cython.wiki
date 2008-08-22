@@ -28,7 +28,7 @@ Examples:
     #!python
     # buf1 can hold any Python object with 1-dimensional int buffer access
     cdef object[int] buf1
-    # buf2 can hold ndarrays with 2-dimensional float buffer access in strided mode
+    # buf2 can hold MyType instances with 2-dimensional float buffer access in strided mode
     cdef MyType[float, ndim=2, mode="strided"] buf2
 
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
