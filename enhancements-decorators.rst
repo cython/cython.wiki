@@ -2,6 +2,8 @@
 Decorators
 ^^^^^^^^^^
 
+ * Status: Support for functions implemented
+
 This is low-hanging fruit, especially now that classmethods have been done.
 
 See http://www.python.org/dev/peps/pep-0318/
