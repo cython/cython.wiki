@@ -28,10 +28,10 @@ CEP 3xx - Pure Python support
 
 Supporting more features for pure Python code (without Cython syntax extensions)
 
- * [:enhancements/import: CEP 301 - from blah import *]
- * [:enhancements/with: CEP 302 - with statements]
+ * [:enhancements/import: CEP 301 - from blah import *] (Done)
+ * [:enhancements/with: CEP 302 - with statements] (Done)
  * [:enhancements/closures: CEP 303 - closures]
- * [:enhancements/decorators: CEP 304 - decorators]
+ * [:enhancements/decorators: CEP 304 - decorators] (Done)
  * [:enhancements/scope: CEP 305 - semantically correct scope]
  * [:enhancements/locals: CEP 306 - better local variable handling]
 
@@ -57,14 +57,15 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [:enhancements/metaprogramming: CEP 511 - Metaprogramming support]
  * [:enhancements/arraytypes: CEP 512 - C arrays as first class types]
  * [:enhancements/overlaypythonmodules: CEP 513 - pxd overlays on Python modules]
- * [:enhancements/buffer: CEP 514 - Native buffer interface syntax support]
+ * [:enhancements/buffer: CEP 514 - Native buffer interface syntax support] (Done)
+ * [:enhancements/compilerdirectives: CEP 515 - Compiler directives] (Done)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 Generating smarter output C code.
 
- * [:enhancements/switch: CEP 601 - Generate C switch statements]
+ * [:enhancements/switch: CEP 601 - Generate C switch statements] (Done)
 
 CEP 9xx - Cython internals
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
