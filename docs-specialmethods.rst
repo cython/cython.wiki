@@ -12,7 +12,7 @@ Buffer functions
     #!python
     cdef class MyClass:
         def __getbuffer__(self, Py_buffer* info, int flags):
-            info.obj = self # we want __releasebuffer__ called on self
+            info.obj = self # do this if you want __releasebuffer__ called on "self"
             ...
     
         def __releasebuffer__(self, Py_buffer* info):
