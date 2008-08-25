@@ -16,6 +16,7 @@ Buffer functions
             ...
     
         def __releasebuffer__(self, Py_buffer* info):
+            # never change info.obj here!
             ...
 
 These let your class export a buffer as described in [http://www.python.org/dev/peps/pep-3118/ PEP-3118].
