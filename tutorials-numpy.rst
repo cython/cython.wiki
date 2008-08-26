@@ -2,8 +2,7 @@
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: [http://heim.ifi.uio.no/dagss/ Dag Seljebotn]
- * Any contributions or cleanups of this tutorial welcome!
+ * Author: [http://heim.ifi.uio.no/dagss/ Dag Seljebotn] (any contributions or cleanups of this tutorial welcome, just add your name)
  * Thanks to [http://www.enthought.com/ Enthought Inc.] and the [http://code.google.com/soc Google Summer of Code program] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
 
 [[TableOfContents]]
