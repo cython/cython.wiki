@@ -16,7 +16,6 @@ All tasks will provide experience with Python, test-driven development, and work
  * Skills required: Python, perhaps some API design skills
 
 Currently there are two things that could use cleaning up:
- * {{{
 
 In order to do this safely (and not have hundreds of users suddenly discover that their favorite command line no longer work) one should first write unit tests which test all of the existing command line parsing code. Then this can safely be replaced (and the tests running on the new code means that it is ok).
 
