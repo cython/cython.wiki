@@ -6,6 +6,8 @@ This attempts to list suggestions for smaller projects involving Cython, suitabl
 
 (Currently this document is Dag Seljebotn's braindump; don't take anything here too seriously for now)
 
+All tasks will provide experience with Python, test-driven development, and working within and interacting with an open source community.
+
 1. Test framework for directory tree compilation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
