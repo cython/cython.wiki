@@ -66,3 +66,27 @@ Running the CPython test suite
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To test the compatibility with CPython (the standard Python distribution), you can copy the directory ``Lib/test`` in the Python source distribution over to the directory ``tests/pyregr`` (not *into* this directory, *as* this directory!) in the Cython source tree. The test runner will then compile all unit test modules with Cython and run them.
+
+Tip to create doctest scripts
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The doctest scripts have executable statements and output interleaved.  It is possible to type the test program directly into python and copy/paste the output but when the sequence of statements is more than a few lines, it can be convenient to use a text editor to prepare them.
+
+One useful technique to aid in this is to use the "screen" program to run a text file with the doctest snippet to be run.  Screen can be instructed to read the text file and send it to python.  The output can then be captured and placed into the doctest file.  See the man page for screen on your system.
+
+Some example steps to do this:
+ * Use your favorite text editor to create a file, say "t", with the code to run.
+ * Start screen in the same directory.
+ * Start an interactive python session by typing it on a line.
+ * To read the file into a screen buffer, type the command line:
+   * <ctl-a>:readbuf t<ENTER>
+ * Paste the buffer into python by typing the characters:
+   * <ctl-a>]
+ * Save the screen "hardcopy output" to a file named "hardcopy.0" by typing the characters:
+   * <ctl-a>h
+ * Exit screen
+ * Edit the output of hardcopy.0 and paste the appropriate script into your doctest.
+ * Alternatively, just turn on logging for your window to a file "screenlog.0" by typing the characters:
+   * <ctl-a>H
+ * By using logging, you can reuse the session iteratively and just look at the bottom of the log file for the current output.  Further, you can rerun the readbuf command quickly from the screen window history by just typing the characters (if it is the last command):
+   * <ctl-a>:<up-arrow><ENTER>
