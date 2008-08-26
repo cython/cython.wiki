@@ -24,7 +24,7 @@ Things such a test system should ensure is:
 
 The target objective is a test *framework*, meaning convenience utilities for writing the actual tests. Rather than constructing directory trees manually, one should be able to declare (in a single testcase file) a directory structure of files and scetch their contents (i.e. "I want two modules a and m/b, and one should test a calling a function in m/b"). The framework should then generate the appropriate ``pyx`` and ``pxd`` source files and run the Cython compiler in various ways to check the result.
 
-Suggested tasklist:
+Suggested plan:
  1. Think about and describe how tests should be written using the framework.
  1. Write such a test testing something simple.
  1. Write a script which generates an appropriate temporary directory structure with source files in them containing the right imports and some code for validating at run-time that the imports are working in the right way.
@@ -34,10 +34,10 @@ Suggested tasklist:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Difficulty: Normal
- * Type of task: Integrating a new feature in a medium-sized program
+ * Type of task: Integrating a new feature in an existing program (50 000 lines)
  * Skills required: Good Python and C knowledge, ability to understand a large program structure without taking in all the details
 
-Cython recently got [:tutorials/numpy: more features for numerical computations]. Unfortunately, there's a big hole in Cython's fetaure list: There's no convenient builtin support for complex datatypes (as in [http://en.wikipedia.org/wiki/Complex_number complex numbers). (One can use the Python complex objects, but they are way too slow for numerical purposes.)
+Cython recently got [:tutorials/numpy: more features for numerical computations]. Unfortunately, there's a big hole in Cython's fetaure list: There's no convenient builtin support for complex datatypes (as in [http://en.wikipedia.org/wiki/Complex_number complex numbers]. (One can use the Python complex objects, but they are way too slow for numerical purposes.)
 
 The end-goal is that code like this:
 
@@ -48,7 +48,7 @@ The end-goal is that code like this:
 
 results in efficient C code.
 
-Suggested tasklist:
+Suggested plan:
  1. Write some very simple C code defining complex datatype structs (containing two floats) and some C macros for doing the arithmetic operations with these. Note that we want to support non-C99-compilers so you cannot use the C complex type (though you are welcome to add this in addition).
  1. Write a test-case (like the above code), using perhaps only + at first. It will of course fail to compile.
  1. Add a complex datatype to ``PyrexTypes.py``
@@ -57,3 +57,39 @@ Suggested tasklist:
  1. Modify ``BinaryOpNode`` in ``ExprNodes.py`` so that the arithmetic
  1. Modify "type coercion" to correctly coerce the new complex types to Python complex float objects.
 
+3. Possible variable value analysis
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Difficulty: Ambitious (but fun!)
+ * Type of task: Create elegant and isolated algorithm and code
+ * Skills required: Good Python knowledge, good problem solving skills
+
+Several optimizations can be done automatically if one infers certain things from the code. Below we will focus on whether a variable can be known not to be set to ``None`` -- if so, a check for this can be dropped in the C code on attribute access.
+
+The only kind of statements that will be made by such analysis is of the kind "it is known that this variable is not None at this location". If nothing is known at a certain location, no harm is done (the generated code just runs a little bit slower). Therefore all such analysis is on best-effort basis.
+
+Here's a code example, and the comments indicate what could be inferred by your code:
+
+::
+
+    #!python
+    def f(arg):
+        if arg is not None:
+            print arg.x # arg cannot be None
+            arg = some()
+            try:
+                print arg.x # here arg can be None again as it was assigned to
+                print arg.y # arg cannot be None (as that would raise an exception on previous line)
+            except:
+                print arg.x # arg can be None
+            print arg.x # arg can be None
+
+The kind of code you need to write is a recursive algorithm working on a tree representing the code. It should work "from the top and downwards" and record what it knows along the way: What is the guaranteed state for all variables at this location; if an exception occurs here, what do I contribute to what the next except: statement block can (or cannot) assume.
+
+You should probably ask for more details and have an idea of how to proceed before picking this task!
+
+Suggested plan:
+ 1. Write a very simple unit test. You write some code like the above, and give the existing test framework this code and your algorithm as output. Then you write code to validate the the right things were detected by your (yet not existing) algorithm about variables (by inspecting the returned tree).
+ 1. Write an algorithm which passes the unit test case.
+ 1. Try to break it with a new difficult testcase. It is ok for the algorithm to gracefully give up in a lot of cases and say "we don't know", but it should never guarantee things which cannot be guaranteed!
+ 1. Repeat with more sophisticated cases (with try-except statements, more complex if-expressions, more than one block inside an if-test and merge what is known when completing the blocks, and so on)
