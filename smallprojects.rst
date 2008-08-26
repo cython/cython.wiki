@@ -15,19 +15,20 @@ All tasks will provide experience with Python, test-driven development, and work
  * Type of task: Utility scripting, testing
  * Skills required: Good Python and basic operating systems, carefulness
 
-Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to regression test things that involve finding include files on the file system, doing compilation. Having such regression tests is especially important for a few features we'd like to add, like:
- * More efficient multiple file compilation (i.e. pass Cython multiple files to compile and the result of any common included files is cached)
- * Make the ``import`` statement ``cimport`` automatically.
-
-Things such a test system should ensure is:
- * That Cython can find include files in their proper location (with directories searched in the appropriate order according to different sets of include paths).
+Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to [http://en.wikipedia.org/wiki/Regression_test regression test] things like:
+ * Cython being able to find include files in their proper location (with directories searched in the appropriate order according to different sets of include paths).
  * That different compilation methods (single file vs. multiple file) all give correct results.
  * That cross-Cython-module APIs/calls work reliably.
+
+Having such testing easily available is especially important for a few features we'd like to add, like:
+ * More efficient multiple file compilation (i.e. pass Cython multiple files to compile and the result of any common included files is cached)
+ * Make the ``import`` statement ``cimport`` automatically.
+ * Have ``pyx`` files (Cython source files) being importable from other ``pyx`` files without needing to write a ``pxd`` file (Cython API definition file).
 
 The target objective is a test *framework*, meaning convenience utilities for writing the actual tests. Rather than constructing directory trees manually, one should be able to declare (in a single testcase file) a directory structure of files and scetch their contents (i.e. "I want two modules a and m/b, and one should test a calling a function in m/b"). The framework should then generate the appropriate ``pyx`` and ``pxd`` source files and run the Cython compiler in various ways to check the result.
 
 Suggested plan:
- 1. Think about and describe how tests should be written using the framework.
+ 1. Think about and describe (in cooperation with Cython developers) how tests should be written using the framework.
  1. Write such a test testing something simple.
  1. Write a script which generates an appropriate temporary directory structure with source files in them containing the right imports and some code for validating at run-time that the imports are working in the right way.
  1. Integrate this with the existing test runner (simply feed the directory structure to it, and it takes care of compilation, running the run-time doctests etc.)
