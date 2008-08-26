@@ -85,7 +85,7 @@ Here's a code example, and the comments indicate what could be inferred by your 
                 print arg.y # arg cannot be None (as that would raise an exception on previous line)
             except:
                 print arg.x # arg can be None
-            print arg.x # arg can be None
+            print arg.x # arg cannot be None, whether or not an exception was raised
 
 The kind of code you need to write is a recursive algorithm working on a tree representing the code. It should work "from the top and downwards" and record what it knows along the way: What is the guaranteed state for all variables at this location; if an exception occurs here, what do I contribute to what the next except: statement block can (or cannot) assume.
 
