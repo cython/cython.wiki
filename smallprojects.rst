@@ -89,7 +89,7 @@ Here's a code example, and the comments indicate what could be inferred by your 
 
 The kind of code you need to write is a recursive algorithm working on a tree representing the code. It should work "from the top and downwards" and record what it knows along the way: What is the guaranteed state for all variables at this location; if an exception occurs here, what do I contribute to what the next except: statement block can (or cannot) assume.
 
-You should probably ask for more details and have an idea of how to proceed before picking this task!
+You should probably ask for more details and have an idea of how to proceed before picking this task! Also there is existing algorithms for this kind of thing which can be adapted (though we rather want something simple that covers 70% of the cases now than something perfect that covers everything in a year!)
 
 Suggested plan:
  1. Write a very simple unit test. You write some code like the above, and give the existing test framework this code and your algorithm as output. Then you write code to validate the the right things were detected by your (yet not existing) algorithm about variables (by inspecting the returned tree).
