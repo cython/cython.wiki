@@ -311,7 +311,7 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
     #!python
     ...
     cimport cython
-    @cython.boundscheck(False) # turn of indexing for entire function
+    @cython.boundscheck(False) # turn of bounds-checking for entire function
     def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
        ...
 
