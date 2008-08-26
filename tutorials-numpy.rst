@@ -4,6 +4,7 @@ Cython for NumPy users
 
  * Author: [http://heim.ifi.uio.no/dagss/ Dag Seljebotn]
  * Any contributions or cleanups of this tutorial welcome!
+ * Thanks to [http://www.enthought.com/ Enthought Inc.] and the [http://code.google.com/soc Google Summer of Code program] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
 
 [[TableOfContents]]
 
@@ -368,7 +369,7 @@ Speed comes with some cost. Especially it can be dangerous to set typed objects 
 
 The actual rules are a bit more complicated but the main message is clear: Do not use typed objects without knowing that they are not set to None.
 
-More general code
+More generic code
 ^^^^^^^^^^^^^^^^^
 
 It would be possible to do
