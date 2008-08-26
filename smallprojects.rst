@@ -92,7 +92,7 @@ The kind of code you need to write is a recursive algorithm working on a tree re
 You should probably ask for more details and have an idea of how to proceed before picking this task! Also there is existing algorithms for this kind of thing which can be adapted (though we rather want something simple that covers 70% of the cases now than something perfect that covers everything in a year!)
 
 Suggested plan:
- 1. Write a very simple unit test. You write some code like the above, and give the existing test framework this code and your algorithm as output. Then you write code to validate the the right things were detected by your (yet not existing) algorithm about variables (by inspecting the returned tree).
- 1. Write an algorithm which passes the unit test case.
+ 1. Write a very simple unit test. You write some code like the above, and give the existing test framework the test code and your algorithm as input. Then you write code to validate the the right things were detected by your (yet not existing) algorithm about variables (by inspecting the returned tree).
+ 1. Write an algorithm which makes the unit test case succeed.
  1. Try to break it with a new difficult testcase. It is ok for the algorithm to gracefully give up in a lot of cases and say "we don't know", but it should never guarantee things which cannot be guaranteed!
  1. Repeat with more sophisticated cases (with try-except statements, more complex if-expressions, more than one block inside an if-test and merge what is known when completing the blocks, and so on)
