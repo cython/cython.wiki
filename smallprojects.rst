@@ -57,7 +57,7 @@ Suggested plan:
  1. Add a complex datatype to ``PyrexTypes.py``
  1. Add support for the ``complex`` keyword to ``Parsing.py``.
  1. Make sure that complex literals (like ``3 + 3j``) gets typed as this primitive complex type.
- 1. Modify ``BinaryOpNode`` in ``ExprNodes.py`` so that the arithmetic
+ 1. Modify ``BinaryOpNode`` in ``ExprNodes.py`` to add complex types as a case and call the appropriate arithmetic macros
  1. Modify "type coercion" to correctly coerce the new complex types to Python complex float objects.
 
 3. Possible variable value analysis
