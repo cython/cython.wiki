@@ -1,5 +1,40 @@
 There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version.
 
+0.9.8.1
+^^^^^^^
+
+Date: 2008-08-19
+
+The largest addition was Dag
+Seljebotn's buffer support which is amazing. Kudos to him for all his
+hard work (and to Enthought/Google for funding him this summer). Part
+of this effort involved moving to a pipeline/transformation based
+compilation system, which has allowed for many other nice features
+(e.g. long if statements get translated into c switch statements if
+possible).
+
+Another big inclusion is Paul Prescod's pyximport. Now one can simply
+start up Python and type
+
+::
+
+    import pyximport; pyximport.install()
+    import foo
+
+which will compile foo.pyx for you. We would like to be able to
+(optionally) specify all options via directives in the files
+themselves, which would make this even more useful.
+
+There are numerous fixes and improvements by Stefan Behnel, Dag
+Seljebotn, and Robert Bradshaw that are not listed here. Among them
+are better support for Py3, unicode, C++, literals, testing
+framework, etc. We also merged patches by Jim Kleckner, Hoyt Koepke,
+Marcus Bitzl, Kirill Smelkov, and Carl Witty.
+
+[http://www.cython.org/Cython-0.9.8.1.zip Cython-0.9.8.1.zip]
+[http://www.cython.org/Cython-0.9.8.1.tar.gz Cython-0.9.8.1.tar.gz]
+[http://article.gmane.org/gmane.comp.python.cython.devel/2650 Announcement]
+
 0.9.8
 ^^^^^
 
