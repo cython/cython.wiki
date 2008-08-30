@@ -220,7 +220,7 @@ Follow the example: http://wiki.cython.org/WrappingNumpy
 
 -------------------------------------------------------------------------
 
-Is it possible to call my Python code form C?
+Is it possible to call my Python code from C?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**:
