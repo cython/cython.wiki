@@ -70,7 +70,12 @@ def foo(sequence):
     cdef object tmp = pyalloc_i(size, &buf)
    }}}
 
-It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar). The returned object would be a special array type, assignable only to arrays of the same type, recounted, with fast (1-dimensional) indexing, iteration, etc. It would be much more lightweight (but potentially faster and fewer dependancies) then using, for example, NumPy.
+It may be worthwhile to add such functionality into the language itself, or via a provide extension type (with possible syntactic sugar). The returned object would be a special array type, assignable only to arrays of the same type, recounted, with fast (1-dimensional) indexing, iteration, etc. It would be much more lightweight (but potentially faster and fewer dependancies) then using, for example, NumPy. Maybe we could support a fast append too.
+
+Syntax
+^^^^^^
+
+What syntax would we use. In light of the recent buffer interface, what about ``carray[int]`` for the type and ``carray[int](size)`` as a constructor?
 
 Discussion
 ^^^^^^^^^^
