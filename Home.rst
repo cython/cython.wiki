@@ -43,6 +43,7 @@ Quick Links
   * [:DebuggingTechniques: One method for source-level debugging]
   * [:DynamicMemoryAllocation: Dynamic Memory Allocation (malloc, realloc, free)]
  * [:projects: Projects using Cython]
+ * [:SWIG: Comparison with SWIG]
 
 People
 ^^^^^^
