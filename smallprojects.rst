@@ -4,20 +4,7 @@ Small projects
 
 This attempts to list suggestions for smaller projects involving Cython, suitable for university assignments or similar.
 
-(Currently this document is Dag Seljebotn's braindump; don't take anything here too seriously for now)
-
 All tasks will provide experience with Python, test-driven development, and working within and interacting with an open source community.
-
-1. Unit test the command line module (TODO, or TO DROP)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * Difficulty: Easy
- * Type of task: Code cleanup and testing
- * Skills required: Python, perhaps some API design skills
-
-Currently there are two things that could use cleaning up:
-
-In order to do this safely (and not have hundreds of users suddenly discover that their favorite command line no longer work) one should first write unit tests which test all of the existing command line parsing code. Then this can safely be replaced (and the tests running on the new code means that it is ok).
 
 1. Test framework for directory tree compilation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -107,3 +94,16 @@ Suggested plan:
  1. Write an algorithm which makes the unit test case succeed.
  1. Try to break it with a new difficult testcase. It is ok for the algorithm to gracefully give up in a lot of cases and say "we don't know", but it should never guarantee things which cannot be guaranteed!
  1. Repeat with more sophisticated cases (with try-except statements, more complex if-expressions, more than one block inside an if-test and merge what is known when completing the blocks, and so on)
+
+4. Unit test and replace the command line parser
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Difficulty: Easy
+ * Type of task: Code cleanup and testing
+ * Skills required: Python, perhaps some API design skills
+
+There are two things that could use some cleaning up:
+ * Currently ``Main.py`` under some circumstances calls ``CmdLine.py`` to parse a command line, and under other circumstances (when used as a library) not. This API is a bit unclean. Instead one should improve the API for using Cython as a library (i.e. on a "build this file and this file with these options" level) and then write ``CmdLine.py`` as a standalone, isolated client of this library.
+ * Furthermore, ``CmdLine.py`` does not use the Python ``optparse`` module for parsing command line arguments.
+
+In order to do this safely (and not have hundreds of users suddenly discover that their favorite command line no longer work) one should first write unit tests which test all of the existing command line parsing code thoroughly.
