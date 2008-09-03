@@ -11,7 +11,7 @@ All tasks will provide experience with Python, test-driven development, and work
 
  * Difficulty: Normal
  * Type of task: Utility scripting, testing
- * Skills required: Basic Python, some operating system knowledge, carefulness
+ * Skills required: Basic Python, carefulness
 
 Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to [http://en.wikipedia.org/wiki/Regression_test regression test] things like:
  * Cython being able to find include files in their proper location (with directories searched in the appropriate order according to different sets of include paths).
