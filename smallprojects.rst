@@ -61,6 +61,8 @@ Suggested plan:
  * Type of task: Create elegant and isolated algorithm and code
  * Skills required: Good Python knowledge, good problem solving skills
 
+(Also known as flow control analysis.)
+
 Several optimizations can be done automatically if one infers certain things from the code. Below we will focus on whether a variable can be known not to be set to ``None`` -- if so, a check for this can be dropped in the C code on attribute access.
 
 The only kind of statements that will be made by such analysis is of the kind "it is known that this variable is not None at this location". If nothing is known at a certain location, no harm is done (the generated code just runs a little bit slower). Therefore all such analysis is on best-effort basis.
@@ -81,7 +83,7 @@ Here's a code example, and the comments indicate what could be inferred by your 
                 print arg.x # arg can be None
             print arg.x # arg cannot be None, whether or not an exception was raised
 
-The kind of code you need to write is a recursive algorithm working on a tree representing the code. It should work "from the top and downwards" and record what it knows along the way: What is the guaranteed state for all variables at this location; if an exception occurs here, what do I contribute to what the next except: statement block can (or cannot) assume.
+The kind of code you need to write is a recursive algorithm working on a tree representing the code. It should work "from the top and downwards", in some ways simulating an interpreter, and record what it knows along the way (e.g. "what does this statement mean for the next line to be executed", "what does this statement mean for the next except block" and so on).
 
 You should probably ask for more details and have an idea of how to proceed before picking this task! Also there is existing algorithms for this kind of thing which can be adapted (though we rather want something simple that covers 70% of the cases now than something perfect that covers everything in a year!)
 
