@@ -105,6 +105,6 @@ Suggested plan:
 
 There are two things that could use some cleaning up:
  * Currently ``Main.py`` under some circumstances calls ``CmdLine.py`` to parse a command line, and under other circumstances (when used as a library) not. This API is a bit unclean. Instead one should improve the API for using Cython as a library (i.e. on a "build this file and this file with these options" level) and then write ``CmdLine.py`` as a standalone, isolated client of this library.
- * Furthermore, ``CmdLine.py`` does not use the Python ``optparse`` module for parsing command line arguments.
+ * Furthermore, ``CmdLine.py`` does not use the Python ``optparse`` module for parsing command line arguments, while it probably should.
 
 In order to do this safely (and not have hundreds of users suddenly discover that their favorite command line no longer work) one should first write unit tests which test all of the existing command line parsing code thoroughly.
