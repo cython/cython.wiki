@@ -38,12 +38,13 @@ Suggested plan:
  * Type of task: Integrating a new feature in an existing program (50 000 lines)
  * Skills required: Good Python and C knowledge, ability to understand a large program structure without taking in all the details
 
-Cython recently got [:tutorials/numpy: more features for numerical computations]. Unfortunately, there's a big hole in Cython's fetaure list: There's no convenient builtin support for complex datatypes (as in [http://en.wikipedia.org/wiki/Complex_number complex numbers]. (One can use the Python complex objects, but they are way too slow for numerical purposes.)
+Cython recently got [:tutorials/numpy: more features for numerical computations]. Unfortunately, there's a big hole in Cython's abilities: There's no convenient builtin support for complex datatypes (as in [http://en.wikipedia.org/wiki/Complex_number complex numbers]). One can use the Python complex objects, but they are way too slow for numerical purposes.
 
 The end-goal is that code like this:
 
 ::
 
+    #!python
     cdef complex double x = 3.0 + 4j, y = 1 - 1j, z
     z = x * y
 
