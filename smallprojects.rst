@@ -19,17 +19,17 @@ Cython has lots of tests, but they focus on the Cython language and compiler the
  * That cross-Cython-module APIs/calls work reliably.
 
 Having such testing easily available is especially important for a few features we'd like to add, like:
- * More efficient multiple file compilation (i.e. pass Cython multiple files to compile and the result of any common included files is cached)
+ * More efficient multiple file compilation
  * Make the ``import`` statement ``cimport`` automatically.
  * Have ``pyx`` files (Cython source files) being importable from other ``pyx`` files without needing to write a ``pxd`` file (Cython API definition file).
 
-The target objective is a test *framework*, meaning convenience utilities for writing the actual tests. Rather than constructing directory trees manually, one should be able to declare (in a single testcase file) a directory structure of files and scetch their contents (i.e. "I want two modules a and m/b, and one should test a calling a function in m/b"). The framework should then generate the appropriate ``pyx`` and ``pxd`` source files and run the Cython compiler in various ways to check the result.
+The target objective is a test *framework*, meaning convenience utilities for writing the actual tests. The problem with the current test framework in this area is that for each single test a full directory tree would have to be constructed manually; and a small variation would then need a duplication of that tree. This is too much of a hassle and so such tests just aren't written. So what is needed is a simple file format for specifying all the necesarry directories and file variations for a test suite in a single file (Dag Seljebotn has some ideas for the contents if anybody is interested).
 
 Suggested plan:
  1. Think about and describe (in cooperation with Cython developers) how tests should be written using the framework.
- 1. Write such a test testing something simple.
- 1. Write a script which generates an appropriate temporary directory structure with source files in them containing the right imports and some code for validating at run-time that the imports are working in the right way.
- 1. Integrate this with the existing test runner (simply feed the directory structure to it, and it takes care of compilation, running the run-time doctests etc.)
+ 1. Write such a test, testing something simple.
+ 1. Write a script which generates an appropriate temporary directory structures from the test definition file.
+ 1. Integrate this with the existing test runner (simply feed the directory structure to it, and it takes care of compilation, running any doctests etc.)
 
 2. Support for complex floating point datatype
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
