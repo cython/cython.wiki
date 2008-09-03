@@ -16,7 +16,7 @@ All tasks will provide experience with Python, test-driven development, and work
 Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to [http://en.wikipedia.org/wiki/Regression_test regression test] things like:
  * Cython being able to find include files in their proper location (with directories searched in the appropriate order according to different sets of include paths).
  * That different compilation methods (single file vs. multiple file) all give correct results.
- * That cross-Cython-module APIs/calls work reliably.
+ * That one module written in Cython is callable from another one.
 
 Having such testing easily available is especially important for a few features we'd like to add, like:
  * More efficient multiple file compilation
