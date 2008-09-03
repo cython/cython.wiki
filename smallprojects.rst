@@ -2,7 +2,7 @@
 Small projects
 ^^^^^^^^^^^^^^
 
-This attempts to list suggestions for smaller projects involving Cython, suitable for university assignments or similar.
+This attempts to list suggestions for smaller projects involving Cython, suitable for university assignments or similar. If you are interested, mail the Cython deveoper mailing list or Dag Seljebotn: dagss@student.matnat.uio.no
 
 All tasks will provide experience with Python, test-driven development, and working within and interacting with an open source community.
 
