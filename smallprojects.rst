@@ -18,11 +18,6 @@ Cython has lots of tests, but they focus on the Cython language and compiler the
  * That different compilation methods (single file vs. multiple file) all give correct results.
  * That one module written in Cython is callable from another one.
 
-Having such testing easily available is especially important for a few features we'd like to add, like:
- * More efficient multiple file compilation
- * Make the ``import`` statement ``cimport`` automatically.
- * Have ``pyx`` files (Cython source files) being importable from other ``pyx`` files without needing to write a ``pxd`` file (Cython API definition file).
-
 The target objective is a test *framework*, meaning convenience utilities for writing the actual tests. The problem with the current test framework in this area is that for each single test a full directory tree would have to be constructed manually; and a small variation would then need a duplication of that tree. This is too much of a hassle and so such tests just aren't written. So what is needed is a simple file format for specifying all the necesarry directories and file variations for a test suite in a single file (Dag Seljebotn has some ideas for the contents if anybody is interested).
 
 Suggested plan:
