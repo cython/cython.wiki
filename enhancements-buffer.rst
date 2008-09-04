@@ -95,7 +95,7 @@ For Python 2, the following method is used:
 Python >= 2.6
 ^^^^^^^^^^^^^
 
- 1. The ``tp_flags`` field of the object is checked for the presence of ``Py_TPFLAGS_HAVE_NEWBUFFER``). If so, the method of Python 3 is used. (All Cython-generated extension classes have this flag set.)
+ 1. The ``tp_flags`` field of the object is checked for the presence of ``Py_TPFLAGS_HAVE_NEWBUFFER``. If present, the method of Python 3 is used. (All Cython-generated extension classes have this flag set.)
  1. Otherwise, the emulation used for earlier Python versions is used.
 
 Note that if the object has the right flag set, the emulation is never used (in particular a ``bf_getbuffer`` of ``NULL`` will cause a run-time exception). In effect, emulation is only used for objects coming from other non-Cython extension libraries written for earlier Python versions.
@@ -106,10 +106,10 @@ Python 3
 [http://www.python.org/dev/peps/pep-3118/ PEP-3118] is used directly, i.e.
 the bf_getbuffer and bf_releasebuffer slots are called and that is the only mechanism used. Objects assigned to buffer variables must have bf_getbuffer filled in or otherwise a run-time exception is raised.
 
-Semantic differences
-^^^^^^^^^^^^^^^^^^^^
+Example of difference in behaviour
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-For instance, the following pyx file works in Python >= 2.6 towards any buffer object, while it will not work for any parameters under Python 2.5:
+The following pyx file works in Python >= 2.6 towards any buffer object, while it will not work for any parameters under Python 2.5:
 
 ::
 
