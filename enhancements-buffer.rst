@@ -109,7 +109,7 @@ the bf_getbuffer and bf_releasebuffer slots are called and that is the only mech
 Example of difference in behaviour
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The following pyx file works in Python >= 2.6 towards any buffer object, while it will not work for any parameters under Python 2.5:
+The following pyx file works in Python >= 2.6 towards any buffer object, while it will not work for any objects under Python 2.5:
 
 ::
 
