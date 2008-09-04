@@ -28,3 +28,5 @@ There is some special treatment of ``__getbuffer__`` so that reference counting 
  * If the function exits normally, a value of ``None`` in ``info.obj`` is converted to a value of ``NULL``.
 
 Note that within ``__releasebuffer__``, you must **not** change ``info.obj`` (there's no reason you should either), as this will decref the object. When ``__releasebuffer__`` is called Python is already on its way to decref ``info.obj`` and so if you reassign it there will be one decref too many (and a segfault may happen later).
+
+All Cython-generated classes have ``Py_TPFLAGS_HAVE_NEWBUFFER`` set under Python 2.6+.
