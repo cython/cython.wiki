@@ -73,27 +73,49 @@ Buffers on "None" references
 
 If one assigns "None" to a buffer variable, no buffer can be acquired. The buffer info is then set up so that 0 is always dereferenced on indexing, which should trigger a segfault.
 
-Buffer exporters and Python 2 compatability
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Buffer acquisition and Python versions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Under Python 3, the bf_getbuffer and bf_releasebuffer slots are called and that is the only mechanism used. Objects assigned to buffer variables must have bf_getbuffer filled in or otherwise a run-time exception is raised. See [http://www.python.org/dev/peps/pep-3118/ PEP-3118].
+Buffers can be used for all Python versions from 2.3 and upwards, however for some Python version emulation is needed which result in slightly different semantics.
 
-For Python 2, the following method is used instead:
+Note that you can create your own buffer exporters in Cython by implementing ``__getbuffer__`` and ``__releasebuffer__`` (see tests/run/buffer.pyx).
+
+Breakdown:
+
+Python <= 2.5
+^^^^^^^^^^^^^
+
+For Python 2, the following method is used:
  * At compile-time, all known types (whether in the pyx file or in cimported pxd files) are scanned for ``__getbuffer__``. The implementation bodies must be present (an exception is made so that such method bodies can be provided in pxd files -- the exact syntax used for this is currently considered unstable and may change).
  * If it is present, the type is added to a list of buffer-supporting types.
  * When acquiring a buffer from an object, the type of the object is checked
 
-**Gotcha:** Currently, inheritance may fail to work correctly for this mechanism. Don't rely on having more than one ``__getbuffer__`` in your hierarchy unless you are using Python 3.
+**Gotcha:** Currently, inheritance may fail to work correctly for this mechanism. Don't rely on having more than one ``__getbuffer__`` in your hierarchy unless you are using Python >= 2.6.
 
-Note that you can create your own buffer exporters in Cython by implementing ``__getbuffer__`` and ``__releasebuffer__`` (see tests/run/buffer.pyx).
+Python >= 2.6
+^^^^^^^^^^^^^
 
-For instance, the following pyx file works in Python 3 towards any buffer object, while it will not work for any parameters under Python 2:
+ 1. The ``tp_flags`` field of the object is checked for the presence of ``Py_TPFLAGS_HAVE_NEWBUFFER``). If so, the method of Python 3 is used. (All Cython-generated extension classes have this flag set.)
+ 1. Otherwise, the emulation used for earlier Python versions is used.
+
+Note that if the object has the right flag set, the emulation is never used (in particular a ``bf_getbuffer`` of ``NULL`` will cause a run-time exception). In effect, emulation is only used for objects coming from other non-Cython extension libraries written for earlier Python versions.
+
+Python 3
+^^^^^^^^
+
+[http://www.python.org/dev/peps/pep-3118/ PEP-3118] is used directly, i.e.
+the bf_getbuffer and bf_releasebuffer slots are called and that is the only mechanism used. Objects assigned to buffer variables must have bf_getbuffer filled in or otherwise a run-time exception is raised.
+
+Semantic differences
+^^^^^^^^^^^^^^^^^^^^
+
+For instance, the following pyx file works in Python >= 2.6 towards any buffer object, while it will not work for any parameters under Python 2.5:
 
 ::
 
     def f(object[unsigned char, ndim=2] a): print a[0,0]
 
-By adding two cimports, under Python 2 the code will work with objects from PIL and NumPy, but no other objects. For Python 3 it of course still works with any buffer object.
+By adding two cimports, under Python <= 2.5 the code will work with objects from PIL and NumPy, but no other objects. For Python >= 2.6 it of course still works with any buffer object.
 
 ::
 
