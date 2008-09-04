@@ -33,6 +33,7 @@ Quick Links
  * [:enhancements: Enhancement proposals]
  * Tips and Tricks
   * [:quickstart: Getting started]
+  * [:tutorials/numpy: Tutorial for NumPy users]
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
   * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
