@@ -113,7 +113,7 @@ Executable class bodies
       print "hi", a
   }}}
 
-Improved error reporting (e.g. syntax error on non-existant builtin)
+Improved error reporting (e.g. syntax error on non-existent builtin)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  (please elaborate)
