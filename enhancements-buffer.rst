@@ -35,10 +35,10 @@ Examples:
  * **dtype** -- The datatype that the indexing operator will work with. This is not passed to the buffer API, but the acquired buffer is checked for type information in order to check if this matches. At first we'll only support native datatypes and Python objects, although support for pure struct support can be added at a later point (as the buffer API supports storing structs).
  * **ndim** -- The number of dimensions. Default value is 1. If set to 1, Cython can acquire non-ND access if wanted (but currently ND access is always required).
  * **mode** -- Can be set to either of the following values. "full" is the default.
-||Mode||PEP flags||Description||
+||**Mode**||**PEP flags**||**Description**||
 ||``full``||``PyBUF_INDIRECT``||Can access any buffer. However it is a rather inefficient access method if the data is stored in a more efficient manner.||
 ||``strided``||``PyBUF_STRIDED``||Can access any strided data.||
-||``c``||``PyBUF_C_CONTIGUOUS``||The data must be C contiguous. The last index is not multiplied by a dynamic stride (but implictly by the item size by the C compiler), which could lead to some speedup (particularily for low-dimensional access).||
+||``c``||``PyBUF_C_CONTIGUOUS``||The data must be C contiguous. The last index is not multiplied by a dynamic stride (but implictly by the item size by the C compiler), which could lead to some speedup (particularily for low-dimensional access). Otherwise behaves like ``strided``.||
 ||``fortran``||``PyBUF_F_CONTIGUOUS``||Like ``c``, but Fortran-style array ordering is assumed and the first index is the one not multiplied by a dynamic stride.||
 
 The writable flag is not set explicitly -- if the function that acquires the buffer only uses the read version of the indexing operator, read only access is all that is asked for, whereas if the buffer is ever written to in the function scope then PyBUF_WRITABLE is passed.
