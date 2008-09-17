@@ -4,6 +4,7 @@ Native Python buffer support
 
  * Status: Accepted
  * Implementation: Done by Dag Sverre Seljebotn during Google Summer of Code 2008
+ * ``c`` and ``fortran`` modes are only in the devel branch currently (rev http://hg.cython.org/cython-devel/rev/93af50c93052)
 
 Overview
 ^^^^^^^^
