@@ -1,6 +1,6 @@
 
-Native Python buffer support
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Efficient indexing of objects supporting the Python buffer interface
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Status: Accepted
  * Implementation: Done by Dag Sverre Seljebotn during Google Summer of Code 2008
