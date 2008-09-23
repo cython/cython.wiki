@@ -1,4 +1,8 @@
 
+Views of the [http://sagemath.org Sage] project are expressed [http://www.sagemath.org/doc/prog/node35.html here].
+
+A nice comparison of [http://prabhuramachandran.blogspot.com/2008/09/python-vs-cython-vs-d-pyd-vs-c-swig.html Python Cython, Swig, and PyD] by Prabhu Ramachandran
+
 Lisandro Dalcin wrote the following in a response to a question about SWIG
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -56,5 +60,3 @@ vs. Cython, as all the numerical computing is actully done in C, then
 you finally measure the overhead of passing object around.
 
 Lisandro Dalcín
-
-Views of the [http://sagemath.org Sage] project are expressed [http://www.sagemath.org/doc/prog/node35.html here].
