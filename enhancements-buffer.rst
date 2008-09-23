@@ -4,7 +4,7 @@ Efficient indexing of objects supporting the Python buffer interface
 
  * Status: Accepted
  * Implementation: Done by Dag Sverre Seljebotn during Google Summer of Code 2008
- * ``c`` and ``fortran`` modes are only in the devel branch currently (rev http://hg.cython.org/cython-devel/rev/93af50c93052)
+ * ``c`` and ``fortran`` modes, as well as ``negative_indices`` and ``cast`` options, are only in the devel branch currently (rev http://hg.cython.org/cython-devel/rev/93af50c93052)
 
 Overview
 ^^^^^^^^
@@ -40,6 +40,8 @@ Examples:
 ||``strided``||``PyBUF_STRIDED``||Can access any strided data.||
 ||``c``||``PyBUF_C_CONTIGUOUS``||The data must be C contiguous. The last index is not multiplied by a dynamic stride (but implictly by the item size by the C compiler), which could lead to some speedup (particularily for low-dimensional access). Otherwise behaves like ``strided``.||
 ||``fortran``||``PyBUF_F_CONTIGUOUS``||Like ``c``, but Fortran-style array ordering is assumed and the first index is the one not multiplied by a dynamic stride.||
+ * **negative_indices** -- Boolean, defaults to ``True``. If set to ``False``, the buffer will not support the usual wrap-around for negative indices, i.e. all negative indices are out-of-bounds. This can make it more convenient to write code that is optimal when bounds-checking is turned off (i.e. no casting to unsigned ints is necesarry to get optimial access without any if-tests).
+ * **cast** -- Boolean, defaults to ``False``. Skips the check of the format string, and only relies on the ``itemsize`` exported by the buffer to determine whether the data access is valid. Note that this only casts individual buffer items which must have the same size, so that looking up items still works reliably on a casted buffer. The main usecase for this is if the buffer exports data in a non-native endian and alignment mode: This is not supported directly by Cython, but with ``cast`` set to ``True`` it is still possible to access such buffers, as long as one makes sure by other means that the data is interpreted correctly.
 
 The writable flag is not set explicitly -- if the function that acquires the buffer only uses the read version of the indexing operator, read only access is all that is asked for, whereas if the buffer is ever written to in the function scope then PyBUF_WRITABLE is passed.
 
