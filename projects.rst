@@ -11,4 +11,5 @@ Projects using Cython
  * [http://www.astro.rug.nl/~gipsy GIPSY] Interactive package for the processing and display of astronomical data
  * [http://github.com/retep/tuke/tree/master Tuke] an electrical design automation library
  * [http://mpi4py.googlecode.com/ petsc4py] (some more code [http://petsc.cs.iit.edu/petsc4py/petsc4py-dev/ here])
+ * [http://trac.gispython.org/lab/wiki/WorldMill WorldMill] GIS geospatial feature interface
  * others...
