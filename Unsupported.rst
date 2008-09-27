@@ -57,3 +57,10 @@ locals() and globals() functions
 
 http://trac.cython.org/cython_trac/ticket/85
 http://trac.cython.org/cython_trac/ticket/86
+
+definitions in control structures
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Class and function definitions cannot be placed inside control structures.
+
+http://trac.cython.org/cython_trac/ticket/87
