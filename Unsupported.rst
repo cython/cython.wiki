@@ -51,3 +51,9 @@ somewhere is the source file and then using
 See http://lists.copyleft.no/pipermail/pyrex/2007-May/002372.html
 
 http://trac.cython.org/cython_trac/ticket/84
+
+locals() and globals() functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+http://trac.cython.org/cython_trac/ticket/85
+http://trac.cython.org/cython_trac/ticket/86
