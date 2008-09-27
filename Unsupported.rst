@@ -34,11 +34,6 @@ Support for statically declaring types such as ``list`` and ``dict`` and ``seque
 
 This needs to be well thought-out, and I think Pyrex has some plans along these lines as well.
 
-Context blocks
-^^^^^^^^^^^^^^
-
-Using the ``with`` keyword as documented in [http://www.python.org/dev/peps/pep-0343/ PEP 343]
-
 Modulo '%' operation on floats
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
