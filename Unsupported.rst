@@ -5,11 +5,6 @@ Unsupported Python Features
 
 One of our goals is to make Cython as compatible as possible with standard Python. This page lists the things that work in Python but not in Cython.
 
-from module import *
-^^^^^^^^^^^^^^^^^^^^
-
-This relies on at-runtime insertion of objects into the current namespace and probably will be one of the few features never implemented (as any implementation would be very slow). However, there is the ``--pre-import`` option with treats all un-declared names as coming from the specified module, which has the same effect as putting "from module import *" at the top-level of the code. Note: the one difference is that builtins cannot be overriden in this way, as the 'pre-import' scope is even higher than the builtin scope.
-
 Nested def statements
 ^^^^^^^^^^^^^^^^^^^^^
 
