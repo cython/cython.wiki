@@ -17,10 +17,14 @@ Nested def statements
 
 (work in progress) This relies on functional closures
 
+http://trac.cython.org/cython_trac/ticket/82
+
 Generators
 ^^^^^^^^^^
 
 Using the ``yield`` keywords. (work in progress) This relies on functional closures
+
+http://trac.cython.org/cython_trac/ticket/83
 
 Support for builtin types
 ^^^^^^^^^^^^^^^^^^^^^^^^^
