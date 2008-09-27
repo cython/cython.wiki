@@ -16,19 +16,6 @@ List Comprehensions
  Looping is optimized if A is a list. Also, use the for ... from syntax too, e.g.
  ``[i*i for i from 0 <= i < 10]``
 
-In-place operators
-^^^^^^^^^^^^^^^^^^
-
- The following is now legal
- {{{
- x += 10
- }}}
- for all single-character operators, for both python and cdef variables. Side effects behave properly, i.e. for
- {{{
- L[foo()] += bar()
- }}}
- foo is called exactly once, before bar.
-
 Conditional expressions "x if b else y" (python 2.5)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -82,6 +69,22 @@ Assignment on declaration (e.g. "cdef int spam = 5")
  6
  8
  }}}
+
+Note the range conversion below.
+
+Automatic range conversion
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ This will convert statements of the form ``for i in range(...)``
+ to ``for i from ...`` when i is any cdef'd integer type, and the direction
+ (i.e. sign of step) can be determined.
+
+ WARNING: This may change the symantics if the range causes assignment to
+ i to overflow. Specifically, if this option is set, an error will be
+ raised before the loop is entered, wheras without this option the loop
+ will execute until a overflowing value is encountered. If this affects you
+ change ``Cython/Compiler/Options.py`` (eventually there will be a better
+ way to set this).
 
 Boolean int type (e.g. it acts like a c int, but coerces to/from python as a boolean)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -166,21 +169,6 @@ A.foo(x) # will call A's implementation whether overridden or not
 
  See [:EarlyBindingForSpeed] for explanation and usage tips.
 
-(Optional) automatic range conversion
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- {{{
- $cython --convert-range
- }}}
- This will convert statements of the form ``for i in range(...)``
- to ``for i from ...`` when i is any cdef'd integer type, and the direction
- (i.e. sign of step) can be determined.
-
- WARNING: This may change the symantics if the range causes assignment to
- i to overflow. Specifically, if this option is set, an error will be
- raised before the loop is entered, wheras without this option the loop
- will execute until a overflowing value is encountered.
-
 More friendly type casting
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -227,7 +215,7 @@ Note: this also demonstrates how cpdef functions can override cdef functions.
 Function pointers in structs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Functions declared in structs are automatically converted to function pointers for convenience.
+Functions declared in structs are automatically converted to function pointers for convenience (especially handy when defining C++ classes).
 
 C++ Exception handling
 ^^^^^^^^^^^^^^^^^^^^^^
