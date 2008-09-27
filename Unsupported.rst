@@ -26,13 +26,6 @@ Using the ``yield`` keywords. (work in progress) This relies on functional closu
 
 http://trac.cython.org/cython_trac/ticket/83
 
-Support for builtin types
-^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Support for statically declaring types such as ``list`` and ``dict`` and ``sequence`` should be provided, and optimized code produced.
-
-This needs to be well thought-out, and I think Pyrex has some plans along these lines as well.
-
 Modulo '%' operation on floats
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -56,3 +49,5 @@ somewhere is the source file and then using
     a = fmod(b,c)
 
 See http://lists.copyleft.no/pipermail/pyrex/2007-May/002372.html
+
+http://trac.cython.org/cython_trac/ticket/84
