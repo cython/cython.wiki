@@ -242,3 +242,8 @@ Source code encoding
 ^^^^^^^^^^^^^^^^^^^^
 
 Cython supports [http://www.python.org/dev/peps/pep-3120/ PEP 3120] and [http://www.python.org/dev/peps/pep-0263/ PEP 263], i.e. you can start your Cython source file with an encoding comment and generally write your source code in UTF-8. This impacts the encoding of byte strings and the conversion of unicode string literals like ``u'abcd'`` to unicode objects.
+
+Automatic ``typecheck``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Rather than introducing a new keyword ``typecheck`` as explained in the Pyrex docs at [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/special_methods.html], Cython emits a (non-spoofable and faster) typecheck whenever isinstance is used with an extension type as the second parameter.
