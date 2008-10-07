@@ -2,10 +2,10 @@
 Generate C switch if possible
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: DagSverreSeljebotn
- * Status: Implemented but not enabled: http://hg.cython.org/cython-devel/rev/1d29f9d0611f
+ * Author: DagSverreSeljebotn, Robert Bradshaw
+ * Status: Implemented
 
-This is easily implemented, but then again the gains are probably small as well.
+This is easily implemented, but then again the gains are probably small in many cases.
 
 StefanBehnel: This is actually non-trivial in a couple of cases, but the gain depends on the C compiler and can be quite noticeable.
 
