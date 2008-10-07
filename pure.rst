@@ -108,3 +108,5 @@ There are numerous types builtin to the ``cython`` module. One has all the stand
     char, short, int, long, longlong
 
 as well as their unsigned versions ``uchar, ushort, uint, ulong, ulonglong``. One also has ``bint`` and ``Py_ssize_t``. For each type, one has pointer types ``p_int, pp_int, ...``, up to three levels deep in interpreted mode, and infinitely deep in compiled mode. The Python types ``int, long`` and ``bool`` are interpreted as c ``int, long`` and ``bint`` respectively. Also, the python types ``list, dict, tuple, ...`` may be used, as well as any user defined types.
+
+Pointer types may be constructed with ``cython.pointer(cython.int)``, and arrays as ``cython.int[10]``. A limited attempt is made to emulate these more complex types, but only so much can be done from the Python language.
