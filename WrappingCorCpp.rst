@@ -21,7 +21,7 @@ http://cython.org/
 
 The same as Pyrex, but some new nice features added, see DifferencesFromPyrex for details.
 
-Projects: [http://www.riverbankcomputing.co.uk/pykde/index.php SAGE]
+Projects: [http://www.sagemath.org/ SAGE]
 
 SWIG
 ^^^^
