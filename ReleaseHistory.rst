@@ -148,8 +148,7 @@ Date: 2007-10-11
  * Class-level executable bodies for cdef classes, including a working classmethod()
  * RichCmp instead of Cmp for <, <=, ==, ... operators (for consistency with interpreted python)
  * interned integer constants
- * several bug fixes (of which there is some overlap with the recent
-Pyrex release) and optimizations.
+ * several bug fixes (of which there is some overlap with the recent Pyrex release) and optimizations.
 
 There is also a new experimental type of function, rdef (formerly
 cdef overridable, but the syntax is still up for debate), which is a
