@@ -74,6 +74,7 @@ Project Goals
 Documentation
 ^^^^^^^^^^^^^
 
+ * See http://docs.cython.org/.
  * Official Pyrex [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/LanguageOverview.html Language Overview] (note the [http://www.cython.org/hg/cython changes] though).
   * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/extension_types.html Extension Types]
   * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/sharing.html Sharing Declarations Between Pyrex Modules]
