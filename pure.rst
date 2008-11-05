@@ -63,7 +63,7 @@ cdef MyStruct a
  * **typedef** creates a new type
 
   {{{
-T = typedef(cython.p_int)   # ctypedef int* T
+T = cython.typedef(cython.p_int)   # ctypedef int* T
 
  * **compiled** is a special variable which is set to ``True`` when the compiler runs, and ``False`` in the interpreter. Thus the code
 
