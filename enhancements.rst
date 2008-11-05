@@ -72,11 +72,11 @@ CEP 9xx - Cython internals
 
 Changes in the internal Cython implementation.
 
- * [:enhancements/parsetreetransforms: CEP 901 - Seperate code tree transforms]
+ * [:enhancements/parsetreetransforms: CEP 901 - Separate code tree transforms]
  * [:enhancements/Parser: CEP 902 - Build parser from grammar file]
  * [:enhancements/Ast: CEP 903 - Abstract syntax treeAST]
  * [:enhancements/FlowGraph: CEP 904 - Control flow graph]
- * [:enhancements/phaseseperation: CEP 905 - Seperate phases]
+ * [:enhancements/phaseseperation: CEP 905 - Separate phases]
 
 Exploring new concepts
 ^^^^^^^^^^^^^^^^^^^^^^
