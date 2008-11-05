@@ -13,8 +13,6 @@ Development of Cython is mainly motivated by the needs of [http://www.sagemath.o
 
 ----
 
- * [http://www.cython.org/Cython-0.9.8.zip Download Cython 0.9.8] (released 2008-06-12; Python Software Foundation License)
-
 Quick Links
 ^^^^^^^^^^^
 
@@ -35,6 +33,7 @@ Quick Links
   * [:quickstart: Getting started]
   * [:tutorials/numpy: Tutorial for NumPy users]
   * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
+  * [:pure: Writing Cython programs in pure Python]
   * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
   * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
   * [:WrappingNumpy: Helpful notes for accessing numpy arrays from C]
@@ -81,6 +80,7 @@ Documentation
   * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/FAQ.html FAQ]
   * [http://ldots.org/pyrex-guide/ Quick Guide to Pyrex] from Michael JasonSmith.
  * CategoryCythonDoc lists pages that are related to Cython documentation.
+ * [:pure: Pure Python mode]
  * SAGE Days 4 talk highlighting some of the [http://cython.org/talks/SageX.pdf differences between Pyrex and SageX] (the predecessor of Cython).
 ----
 
