@@ -388,7 +388,7 @@ The future
 
 These are some points to consider for further development. All points listed here has gone through a lot of thinking and planning already; still they may or may not happen depending on available developer time and resources for Cython.
 
- 1. Support for efficient access to structs/records stored in arrays; currently only primitive types are allowed.
+ 1. Support for efficient access to structs/records stored in arrays; currently only primitive types are allowed (but see http://trac.cython.org/cython_trac/ticket/56).
  1. Support for efficient access to complex floating point types in arrays. The main obstacle here is getting support for efficient complex datatypes in Cython.
  1. Calling NumPy/SciPy functions currently has a Python call overhead; it would be possible to take a short-cut from Cython directly to C. (This does however require some isolated and incremental changes to those libraries; mail the Cython mailing list for details).
  1. Efficient code that is generic with respect to the number of dimensions. This can probably be done today by calling the NumPy C multi-dimensional iterator API directly; however it would be nice to have for-loops over ``enumerate`` and ``ndenumerate`` on NumPy arrays create efficient code.
