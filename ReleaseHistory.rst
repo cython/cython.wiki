@@ -1,5 +1,22 @@
 There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version.
 
+0.10
+^^^^
+
+Date: 2008-11-09
+
+There are lots of new features, most notably pure python compatible
+syntax for cython declarations, improved buffer support, better
+Python 3.0 support, and some major re-factoring of temporary
+allocation and code generation. There are also many bug fixes and
+optimizations.
+
+[http://trac.cython.org/cython_trac/query?group=component&milestone=0.10 Changelog]
+
+[http://cython.org/Cython-0.10.tar.gz Cython-0.10.tar.gz]
+[http://cython.org/Cython-0.10.zip Cython-0.10.zip]
+[http://article.gmane.org/gmane.comp.python.cython.devel/3534 Announcement]
+
 0.9.8.1
 ^^^^^^^
 
