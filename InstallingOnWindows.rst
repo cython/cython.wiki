@@ -18,8 +18,10 @@ MinGW Compiler
 distutils.cfg (if you already don't have it) in your \PythonXY\Lib\distutils
 and add to it the following lines:
 
-[build]
-compiler = mingw32
+::
+
+    [build]
+    compiler = mingw32
 
 Installing Cython
 ^^^^^^^^^^^^^^^^^
