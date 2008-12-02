@@ -106,3 +106,8 @@ There are numerous types builtin to the ``cython`` module. One has all the stand
 One also has ``bint`` and ``Py_ssize_t``. For each type, one has pointer types ``p_int, pp_int, ...``, up to three levels deep in interpreted mode, and infinitely deep in compiled mode. The Python types ``int, long`` and ``bool`` are interpreted as c ``int, long`` and ``bint`` respectively. Also, the python types ``list, dict, tuple, ...`` may be used, as well as any user defined types.
 
 Pointer types may be constructed with ``cython.pointer(cython.int)``, and arrays as ``cython.int[10]``. A limited attempt is made to emulate these more complex types, but only so much can be done from the Python language.
+
+Decorators
+^^^^^^^^^^
+
+We have settled on ``@cython.cclass`` for the cdef class decorators, and ``@cython.cfunc`` and ``@cython.ccall`` for cdef and cpdef functions (respectively). http://codespeak.net/pipermail/cython-dev/2008-November/002925.html
