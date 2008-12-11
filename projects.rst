@@ -10,6 +10,9 @@ Projects using Cython
  * [http://plasticity.googlecode.com Plasticity] Synaptic Modification in Rate-Based Neurons (simulation package)
  * [http://www.astro.rug.nl/~gipsy GIPSY] Interactive package for the processing and display of astronomical data
  * [http://github.com/retep/tuke/tree/master Tuke] an electrical design automation library
- * [http://mpi4py.googlecode.com/ petsc4py] (some more code [http://petsc.cs.iit.edu/petsc4py/petsc4py-dev/ here])
  * [http://trac.gispython.org/lab/wiki/WorldMill WorldMill] GIS geospatial feature interface
+ * [http://mpi4py.googlecode.com/ mpi4py] MPI for Python
+ * [http://petscpy.googlecode.com/ petsc4py] PETSc for Python
+ * [http://slepc4py.googlecode.com/ slepc4py] SLEPc for Python
+ * [http://tao4py.googlecode.com/ tao4py] TAO for Python
  * others...
