@@ -12,7 +12,7 @@ Projects using Cython
  * [http://github.com/retep/tuke/tree/master Tuke] an electrical design automation library
  * [http://trac.gispython.org/lab/wiki/WorldMill WorldMill] GIS geospatial feature interface
  * [http://mpi4py.googlecode.com/ mpi4py] MPI for Python
- * [http://petscpy.googlecode.com/ petsc4py] PETSc for Python
+ * [http://petsc4py.googlecode.com/ petsc4py] PETSc for Python
  * [http://slepc4py.googlecode.com/ slepc4py] SLEPc for Python
  * [http://tao4py.googlecode.com/ tao4py] TAO for Python
  * others...
