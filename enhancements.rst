@@ -90,3 +90,5 @@ Exploring new concepts
  * [:enhancements/pex: If and how to intregrate stuff from PEX]
 
  * [:enhancements/parallel: Parallel execution support]
+
+ * Supporting C-level conditional compilation (e.g. emitting #ifdef)
