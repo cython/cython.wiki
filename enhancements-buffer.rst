@@ -8,7 +8,7 @@ Efficient indexing of objects supporting the Python buffer interface
 Overview
 ^^^^^^^^
 
-This is a feature which allow convenient use of the buffer API found in Python 3. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary). For Python 2, the same end-result is faked through a Cython-specific mechanism.
+This is a feature which allows convenient use of the buffer API found in Python 3. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary). For Python 2, the same end-result is faked through a Cython-specific mechanism.
 
 See also the [http://www.python.org/dev/peps/pep-3118/ PEP-3118 (Python buffers)].
 
