@@ -50,9 +50,9 @@ Suggested plan:
  1. Write a test-case (like the above code), using perhaps only + at first. It will of course fail to compile.
  1. Add a complex datatype to ``PyrexTypes.py``
  1. Add support for the ``complex`` keyword to ``Parsing.py``.
- 1. Make sure that complex literals (like ``3 + 3j``) gets typed as this primitive complex type.
+ 1. Have a look at ``ImagNode`` in ``ExprNodes.py``. It should no longer construct a Python object directly -- instead it should construct an object of the type added in step 3. This should follow the pattern in ``FloatNode`` mostly.
+   1. To do this, one must add "type coercion" to correctly coerce the new complex type to Python complex float objects.
  1. Modify ``BinaryOpNode`` in ``ExprNodes.py`` to add complex types as a case and call the appropriate arithmetic macros
- 1. Modify "type coercion" to correctly coerce the new complex types to Python complex float objects.
 
 3. Possible variable value analysis
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
