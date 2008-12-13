@@ -15,4 +15,5 @@ Projects using Cython
  * [http://petsc4py.googlecode.com/ petsc4py] PETSc for Python
  * [http://slepc4py.googlecode.com/ slepc4py] SLEPc for Python
  * [http://tao4py.googlecode.com/ tao4py] TAO for Python
+ * [http://www.canonware.com/Crux/ Crux] Software toolkit for molecular phylogenetic inference
  * others...
