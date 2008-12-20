@@ -16,8 +16,8 @@ usually means that Greg refactors or rewrites them his own way, which implies
 that he first has to find the time to do so.
 
 So Cython can afford to be more agile and advanced, but not always mainline
-with respect to future Pyrex versions. It usually follows in compatibility
-once Pyrex implements a comparable feature, though.
+with respect to future Pyrex versions.
+However, both Greg Ewing and the Cython developers make reasonable effort to maintain compatability.
 
 Today, cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
 
@@ -26,8 +26,7 @@ Today, cython is an advanced version of Pyrex that has several additions already
            3. Optimized looping (for blah in blah: is much faster in Cython)
            4. Better support for module imports: import a.b.cython_module
 
-The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that
-existing code may have to be made.
+The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made.
 
 To you as a user this means that if you use Cython today, you can write your
 code a lot cleaner and simpler now as you can rely on Cython to optimise it
@@ -37,10 +36,10 @@ changes in the near or far future if you want to go back to a future Pyrex
 version or want to support a future Cython version that followed a syntactic
 change made in Pyrex.
 
-Note that Cython now follows a 4-digit versioning scheme that keeps the
-corresponding Pyrex version in the first three digits. So you can see it
-immediately when it incorporates the changes of a new Pyrex version.
-This may change when Cython reaches full Python compatibility (the 1.0 goal).
+Cython used to follow a 4-digit versioning scheme that keeps the
+corresponding Pyrex version in the first three digits.
+As most of the development in Cython is now completely independent from
+what is going on with Pyrex, we have broken with this scheme.
 
 -------------------------------------------------------------------------
 
