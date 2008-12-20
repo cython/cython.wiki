@@ -49,3 +49,16 @@ Also there is an issue with overflows. For instance consider this:
 This should raise an exception after 255 iterations, not raise an exception before or overflow. A quick way to do this could be to check if ``idx <= 0`` after the increment, which should be true only after an overflow both for signed and unsigned.
 
 If idx is a Python object no check is needed, and furthermore, if it is a 32-bit int then one might consider disabling the check with a command-line "-fno-unlikely-overflow-checks" or similar, but I digress...)
+
+zip
+^^^
+
+The above ``enumerate()`` transform might also be considered a special case of a more general ``zip()`` transform, as ``enumerate(it)`` is only ``zip(count(),it)``. So this boils down to transforming
+
+::
+
+    #!python
+    for a,b,...,z in zip(A,B,...,Z): # same number of targets and arguments to zip()
+       ...
+
+into a while-loop with separate evaluations for each iterator/target pair.
