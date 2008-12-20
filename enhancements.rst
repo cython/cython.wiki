@@ -66,6 +66,7 @@ CEP 6xx - Optimizations
 Generating smarter output C code.
 
  * [:enhancements/switch: CEP 601 - Generate C switch statements] (Done)
+ * [:enhancements/forin: CEP 602 - Optimizing various for..in-constructs]
 
 CEP 9xx - Cython internals
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -85,7 +86,6 @@ Exploring new concepts
  * [:enhancements/uneval: The uneval psuedo-function (unifying metaprogramming approaches)]
  * [:enhancements/runtimectypes: An approach to ctypes/types in numpy]
  * [:enhancements/assumptions: Assumptions]
- * [:enhancements/forin: (will be CEP 602?) - Optimizing various for..in-constructs]
 
  * [:enhancements/pex: If and how to intregrate stuff from PEX]
 
