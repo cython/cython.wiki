@@ -2,7 +2,12 @@
 Optimizing for..in constructs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This page is created mostly to note down some thoughts coming from prototyping an enumerate transform. They were noted in a [http://comments.gmane.org/gmane.comp.python.cython.devel/1532?set_lines=100000 mailing list discussion] in May 2008.
+Cython already contains optimisations for a couple of common for-in loop constructs:
+
+ * ``for ... in range()`` will result in a C for-loop if the run variable is declared as a C integer.
+ * ``for ... in some_dict``, including the ``.iter*()`` methods, will result in a while-loop over ``PyDict_Next()``
+
+This page was created mostly to note down some thoughts coming from prototyping an enumerate transform. They were noted in a [http://comments.gmane.org/gmane.comp.python.cython.devel/1532?set_lines=100000 mailing list discussion] in May 2008.
 
 enumerate
 ^^^^^^^^^
@@ -35,7 +40,7 @@ Of course, the problem is in the details, namely accessing the idx variable afte
       File "<stdin>", line 1, in <module>
     NameError: name 'idx2' is not defined
 
-So it looks like this must be transformed into a while-construct with manual iterator handling. (Though it should still be an ideal transform example, but may need to boost transforms somewhat first :-) ).
+So it looks like this must be transformed into a while-construct with manual iterator handling. (Though it should still be an ideal transform example, but may need to boost transforms somewhat first :) ).
 
 Also there is an issue with overflows. For instance consider this:
 
