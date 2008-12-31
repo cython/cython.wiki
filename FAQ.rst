@@ -6,107 +6,73 @@ Cython FAQ
 What is the relation between Cython and Pyrex? Are the barriers between the two based on technical direction? Differing goals?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Somewhat. Cython is much more open to extensions than Pyrex. Greg usually says
-that he's still "designing" Pyrex as a language, so he will sometimes reject
-patches for design reasons that solve practical problems in a practical way,
-and that therefore find (or found) their way into Cython. Eventually, these
-features might still make it into Pyrex in one way or another, but that
-usually means that Greg refactors or rewrites them his own way, which implies
-that he first has to find the time to do so.
+**Answer**: Somewhat. Cython is much more open to extensions than Pyrex. Greg usually says that he's still "designing" Pyrex as a language, so he will sometimes reject patches for design reasons that solve practical problems in a practical way, and that therefore find (or found) their way into Cython. Eventually, these features might still make it into Pyrex in one way or another, but that usually means that Greg refactors or rewrites them his own way, which implies that he first has to find the time to do so.
 
-So Cython can afford to be more agile and advanced, but not always mainline
-with respect to future Pyrex versions.
-However, both Greg Ewing and the Cython developers make reasonable effort to maintain compatability.
+So Cython can afford to be more agile and advanced, but not always mainline with respect to future Pyrex versions.  However, both Greg Ewing and the Cython developers make reasonable effort to maintain compatability.
 
 Today, cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
 
-           1. Conditional expressions (a if blah else b)
-           2. List comprehensions
-           3. Optimized looping (for blah in blah: is much faster in Cython)
-           4. Better support for module imports: import a.b.cython_module
-
+ 1. Conditional expressions (a if blah else b)
+ 1. List comprehensions
+ 1. Optimized looping (for blah in blah: is much faster in Cython)
+ 1. Better support for module imports: import a.b.cython_module
 The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made.
 
-To you as a user this means that if you use Cython today, you can write your
-code a lot cleaner and simpler now as you can rely on Cython to optimise it
-for you in a lot of ways that you do not have to care about. But if you use
-Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code
-changes in the near or far future if you want to go back to a future Pyrex
-version or want to support a future Cython version that followed a syntactic
-change made in Pyrex.
+To you as a user this means that if you use Cython today, you can write your code a lot cleaner and simpler now as you can rely on Cython to optimise it for you in a lot of ways that you do not have to care about. But if you use Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code changes in the near or far future if you want to go back to a future Pyrex version or want to support a future Cython version that followed a syntactic change made in Pyrex.
 
-Cython used to follow a 4-digit versioning scheme that keeps the
-corresponding Pyrex version in the first three digits.
-As most of the development in Cython is now completely independent from
-what is going on with Pyrex, we have broken with this scheme.
+Cython used to follow a 4-digit versioning scheme that keeps the corresponding Pyrex version in the first three digits.  As most of the development in Cython is now completely independent from  what is going on with Pyrex, we have broken with this scheme.
 
--------------------------------------------------------------------------
+----------
 
 Can Cython generate C code for classes?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Yes, these classes become fully fledged Python classes.
+**Answer**: Yes, these classes become fully fledged Python classes.
 
--------------------------------------------------------------------------
+----------
 
 Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: [:/cdef_derive: Yes it is]. The only exception is the type PyStringObject (str), which can only be subtyped by Python classes (not cdef classes). However, you can subtype PyUnicodeObject instead.
+**Answer**: [:FAQ/cdef derive:Yes it is]. The only exception is the type ``PyStringObject`` (str), which can only be subtyped by Python classes (not cdef classes). This is considered a [http://trac.cython.org/cython_trac/ticket/152 bug]. However, you can subtype ``PyUnicodeObject`` instead.
 
--------------------------------------------------------------------------
+----------
 
 Can I place the output under the BSD licence, or does it have to be the python-licence as well?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-You can use the output of Pyrex/Cython however you like (and lincense
-it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
+**Answer**: You can use the output of Pyrex/Cython however you like (and lincense it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
 
-More details:
-The Python License is different from the GPL used for GCC, for
-example. GCC requires a special exception clause for its output as it
-is *linked* against the library part of GCC, i.e. against GPL
-software, which triggers the GPL restrictions.
+More details: The Python License is different from the GPL used for GCC, for example. GCC requires a special exception clause for its output as it is *linked* against the library part of GCC, i.e. against GPL software, which triggers the GPL restrictions.
 
-Pyrex doesn't do anything similar, and linking against Python is not
-restricted by the Python License, so the output belongs to the User,
-no other rights or restrictions involved.
+Pyrex doesn't do anything similar, and linking against Python is not restricted by the Python License, so the output belongs to the User, no other rights or restrictions involved.
 
-Also, all of the copyright holders of Pyrex/Cython stated in mailing
-list that people are allowed to use the output of Pyrex/Cython however
-they would like.
+Also, all of the copyright holders of Pyrex/Cython stated in mailing list that people are allowed to use the output of Pyrex/Cython however they would like.
 
--------------------------------------------------------------------------
+----------
 
 ''Why does ** on int literals not work (as it seems to do in Pyrex)?''
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much
-discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
+The fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
 
 This is the only case I can think of that valid Pyrex is not valid Cython.
 
--------------------------------------------------------------------------
+----------
 
 How to pass string buffers that may contain 0 to Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-There currently is no way of doing this directly into C code. You will have to
-accept the string buffer as an object. For efficient work with it, through a
-char *data, int size pair, you need to cimport Python C/API.
+**Answer**: There currently is no way of doing this directly into C code. You will have to accept the string buffer as an object. For efficient work with it, through a char *data, int size pair, you need to cimport Python C/API.
 
 See the following example code:
 
 ::
 
+    #!python
         cdef extern from "Python.h":
             object PyString_FromStringAndSize(char *v, int len)
             int PyString_AsStringAndSize(object obj, char **buffer, Py_ssize_t* length) except -1
-    
         #copy a string by converting it to C values and back
         cdef copyString(object input_string):
             cdef char *buffer
@@ -114,13 +80,12 @@ See the following example code:
             PyString_AsStringAndSize(input_string, &buffer, &len)
             return PyStringFromStringAndSize(buffer, len) #return a new string object
 
--------------------------------------------------------------------------
+----------
 
 Can Cython create objects or apply operators to locally created  objects as pure C code?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
+**Answer**: No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
 
 If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
 
@@ -129,7 +94,6 @@ To get an equivalent of the ``__new__()`` technique, you can define this PY_NEW 
 ::
 
     /* in FILE "theheader.h" */
-    
     #define PY_NEW(T) \
          (((PyTypeObject*)(T))->tp_new( \
                  (PyTypeObject*)(T), __pyx_empty_tuple, NULL))
@@ -138,15 +102,14 @@ and then define it as a Cython function as follows:
 
 ::
 
+    #!python
     cdef class ExampleClass:
         cdef int _value
         def __init__(self):
             raise TypeError("This class cannot be instantiated from Python")
-    
     cdef extern from "theheader.h":
         # macro call to 't->tp_new()' for fast instantiation
         cdef ExampleClass NEW_EXAMPLE_CLASS "PY_NEW" (object t)
-    
     cdef ExampleClass _factory():
         cdef ExampleClass instance
         instance = NEW_EXAMPLE_CLASS(ExampleClass)
@@ -155,26 +118,22 @@ and then define it as a Cython function as follows:
 
 This is the fastest way to instantiate an extension class, even without a call to ``__init__``. Note: while all Python class members will be initialised to None, you have to take care to initialise the C members. A factory function is a good place to do so.
 
--------------------------------------------------------------------------
+----------
 
 Why does Cython not always give errors for uninitialized variables?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Cython does some static checks for variable initialization before use during
-compile time, but these are very basic, as Cython has no definite knowledge
-what paths of code will be taken at runtime:
+**Answer**: Cython does some static checks for variable initialization before use during  compile time, but these are very basic, as Cython has no definite knowledge  what paths of code will be taken at runtime:
 
 Consider the following
 
 ::
 
+    #!python
     def testUnboundedLocal1():
        if False:
           c = 1
-    
        print c
-    
     def testUnboundedLocal2():
        print c
 
@@ -184,75 +143,63 @@ With CPython, both functions lead to the following exception:
 
     NameError: global name 'c' is not defined
 
-With Cython, the first variant prints "None", the second variant leads to a
-compile time error. Both behaviours differ from CPython's.
+With Cython, the first variant prints "None", the second variant leads to a  compile time error. Both behaviours differ from CPython's.
 
 This is considered a BUG and will change in the future.
 
--------------------------------------------------------------------------
+----------
 
 How well is Unicode supported?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-The support for Unicode is as good as CPythons, as long as you are using
-Unicode. But there is no C type available for Unicode strings and treating
-them as char * is not going to be correct.
+**Answer**: The support for Unicode is as good as CPythons, as long as you are using  Unicode. But there is no C type available for Unicode strings and treating  them as char * is not going to be correct.
 
--------------------------------------------------------------------------
+----------
 
 Can I use builtins like len() with the C type char *?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Yes you can. But the generated code will be inefficient, as len() only works
-on Python strings, so a temporary object needs to be created. It's better to
-use strlen() instead.
+**Answer**: Yes you can. But the generated code will be inefficient, as len() only works  on Python strings, so a temporary object needs to be created. It's better to  use strlen() instead.
 
--------------------------------------------------------------------------
+----------
 
 How can I interface numpy arrays using Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Follow the example: http://wiki.cython.org/WrappingNumpy
+**Answer**: Follow the example: http://wiki.cython.org/WrappingNumpy
 
--------------------------------------------------------------------------
+----------
 
 Is it possible to call my Python code from C?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
+**Answer**:  Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
 
--------------------------------------------------------------------------
+----------
 
 What is the difference between a .pxd and .pxi file? When should either be used?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-SHORT **Answer**:
-One should (almost) always use .pxd files.
+SHORT **Answer**:  One should (almost) always use .pxd files.
 
-MEDIUM **Answer**:
-A .pxd files are lists of declarations, .pxi files are textually included, and their use for declarations is a historical artifact of the way common declarations were shared before .pxd files existed.
+MEDIUM **Answer**:  A .pxd files are lists of declarations, .pxi files are textually included, and their use for declarations is a historical artifact of the way common declarations were shared before .pxd files existed.
 
-LONG **Answer**:
-A .pxd file is a declaration file, and is used to declare classes, methods, etc. in a C extension module, (typically as implemented in a .pyx file of the same name). It can contain declarations only, i.e. no executable statements. One can ``cimport`` things from .pxd files just as one would import things in Python. Two separate modules cimporting from the same .pxd file will receive identical objects.
+LONG **Answer**:  A .pxd file is a declaration file, and is used to declare classes, methods, etc. in a C extension module, (typically as implemented in a .pyx file of the same name). It can contain declarations only, i.e. no executable statements. One can ``cimport`` things from .pxd files just as one would import things in Python. Two separate modules cimporting from the same .pxd file will receive identical objects.
 
 A .pxi file is an include file and is textually included (similar to the C ``#include`` directive) and may contain any valid Cython code at the given point in the program. It may contain implementations (e.g. common cdef inline functions) which will be copied into both files. For example, this means that if I have a class A declared in a.pxi, and both b.pyx and c.pyx do ``include a.pxi`` then I will have two distinct classes b.A and c.A. Interfaces to C libraries (including the Python/C API) have usually been declared in .pxi files (as they are not associated to a specific module). It is also re-parsed at every invocation.
 
 Now that "cimport *" can be used, there is no reason to use .pxi files for external declarations.
 
--------------------------------------------------------------------------
+----------
 
 How do I access native Python file objects?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-See this small example of how to access Python file objects:
+**Answer**:  See this small example of how to access Python file objects:
 
 ::
 
+    #!python
     # Idiom for accessing Python files.
     # First, declare the Python macro to access files:
     cdef extern from "Python.h":
@@ -275,6 +222,7 @@ with simple test:
 
 ::
 
+    #!python
     import sys
     import file_example
     x = file_example.ExampleUsingFile()
@@ -296,14 +244,12 @@ How do I declare a global variable?
 How do I use 'const'?
 ^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:
-Cython doesn't support const directly but you can get it to compile it into the C source code:
+**Answer**: Cython doesn't support const directly but you can get it to compile it into the C source code:
 
 ::
 
     cdef extern from *:
         ctypedef char* const_char_ptr "const char*"
-    
     cdef public void foo_c(const_char_ptr s):
         print s
 
@@ -316,5 +262,6 @@ Will generate this C code:
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
+
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
  * To accompany the bug tracker: https://answers.launchpad.net/cython/
