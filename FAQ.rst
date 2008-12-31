@@ -149,7 +149,7 @@ and then define it as a Cython function as follows:
     
     cdef ExampleClass _factory():
         cdef ExampleClass instance
-        instance = NEW_EXAMPLE_CLASS(MyClass)
+        instance = NEW_EXAMPLE_CLASS(ExampleClass)
         instance._value = 1
         return instance
 
