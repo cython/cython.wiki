@@ -52,3 +52,17 @@ Pure Python syntax only could still be supported by using type coercion though.
 Robertwb: The case above would result in a compile-time error, the only "conversion-on-assignments" that happen automatically are ones that are non-destructive.
 
 DagSverreSeljebotn: Looks like I'm assuming too much now and then (regarding locals() as well), I'll try to be more careful. (Of course, I should have known, that's kind of the way it is in C when I just stop and think about it.)
+
+MarkLodato: To address the above concerns, what about having a single Python object containing all the C variables?  Then you can use __setattr__ in Python to achieve the same effects as in Cython.  For example:
+
+::
+
+    def test(x : cython.types.int):
+        c = cython.c_var(
+            i = cython.types.int,
+            f = cython.types.float
+            )
+        c.i = x    # OK
+        c.f = x    # ERROR
+
+The downside would be that all your C variables have an annoying "c." prefix.  I'm not sure how to use this to fix the problem with function arguments ("x" in this case).
