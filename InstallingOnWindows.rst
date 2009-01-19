@@ -59,7 +59,7 @@ Luckily, Python 2.5 (but not all the previous versions)
 comes with a libpython25.a file in the Python25\libs dir (the same folder of python25.lib).
 (FabrizioM: also python25 x64 version is missing the libpython25.a file ... )
 
-but if you recive an error like
+but if you receive an error like
 
 ::
 
@@ -76,7 +76,7 @@ Here it is how to do it:
 
 In this procedure we will assume:
   1. Python version is 2.4 and is installed on C:/Python24/ (default)
-  1. Mingw Is allready setup
+  1. Mingw Is already setup
   1. dlltool works (dlltool is part of MinGW utilities)
 Same steps applies to different python version, just change 24 to your XX version.
 
