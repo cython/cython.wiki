@@ -16,4 +16,5 @@ Projects using Cython
  * [http://slepc4py.googlecode.com/ slepc4py] SLEPc for Python
  * [http://tao4py.googlecode.com/ tao4py] TAO for Python
  * [http://www.canonware.com/Crux/ Crux] Software toolkit for molecular phylogenetic inference
+ * [http://www.astro.rug.nl/software/kapteyn/ Kapteyn Package] Tools for astronomy (WCS, map plotting, and more)
  * others...
