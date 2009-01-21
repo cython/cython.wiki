@@ -66,3 +66,19 @@ MarkLodato: To address the above concerns, what about having a single Python obj
         c.f = x    # ERROR
 
 The downside would be that all your C variables have an annoying "c." prefix.  I'm not sure how to use this to fix the problem with function arguments ("x" in this case).
+
+*Edit:* For the function arguments, you could pass everything as a single c_var and then have a decorator that packs the arguments for the caller.  For example:
+
+::
+
+    @cython.function({'x' : cython.types.int})
+    def test(args : cython.c_var):
+        c = cython.c_var(
+            i = cython.types.int,
+            f = cython.types.float
+            )
+        c.i = args.x    # OK
+        c.f = args.x    # ERROR
+        args.x = 3.14   # ERROR
+
+It's ugly, but I think it might work...
