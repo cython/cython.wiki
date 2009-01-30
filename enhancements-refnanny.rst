@@ -30,8 +30,9 @@ One can get reference count errors (which are raised as an exception from the fu
 Running with the nanny
 ^^^^^^^^^^^^^^^^^^^^^^
 
+runtests.py has the --refnanny flag to turn on the refnanny (I expect this to be the default shortly). What this does is loading the hook module and compiling modules with CYTHON_REFNANNY defined.
+
+If you want to run it on your own project:
+
  * Cython generates code that can always be run with or without the refnanny -- to run it with, compile the C code with CYTHON_REFNANNY defined.
- * Some boilerplate code is added when entering and exiting all functions (which should compile into nothing when not using the nanny)
- * There's a hook module in Cython/Runtime/refnanny.pyx. For now this is manually compiled with a Linux-only shell script, this must of course be
- done something about.
- * runtests.py has the --refnanny flag to turn on the refnanny (when it is done, I expect this to be the default). What this does is loading the hook module and compiling modules with CYTHON_REFNANNY defined.
+ * When running with it, certain symbols must be available. An implementation for these are present in Cython/Runtime/refnanny.pyx. This module must be a) compiled, b) loaded with the ``RTLD_GLOBAL`` flag, c) immediately imported into the Python process the normal way (so that module initialization can take place).
