@@ -33,5 +33,5 @@ Running with the nanny
  * Cython generates code that can always be run with or without the refnanny -- to run it with, compile the C code with CYTHON_REFNANNY defined.
  * Some boilerplate code is added when entering and exiting all functions (which should compile into nothing when not using the nanny)
  * There's a hook module in Cython/Runtime/refnanny.pyx. For now this is manually compiled with a Linux-only shell script, this must of course be
- done something about. See [1] for more plans for this module.
+ done something about.
  * runtests.py has the --refnanny flag to turn on the refnanny (when it is done, I expect this to be the default). What this does is loading the hook module and compiling modules with CYTHON_REFNANNY defined.
