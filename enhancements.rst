@@ -78,6 +78,7 @@ Changes in the internal Cython implementation.
  * [:enhancements/Ast: CEP 903 - Abstract syntax treeAST]
  * [:enhancements/FlowGraph: CEP 904 - Control flow graph]
  * [:enhancements/phaseseperation: CEP 905 - Separate phases]
+ * [:enhancements/refnanny: CEP 906 - Refnanny]
 
 Exploring new concepts
 ^^^^^^^^^^^^^^^^^^^^^^
