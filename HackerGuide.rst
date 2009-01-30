@@ -13,7 +13,9 @@ The obvious place to start is the [http://hg.cython.org/cython-devel/ source rep
 
 The relevant repositories are:
  * ``cython`` -- The place for minor bugfixes. This should always be "release-ready". Usually minor releases (e.g. a 0.11.4 release) is taken from here as soon as important bugs are fixed.
- * ``cython-devel`` -- The place for new development. Close to a new release (e.g. a 0.12 release), this repository fills about the same role as ``cython`` since there wouldn't be a new minor release and the two trees are likely to have diverged more, making transferring patches more difficult.
+ * ``cython-devel`` -- The place for new development which may break stuff (though one always try to develop in a stable fashion). Close to a new release (e.g. a 0.12 release), this repository fills about the same role as ``cython`` since there wouldn't be a new minor release and the two trees are likely to have diverged more, making transferring patches more difficult.
+
+Often the two trees are not too different; a new release typically comes every third month or so.
 
 The test suite
 ^^^^^^^^^^^^^^
