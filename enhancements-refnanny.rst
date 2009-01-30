@@ -7,11 +7,8 @@ The "refnanny" is a system used while testing Cython, to make sure that no refco
 The basics
 ^^^^^^^^^^
 
- * Many calls to ``Py_INCREF`` etc. are replaced with ``__Pyx_INCREF`` etc. (but
-not in utility code which is in general trusted and doesn't use the nanny)
- * New calls are added: ``__Pyx_GOTREF, __Pyx_GIVEREF, __Pyx_XGIVEREF, __Pyx_XGOTREF`` which
-are called after getting a reference from another function and before
-giving away a reference to a function/array/struct field. I.e:
+ * Many calls to ``Py_INCREF`` etc. are replaced with ``__Pyx_INCREF`` etc. (but not in utility code which is in general trusted and doesn't use the nanny)
+ * New calls are added: ``__Pyx_GOTREF, __Pyx_GIVEREF, __Pyx_XGIVEREF, __Pyx_XGOTREF`` which are called after getting a reference from another function and before giving away a reference to a function/array/struct field. I.e:
 
 ::
 
@@ -24,7 +21,7 @@ giving away a reference to a function/array/struct field. I.e:
     if (!obj) { ... }
     __Pyx_GOTREF(obj)
 
-(Also, XGIVEREF is called on __pyx_r prior to returning.)
+(Also, ``XGIVEREF`` is called on ``__pyx_r`` prior to returning.)
 
 One can get reference count errors (which are raised as an exception from the function) for two reasons:
  * The required calls to ``__Pyx_GOTREF`` and ``__Pyx_GIVEREF`` is missing in a given situation. This is also a "breach of contract" and should be fixed, but there's no need to i.e. make new releases if such bugs are discovered, as they don't impact running code.
