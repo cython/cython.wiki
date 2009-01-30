@@ -4,6 +4,8 @@ Hacker-Guide
 
 How to work on the Cython compiler.
 
+See also DevDocs
+
 Mercurial
 ^^^^^^^^^
 
