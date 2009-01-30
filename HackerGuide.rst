@@ -12,8 +12,8 @@ Mercurial
 The obvious place to start is the [http://hg.cython.org/cython-devel/ source repository]. The Cython source is kept under [http://www.selenic.com/mercurial/wiki/ Mercurial] control. In case you don't know how to use "hg" yet (the command line tool of Mercurial), take a quick look at their [http://www.selenic.com/mercurial/wiki/index.cgi/Tutorial tutorial]. If you know Subversion or CVS, then hg is quite easy to learn. The most important difference is that the repository does not just reside on a server with which you have to interact. Instead, it is part of the source distribution and you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``hg ci``) as you see fit, pull updates from the main repository (``hg pull``) and then collect or select your changes to send them to the mailing list for approval.
 
 The relevant repositories are:
- * ``cython`` -- The place for minor bugfixes. This should always be "release-ready". Usually minor releases (i.e. a 0.10.4 release) is taken from here as soon as important bugs are fixed.
- * ``cython-devel`` -- The place for new development. Close to a new release, this repository fills about the same role as ``cython`` since there wouldn't be a new minor release and the two trees are likely to have diverged more, making transferring patches more difficult.
+ * ``cython`` -- The place for minor bugfixes. This should always be "release-ready". Usually minor releases (e.g. a 0.11.4 release) is taken from here as soon as important bugs are fixed.
+ * ``cython-devel`` -- The place for new development. Close to a new release (e.g. a 0.12 release), this repository fills about the same role as ``cython`` since there wouldn't be a new minor release and the two trees are likely to have diverged more, making transferring patches more difficult.
 
 The test suite
 ^^^^^^^^^^^^^^
