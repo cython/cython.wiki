@@ -17,12 +17,21 @@ This project has big consequences for the user-friendliness of Cython. Currently
 
 This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects.
 
-[codeprojects:controlflow] Project details
+[:codeprojects/controlflow: Project details]
 
-First class C++ support
-^^^^^^^^^^^^^^^^^^^^^^^
+C++ support
+^^^^^^^^^^^
 
-Calling C++ code from Cython is currently possible; but it involves some pretty ugly kludges. The purpose of this project would be to make all of C++ easily callable from Cython.
+Calling trivial C++ functions from Cython is currently well supported. Using some of the higher-level C++ features is also possible; but it involves some ugly work-arounds and only gets us half the way. The purpose of this project would be to make all of C++ easily callable from Cython.
 
-This involves:
- * Language design. A syntax for dealing with C++ objects from within Cython must be established. There's some differences in how Python and C++ programs "feel" which makes this non-trivial (in Python, objects are always heap-allocated).
+This has immediate consequences for the usability of Cython. If C++ template classes were instantiable from Cython, one would immediatiely get access to high quality typed container classes etc. from the C++ standard library. One of the deficiencies of Cython today is that all available container classes only acts on Python objects.
+
+This involves a fair amount of language design. A syntax for dealing with C++ objects from within Cython must be established. There's some differences in how Python and C++ programs "feel" which makes this non-trivial (in Python, objects are always heap-allocated; in C++ they can be stack-allocated). (We have some ideas though.)
+
+Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
+
+[:codeprojects/cpp: Project details]
+
+FORTRAN support
+^^^^^^^^^^^^^^^
+
