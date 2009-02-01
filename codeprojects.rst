@@ -39,7 +39,7 @@ FORTRAN support
 
 FORTRAN already is an important language for numerical programming; while Cython aspires to become one. A good bridge to FORTRAN is therefore necesarry.
 
-FORTRAN (and especially F90) contains some higher-level constructs which should avoid making this a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [http://www.python.org/dev/peps/pep-3118/ Python buffers] and automatic conversion between these would be nice.
+FORTRAN (and especially F90) contains some higher-level constructs which should prevent this from being a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [http://www.python.org/dev/peps/pep-3118/ Python buffers] and automatic conversion between these would be nice.
 
 Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
 
