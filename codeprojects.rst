@@ -47,7 +47,11 @@ The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introdu
 
 [:codeprojects/fortran: Project details]
 
-The current way of passing C arrays
+More numerical features
+^^^^^^^^^^^^^^^^^^^^^^^
 
-This is a relatively small project and could be combined with one of the others.
+There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an aim simply on improving the end-user experience for users from a numerical Python background.
 
+Some of these are potentially controversial, because there is always the danger of language bloat. Making good syntax compromises with the non-numerical part of the Cython community, and try to make new features both generic and Pythonic, is a part of the challenge.
+
+[:codeprojects/numerical: Project details]
