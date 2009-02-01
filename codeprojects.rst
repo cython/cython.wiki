@@ -6,6 +6,8 @@ Possible coding projects within Cython
 
 This is a list of possible larger and reasonably isolated projects within Cython. These could be done either as a summer project (e.g. Google Summer of Code) or perhaps an undergraduate project or master thesis. Please contact the Cython development list if you are interested.
 
+*Note:* Not all items on this list has been voted over by the Cython community, and would need to be subject to such a process before being taken into the language.
+
 The [:enhancements: enhancement specification list] also contains some ideas.
 
 Control flow analysis
@@ -43,7 +45,7 @@ FORTRAN (and especially F90) contains some higher-level constructs which should 
 
 Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
 
-The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython in some ways duplicates each other and share much of the same philosophy, so setting Cython up to become a replacement for ``f2py`` may not be a bad idea long-term.
+The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython and ``f2py`` in some ways duplicates each other and share much of the same philosophy, so setting Cython up to gradually replace ``f2py`` may be a good idea.
 
 [:codeprojects/fortran: Project details]
 
