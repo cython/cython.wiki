@@ -30,8 +30,24 @@ This involves a fair amount of language design. A syntax for dealing with C++ ob
 
 Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
 
+In this project is is probably necesarry to get a good grip on most of Cython's internals. Introducing the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++, will be an important part of the process.
+
 [:codeprojects/cpp: Project details]
 
 FORTRAN support
 ^^^^^^^^^^^^^^^
+
+FORTRAN already is an important language for numerical programming; while Cython aspires to become one. A good bridge to FORTRAN is therefore necesarry.
+
+FORTRAN (and especially F90) contains some higher-level constructs which should avoid making this a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [http://www.python.org/dev/peps/pep-3118/ Python buffers] and automatic conversion between these would be nice.
+
+Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
+
+The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython in some ways duplicates each other and share much of the same philosophy, so setting Cython up to become a replacement for ``f2py`` may not be a bad idea long-term.
+
+[:codeprojects/fortran: Project details]
+
+The current way of passing C arrays
+
+This is a relatively small project and could be combined with one of the others.
 
