@@ -30,7 +30,7 @@ This involves a fair amount of language design. A syntax for dealing with C++ ob
 
 Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
 
-In this project is is probably necesarry to get a good grip on most of Cython's internals. Introducing the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++, will be an important part of the process.
+In this project it is probably necesarry to get a good grip on most of Cython's internals. Introducing the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++, will be an important part of the process.
 
 [:codeprojects/cpp: Project details]
 
