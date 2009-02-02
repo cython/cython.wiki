@@ -6,6 +6,8 @@ This is a list of possible larger and reasonably isolated projects within Cython
 
 **About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code using Cython is a bit like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of).
 
+The long-term goal for Cython is 100% Python compatability, while keeping some extra syntax which can be used to gain speed or call external C/C++(/Fortran) libraries.
+
 Project: Control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
