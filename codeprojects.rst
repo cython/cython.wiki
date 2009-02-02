@@ -2,7 +2,7 @@
 Possible coding projects within Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This is a list of possible larger and reasonably isolated projects within Cython. These could be done either as a summer project (e.g. Google Summer of Code) or perhaps an undergraduate project or master thesis. Please contact Dag Seljebotn (dagss@student.matnat.uio.no) or the developer mailing list if you are interested. At the University of Oslo, [http://simula.no Simula Research Laboratory] could potentially host such a master project.
+This is a list of possible larger and reasonably isolated projects within Cython. These could be done either as a summer project (e.g. Google Summer of Code) or perhaps an undergraduate project or master thesis. Please contact Dag Seljebotn (dagss@student.matnat.uio.no) or the developer mailing list if you are interested. At the University of Oslo, Norway, [http://simula.no Simula Research Laboratory] could potentially host such a master project.
 
 All of these projects indicate a general area of work. With all of them it is the case that one could break off in the middle and still have something that would be genuinely useful (if the development process is done right). Also, further improvements beyond what is described should be possible on all projects. In other words, the amount of work can be adjusted to suit your needs.
 
