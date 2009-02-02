@@ -42,11 +42,11 @@ Project: More numerical features
 
 There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an aim simply on improving the end-user experience for users from a numerical Python background.
 
-Some of these are potentially controversial, because there is always the danger of language bloat. Making good syntax compromises with the non-numerical part of the Cython community, and try to make new features both generic and Pythonic, is a part of the challenge.
-
 Examples:
- * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array.
- * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead.
+ * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array. ``ndenumerate``, ``zip`` and so on can serve as examples.
+ * Optimize NumPy array slicing
+ * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead for parts of these libraries. Some can be done immediately, while some requires agreement with the NumPy and SciPy projects about conventions etc.
+ * Have a look at introducing a more friendly and "Fortran-like" syntax for declaring how arrays should be indexed. (Must be voted on by the Cython community first.)
 
 [:codeprojects/numerical: Project details]
 
