@@ -8,8 +8,8 @@ This is a list of possible larger and reasonably isolated projects within Cython
 
 **About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code in Cython feels like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of).
 
-Control flow analysis
-^^^^^^^^^^^^^^^^^^^^^
+Project: Control flow analysis
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 What can we infer about the possible values of a variable at a given point in a program? Is it impossible for a variable to be ``None``; or will a given array access always access within the array bounds?
 
@@ -17,8 +17,8 @@ This project has big consequences for the user-friendliness of Cython. Currently
 
 This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects.
 
-C++ support
-^^^^^^^^^^^
+Project: C++ support
+^^^^^^^^^^^^^^^^^^^^
 
 Calling trivial C++ functions from Cython is currently well supported. Using some of the higher-level C++ features is also possible; but it involves some ugly work-arounds and only gets us half the way. The purpose of this project would be to make all of C++ easily callable from Cython.
 
@@ -28,8 +28,8 @@ This involves a fair amount of language design. A syntax for dealing with C++ ob
 
 In this project it is probably necesarry to get a good grip on most of Cython's internals. It is important to introduce the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++.
 
-FORTRAN support
-^^^^^^^^^^^^^^^
+Project: FORTRAN support
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 FORTRAN already is an important language for numerical programming; while Cython aspires to become one. A good bridge to FORTRAN is therefore necesarry.
 
@@ -37,8 +37,8 @@ FORTRAN (and especially F90) contains some higher-level constructs which should 
 
 The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython and ``f2py`` in some ways duplicates each other and share much of the same philosophy, so setting Cython up to gradually replace ``f2py`` may be a good idea.
 
-More numerical features
-^^^^^^^^^^^^^^^^^^^^^^^
+Project: More numerical features
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an aim simply on improving the end-user experience for users from a numerical Python background.
 
