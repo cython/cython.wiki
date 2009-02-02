@@ -4,9 +4,11 @@ Possible coding projects within Cython
 
 This is a list of possible larger and reasonably isolated projects within Cython. These could be done either as a summer project (e.g. Google Summer of Code) or perhaps an undergraduate project or master thesis. Please contact Dag Seljebotn (dagss@student.matnat.uio.no) or the developer mailing list if you are interested. At the University of Oslo, [http://simula.no Simula Research Laboratory] could potentially host such a master project.
 
-**About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code using Cython is a bit like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of).
+All of these projects indicate a general area of work. With all of them it is the case that even a small part of the features sketched would be useful in themselves if development breaks off, and that further improvements are possible. In other words, the amount of work can be adjusted to suit the needs of the project.
 
-The long-term goal for Cython is 100% Python compatability, while keeping some extra syntax which can be used to gain speed or call external C/C++(/Fortran) libraries.
+is possible to adjust the amount of features to get the desired amount of work.
+
+**About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code using Cython is a bit like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of). The long-term goal for Cython is 100% Python compatability, while keeping some extra syntax which can be used to gain speed or call external C/C++(/Fortran) libraries.
 
 Project: Control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
