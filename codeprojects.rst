@@ -46,7 +46,7 @@ Some of these are potentially controversial, because there is always the danger 
 
 Examples:
  * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array.
- *
+ * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead.
 
 [:codeprojects/numerical: Project details]
 
