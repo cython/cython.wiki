@@ -11,7 +11,7 @@ The long-term goal for Cython is 100% Python compatability, while keeping some e
 Project: Control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-What can we infer about the possible values of a variable at a given point in a program? Is it impossible for a variable to be ``None``; or will a given array access always access within the array bounds?
+What can we infer about the possible values of a variable at a given point in a program? If Cython can know that it is impossible for a variable to be ``None`` in a given situation one can safely drop a check to see if it is; likewise, checks can be safely dropped if it is known that a given array access will always be within the array bounds.
 
 This project has big consequences for the user-friendliness of Cython. Currently, one has the choice between a fast program where illegal accesses are checked (like in Java), or a program that segfaults when you do something wrong (like in C). This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking. Once this is achieved, one could also look closer at other kinds of optimizations; like removing unnecessary reference counting, or allocating objects on the stack if references to them are never given away.
 
