@@ -13,7 +13,7 @@ Control flow analysis
 
 What can we infer about the possible values of a variable at a given point in a program? Is it impossible for a variable to be ``None``; or will a given array access always access within the array bounds?
 
-This project has big consequences for the user-friendliness of Cython. Currently, one has the choice between a fast program where illegal accesses are checked (like in Java), or a program that segfaults when you do something wrong (like in C). This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking. Once this is achieved, one could also look closer at other kinds of optimizations; like removing unnecessary reference counting, or allocating certain objects on the stack.
+This project has big consequences for the user-friendliness of Cython. Currently, one has the choice between a fast program where illegal accesses are checked (like in Java), or a program that segfaults when you do something wrong (like in C). This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking. Once this is achieved, one could also look closer at other kinds of optimizations; like removing unnecessary reference counting, or allocating objects on the stack.
 
 This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects.
 
