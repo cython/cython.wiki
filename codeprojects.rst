@@ -15,7 +15,7 @@ What can we infer about the possible values of a variable at a given point in a 
 
 This project has big consequences for the user-friendliness of Cython. Currently, one has the choice between a fast program where illegal accesses are checked (like in Java), or a program that segfaults when you do something wrong (like in C). This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking. Once this is achieved, one could also look closer at other kinds of optimizations; like removing unnecessary reference counting, or allocating objects on the stack if references to them are never given away.
 
-This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects. One could tackle a few simple cases first (and simply say "not known" in the more complex cases). Then one can gradually improve the algorithm to handle more and more cases. While this project may sound difficult in principle, getting 70% of the cases right would actually be quite easy, and then one can work from there.
+This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects. One could tackle a few simple cases first (and simply say "not known" in the more complex cases). Then one can gradually improve the algorithm to handle more and more cases.
 
 Project: C++ support
 ^^^^^^^^^^^^^^^^^^^^
