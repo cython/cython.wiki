@@ -52,4 +52,4 @@ Examples:
 Further ideas
 ^^^^^^^^^^^^^
 
-The [:enhancements: enhancement specification list] also contains some ideas. Also, getting Python compatability to 100% is always a stated goal.
+The [:enhancements: enhancement specification list] also contains some ideas. For instance metaprogramming and type-generic programming might make interesting projects. Also, getting Python compatability to 100% is always a stated goal.
