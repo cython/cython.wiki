@@ -17,8 +17,6 @@ This project has big consequences for the user-friendliness of Cython. Currently
 
 This project is mostly algorithmic in nature, and can be implemented as a "black box" with less interaction with other parts of the Cython code base than the other projects.
 
-[:codeprojects/controlflow: Project details]
-
 C++ support
 ^^^^^^^^^^^
 
@@ -26,26 +24,18 @@ Calling trivial C++ functions from Cython is currently well supported. Using som
 
 This has immediate consequences for the usability of Cython. If C++ template classes were instantiable from Cython, one would immediatiely get access to high quality typed container classes etc. from the C++ standard library. One of the deficiencies of Cython today is that all available container classes only acts on Python objects.
 
-This involves a fair amount of language design. A syntax for dealing with C++ objects from within Cython must be established. There's some differences in how Python and C++ programs "feel" which makes this non-trivial (in Python, objects are always heap-allocated; in C++ they can be stack-allocated). (We have some ideas though.)
+This involves a fair amount of language design. A syntax for dealing with C++ objects from within Cython must be established. There's some differences in how Python and C++ programs "feel" which makes this non-trivial (in Python, objects are always heap-allocated; in C++ they can be stack-allocated). (We have some ideas though.) Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
 
-Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
-
-In this project it is probably necesarry to get a good grip on most of Cython's internals. Introducing the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++, will be an important part of the process.
-
-[:codeprojects/cpp: Project details]
+In this project it is probably necesarry to get a good grip on most of Cython's internals. It is important to introduce the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++.
 
 FORTRAN support
 ^^^^^^^^^^^^^^^
 
 FORTRAN already is an important language for numerical programming; while Cython aspires to become one. A good bridge to FORTRAN is therefore necesarry.
 
-FORTRAN (and especially F90) contains some higher-level constructs which should prevent this from being a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [http://www.python.org/dev/peps/pep-3118/ Python buffers] and automatic conversion between these would be nice.
-
-Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
+FORTRAN (and especially F90) contains some higher-level constructs which should prevent this from being a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [http://www.python.org/dev/peps/pep-3118/ Python buffers] and automatic conversion between these would be nice. Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
 
 The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython and ``f2py`` in some ways duplicates each other and share much of the same philosophy, so setting Cython up to gradually replace ``f2py`` may be a good idea.
-
-[:codeprojects/fortran: Project details]
 
 More numerical features
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -53,6 +43,10 @@ More numerical features
 There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an aim simply on improving the end-user experience for users from a numerical Python background.
 
 Some of these are potentially controversial, because there is always the danger of language bloat. Making good syntax compromises with the non-numerical part of the Cython community, and try to make new features both generic and Pythonic, is a part of the challenge.
+
+Examples:
+ * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array.
+ *
 
 [:codeprojects/numerical: Project details]
 
