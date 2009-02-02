@@ -6,7 +6,7 @@ Possible coding projects within Cython
 
 This is a list of possible larger and reasonably isolated projects within Cython. These could be done either as a summer project (e.g. Google Summer of Code) or perhaps an undergraduate project or master thesis. Please contact Dag Seljebotn (dagss@student.matnat.uio.no) or the developer mailing list if you are interested.
 
-**About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. This makes it easy to mix compiled and non-compiled code in a program. Most of the language constructs are simply a C representation of what "Python would have done", giving a modest (about 20%) speed increase. However, it is possible to add type information through extensions to the Python language, giving additional speedup (500x better speed is not unheard of for e.g. numerical examples).
+**About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code in Cython feels like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of).
 
 *Note:* Not all items on this list has been voted over by the Cython community, and would need to be subject to such a process before being taken into the language.
 
