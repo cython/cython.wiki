@@ -47,7 +47,7 @@ Examples:
  * Implement support for NumPy array slicing
  * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead for parts of these libraries. Some can be done immediately, while some requires agreement with the NumPy and SciPy projects about conventions etc.
  * Have a look at introducing a more friendly and "Fortran-like" syntax for working with arrays, where arrays are a first-class primitive in the language rather than just an optimization of Python syntax (must be voted on by the Cython community first.)
- * Perhaps Blitz++-like features: Turn code like ``i,j = indices(2); A[i,j] = B[i] * C[j] * i * j`` into a double for-loop calculating all elements of A. (Must also be voted on by the Cython community first.)
+ * Perhaps [http://www.oonumerics.org/blitz/ Blitz++]-like features: Turn code like ``i,j = indices(2); A[i,j] = B[i] * C[j] * i * j`` into a double for-loop calculating all elements of A. (Must also be voted on by the Cython community first.)
 
 [:codeprojects/numerical: Project details]
 
