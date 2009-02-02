@@ -46,7 +46,7 @@ Examples:
  * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array. ``ndenumerate``, ``zip`` and so on can serve as examples.
  * Optimize NumPy array slicing
  * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead for parts of these libraries. Some can be done immediately, while some requires agreement with the NumPy and SciPy projects about conventions etc.
- * Have a look at introducing a more friendly and "Fortran-like" syntax for declaring how arrays should be indexed. (Must be voted on by the Cython community first.)
+ * Have a look at introducing a more friendly and "Fortran-like" syntax for working with arrays, where arrays are a first-class primitive in the language rather than just an optimization of Python syntax (must be voted on by the Cython community first.)
 
 [:codeprojects/numerical: Project details]
 
