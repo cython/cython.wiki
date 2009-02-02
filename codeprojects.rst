@@ -11,7 +11,7 @@ All of these projects indicate a general area of work. With all of them it is th
 Project: Control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-What can we infer about the possible values of a variable at a given point in a program? If Cython can know that it is impossible for a variable to be ``None`` in a given situation one can safely drop a check to see if it is; likewise, checks can be safely dropped if it is known that a given array access will always be within the array bounds.
+What can we know about the possible values of a variable at a given point in a program? If Cython can know that it is impossible for a variable to be ``None`` in a given situation one can safely drop a check to see if it is; likewise, checks can be safely dropped if it is known that a given array access will always be within the array bounds.
 
 This project has big consequences for the user-friendliness of Cython. Currently, one must make a choice between safety and speed, between checked access and fast access. This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking, making the "safe mode" potentially almost as quick as the fast mode. Once this is achieved, one could also look closer at other kinds of optimizations which can come from the same kind of program analysis; like removing unnecessary reference counting, or allocating objects on the stack if references to them are never given away.
 
