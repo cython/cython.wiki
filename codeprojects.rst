@@ -40,7 +40,7 @@ The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introdu
 Project: More numerical features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an aim simply on improving the end-user experience for users from a numerical Python background.
+There's still a lot of room for improvement for numerical programming. This project would consist of a bag of different items, with an overall aim on improving the end-user experience for users from a numerical Python background.
 
 Examples:
  * Numerical looping utilities: Make higher-level constructs for looping through arrays in a way that is as numerically efficient as possible -- in a way that doesn't depend on the number of dimensions in the array. ``ndenumerate``, ``zip`` and so on can serve as examples.
