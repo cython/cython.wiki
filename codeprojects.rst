@@ -8,10 +8,6 @@ This is a list of possible larger and reasonably isolated projects within Cython
 
 **About Cython**: Cython compiles Python scripts into C. However it does not convert Python code to a pure C program, instead it generates C code that makes full use of the CPython libraries and runtime environment. Writing code in Cython feels like writing in Python and C at the same time -- most of Python is available like usual, but in addition one can call C functions directly, or type variables for extra speed (for some numerical examples a 500x speed increase is not unheard of).
 
-*Note:* Not all items on this list has been voted over by the Cython community, and would need to be subject to such a process before being taken into the language.
-
-The [:enhancements: enhancement specification list] also contains some ideas.
-
 Control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -59,3 +55,8 @@ There's still a lot of room for improvement for numerical programming. This proj
 Some of these are potentially controversial, because there is always the danger of language bloat. Making good syntax compromises with the non-numerical part of the Cython community, and try to make new features both generic and Pythonic, is a part of the challenge.
 
 [:codeprojects/numerical: Project details]
+
+Further ideas
+^^^^^^^^^^^^^
+
+The [:enhancements: enhancement specification list] also contains some ideas. Also, getting Python compatability to 100% is always a stated goal.
