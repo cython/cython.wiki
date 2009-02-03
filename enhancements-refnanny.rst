@@ -32,6 +32,6 @@ One can get reference count errors (which are raised as an exception from the fu
 Running with the nanny
 ^^^^^^^^^^^^^^^^^^^^^^
 
-runtests.py has the --refnanny flag to turn on the refnanny (I expect this to be the default shortly). What this does is loading the hook module and compiling modules with CYTHON_REFNANNY defined.
+Default in runtests.py, can be turned off by ``--no-refnanny``.
 
 If you want to run it on your own project, assuming you have a standard install of Cython (with the refnanny module in Cython.Runtime.refnanny), simply compile with ``-DCYTHON_REFNANNY``.
