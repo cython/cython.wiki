@@ -14,9 +14,11 @@ The basics
 
     __Pyx_GIVEREF(obj)
     PyList_SET_ITEM(..., obj, ...)
-    
-    and
-    
+
+and
+
+::
+
     obj = Py_Get...
     if (!obj) { ... }
     __Pyx_GOTREF(obj)
@@ -32,9 +34,4 @@ Running with the nanny
 
 runtests.py has the --refnanny flag to turn on the refnanny (I expect this to be the default shortly). What this does is loading the hook module and compiling modules with CYTHON_REFNANNY defined.
 
-If you want to run it on your own project:
-
- * Cython generates code that can always be run with or without the refnanny -- to run it with, compile the C code with CYTHON_REFNANNY defined.
- * When running with it, certain symbols must be available. An implementation for these are present in Cython/Runtime/refnanny.pyx. This module must be a) compiled, b) loaded with the ``RTLD_GLOBAL`` flag, c) immediately imported into the Python process the normal way (so that module initialization can take place). *After* this is done, modules compiled using Cython and ``CYTHON_REFNANNY`` can be loaded the normal way.
-
-**Note** that ``refnanny.pyx`` must be built without CYTHON_REFNANNY in order to avoid infinite loops :-)
+If you want to run it on your own project, make sure that the refnanny module is compiled and available in PYTHONPATH.
