@@ -43,7 +43,7 @@ Here is a tiny C++ API which we will use as an example throughout this document.
       void move(int dx, int dy);
     };
 
-This is pretty dumb, but should suffice to demonstrate the steps involved.
+This is pretty dumb, but should suffice to demonstrate the steps involved. An implementation is needed as well to test it out.
 
 ----
 
