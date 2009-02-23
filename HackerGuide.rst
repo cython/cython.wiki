@@ -56,7 +56,7 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
 ::
 
     #!python
-    __doc__ = """
+    __doc__ = u"""
         >>> 1 + 2
         3
         >>> f()
@@ -70,6 +70,8 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
     b = 1 + 2
 
 The important thing to know here is that the doctest in ``__doc__`` will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
+
+Please also note that the docstring must be a unicode string. Otherwise, it will not be executed under Python 3.x.
 
 Running the CPython test suite
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
