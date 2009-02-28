@@ -70,6 +70,7 @@ It is very common to have to write boilerplate code around external functions, c
         print my2dsum(nrow, ncol, cptr) # one way of calling
         print my2dsum(buf) # does the same thing; nrow and ncol is inferred ("default values")
         print my2dsum(buf[[:2,]]) # needs to take contiguous copy
+        print my2dsum(my_numpy_array) # This would be a 15-liner today
 
 Fortran 90 has a builtin type very similar to buffers; so if wrapping Fortran is a reality then one could use the syntax there as well, i.e. something like this:
 
