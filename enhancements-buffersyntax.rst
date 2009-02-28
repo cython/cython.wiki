@@ -83,3 +83,4 @@ This is very useful and friendly to numerical programmers; but represents someth
         print buf[10] # 20th element
         print buf[-11] # not legal! Mixing wraparound and non-zero-based would be a mess.
 
+Recall from above that "0:" would disabled negative indexing; so that is just a special case of this, and not providing a start means "Python wraparound behaviour".
