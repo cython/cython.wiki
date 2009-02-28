@@ -56,12 +56,12 @@ Most of the time, a C pointer comes with size information in seperate variables.
 
 ::
 
-    def int[[,]] f(int nrow, int ncol, int* cptr):
+    def f(int nrow, int ncol, int* cptr):
         cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
         # access buf like any 2D buffer
-        print buf # coercion to Python object raises exception, since there is none
-        return buf # this works pretty much like return <object>charptr,
-                   # the user is responsible that the memory lives on
+        print buf  # Coerces to memoryview
+        return buf # Coerces to memoryview. This works pretty much like return <object>charptr,
+                   # the user is responsible that the memory lives on as long as the Python object does
 
 Friendly wrapping of external functions with array arguments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
