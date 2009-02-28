@@ -3,7 +3,7 @@ Proposal for new buffer syntax
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: Dag Seljebotn
- * Status: I will launch a discussion of this after 0.11 is released on cython-dev; but get a feeling from numpy-discuss right away in preparation for that.
+ * Status: I will launch a discussion of this after 0.11 is released on cython-dev
 
 The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [:enhancements/buffer:the old syntax] (in the latter case I'd argue to keep the old around until a 1.0 release).
 
