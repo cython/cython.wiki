@@ -50,6 +50,8 @@ So, ``int[:]`` represents only the buffer and not the NumPy array object. Slicin
 New usecases
 ^^^^^^^^^^^^
 
+Again, these serve as demonstrations of why it might be worth it introducing this syntax; they are not at all a prerequisite for it.
+
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
 
