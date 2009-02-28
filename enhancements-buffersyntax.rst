@@ -6,16 +6,16 @@ Proposal for new buffer syntax
 
 The primary goal of a new syntax for buffers (either in addition or by deprecating the old one long term) is to allow a natural syntax for the various *possible new features* listed below.
 
-I cannot commit to implement it all right now :-), but knowing a general direction will allow me to code fixes in the parser in the right way, perhaps slowly facilitating the contents of this document over the course of the coming year. There are a couple of [http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics issues in the tracker about buffers] and most of them would be coded in a slightly different way if the below syntax is a goal.
+I cannot commit to implement it all right now :-), but knowing a general direction will help me out still; there are a couple of [http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics issues in the tracker about buffers] and most of them would be coded in a different fashion if the below syntax is a goal.
 
-It comes from doing some real-world usage of the buffer support, some inspiration from Fortran (an important background for many numerical users).
+It comes from doing some real-world usage of the buffer support to see what is needed, not needed, and slightly unclear/unhelpful in the real world, + some inspiration from Fortran (an important background for many numerical users).
 
 The *main difference* is that rather being a magic incantation to introduce optimizations on existing Python syntax, buffers become a first-class native type. Because of the buffer PEP I personally think this is natural; it means that we allow a "native type" that only exists in the CPython API, but not in Python or C; that seems ok to me but is certainly debatable.
 
 The existing usecase
 ^^^^^^^^^^^^^^^^^^^^
 
-The existing functionality would look like this instead:
+An alternative to the existing functionality would be code like this:
 
 ::
 
@@ -26,11 +26,11 @@ The existing functionality would look like this instead:
             s += arr[i]
         return s
 
-Here ``int[[]`` replaces ``object[int, ndim=1]``; ``int[:,]]`` is two-dimensional and so on. This makes a clear distinction from the C array syntax and keeps it both Pythonic and the type itself legal Python (i.e. one could do ``cython.int[:]`` with the cython Python module and have the operator overload return the right thing).
+Here ``int[:]`` is an alternative to ``object[int, ndim=1]``
 
-``int[:]`` works pretty much like an ancestor type of the Python object above. arr can be coerced to Python object to get back the original Python object passed to the function.
+``int[[,]]`` is two-dimensional and so on. This makes a clear distinction from the C array syntax and keeps it both Pythonic and the type itself legal Python.
 
-Up for discussion: Attribute lookupscould either be disallowed or passed through to the underlying object. (Looking at it as an ancestor type is a rationale for the latter). Indexing should be empowered like this: http://trac.cython.org/cython_trac/ticket/178 , so indexing is always on the buffer.
+``int[:]`` accesses only the buffer, not the corresponding Python object. Coercion from objects happen the obvious way, while coercion to objects is disallowed in earlier Python versions and gives a standard Python memoryview in newer versions. (Backwards-compatability hooks could be provided though, e.g. a ``__frombuffer__`` operator in ``numpy.pxd`` allowing efficient ``numpy.ndarray(buf)`` construction.)
 
 Other options that are currently passed:
  * Read-only vs. read-write is automatic like today
@@ -39,6 +39,13 @@ Other options that are currently passed:
 
 New usecases
 ^^^^^^^^^^^^
+
+Optimize slicing, arithmetic etc.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+With the current syntax, objects behave mostly as objects, meaning that one cannot in a good way implement http://trac.cython.org/cython_trac/ticket/178 in a natural fashion (what "object" should the result of the slice operation give?)
+
+Similarily, arithmetic operations on buffers could be unambiguously optimized to produce better code than NumPy would do.
 
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
