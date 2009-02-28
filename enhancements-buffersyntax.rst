@@ -24,7 +24,7 @@ An alternative to the existing syntax would be code like this:
             s += arr[i]
         return s
 
-Here ``int[:]`` is an alternative to ``object[int, ndim=1]``
+Here ``int[:]`` is an alternative to ``object[int, ndim=1]``.
 
 ``int[[,:,]]`` is three-dimensional and so on. This makes a clear distinction from the C array syntax and it looks more Pythonic. Also it is within the Python grammar.
 
