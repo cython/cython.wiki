@@ -34,6 +34,18 @@ Here ``int[:]`` is an alternative to ``object[int, ndim=1]``.
  * Mode is passed as a string, e.g. ``int[:,:,"fortran"]`` for a 2D array with Fortran contiguous ordering. Default mode is "strided", one can pass "indirect" to get indirect indexing.
  * Negative indices or not can be done by ``int[[,0]]``, this is slightly more featureful than today (disallowing negative wraparound on second dimension only)
 
+Main differences from today, in the context of NumPy:
+
+::
+
+    def f():
+        cdef int[:] a = ..., b = ..., c
+        c = a + b    # would not work before new features are implemented
+        c = a[2:110] # would not work before new features are implemented
+        print a.flags # nope
+
+So, ``int[:]`` represents only the buffer and not the NumPy array object. Slicing and arithmetic on these buffers would be nice to have, and especially slicing would likely be done soon after, but they would not happen through NumPy.
+
 New usecases
 ^^^^^^^^^^^^
 
