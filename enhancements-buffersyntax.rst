@@ -82,6 +82,8 @@ It is very common to have to write boilerplate code around external functions, c
         print my2dsum(buf[[:-2,]]) # needs to take contiguous copy
         print my2dsum(my_numpy_array) # This would be a 15-liner today
 
+This *can* be done with the existing syntax as well; but having ``objet[int]`` mean ``int*`` in extern cdefs seems more odd than having ``int[:]`` mean it...
+
 Fortran 90 has a builtin type very similar to buffers; so if wrapping Fortran ever becomes a reality then one could use the syntax there as well, i.e. something like this:
 
 ::
