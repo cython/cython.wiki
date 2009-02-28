@@ -30,7 +30,7 @@ Here ``int[[]`` replaces ``object[int, ndim=1]``. ``int[:,]]`` is two-dimensiona
 
 ``int[:]`` works pretty much like an ancestor type of the Python object above. arr can be coerced to Python object to get back the original Python object passed to the function.
 
-Up for discussion: Attribute lookups on arr, and non-optimized indexing, could either be disallowed or passed through to the underlying object. (Looking at it as an ancestor type is a rationale for the latter).
+Up for discussion: Attribute lookupscould either be disallowed or passed through to the underlying object. (Looking at it as an ancestor type is a rationale for the latter). Indexing should be empowered like this: http://trac.cython.org/cython_trac/ticket/178 , so indexing is always on the buffer.
 
 Other options that are currently passed:
  * Read-only vs. read-write is automatic like today
@@ -39,4 +39,35 @@ Other options that are currently passed:
 
 New usecases
 ^^^^^^^^^^^^
+
+Cast from C pointers
+^^^^^^^^^^^^^^^^^^^^
+
+Most of the time, a C pointer comes with size information in seperate variables. This would allow one to bundle it up into one variable, pass it around in the program, perhaps extract it again, and have checked access, all without hitting Python level.
+
+::
+
+    def int[[,]] f(int nrow, int ncol, int* cptr):
+        cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
+        # access buf like any 2D buffer
+        print buf # coercion to Python object raises exception, since there is none
+        return buf # this works pretty much like return <object>charptr,
+                   # the user is responsible that the memory lives on
+
+Friendly wrapping of external C array functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It is very common to have to write boilerplate code around external functions, copying the buffer if it is not contiguous and extracting and passing the right shape information
+
+::
+
+    from cython cimport shape
+    cdef extern:
+        int my2dsum(int nrow=shape(buf,0), int ncol=shape(buf,1), int[[,]] buf)
+    
+    def f(int nrow, int ncol, int* cptr):
+        cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
+        print my2dsum(nrow, ncol, cptr) # one way of calling
+        print my2dsum(buf) # does the same thing; nrow and ncol is inferred
+        print my2dsum(buf[[:2,]]) # needs to take contiguous copy
 
