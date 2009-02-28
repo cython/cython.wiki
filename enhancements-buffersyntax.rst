@@ -52,7 +52,7 @@ An alternative is compile-time overloaded slicing and arithmetic operators; howe
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
 
-Most of the time, a C pointer comes with size information in seperate variables. This would allow one to bundle it up into one variable, pass it around in the program, perhaps extract it again, and have checked access, all without hitting Python level.
+Most of the time, a C pointer comes with size information in seperate variables. This would allow one to bundle it up into one variable, allowing more high-level access to the data.
 
 ::
 
