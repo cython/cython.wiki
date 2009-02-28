@@ -92,3 +92,17 @@ This is very useful and friendly to numerical programmers; but represents someth
         print buf[-11] # not legal! Mixing wraparound and non-zero-based would be a mess.
 
 Recall from above that "0:" would disabled negative indexing; so that is just a special case of this, and not providing a start means "Python wraparound behaviour".
+
+ndim-generic code
+^^^^^^^^^^^^^^^^^
+
+It leaves open a very convenient syntax for declaring ndim-generic features:
+
+::
+
+    cdef int[...] buf # any number of dimensions
+
+Implementation
+^^^^^^^^^^^^^^
+
+Just trust me that I've given it a thought and that the features scetched here can be done :-) The implementation would have to be very gradually, but it gives us a direction. Also [:codeprojects] could help out.
