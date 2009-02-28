@@ -4,7 +4,7 @@ Proposal for new buffer syntax
 
 *I will launch a discussion of this after 0.11 is released -- Dag*
 
-The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for the old syntax (in the latter case I'd argue to keep the old around until a 1.0 release).
+The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [:enhancements/buffer:the old syntax] (in the latter case I'd argue to keep the old around until a 1.0 release).
 
 I cannot commit to implement it all right now, but knowing a general direction will help me out still; there are a couple of [http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics issues in the tracker about buffers] and most of them would be coded in a different fashion if the syntax below is a goal.
 
@@ -36,15 +36,6 @@ Here ``int[:]`` is an alternative to ``object[int, ndim=1]``.
 
 New usecases
 ^^^^^^^^^^^^
-
-Optimize slicing, arithmetic etc.
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-With the current syntax, buffer objects behave mostly as objects, meaning that one cannot in a good way optimize slicing (http://trac.cython.org/cython_trac/ticket/178) in a natural fashion (what Python object should the result of the optimized slice operation give with the current syntax?)
-
-Similarily, it leaves the way open for "a + b" to mean something else than "invoke ``a.__add__(b)``", that is, optimize arithmetic operations on buffers. Again, doing this within the current syntax would be hard (it would mean that the sum of two NumPy arrays would suddenly be a non-NumPy object when optimizing arithmetic; hardly intuitive).
-
-An alternative is compile-time overloaded slicing and arithmetic operators; however this has certain limits (one would need to stay within a "one arithmetic operation at the time into a temporary buffer" way of thinking, one couldn't do things leading to less memory bandwidth usage; see Numexpr).
 
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
@@ -108,3 +99,11 @@ It leaves open a very convenient syntax for declaring ndim-generic features:
 
     cdef int[...] buf # any number of dimensions
 
+Optimize slicing, arithmetic etc.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+With the current syntax, buffer objects behave mostly as objects, meaning that one cannot in a good way optimize slicing (http://trac.cython.org/cython_trac/ticket/178) in a natural fashion (what Python object should the result of the optimized slice operation give with the current syntax?)
+
+Similarily, it leaves the way open for "a + b" to mean something else than "invoke ``a.__add__(b)``", that is, optimize arithmetic operations on buffers. Again, doing this within the current syntax would be hard (it would mean that the sum of two NumPy arrays would suddenly be a non-NumPy object when optimizing arithmetic; hardly intuitive).
+
+An alternative is compile-time overloaded slicing and arithmetic operators; however this has certain limits (one would need to stay within a "one arithmetic operation at the time into a temporary buffer" way of thinking, one couldn't do things leading to less memory bandwidth usage; see Numexpr).
