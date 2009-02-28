@@ -47,6 +47,8 @@ With the current syntax, buffer objects behave mostly as objects, meaning that o
 
 Similarily, it leaves the way open for "a + b" to mean something else than "invoke ``a.__add__(b)``", that is, optimize arithmetic operations on buffers. Again, doing this within the current syntax would be hard (it would mean that the sum of two NumPy arrays would suddenly be a non-NumPy object when optimizing arithmetic; hardly intuitive).
 
+An alternative is compile-time overloaded slicing and arithmetic operators; however this has certain limits (one would need to stay within a "one arithmetic operation at the time into a temporary buffer" way of thinking, one couldn't do things leading to less memory bandwidth usage).
+
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
 
