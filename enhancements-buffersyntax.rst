@@ -54,8 +54,8 @@ Most of the time, a C pointer comes with size information in seperate variables.
         return buf # this works pretty much like return <object>charptr,
                    # the user is responsible that the memory lives on
 
-Friendly wrapping of external C array functions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Friendly wrapping of external functions with array arguments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 It is very common to have to write boilerplate code around external functions, copying the buffer if it is not contiguous and extracting and passing the right shape information
 
@@ -70,6 +70,13 @@ It is very common to have to write boilerplate code around external functions, c
         print my2dsum(nrow, ncol, cptr) # one way of calling
         print my2dsum(buf) # does the same thing; nrow and ncol is inferred ("default values")
         print my2dsum(buf[[:2,]]) # needs to take contiguous copy
+
+Fortran 90 has a builtin type very similar to buffers; so if wrapping Fortran is a reality then one could use the syntax there as well, i.e. something like this:
+
+::
+
+    cdef extern:
+        fortran my2dsum(int[[,]] buf) # shape is part of Fortran's calling convention
 
 Non-zero-based indexing
 ^^^^^^^^^^^^^^^^^^^^^^^
