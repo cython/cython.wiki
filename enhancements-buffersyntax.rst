@@ -10,7 +10,7 @@ I cannot commit to implement it all right now :-), but knowing a general directi
 
 It comes from doing some real-world usage of the buffer support, some inspiration from Fortran (an important background for many numerical users).
 
-The *main difference* is that rather being a magic incantation to introduce optimizations on existing Python, buffers become a first-class native type. Because of the buffer PEP I personally think this is natural; it means that we allow a "native type" that only exists in the CPython API, but not in Python or C; that seems ok to me but is certainly debatable.
+The *main difference* is that rather being a magic incantation to introduce optimizations on existing Python syntax, buffers become a first-class native type. Because of the buffer PEP I personally think this is natural; it means that we allow a "native type" that only exists in the CPython API, but not in Python or C; that seems ok to me but is certainly debatable.
 
 The existing usecase
 ^^^^^^^^^^^^^^^^^^^^
