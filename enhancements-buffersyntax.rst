@@ -59,7 +59,7 @@ Most of the time, a C pointer comes with size information in seperate variables.
 
 ::
 
-    def f(int nrow, int ncol, int* cptr):
+    cdef f(int nrow, int ncol, int* cptr):
         cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
         # access buf like any 2D buffer
         print buf  # Coerces to memoryview
@@ -93,7 +93,7 @@ It is very common to have to write boilerplate code around external functions, c
     cdef extern:
         int my2dsum(int nrow=shape(buf,0), int ncol=shape(buf,1), int[[,]] buf)
     
-    def f(int nrow, int ncol, int* cptr):
+    cdef f(int nrow, int ncol, int* cptr):
         cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
         print my2dsum(nrow, ncol, cptr) # one way of calling
         print my2dsum(buf) # does the same thing; nrow and ncol is inferred ("default values")
