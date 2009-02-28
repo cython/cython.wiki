@@ -105,4 +105,4 @@ It leaves open a very convenient syntax for declaring ndim-generic features:
 Implementation
 ^^^^^^^^^^^^^^
 
-Just trust me that I've given it a thought and that the features scetched here can be done :-) The implementation would have to be very gradually, but it gives us a direction. Also [:codeprojects] could help out.
+Just trust me that I've given it a thought and that the features scetched here can be done :-) The implementation would have to be very gradually, but it would give me a direction. Also [:codeprojects] could help out.
