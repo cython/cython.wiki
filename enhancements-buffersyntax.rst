@@ -26,7 +26,7 @@ The existing functionality would look like this instead:
             s += arr[i]
         return s
 
-Here ``int[[]`` replaces ``object[int, ndim=1]``. ``int[:,]]`` is two-dimensional and so on. This makes a clear distinction from the C array syntax and keeps it legal Python (i.e. one could do ``cython.int[:]`` with the cython Python module and have the operator overload return the right thing).
+Here ``int[[]`` replaces ``object[int, ndim=1]``. ``int[:,]]`` is two-dimensional and so on. This makes a clear distinction from the C array syntax and keeps it both Pythonic and the type itself legal Python (i.e. one could do ``cython.int[:]`` with the cython Python module and have the operator overload return the right thing).
 
 ``int[:]`` works pretty much like an ancestor type of the Python object above. arr can be coerced to Python object to get back the original Python object passed to the function.
 
