@@ -64,6 +64,20 @@ Most of the time, a C pointer comes with size information in seperate variables.
         return buf # Coerces to memoryview. This works pretty much like return <object>charptr,
                    # the user is responsible that the memory lives on as long as the Python object does
 
+Cython array type
+^^^^^^^^^^^^^^^^^
+
+Keep one language feature for arrays/buffers, rather than introducing [:enhancements/arraytypes:C arrays as seperate concepts from buffers]:
+
+::
+
+    cimport cython
+    def f():
+        cdef cython.int[[,]] arr = cython.int[:20,:20]() # or, cython.array(cython.int, (20,20))
+        # modify array; access C pointer either through cast or X
+
+Buffers keep an object reference anyway, so the semantics of the array is like a refcounted Python object. However, control flow analysis can always optimize the implementation to keep it a pure C array all the way without any buffer things, without complicating the Cython language more. (I.e. if the arr variable is never reassigned, simply make it a simple C pointer and malloc/free the memory).
+
 Friendly wrapping of external functions with array arguments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
