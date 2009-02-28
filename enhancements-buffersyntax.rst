@@ -74,7 +74,9 @@ Keep one language feature for arrays/buffers, rather than introducing [:enhancem
     cimport cython
     def f():
         cdef cython.int[[,]] arr = cython.int[:20,:20]() # or, cython.array(cython.int, (20,20))
-        # modify array; access C pointer either through cast or X
+        ... modify arr ...
+        return c_func(arr) # coerce to int* if the buffer is C-contiguous,
+                           # can be checked runtime or guaranteed/optimized by flow analysis
 
 Buffers keep an object reference anyway, so the semantics of the array is like a refcounted Python object. However, control flow analysis can always optimize the implementation to keep it a pure C array all the way without any buffer things, without complicating the Cython language more. (I.e. if the arr variable is never reassigned, simply make it a simple C pointer and malloc/free the memory).
 
