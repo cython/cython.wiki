@@ -6,7 +6,7 @@ Proposal for new buffer syntax
 
 The primary goal of a new syntax for buffers (either in addition or by deprecating the old one long term) is to allow a natural syntax for the various *possible new features* listed below.
 
-I cannot commit to implement it all right now :-), but knowing a general direction will allow me to code fixes in the parser in the right way, perhaps slowly facilitating the contents of this document over the course of the coming year.
+I cannot commit to implement it all right now :-), but knowing a general direction will allow me to code fixes in the parser in the right way, perhaps slowly facilitating the contents of this document over the course of the coming year. There are a couple of [http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics issues in the tracker about buffers] and most of them would be coded in a slightly different way if the below syntax is a goal.
 
 It comes from doing some real-world usage of the buffer support, some inspiration from Fortran (an important background for many numerical users).
 
