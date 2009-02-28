@@ -68,6 +68,18 @@ It is very common to have to write boilerplate code around external functions, c
     def f(int nrow, int ncol, int* cptr):
         cdef int[[,]] buf = <int[:nrow,:ncol]>cptr
         print my2dsum(nrow, ncol, cptr) # one way of calling
-        print my2dsum(buf) # does the same thing; nrow and ncol is inferred
+        print my2dsum(buf) # does the same thing; nrow and ncol is inferred ("default values")
         print my2dsum(buf[[:2,]]) # needs to take contiguous copy
+
+Non-zero-based indexing
+^^^^^^^^^^^^^^^^^^^^^^^
+
+This is very useful and friendly to numerical programmers; but represents something which is not present in Python or NumPy (though writing a wrapper class doing this shifting in Python is very easy, while it is not in Cython/at C speed). I expect this to be a bit controversial?
+
+::
+
+    def f(int[-10:] buf):
+        print buf[-10] # first element
+        print buf[10] # 20th element
+        print buf[-11] # not legal! Mixing wraparound and non-zero-based would be a mess.
 
