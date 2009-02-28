@@ -43,9 +43,9 @@ New usecases
 Optimize slicing, arithmetic etc.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-With the current syntax, objects behave mostly as objects, meaning that one cannot in a good way implement http://trac.cython.org/cython_trac/ticket/178 in a natural fashion (what "object" should the result of the slice operation give?)
+With the current syntax, buffer objects behave mostly as objects, meaning that one cannot in a good way implement http://trac.cython.org/cython_trac/ticket/178 in a natural fashion (what Python object should the result of the optimized slice operation give?)
 
-Similarily, arithmetic operations on buffers could be unambiguously optimized to produce better code than NumPy would do.
+Similarily, it leaves the way open for "a + b" to mean something else than "invoke ``a.__add__(b)``", that is, optimize arithmetic operations on buffers. Again, doing this within the current syntax would be hard (it would mean that the sum of two NumPy arrays would suddenly be a non-NumPy object when optimizing arithmetic; hardly intuitive).
 
 Cast from C pointers
 ^^^^^^^^^^^^^^^^^^^^
