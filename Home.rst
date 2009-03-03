@@ -3,66 +3,66 @@
 Cython: C-Extensions for Python, Wiki
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This is a wiki for anything related to the [http://www.cython.org Cython] or [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex] projects.
+This is a wiki for anything related to the [[Cython|http://www.cython.org|Cython]] or [[Pyrex|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/|Pyrex]] projects.
 
-**[http://www.cython.org Cython]** is a language that makes writing C extensions for the Python language as easy as Python itself.
+**[[Cython|http://www.cython.org|Cython]]** is a language that makes writing C extensions for the Python language as easy as Python itself.
 
-**Cython** is based on the well-known [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/ Pyrex], but supports more cutting edge functionality and optimizations.
+**Cython** is based on the well-known [[Pyrex|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/|Pyrex]], but supports more cutting edge functionality and optimizations.
 
-Development of Cython is mainly motivated by the needs of [http://www.sagemath.org SAGE].
+Development of Cython is mainly motivated by the needs of [[SAGE|http://www.sagemath.org|SAGE]].
 
 ----
 
 Quick Links
 ^^^^^^^^^^^
 
- * [:FAQ: The Cython FAQ]
- * [:ReleaseHistory: Release History] and older versions.
+ * [[ The Cython FAQ|FAQ| The Cython FAQ]]
+ * [[ Release History|ReleaseHistory| Release History]] and older versions.
  * RecentChanges to this wiki
- * [http://trac.cython.org/cython_trac/ Bug and Feature Tracker]
- * [http://www.cython.org/hg/ Mercurial Repository] (and [http://www.cython.org/hg/cython Change Log])
+ * [[Bug and Feature Tracker|http://trac.cython.org/cython_trac/|Bug and Feature Tracker]]
+ * [[Mercurial Repository|http://hg.cython.org/|Mercurial Repository]] (and [[Change Log|http://hg.cython.org/cython|Change Log]])
  * **Cython Installers**
-   * [http://bugs.gentoo.org/show_bug.cgi?id=191407 Gentoo Ebuild]
-   * [http://packages.debian.org/sid/cython Debian package]
-   * [:InstallingOnWindows: Installing Cython on Windows]
- * [:DifferencesFromPyrex: Differences between Cython and Pyrex]
- * [:Unsupported: Unsupported Python features] (aka TODO list)
- * [:HackerGuide: Hacker-Guide: How to work on the Cython compiler itself]
- * [:enhancements: Enhancement proposals]
+   * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]]
+   * [[Debian package|http://packages.debian.org/sid/cython|Debian package]]
+   * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
+ * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
+ * [[ Unsupported Python features|Unsupported| Unsupported Python features]] (aka TODO list)
+ * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
+ * [[ Enhancement proposals|enhancements| Enhancement proposals]]
  * Tips and Tricks
-  * [:quickstart: Getting started]
-  * [:tutorials/numpy: Tutorial for NumPy users]
-  * [:EarlyBindingForSpeed: Using early binding techniques to improve speed]
-  * [:pure: Writing Cython programs in pure Python]
-  * [:WrappingCPlusPlus: Helpful notes for wrapping C++ APIs]
-  * [:WrappingCorCpp: Discussion of all the options how to wrap C/C++ code to Python]
-  * [:WrappingNumpy: Helpful notes for accessing numpy arrays from C]
-  * [:RangeFromConverting: Automatically convert range(...) to from .. <= .. < ..]
-  * [http://www.sagemath.org:9001/WritingFastPyrexCode WritingFastPyrexCode]
-  * [:PackageHierarchy: Successful creation of a hierarchy of modules in a package]
-  * [:DebuggingTechniques: One method for source-level debugging]
-  * [:DynamicMemoryAllocation: Dynamic Memory Allocation (malloc, realloc, free)]
- * [:projects: Projects using Cython]
- * [:SWIG: Comparison with SWIG]
+  * [[ Getting started|quickstart| Getting started]]
+  * [[ Tutorial for NumPy users|tutorials/numpy| Tutorial for NumPy users]]
+  * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
+  * [[ Writing Cython programs in pure Python|pure| Writing Cython programs in pure Python]]
+  * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
+  * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
+  * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
+  * [[ Automatically convert range(...) to from .. <= .. < ..|RangeFromConverting| Automatically convert range(...) to from .. <= .. < ..]]
+  * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
+  * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
+  * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
+  * [[ Dynamic Memory Allocation (malloc, realloc, free)|DynamicMemoryAllocation| Dynamic Memory Allocation (malloc, realloc, free)]]
+ * [[ Projects using Cython|projects| Projects using Cython]]
+ * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
 
 People
 ^^^^^^
 
-[http://www.behnel.de/ Stefan Behnel], [http://www.math.washington.edu/~robertwb/ Robert Bradshaw], [http://wstein.org William Stein], Gary Furnish, [http://heim.ifi.uio.no/dagss/ Dag Seljebotn].
+[[Stefan Behnel|http://www.behnel.de/|Stefan Behnel]], [[Robert Bradshaw|http://www.math.washington.edu/~robertwb/|Robert Bradshaw]], [[William Stein|http://wstein.org|William Stein]], Gary Furnish, [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]].
 
 Mailing Lists
 ^^^^^^^^^^^^^
 
-We often use the [http://lists.copyleft.no/mailman/listinfo/pyrex Pyrex] mailing list.
+We often use the [[Pyrex|http://lists.copyleft.no/mailman/listinfo/pyrex|Pyrex]] mailing list.
 
-Our primary mailing list [http://codespeak.net/mailman/listinfo/cython-dev cython-dev] is hosted at [http://codespeak.net/ codespeak.net].
+Our primary mailing list [[cython-dev|http://codespeak.net/mailman/listinfo/cython-dev|cython-dev]] is hosted at [[codespeak.net|http://codespeak.net/|codespeak.net]].
 
-In the past we also used a [http://groups.google.com/group/cython Google group] and a list at [https://lists.berlios.de/mailman/listinfo/cython-dev BerliOS Developer]. You can still read [http://blog.gmane.org/gmane.comp.python.cython.devel the archives at Gmane].
+In the past we also used a [[Google group|http://groups.google.com/group/cython|Google group]] and a list at [[BerliOS Developer|https://lists.berlios.de/mailman/listinfo/cython-dev|BerliOS Developer]]. You can still read [[the archives at Gmane|http://blog.gmane.org/gmane.comp.python.cython.devel|the archives at Gmane]].
 
 Project Goals
 ^^^^^^^^^^^^^
 
- * Fully supported easy-to-use test suite: (see [http://www.cython.org/auttest.html this post]).
+ * Fully supported easy-to-use test suite: (see [[this post|http://www.cython.org/auttest.html|this post]]).
  * EasyInstall support
  * Put all the official Pyrex documentation into a latex document, clean it up, and augment it with discussion of all Cython-specific extensions.  Make sure the examples are plenty and can be automatically tested.
  * Make Cython part of the standard distribution of Python (like ctypes).
@@ -74,14 +74,14 @@ Documentation
 ^^^^^^^^^^^^^
 
  * See http://docs.cython.org/.
- * Official Pyrex [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/LanguageOverview.html Language Overview] (note the [http://www.cython.org/hg/cython changes] though).
-  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/extension_types.html Extension Types]
-  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/sharing.html Sharing Declarations Between Pyrex Modules]
-  * [http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/FAQ.html FAQ]
-  * [http://ldots.org/pyrex-guide/ Quick Guide to Pyrex] from Michael JasonSmith.
+ * Official Pyrex [[Language Overview|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/LanguageOverview.html|Language Overview]] (note the [[changes|http://hg.cython.org/cython|changes]] though).
+  * [[Extension Types|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/extension_types.html|Extension Types]]
+  * [[Sharing Declarations Between Pyrex Modules|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/Manual/sharing.html|Sharing Declarations Between Pyrex Modules]]
+  * [[FAQ|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/version/Doc/FAQ.html|FAQ]]
+  * [[Quick Guide to Pyrex|http://ldots.org/pyrex-guide/|Quick Guide to Pyrex]] from Michael JasonSmith.
  * CategoryCythonDoc lists pages that are related to Cython documentation.
- * [:pure: Pure Python mode]
- * SAGE Days 4 talk highlighting some of the [http://cython.org/talks/SageX.pdf differences between Pyrex and SageX] (the predecessor of Cython).
+ * [[ Pure Python mode|pure| Pure Python mode]]
+ * SAGE Days 4 talk highlighting some of the [[differences between Pyrex and SageX|http://cython.org/talks/SageX.pdf|differences between Pyrex and SageX]] (the predecessor of Cython).
 ----
 
 CategoryHomepage
