@@ -5,9 +5,9 @@ Proposal for new buffer syntax
  * Author: Dag Seljebotn
  * Status: I will launch a discussion of this after 0.11 is released on cython-dev
 
-The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [:enhancements/buffer:the old syntax] (in the latter case I'd argue to keep the old around until a 1.0 release).
+The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [[the old syntax|enhancements/buffer|the old syntax]] (in the latter case I'd argue to keep the old around until a 1.0 release).
 
-I cannot commit to implement it all right now, but knowing a general direction will help me out still; there are a couple of [http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics issues in the tracker about buffers] and most of them would be coded in a different fashion if the syntax below is a goal.
+I cannot commit to implement it all right now, but knowing a general direction will help me out still; there are a couple of [[issues in the tracker about buffers|http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics|issues in the tracker about buffers]] and most of them would be coded in a different fashion if the syntax below is a goal.
 
 The main difference is that rather being a magic incantation to introduce optimizations on existing Python syntax, buffers become a first-class native type. Because of the buffer PEP I personally think this is natural; it means that we allow a "native type" that only exists in the CPython API, but not in Python or C; that seems ok to me but is certainly debatable.
 
@@ -29,7 +29,7 @@ Here ``int[:]`` is an alternative to ``object[int, ndim=1]``.
 
 ``int[[,:,]]`` is three-dimensional and so on. This makes a clear distinction from the C array syntax and it looks more Pythonic. Also it is within the Python grammar.
 
-``int[:]`` accesses only the buffer, not the corresponding Python object. Coercion from objects happen the obvious way, while coercion to objects is disallowed in earlier Python versions and gives a standard Python memoryview in newer versions (backports could also be done, though likely e.g. a ``__frombuffer__`` operator in ``numpy.pxd`` for efficient ``numpy.ndarray(buf)`` construction works better with less efforts).
+``int[:]`` accesses only the buffer, not the corresponding Python object. Coercion from objects acquire a buffer view, while coercion to objects is disallowed in earlier Python versions and gives a standard Python memoryview in newer versions (backports could also be done, though likely e.g. a ``__frombuffer__`` operator in ``numpy.pxd`` for efficient ``numpy.ndarray(buf)`` construction works better with less efforts).
 
  * Read-only vs. read-write is automatic like today
  * Mode is passed as a string, e.g. ``int[:,:,"fortran"]`` for a 2D array with Fortran contiguous ordering. Default mode is "strided", one can pass "indirect" to get indirect indexing.
@@ -69,7 +69,7 @@ Most of the time, a C pointer comes with size information in seperate variables.
 Cython array type
 ^^^^^^^^^^^^^^^^^
 
-Keep one language feature for arrays/buffers, rather than introducing [:enhancements/arraytypes:C arrays as seperate concepts from buffers]:
+Keep one language feature for arrays/buffers, rather than introducing [[C arrays as seperate concepts from buffers|enhancements/arraytypes|C arrays as seperate concepts from buffers]]:
 
 ::
 
