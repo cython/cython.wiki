@@ -58,8 +58,8 @@ Examples:
  * Currently there is a Python call overhead to all functions within the NumPy and SciPy libraries -- eliminate this overhead for parts of these libraries. Some can be done immediately, while some requires agreement with the NumPy and SciPy projects about conventions etc.
  * Perhaps [[Blitz++|http://www.oonumerics.org/blitz/|Blitz++]]-like features: Turn code like ``i,j = indices(2); A[i,j] = B[i] * C[j] * i * j`` into a double for-loop calculating all elements of A. (Must also be voted on by the Cython community first.)
 
-Enabling parallelism in C space
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Project: Enabling parallelism in C space
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 There are several ways to enable parallel code execution below the thread level. [[OpenMP|http://openmp.org/|OpenMP]] is an example, parallel operations on arrays are another. This can either be enabled by explicit syntax in the code, by special variable typing constructs, or by exploiting some kind of "obvious" parallelism in the code.
 
