@@ -48,7 +48,7 @@ Quick Links
 People
 ^^^^^^
 
-[[Stefan Behnel|http://www.behnel.de/|Stefan Behnel]], [[Robert Bradshaw|http://www.math.washington.edu/~robertwb/|Robert Bradshaw]], [[William Stein|http://wstein.org|William Stein]], Gary Furnish, [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]].
+[[Stefan Behnel|http://www.behnel.de/|Stefan Behnel]], [[Robert Bradshaw|http://www.math.washington.edu/~robertwb/|Robert Bradshaw]], [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], Lisandro Dalcin, [[William Stein|http://wstein.org|William Stein]], Gary Furnish.
 
 Mailing Lists
 ^^^^^^^^^^^^^
