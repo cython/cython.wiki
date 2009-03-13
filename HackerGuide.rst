@@ -6,21 +6,44 @@ How to work on the Cython compiler.
 
 See also DevDocs
 
-Mercurial
-^^^^^^^^^
+Bug/Feature Tracking and Project Culture
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The obvious place to start is the [http://hg.cython.org/cython-devel/ source repository]. The Cython source is kept under [http://www.selenic.com/mercurial/wiki/ Mercurial] control. In case you don't know how to use "hg" yet (the command line tool of Mercurial), take a quick look at their [http://www.selenic.com/mercurial/wiki/index.cgi/Tutorial tutorial]. If you know Subversion or CVS, then hg is quite easy to learn. The most important difference is that the repository does not just reside on a server with which you have to interact. Instead, it is part of the source distribution and you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``hg ci``) as you see fit, pull updates from the main repository (``hg pull``) and then collect or select your changes to send them to the mailing list for approval.
+The Cython project is strongly driven by interest and has a rather free and open development culture. There are a couple of main developers and regular committers from various different backgrounds, but we are very happy to receive input and patches from everyone.
 
-The relevant repositories are:
- * ``cython`` -- The place for minor bugfixes. This should always be "release-ready". Usually minor releases (e.g. a 0.11.4 release) is taken from here as soon as important bugs are fixed.
- * ``cython-devel`` -- The place for new development which may break stuff (though one always try to develop in a stable fashion). Close to a new release (e.g. a 0.12 release), this repository fills about the same role as ``cython`` since there wouldn't be a new minor release and the two trees are likely to have diverged more, making transferring patches more difficult.
+In order try to keep the intervals between releases low, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
-Often the two trees are not too different; a new release typically comes every third month or so.
+ 1. Every patch that goes into a bug-fix release of Cython must be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?).
+
+ 1a. All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest should also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
+
+ 2. Every trac ticket must have a bug test case associated with it. Fairly often, users who report a problem add an example to the ticket description anyway, but it definitely makes the life of the developers easier when they do so in form of a readily usable test case. Otherwise, the developers have to write it up themselves, in addition to fixing the bug. Please see the section about the test suite below to find out how to write a good test.
+
+ Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the ``tests/bugs/`` directory that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical f althoughor knowing when it's fixed and for not breaking it in the future.
+
+ 3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please use Mercurial's ``hg export`` in this case to attach name, date and commit comment to the patch. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost.
+
+ 4. The Cython developers will assign priorities and milestones to trac tickets. Tickets with working patches will usually be handled with priority and should at least receive a timely review. If you feel that you have waited long enough for your patch to go in and there still isn't any change to the ticket, please speak up on the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]].
+
+ 5. When a bug is fixed, the test case will be copied from the ``tests/bugs/`` directory to ``tests/run/`` (or another suitable place where it is run automatically) and the test suite must pass.
+
+The Mercurial Project Repositories
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The obvious place to start is the [[source repository|http://hg.cython.org/cython-devel/|source repository]] of the development branch. The Cython source is kept under [[Mercurial|http://www.selenic.com/mercurial/wiki/|Mercurial]] control. In case you don't know how to use "hg" yet (the command line tool of Mercurial), take a quick look at their [[tutorial|http://www.selenic.com/mercurial/wiki/index.cgi/Tutorial|tutorial]]. If you know Subversion or CVS, then hg is quite easy to learn. The most important difference is that the repository does not just reside on a server with which you have to interact. Instead, it is part of the source distribution and you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``hg ci``) as you see fit, pull updates from the main repository (``hg pull``) and then collect or select your changes to send them to the mailing list for approval.
+
+We generally use three different Mercurial repositories for development:
+
+ * [[cython|http://hg.cython.org/cython|cython]] is the release branch that contains the latest release and possibly some important bug fixes that will go into the next bug-fix release.
+ * [[cython-devel|http://hg.cython.org/cython-devel|cython-devel]] is the main development branch where all the major development work happens. We regularly release cython-devel into the cython release branch. Changes that go into this repository should therefore never make the branch unreleasable (even if minor breakages can happen from time to time).
+ * [[cython-unstable|http://hg.cython.org/cython-unstable|cython-unstable]] is a separate repository for major changes, cleanups or restructurings that can make the branch unstable for a while. It should be used when a change is likely to break the normal cython-devel branch and would thus prevent a release in the nearer future.
+
+A new release typically comes every third month or so.
 
 The test suite
 ^^^^^^^^^^^^^^
 
-A very good place to start understanding Cython is the [http://hg.cython.org/cython-devel/file/tip/tests/ test suite], which lives in the "tests" directory of the source repository.  The tests in runtests.py extend the [http://docs.python.org/lib/module-unittest.html unittest module] of Python.  It contains lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [http://nedbatchelder.com/code/modules/coverage.html code coverage tool] or debugger to see what happens. You run the test suite with this command:
+A very good place to start understanding Cython is the [[test suite|http://hg.cython.org/cython-devel/file/tip/tests/|test suite]], which lives in the "tests" directory of the source repository.  The tests in runtests.py extend the [[unittest module|http://docs.python.org/lib/module-unittest.html|unittest module]] of Python.  It contains lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [[code coverage tool|http://nedbatchelder.com/code/modules/coverage.html|code coverage tool]] or debugger to see what happens. You run the test suite with this command:
 
 ::
 
