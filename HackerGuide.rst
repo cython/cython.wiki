@@ -40,6 +40,15 @@ We generally use three different Mercurial repositories for development:
 
 A new release typically comes every third month or so.
 
+Getting started - or: where does that code come from?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Most often, when you are new to Cython development, you will have an idea about the Cython code you want to debug, so your main question will be: »where is that code generated?«.
+
+Luckily, the Cython compiler has a couple of debug features that you can use to pin-point the relevant code sections. They can be enabled in the module [[Cython.Compiler.DebugFlags|http://hg.cython.org/cython-devel/file/tip/Cython/Compiler/DebugFlags.py|Cython.Compiler.DebugFlags]]. Read the comments in that file, enable the relevant debug features (usually ``debug_trace_code_generation`` to get started), and then read the C code that Cython generates to find out what is going on.
+
+It's usually best to write a test case for the code you want to debug. See the next section on how to do this.
+
 The test suite
 ^^^^^^^^^^^^^^
 
