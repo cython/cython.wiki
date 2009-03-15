@@ -43,9 +43,9 @@ A new release typically comes every third month or so.
 Getting started
 ^^^^^^^^^^^^^^^
 
-  or: where does that code come from?
+  or: where does that C code come from?
 
-Most often, when you are new to Cython development, you will have an idea about the Cython code you want to debug, so your main question will be: »where is that code generated?«.
+Most often, when you are new to Cython development, you have an idea about the Cython code you want to debug. So, looking at the generated C code, your main question will be: »where is that C code generated?«.
 
 Luckily, the Cython compiler has a couple of debug features that you can use to pin-point the relevant code sections. They can be enabled in the module [[Cython.Compiler.DebugFlags|http://hg.cython.org/cython-devel/file/tip/Cython/Compiler/DebugFlags.py|Cython.Compiler.DebugFlags]]. Read the comments in that file, enable the relevant debug features (usually ``debug_trace_code_generation`` to get started), and then read the C code that Cython generates to find out what is going on.
 
