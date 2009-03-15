@@ -40,8 +40,10 @@ We generally use three different Mercurial repositories for development:
 
 A new release typically comes every third month or so.
 
-Getting started - or: where does that code come from?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Getting started
+^^^^^^^^^^^^^^^
+
+  or: where does that code come from?
 
 Most often, when you are new to Cython development, you will have an idea about the Cython code you want to debug, so your main question will be: »where is that code generated?«.
 
