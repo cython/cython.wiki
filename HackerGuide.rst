@@ -11,7 +11,7 @@ Bug/Feature Tracking and Project Culture
 
 The Cython project is strongly driven by interest and has a rather free and open development culture. There are a couple of main developers and regular committers from various different backgrounds, but we are very happy to receive input and patches from everyone.
 
-In order try to keep the intervals between releases low, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
+In order try to keep the intervals between releases short, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
  1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?).
 
@@ -19,7 +19,7 @@ In order try to keep the intervals between releases low, however, there are a co
 
  2. Every trac ticket must have a bug test case associated with it. Fairly often, users who report a problem add an example to the ticket description anyway, but it definitely makes the life of the developers easier when they do so in form of a readily usable test case. Otherwise, the developers have to write it up themselves, in addition to fixing the bug. Please see the section about the test suite below to find out how to write a good test.
 
- Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the ``tests/bugs/`` directory that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical f althoughor knowing when it's fixed and for not breaking it in the future.
+ Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the ``tests/bugs/`` directory that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical for knowing when it's fixed and for not breaking it in the future.
 
  3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please use Mercurial's ``hg export`` in this case to attach name, date and commit comment to the patch. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost.
 
