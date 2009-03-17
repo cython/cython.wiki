@@ -95,6 +95,11 @@ To this end a new virtual Cython module ``cython.fortran`` should be created, co
 
 These should ultimately boil down to the equivalent types in C. (The C compiler will know the exact type; while Cython will not know the size of the type). This is likely implemented by including a fortran.h controlled by compiler directives containing information about a supported set of compilers. If necesarry, a program could be written to generate such a header file by probing the Fortran and C compilers.
 
+Build system
+^^^^^^^^^^^^
+
+One also needs to modify distutils enough to reliably build these modules. This likely involves using NumPy's additions to distutils for compiling Fortran code, and integrate that with Cython's distutils.
+
 Optional: Parsing Fortran files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
