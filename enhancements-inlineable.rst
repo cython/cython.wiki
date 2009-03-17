@@ -3,8 +3,8 @@ CEP510 - Inlineable code in .pxd files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Wanted
- * **Implementation status:** Not started
- * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
+ * **Implementation status:** Done
+ * **Comments:** This is part of [[DagSverreSeljebotn]]'s GSoC 2008 project proposal
 
 Warning: The author has no experience with the differences between pxd and pyx file and is making big assumptions all over the place. Somebody should look over this and remove this note if things are ok.
 
@@ -76,7 +76,7 @@ Inlining for speed purposes, while not having to write C code to do what one wan
 
  * To make the GCC able to inline across modules at all, this is needed. (This is not often needed, but sometimes, especially on things like implementing convenient NumPy operators in Cython -- making a non-inlineable function call for accessing an array won't work for numerical use).
 
- * This leaves the way open for methods having different behaviour depending on [:enhancements/typeparameteters: type arguments] to be stream-lined by the Cython compiler depending on the compile-time type argument. If the method lives in a pyx file (and thus in another compiled module one doesn't have access to) then the type argument-specific behaviour has to be checked at run-time. Again this is useful for NumPy.
+ * This leaves the way open for methods having different behaviour depending on [[ type arguments|enhancements/typeparameteters| type arguments]] to be stream-lined by the Cython compiler depending on the compile-time type argument. If the method lives in a pyx file (and thus in another compiled module one doesn't have access to) then the type argument-specific behaviour has to be checked at run-time. Again this is useful for NumPy.
 
 Future possibilites / current problems
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
