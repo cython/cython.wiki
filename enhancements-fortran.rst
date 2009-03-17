@@ -60,10 +60,31 @@ Syntax:
     cdef extern:
         fortran void foo(int nrow=arr.shape[0], int ncol=arr.shape[1], double[[,]] arr) # F77 style
         fortran void bar(double[[,]] arr) # F90 style; pointer, dimension information and strides passed as struct
+        fortran void bar(const double[[,]] arr) # "in" argument (not inout or out)
 
 Fortran types
 ^^^^^^^^^^^^^
 
 In the above, C types has been used. This will work in the sense that only truncation/overflows will happen, the stack will not be destroyed. But it is always good to use the exact same type in Fortran and C.
 
-To this end a new hierarchy
+To this end a new virtual Cython module ``cython.fortran`` should be created, containing Fortran equivalents. Examples:
+
+::
+
+    cimport cython
+    cdef cython.fortran.real(kind=8) x # REAL(8)
+    cdef cython.fortran.real(selected_kind=(12,200)) # REAL(SELECTED_REAL_KIND(12,200))
+
+These should ultimately boil down to the equivalent types in C. (The C compiler will know the exact type; while Cython will not know the size of the type). This is likely implemented by including a fortran.h controlled by compiler directives containing information about a supported set of compilers. If necesarry, a program could be written to generate such a header file by probing the Fortran and C compilers.
+
+Optional: Parsing Fortran files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It would nice to (optionally) be able to parse Fortran directly for function declarations, rather than having to use a pxd file. I have had a quick look on about four different Fortran parsers; all appear to have their weaknesses but some of them could probably be tweaked enough to be useful.
+
+Example:
+
+::
+
+    myfortranmodule = cython.fortran.include("mymodule.f90") # corresponds to "cimport myfortranmodule"
+
