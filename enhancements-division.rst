@@ -31,7 +31,7 @@ Because of speed considerations, existing code, and people who prefer or need th
 
  * Emulate a method ``a.cmod(b)``
 
- * Use a c directive ``cython.cdivision`` which would affect an entire block
+ * Use a [[compiler directive|enhancements/compilerdirectives|compiler directive]] like ``cython.cdivision`` which would affect an entire block
 
  * Create a new set of types cint, clong, ... which have the different division semantics
 
