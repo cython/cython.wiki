@@ -45,9 +45,18 @@ If the Fortran argument is declared as "inout", the function should be declared 
 ::
 
     cdef extern:
-        fortran double myfunc(double* foo)
+        fortran double myfunc2(short* foo)
 
 and the wrapper will be slightly more complicated.
+
+A nice consequence of this way of working is that misspecification will be tolerated without corrupting the stack. For instance, if myfunc2 above is misspecified like this:
+
+::
+
+    cdef extern:
+        fortran double myfunc2(int foo) # should have been short*
+
+then a) the out value of foo will not be passed back to Cython, but discarded, and b) values too large for short will silently overflow in the Fortran wrapper.
 
 Passing arrays
 ^^^^^^^^^^^^^^
