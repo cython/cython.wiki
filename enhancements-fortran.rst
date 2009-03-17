@@ -38,7 +38,16 @@ This will result in a wrapper like this (psuedo-code, as I actually do not know 
         cywrap_mymodule_myfunc = myfunc(foo)
     end function
 
-I.e. the call is simply forwarded. Boring, but makes sure the call happens correctly.
+I.e. the call is simply forwarded. Cython then generates a simple call to ``__Pyx_Fortran_1_mymodule_myfunc`` which it can treat like a C function with the same signature.
+
+If the Fortran argument is declared as "inout", the function should be declared like this:
+
+::
+
+    cdef extern:
+        fortran double myfunc(double* foo)
+
+and the wrapper will be slightly more complicated.
 
 Passing arrays
 ^^^^^^^^^^^^^^
