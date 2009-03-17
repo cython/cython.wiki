@@ -67,7 +67,7 @@ Depending on the call, the shape information may be present in the signature of 
 
 To pass non-contiguous arrays, the simplest thing is probably to pass the original, non-strided buffer, together with stride information, and then do the appropriate slicing Fortran-side. If dimensions needs reordering, then Fortran's reshape function can be used (it copies data, but it's still easier than copying Cython-side). Result: If the Fortran function to be called operates on strided arrays and the ordering is correct, the correctly sliced array is passed, and if not, the Fortran compiler will transparently copy in and copy out. It is good to push as much copying as possible to the Fortran compiler as it can better determine how it should be done.
 
-Cython-side, [:enhancements/buffer: buffer objects] would be the objects which can be passed to such functions. [:enhancements/buffersyntax: Another possible Cython language feature] could facilitate passing C arrays through a cast to a buffer.
+Cython-side, [[buffer objects|enhancements/buffer|buffer objects]] would be the objects which can be passed to such functions. [[Another possible Cython language feature|enhancements/buffersyntax|Another possible Cython language feature]] could facilitate passing C arrays through a cast to a buffer.
 
 Python buffer objects also support "indirect buffers". These could be unsupported, at least at first. But they could always be supported by copying the array in and out.
 
