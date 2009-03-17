@@ -40,7 +40,7 @@ This will result in a wrapper like this (psuedo-code, as I actually do not know 
 
 I.e. the call is simply forwarded. Cython then generates a simple call to ``__Pyx_Fortran_1_mymodule_myfunc`` which it can treat like a C function with the same signature.
 
-If the Fortran argument is declared as "inout", the function should be declared like this:
+If the Fortran argument is declared as "inout" or "out", the function should be declared like this:
 
 ::
 
