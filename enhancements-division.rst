@@ -3,7 +3,7 @@ CEP 516 - Division Semantics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Under debate
- * **Implementation status:** Not started
+ * **Implementation status:** Easy, not yet started
 
 Abstract
 ^^^^^^^^
