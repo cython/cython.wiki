@@ -15,8 +15,22 @@ Both the division and modulo operator should be affected, as we wish to maintain
 Pros
 ^^^^
 
+ * More natural migration from Python (both users and code)
+
+ * Fits better with the philosophy that "Cython is compiled Python"
+
+ * Different behavior between C and Python types will be harder to do once we have type inference
+
 Cons
 ^^^^
+
+ * Slower (20-30% according to some timings)
+
+ * Surprising to C users
+
+ * Backwards incompatable with existing code
+
+ * 100% cdef variables != 100% "stepping into" C
 
 Obtaining the original behavior
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
