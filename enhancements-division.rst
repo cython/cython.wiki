@@ -47,9 +47,9 @@ Because of speed considerations, existing code, and people who prefer or need th
 
  * Define a new operator like ``a %%b `` or ``a %- b``.
 
-   * Pro: explicit code semantics
+   * Pro: explicit code semantics; similar to Python's ``//``
 
-   * Con: operator may available in Python; users may expect a certain behaviour if they know the operator from a different background
+   * Con: operator may become available in Python; users may expect a certain behaviour if they know the operator from a different background
 
  * Modified operator ``a c(%) b`` or ``a c_op(%) b``.
 
