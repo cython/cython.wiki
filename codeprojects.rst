@@ -47,6 +47,8 @@ FORTRAN (and especially F90) contains some higher-level constructs which should 
 
 The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython and ``f2py`` in some ways duplicates each other and share much of the same philosophy, so setting Cython up to gradually replace ``f2py`` may be a good idea.
 
+ * [[More details|enhancements/fortran|More details]]
+
 Project: More numerical features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
