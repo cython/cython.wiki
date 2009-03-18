@@ -1,6 +1,6 @@
 
-Fortran binding
-^^^^^^^^^^^^^^^
+CEP 401 - Support for Fortran
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: Dag Seljebotn
  * Status: Not yet discussed on cython-dev; it is still not clear whether the Cython community will accept this.
