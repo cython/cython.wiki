@@ -3,6 +3,7 @@ Fortran binding
 ^^^^^^^^^^^^^^^
 
  * Author: Dag Seljebotn
+ * Status: Not yet discussed on cython-dev; it is still not clear whether the Cython community will accept this.
 
 The goal is to allow transparently call Fortran code from Cython.
 
