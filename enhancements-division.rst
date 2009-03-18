@@ -45,11 +45,11 @@ Because of speed considerations, existing code, and people who prefer or need th
 
    * Con: performance is a major reason for many users to want C semantics, so this may lead to a multiplication of effort
 
- * Define a new operator like ``a %%b `` or ``a %- b``.
+ * Define a new operator like ``a %% b`` or ``a %- b``.
 
    * Pro: explicit code semantics; similar to Python's ``//``
 
-   * Con: operator may become available in Python; users may expect a certain behaviour if they know the operator from a different background
+   * Con: operator may become available in Python; users may expect a certain behaviour if they know the operator from a different background; if %% is used, what should truncating division be called (``///``?)
 
  * Modified operator ``a c(%) b`` or ``a c_op(%) b``.
 
@@ -71,7 +71,7 @@ Because of speed considerations, existing code, and people who prefer or need th
 
  * Use a [[compiler directive|enhancements/compilerdirectives|compiler directive]] like ``cython.cdivision`` which would affect an entire block
 
-   * Pro: relatively constrained impact
+   * Pro: relatively constrained impact; easy to adapt existing code; one often wants the same semantics for an entire block
 
    * Con: may easily be overlooked in non-trivial blocks (e.g. longer loops)
 
@@ -79,7 +79,7 @@ Because of speed considerations, existing code, and people who prefer or need th
 
    * Pro: explicit
 
-   * Con: duplicates a large part of the type system to fix one use case; more to learn; semantics and reasoning may not be obvious to new users (when to use what?)
+   * Con: duplicates a large part of the type system to fix one use case; more to learn; semantics and reasoning may not be obvious to new users (when to use what?); doesn't immediatly indicate it has anything to do with division
 
  * A ``from __python__ import idiv, imod`` (and letting the default be C-style)
 
@@ -91,4 +91,4 @@ Because of speed considerations, existing code, and people who prefer or need th
 
    * Pro: changing the file extension changes the language
 
-   * Con: may lead to hidden (untested) bugs when switching file types while still using the same compiler
+   * Con: may lead to hidden (untested) bugs when switching file types or copying code while still using the same compiler; still requires special syntax to use the "other" definition
