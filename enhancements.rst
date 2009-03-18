@@ -35,10 +35,11 @@ Supporting more features for pure Python code (without Cython syntax extensions)
  * [[ CEP 305 - semantically correct scope|enhancements/scope| CEP 305 - semantically correct scope]]
  * [[ CEP 306 - better local variable handling|enhancements/locals| CEP 306 - better local variable handling]]
 
-CEP 4xx - Support for wrapping C/C++ libraries
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 4xx - Support for wrapping existing C/C++/Fortran/... libraries
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Improved support for features in C/C++ code that is wrapped, often through extensions in the Cython declaration language.
+Improved support for features in C/C++/Fortran code that is wrapped, often through extensions in the Cython declaration language.
+ * [[CEP 401 - Fortran support|enhancements/fortran|CEP 401 - Fortran support]]
 
 CEP 5xx - Cython language features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
