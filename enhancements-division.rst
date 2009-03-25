@@ -2,8 +2,8 @@
 CEP 516 - Division Semantics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Under debate
- * **Implementation status:** Easy, not yet started
+ * **Status:** Accepted
+ * **Implementation status:** Easy
 
 Abstract
 ^^^^^^^^
@@ -92,3 +92,8 @@ Because of speed considerations, existing code, and people who prefer or need th
    * Pro: changing the file extension changes the language
 
    * Con: may lead to hidden (untested) bugs when switching file types or copying code while still using the same compiler; still requires special syntax to use the "other" definition
+
+Status
+^^^^^^
+
+This CEP will go into place in Cython 0.12, with a warning beforehand. A compiler directive and ``cython.cdiv/cmod`` methods will be implemented.
