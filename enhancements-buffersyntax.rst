@@ -1,8 +1,30 @@
 
-Proposal for new buffer syntax
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Proposal for a new buffer syntax
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: Dag Seljebotn
+
+(Under construction)
+
+What is the problem?
+^^^^^^^^^^^^^^^^^^^^
+
+The current syntax is
+
+::
+
+    cdef python_container_type[c_type, ndim=2, other options] x
+
+Normally this is
+
+::
+
+    cdef np.ndarray[double, ndim=2] x
+
+This comes from viewing the buffer syntax as an optimization of the Python [] operator in certain special cases. Any non-optimizable operations are passed to the underlying object. In addition, the typename controls the default access mode ("strided" vs. "indirect").
+
+Intro
+^^^^^
 
 The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [[the old syntax|enhancements/buffer|the old syntax]] (in the latter case I'd argue to keep the old around until a 1.0 release).
 
