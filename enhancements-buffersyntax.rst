@@ -13,7 +13,7 @@ The current syntax is
 
 ::
 
-    cdef python_container_type[c_type, ndim=2, other options] x
+    cdef python_container_type[contained_c_type, ndim=2, other options] x
 
 Normally this is
 
