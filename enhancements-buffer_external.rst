@@ -89,12 +89,15 @@ Second:
 
 ::
 
-    from cython cimport direct, indirectstride
+    from cython cimport buffer
     cdef extern takes_strided(int[[,]] arr)
-    cdef extern takes_full(int[::indirectstride,::full] arr)
-    cdef extern takes_strided_explicit(int[::direct,::direct] arr)
+    cdef extern takes_full(int[::buffer.any,::buffer.any] arr)
+    cdef extern takes_strided_explicit(int[::buffer.direct,::buffer.direct] arr)
+    
+    # Then a "mixed" mode: First dim are pointers to contiguous second dim
+    cdef extern takes_strided_explicit(int[::buffer.indirect,::buffer.direct(1)] arr)
 
-See also [enhancements/buffersyntax].
+I.e. the "stride" location takes the role of a stride descriptor object which defaults to ``buffer.direct``. This is in alignment with [[enhancements/buffersyntax]], but could be used here independently of that proposal.
 
 Example
 ^^^^^^^
