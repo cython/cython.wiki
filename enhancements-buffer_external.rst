@@ -99,6 +99,15 @@ Second:
 
 I.e. the "stride" location takes the role of a stride descriptor object which defaults to ``buffer.direct``. This is in alignment with [[enhancements/buffersyntax]], but could be used here independently of that proposal.
 
+Third:
+If benchmarks show that Py_buffer is just as good for transporting the information also for smallish arrays, one could simply make it
+
+::
+
+    cdef extern takes_anything(Py_buffer* arr)
+
+and add a coercion from Python objects to Py_buffer which involves acquiring the buffer.
+
 Example
 ^^^^^^^
 
