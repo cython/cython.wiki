@@ -93,7 +93,10 @@ Because of speed considerations, existing code, and people who prefer or need th
 
    * Con: may lead to hidden (untested) bugs when switching file types or copying code while still using the same compiler; still requires special syntax to use the "other" definition
 
-Status
-^^^^^^
+Final Decision and Status
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This CEP will go into place in Cython 0.12, with a warning beforehand. A compiler directive and ``cython.cdiv/cmod`` methods will be implemented.
+This CEP will go into place in Cython 0.12, with a warning beforehand.
+
+A compiler directive ``cython.cdivision`` and two special ``cython.cdiv/cmod`` are implemented.
+Runtime warnings can be enabled with the compiler directive ``cython.cdivision_warnings``.
