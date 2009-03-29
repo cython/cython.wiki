@@ -15,7 +15,7 @@ The current syntax is
 
     cdef python_container_type[contained_c_type, ndim=2, other options] x
 
-Normally this is
+E.g.
 
 ::
 
@@ -23,14 +23,17 @@ Normally this is
 
 This comes from viewing the buffer syntax as an optimization of the Python [] operator in certain special cases. Any non-optimizable operations are passed to the underlying object. In addition, the typename controls the default access mode ("strided" vs. "indirect").
 
-Intro
-^^^^^
+Advantages:
+ * It allows Python/NumPy syntax (except for in variable declaration), so one can simply add types to existing code
 
-The primary goal of a new syntax for buffers is to allow a natural syntax for the various *possible new features* listed below. It can be in addition to or as a replacement for [[the old syntax|enhancements/buffer|the old syntax]] (in the latter case I'd argue to keep the old around until a 1.0 release).
+Disadvantages:
+ * Often one forget to type the indices, or indices in the wrong way (arr[i][j]) or similar without a warning at all that the code will be slowed down by a factor of hundreds
+ * The mechanism itself is rather crude (only optimizes one specific case), yet the syntax doesn't show this, and so one gets a "magic" feel to it.
 
-I cannot commit to implement it all right now, but knowing a general direction will help me out still; there are a couple of [[issues in the tracker about buffers|http://trac.cython.org/cython_trac/query?status=new&status=assigned&status=reopened&order=priority&keywords=~numerics|issues in the tracker about buffers]] and most of them would be coded in a different fashion if the syntax below is a goal.
+Proposed solution
+^^^^^^^^^^^^^^^^^
 
-The main difference is that rather being a magic incantation to introduce optimizations on existing Python syntax, buffers become a first-class native type. Because of the buffer PEP I personally think this is natural; it means that we allow a "native type" that only exists in the CPython API, but not in Python or C; that seems ok to me but is certainly debatable.
+The proposed solution would be introducing buffers as a first class native type with a new syntax. All access to buffers would be guaranteed to be fast; however there would be operations which buffers perhaps could not do which NumPy arrays can do (different API).
 
 The existing usecase
 ^^^^^^^^^^^^^^^^^^^^
