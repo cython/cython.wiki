@@ -25,7 +25,7 @@ and
 
 (Also, ``XGIVEREF`` is called on ``__pyx_r`` prior to returning.)
 
-One can get reference count errors (which are raised as an exception from the function) for two reasons:
+One can get reference count errors (which are printed to output and/or logged in a module variable, see ``refnanny.pyx``) for two reasons:
  * The required calls to ``__Pyx_GOTREF`` and ``__Pyx_GIVEREF`` is missing in a given situation. This is also a "breach of contract" and should be fixed, but there's no need to i.e. make new releases if such bugs are discovered, as they don't impact running code.
  * There's a genuine reference counting problem.
 
