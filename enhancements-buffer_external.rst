@@ -43,71 +43,6 @@ As a separate part of this project external to Cython, we will work on
 extending/enhancing f2py to provide cython buffer-aware wrappers that conform
 to the ISO C binding interface for the Fortran 2003 standard.
 
-Implementation
-^^^^^^^^^^^^^^
-
-The following declaration:
-
-::
-
-    cdef extern double func(object[int, ndim=2, mode="strided"] arr, unsigned int foo, float bar),
-
-would mean (in C)
-
-::
-
-    double func(Cython2DStridedBuffer arr, unsigned int foo, float bar)
-
-with additional guarantees from Cython that any passed buffer would have the "int" dtype. Similarily
-
-::
-
-    cdef extern double func(object[int, ndim=2, mode="c"] arr, unsigned int foo, float bar),
-
-could use a ``Cython2DContiguousBuffer`` struct instead.
-
-The exact type for Cython2DStridedBuffer and friends would have to be determined. ``Py_buffer*`` is a natural choice containing all information one needs and more, however custom structs passed on the stack with pointer, shape and stride may be better (Py_buffer* contains strides in a new array, so that's two pointer lookups). Benchmarks will decide.
-
-Syntax
-^^^^^^
-
-There are two competing alternatives for syntax:
-
-First:
-
-::
-
-    cdef extern void takes_strided(object[int, ndim=2, mode="strided"] arr)
-    cdef extern void takes_full(object[int, ndim=2] arr) # not passable to Fortran etc!
-    cdef extern void takes_strided2(np.ndarray[int, ndim=2] arr) # ndarray makes mode="strided" the default
-
- * Pro: Uses existing and familiar syntax
- * Con: It looks like one is passing a PyObject*, but one is not!
- * Con: The "magic" about different default modes depending on types may make this a bit vulnerable/confusing
-
-Second:
-
-::
-
-    from cython cimport buffer
-    cdef extern takes_strided(int[[,]] arr)
-    cdef extern takes_full(int[::buffer.any,::buffer.any] arr)
-    cdef extern takes_strided_explicit(int[::buffer.direct,::buffer.direct] arr)
-    
-    # Then a "mixed" mode: First dim are pointers to contiguous second dim
-    cdef extern takes_strided_explicit(int[::buffer.indirect,::buffer.direct(1)] arr)
-
-I.e. the "stride" location takes the role of a stride descriptor object which defaults to ``buffer.direct``. This is in alignment with [[enhancements/buffersyntax]], but could be used here independently of that proposal.
-
-Third:
-If benchmarks show that Py_buffer is just as good for transporting the information also for smallish arrays, one could simply make it
-
-::
-
-    cdef extern takes_anything(Py_buffer* arr)
-
-and add a coercion from Python objects to Py_buffer which involves acquiring the buffer.
-
 Example
 ^^^^^^^
 
@@ -201,3 +136,71 @@ The external utility is enhanced to generate f90 wrappers and corresponding pxd
 files that are capable of accepting ndarray objects.  A minimum of argument
 unpacking and Python API calls are generated, resulting in a seamless and
 unchanged interface that allows calling Fortran code with array arguments.
+
+Notes
+^^^^^
+
+Implementation
+^^^^^^^^^^^^^^
+
+The following declaration:
+
+::
+
+    cdef extern double func(object[int, ndim=2, mode="strided"] arr, unsigned int foo, float bar),
+
+would mean (in C)
+
+::
+
+    double func(Cython2DStridedBuffer arr, unsigned int foo, float bar)
+
+with additional guarantees from Cython that any passed buffer would have the "int" dtype. Similarily
+
+::
+
+    cdef extern double func(object[int, ndim=2, mode="c"] arr, unsigned int foo, float bar),
+
+could use a ``Cython2DContiguousBuffer`` struct instead.
+
+The exact type for Cython2DStridedBuffer and friends would have to be determined. ``Py_buffer*`` is a natural choice containing all information one needs and more, however custom structs passed on the stack with pointer, shape and stride may be better (Py_buffer* contains strides in a new array, so that's two pointer lookups). Benchmarks will decide.
+
+Syntax
+^^^^^^
+
+There are two competing alternatives for syntax:
+
+First:
+
+::
+
+    cdef extern void takes_strided(object[int, ndim=2, mode="strided"] arr)
+    cdef extern void takes_full(object[int, ndim=2] arr) # not passable to Fortran etc!
+    cdef extern void takes_strided2(np.ndarray[int, ndim=2] arr) # ndarray makes mode="strided" the default
+
+ * Pro: Uses existing and familiar syntax
+ * Con: It looks like one is passing a PyObject*, but one is not!
+ * Con: The "magic" about different default modes depending on types may make this a bit vulnerable/confusing
+
+Second:
+
+::
+
+    from cython cimport buffer
+    cdef extern takes_strided(int[[,]] arr)
+    cdef extern takes_full(int[::buffer.any,::buffer.any] arr)
+    cdef extern takes_strided_explicit(int[::buffer.direct,::buffer.direct] arr)
+    
+    # Then a "mixed" mode: First dim are pointers to contiguous second dim
+    cdef extern takes_strided_explicit(int[::buffer.indirect,::buffer.direct(1)] arr)
+
+I.e. the "stride" location takes the role of a stride descriptor object which defaults to ``buffer.direct``. This is in alignment with [[enhancements/buffersyntax]], but could be used here independently of that proposal.
+
+Third:
+If benchmarks show that Py_buffer is just as good for transporting the information also for smallish arrays, one could simply make it
+
+::
+
+    cdef extern takes_anything(Py_buffer* arr)
+
+and add a coercion from Python objects to Py_buffer which involves acquiring the buffer.
