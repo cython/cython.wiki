@@ -18,8 +18,8 @@ or will in the next version),  they can be used to wrap any version of the
 language.  These wrappers will make use of utility routines that can convert a
 numpy array or python buffer to an array passable to Fortran.
 
-[1] http://docs.python.org/c-api/buffer.html
-[2] wiki.cython.org/enhancements/buffersyntax
+. [1] [[http://docs.python.org/c-api/buffer.html]]
+. [2] [[wiki.cython.org/enhancements/buffersyntax]]
 
 The f2py Fortran-to-python interface generator serves an essential function,
 simplifying the interfacing of Fortran and python libraries.  It has become, as
