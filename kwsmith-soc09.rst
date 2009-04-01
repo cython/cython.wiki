@@ -2,8 +2,8 @@
 Google Summer of Code 2009 Proposal -- Fortran integration with Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Author: Kurt W. Smith
-* Proposed Mentor: Dag Sverre Seljebotn and Cython developers
+ * Author: Kurt W. Smith
+ * Proposed Mentor: Dag Sverre Seljebotn and Cython developers
 
 Abstract
 ^^^^^^^^
