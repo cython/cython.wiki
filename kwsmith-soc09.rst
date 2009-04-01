@@ -1,4 +1,10 @@
 
+Google Summer of Code 2009 Proposal -- Fortran integration with Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Author: Kurt W. Smith
+* Proposed Mentor: Dag Sverre Seljebotn and Cython developers
+
 Abstract
 ^^^^^^^^
 
@@ -20,7 +26,7 @@ numpy array or python buffer to an array passable to Fortran.
 
 [1] [[http://docs.python.org/c-api/buffer.html]]
 
-[2] [[wiki.cython.org/enhancements/buffersyntax]]
+[2] [[wiki.cython.org/enhancements/buffer]]
 
 The f2py Fortran-to-python interface generator serves an essential function,
 simplifying the interfacing of Fortran and python libraries.  It has become, as
@@ -94,7 +100,7 @@ The desired interface from Cython would be:
             int age
             float height
     
-        void mod_sub(person*, int*, float*, object[int, ndim=2, mode='contiguous'] arr)
+        void mod_sub(person*, int*, float*, object[int, ndim=2] arr)
 
 Notice that the int_arr in the original Fortran file is declared as a buffer
 object in Cython.  That declaration could be done using the alternative buffer
@@ -232,6 +238,8 @@ appropriate C wrappers that pass structs to the underlying Fortran wrappers.
 Schedule
 ^^^^^^^^
 
+(with input from Dag Sverre Seljebotn)
+
 Start of program
 ^^^^^^^^^^^^^^^^
 
@@ -240,7 +248,7 @@ test cases exercising all datatypes being passed from C to Fortran. (apparently
 making the Fortran character type play nicely with C chars is fraught with
 peril ;-) ).
 
-Define a protocol for passing numpy arrays / python buffers from Cython to an
+Define a Cython language feature for passing numpy arrays / python buffers from Cython to an
 external subroutine or function; this will require input and consensus from Cython
 developers.
 
@@ -250,36 +258,35 @@ support for the iso_c_binding intrinsic module.
 Midterm evaluation
 ^^^^^^^^^^^^^^^^^^
 
-f2py -- correctly parses supported Fortran 77/90/95 function & subroutine
-interfaces with Fortran 90/95 assumed-shape arrays taking priority over full
-Fortran 77 support.
+f2py -- enhanced with new backend that is able to wrap basic testcase subroutines and functions.  Supports ints, floats, doubles, and complex arguments with 'in', 'inout', 'out' intent specifiers.  Not required to pass tests for more complex testcases.
 
-f2py -- Cython-aware wrapper generator developed.
-
-f2py -- iso_c_binding types integrated into wrapper generator.
+Cython -- implement basic support for CEP 402 against a mock testcase
+library written in C (or manually in Fortran), to get a feel for what is
+needed for array support. (This is not a big job, once the spec is in
+place 75% of the work is done.)
 
 Final evaluation
 ^^^^^^^^^^^^^^^^
 
-Support full wrapping (from both Fortran and Cython ends) for simple scalar
-arguments (ints, floats, doubles, complex, etc.), passing by reference and by
-value, and supporting the full range of Fortran intent specifiers: 'in',
-'inout', & 'out'.
+f2py -- correctly parses supported Fortran 77/90/95 function & subroutine
+interfaces with Fortran 90/95 assumed-shape arrays taking priority over
+full Fortran 77 support
 
-Fortran subroutine and function support.
+f2py & Cython -- Add support for passing of assumed shape arrays of primitive types from
+end to end.
 
-char * support <-> character array support.
+f2py & Cython -- Add support for structs/derived types, end to end (though without arrays)
 
-Array passing -- support all basic array types (no derived-type arrays) sans
-buffer syntax in Cython side, passing only the corresponding struct.
-
-Support array passing with buffer syntax.
+Bonus goals:
+- String support
+- Support for "overloading" (those Fortran interface specs which selects
+different functions depending on argument types...)
+- Structs in arrays (if necesarry by copying)
 
 About Me
 ^^^^^^^^
 
-I'm a graduate student at the University of Wisconsin-Madison; my area of study
-is plasma theory and computation.  My main accomplishment to date is a plasma
+I'm a graduate student at the University of Wisconsin-Madison studying plasma theory and computation.  My main accomplishment to date is a plasma
 turbulence simulation that studies small-scale structures and density
 perturbations in the interstellar medium.  The simulation is written in Fortran
 90, and all the post-processing, plotting, data analysis, etc. is in
