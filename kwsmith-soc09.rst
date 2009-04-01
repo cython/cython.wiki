@@ -1,5 +1,6 @@
 
-Abstract --
+Abstract
+^^^^^^^^
 
 Currently, calling a Fortran routine from Cython is difficult and error-prone
 if one desires, simultaneously: 1) efficient, direct calling of the Fortran
@@ -36,7 +37,8 @@ support.  Cython excels at producing optimized python extension modules that
 are Python 2 and Python 3 compliant, so leveraging Cython to make the extension
 module and f2py to make the Fortran wrappers is the best of both worlds.
 
-Example --
+Example
+^^^^^^^
 
 Suppose one has the following Fortran 90 code using assumed-shape arrays and
 a derived type:
@@ -226,9 +228,11 @@ the pxd file and possibly a C header file for the Fortran code.  The Cython
 side will take the pxd file with the buffer declarations and compile them into
 appropriate C wrappers that pass structs to the underlying Fortran wrappers.
 
-Schedule:
+Schedule
+^^^^^^^^
 
-Start of program:
+Start of program
+^^^^^^^^^^^^^^^^
 
 Thoroughly understand the ISO C bindings in the Fortran 2003 standard; compose
 test cases exercising all datatypes being passed from C to Fortran. (apparently
@@ -242,7 +246,8 @@ developers.
 Map out necessary changes / updates to the fparser module from G3 F2PY.  Add
 support for the iso_c_binding intrinsic module.
 
-Midterm evaluation:
+Midterm evaluation
+^^^^^^^^^^^^^^^^^^
 
 f2py -- correctly parses supported Fortran 77/90/95 function & subroutine
 interfaces with Fortran 90/95 assumed-shape arrays taking priority over full
@@ -252,7 +257,8 @@ f2py -- Cython-aware wrapper generator developed.
 
 f2py -- iso_c_binding types integrated into wrapper generator.
 
-Final evaluation:
+Final evaluation
+^^^^^^^^^^^^^^^^
 
 Support full wrapping (from both Fortran and Cython ends) for simple scalar
 arguments (ints, floats, doubles, complex, etc.), passing by reference and by
@@ -268,7 +274,8 @@ buffer syntax in Cython side, passing only the corresponding struct.
 
 Support array passing with buffer syntax.
 
-About Me:
+About Me
+^^^^^^^^
 
 I'm a graduate student at the University of Wisconsin-Madison; my area of study
 is plasma theory and computation.  My main accomplishment to date is a plasma
@@ -286,6 +293,7 @@ answering questions on the numpy, python and cython mailing lists.  Recently I
 began contributing bug fixes to the cython project and have had a desire to
 contribute more substantially.
 
-Contact Info:
+Contact Info
+^^^^^^^^^^^^
 
 kwsmith1 [at] wisc [dot] edu
