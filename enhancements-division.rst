@@ -101,7 +101,9 @@ This CEP will go into place in Cython 0.12, with a warning beforehand.
 A compiler directive ``cython.cdivision`` and two special ``cython.cdiv/cmod`` are implemented.
 Runtime warnings can be enabled with the compiler directive ``cython.cdivision_warnings``.
 
-Python division seems to incur a 30-40% speed regression.
+Python division seems to incur a 30-40% speed regression (timings below on OS X intel core duo, but should be representative of x86 at least).
+
+[[attachment:time_mod.pyx]]
 
 ::
 
