@@ -100,3 +100,20 @@ This CEP will go into place in Cython 0.12, with a warning beforehand.
 
 A compiler directive ``cython.cdivision`` and two special ``cython.cdiv/cmod`` are implemented.
 Runtime warnings can be enabled with the compiler directive ``cython.cdivision_warnings``.
+
+Python division seems to incur a 30-40% speed regression.
+
+::
+
+    sage: import time_mod
+    sage: time time_mod.mod_c(2, 11, 10^8)
+    CPU times: user 1.68 s, sys: 0.01 s, total: 1.69 s
+    Wall time: 1.73 s
+    0
+    sage: time time_mod.mod_py(2, 11, 10^8)
+    CPU times: user 2.31 s, sys: 0.01 s, total: 2.31 s
+    Wall time: 2.33 s
+    11
+    sage: 2.33 / 1.73
+    1.34682080924855
+
