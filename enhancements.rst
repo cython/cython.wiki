@@ -61,7 +61,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 513 - pxd overlays on Python modules|enhancements/overlaypythonmodules| CEP 513 - pxd overlays on Python modules]]
  * [[ CEP 514 - Native buffer interface syntax support|enhancements/buffer| CEP 514 - Native buffer interface syntax support]] (Done)
  * [[ CEP 515 - Compiler directives|enhancements/compilerdirectives| CEP 515 - Compiler directives]] (Done)
- * [[ CEP 516 - Division Semantics|enhancements/division| CEP 516 - Division Semantics]]
+ * [[ CEP 516 - Division Semantics|enhancements/division| CEP 516 - Division Semantics]] (Done)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
