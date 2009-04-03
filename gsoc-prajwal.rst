@@ -11,7 +11,10 @@
 ##master-date:Unknown-Date
 #format wiki
 #language en
- . Google Summer of Code 2009 Proposal --Control Flow Analysis for Cython
+ . .
+
+Google Summer of Code 2009 Proposal -- Control flow analysis for Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Author: Prajwal Suhas P
 
