@@ -97,7 +97,7 @@ I am keenly following the developments in the mailing list. Recently i committed
 
 **Contact Info:**
 
-email id: pspdotreachableatgmaildotcom
+email id: psp.reachable<at>gmail<dot>com
 
 contact no: +919902358124
 
