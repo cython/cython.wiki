@@ -87,7 +87,7 @@ Eliminating redundant None check case will be my concrete goal for the midterm e
 
 **Final evaluation:**
 
-The final goal  be to establish a suitable representation of the possible execution paths inside a function (and, less importantly, the global module code). So this really is about finding and implementing an efficient way for establishing, maintaining and querying the control state of a function at each parse tree node.
+The final goal  will be to establish a suitable representation of the possible execution paths inside a function (and, less importantly, the global module code). So this really is about finding and implementing an efficient way for establishing, maintaining and querying the control state of a function at each parse tree node.
 
 The next priority in line, if time permits, would be to understand the other areas where control flow analysis in cython can be implemented and implement it in the cython code base. It would be nice, if my mentor/cython-dev community decide the other final-evaluation goals as i work on the project. Since the project is very much algorithmic in nature, I believe no specific timeframe can be applied to this project. The schedule would involve understanding more of where we can introduce control flow analysis in cython's optimization pipeline and implementing them as and when needed.
 
