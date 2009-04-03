@@ -93,15 +93,15 @@ Understand the other areas where control flow analysis in cython can be implemen
 
 I'm Prajwal Suhas P, a final year engineering student at The National Institute of Engineering, Mysore, India, and am majoring in Computer Science. I am an avid coder and have won many c coding competitions. I am also involved in algorithm competitions and my current project is an algorithm analysis tool which finds the space and time complexity. I have been coding in python from almost 6 months and i am actively following the mailing list.
 
-I am in touch with Robert Bradshaw, Stefan Behnel, Dag Sverre Seljebotn and the cython community and i am keenly following the developments in the mailing list. I have also spoken to Anoop Saldanha who's keen on co-mentoring me for this project. Recently i committed a patch(#203) and currently i am working on tracing the cython code base for a better understanding of how the cython compiler works. The current project which i am taking, i.e. "control flow analysis" is a complex one and requires considerable experience in this field but i would like to take this a challenge and a learning experience and i would contribute for this project and cython after the gsoc time frame as i understand that there is no proper fixed work in this area and we would well pass the gsoc time frame. This would also help me to be a long term contributor to cython.
+I am keenly following the developments in the mailing list. Recently i committed a patch(#203) and currently i am working on tracing the cython code base for a better understanding of how the cython compiler works. The current project which i am taking, i.e. "control flow analysis" is a complex one and requires considerable experience in this field but i would like to take this a challenge and a learning experience and i would contribute for this project and cython after the gsoc time frame as i understand that there is no proper fixed work in this area and we would well pass the gsoc time frame. This would also help me to be a long term contributor to cython.
 
 **Contact Info:**
 
-email id: psp.reachable@gmail.com
+email id: pspdotreachableatgmaildotcom
 
 contact no: +919902358124
 
- . IRC nick: pajju
+IRC nick: pajju
 
 ::
 
