@@ -83,11 +83,13 @@ Getting to speed with cython code base and understand where control flow logic w
 
 **Midterm evaluation:**
 
-Eliminate redundant None checks. Will update and add more goals to my midtem evaluation by mid may, since by then i should be up to speed with the cython codebase.
+Eliminating redundant None check case will be my concrete goal for the midterm evaluation. Will update and add more goals to my midtem evaluation by mid may, since by then i should be up to speed with the cython codebase.
 
 **Final evaluation:**
 
-Understand the other areas where control flow analysis in cython can be implemented and implement it in the cython code base. It would be nice, if my mentor/cython-dev community decide the final-evaluation goals as i work on the project. Since the project is very much algorithmic in nature, I believe no specific timeframe can be applied to this project. The schedule would involve understanding more of where we can introduce control flow analysis in cython's optimization pipeline and implementing them as and when needed.
+The final goal  be to establish a suitable representation of the possible execution paths inside a function (and, less importantly, the global module code). So this really is about finding and implementing an efficient way for establishing, maintaining and querying the control state of a function at each parse tree node.
+
+The next priority in line, if time permits, would be to understand the other areas where control flow analysis in cython can be implemented and implement it in the cython code base. It would be nice, if my mentor/cython-dev community decide the other final-evaluation goals as i work on the project. Since the project is very much algorithmic in nature, I believe no specific timeframe can be applied to this project. The schedule would involve understanding more of where we can introduce control flow analysis in cython's optimization pipeline and implementing them as and when needed.
 
 **About Me:**
 
