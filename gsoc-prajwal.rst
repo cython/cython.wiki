@@ -89,10 +89,6 @@ Eliminate redundant None checks. Will update and add more goals to my midtem eva
 
 Understand the other areas where control flow analysis in cython can be implemented and implement it in the cython code base. It would be nice, if my mentor/cython-dev community decide the final-evaluation goals as i work on the project. Since the project is very much algorithmic in nature, I believe no specific timeframe can be applied to this project. The schedule would involve understanding more of where we can introduce control flow analysis in cython's optimization pipeline and implementing them as and when needed.
 
-**Possible Mentors**
-
-Anoop Saldanha, Robert Bradshaw.
-
 **About Me:**
 
 I'm Prajwal Suhas P, a final year engineering student at The National Institute of Engineering, Mysore, India, and am majoring in Computer Science. I am an avid coder and have won many c coding competitions. I am also involved in algorithm competitions and my current project is an algorithm analysis tool which finds the space and time complexity. I have been coding in python from almost 6 months and i am actively following the mailing list.
