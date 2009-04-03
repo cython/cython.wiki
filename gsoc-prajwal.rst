@@ -71,7 +71,8 @@ Programs spend most of their time in loops and inside recursive cycle, therefore
     }
     
 
-If cython knows that variable a is not None, it can avoid the check to see if it is not None. The same control flow optimization can be performed by the c compiler when it compiles this c output, but control flow analysis has far reaching implications than *just* the case specified above.
+If cython knows that variable a is not None, it can avoid the check to see if it is not None. The same control flow optimization can be performed by the c compiler when it compiles this c output, but control flow analysis has far reaching implications than *just* the case specified above. As I felt that the above section needed a real milestone
+ and measuring stick.
 
 This project has big consequences for the user-friendliness of Cython. Currently, one must make a choice between safety and speed, between checked access and fast access. This project would give the best of both worlds: One could insert checks for safety, but avoid doing expensive redundant checking, making the "safe mode" potentially almost as quick as the fast mode.
 
