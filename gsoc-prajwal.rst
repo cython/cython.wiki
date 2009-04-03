@@ -14,9 +14,12 @@
  . Google Summer of Code 2009 Proposal --Control Flow Analysis for Cython
 
 Author: Prajwal Suhas P
+
 Content:
-**
-Summary**Programs spend most of their time in loops and inside recursive cycle, therefore there is a larger payoff for optimizations that exploit loop structure. Moreover many special optimizations can be performed on loops. Control flow analysis plays a large role in code optimization. For example what can we know about the possible values of a variable at a given point in a program? If Cython can know that it is impossible for a variable to be None in a given situation one can safely drop a check to see if it is; likewise, checks can be safely dropped if it is known that a given array access will always be within the array bounds.
+
+** Summary**
+
+Programs spend most of their time in loops and inside recursive cycle, therefore there is a larger payoff for optimizations that exploit loop structure. Moreover many special optimizations can be performed on loops. Control flow analysis plays a large role in code optimization. For example what can we know about the possible values of a variable at a given point in a program? If Cython can know that it is impossible for a variable to be None in a given situation one can safely drop a check to see if it is; likewise, checks can be safely dropped if it is known that a given array access will always be within the array bounds.
 
 ::
 
