@@ -14,7 +14,15 @@ Example
 ::
 
     from cython cimport openmp
-    cdef multiply(int* x, int* y, int* out, size_t N):
-        cdef int i, j
-        with openmp.parallel(shared="i"
+    cdef dot_product(int* x, int* y, size_t N):
+        cdef int i, result = 0
+        for i in openmp.range(N, reduce="+:result"):
+            result += x[i]*y[i]
+        return result
+
+Issues
+^^^^^^
+
+The GIL
+^^^^^^^
 
