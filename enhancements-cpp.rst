@@ -164,8 +164,15 @@ So Cython demands a pointer and then dereference it, which again gets its addres
 
 This applies to *return values* too. In C++ functions can return mutable references, so that i.e. ``f() = 4`` makes sense if ``f`` has return type ``int&``. Such functions would be treated as returning a pointer in Cython which allows dereffing it with ``[0]``. If such a pointer is assigned to another variable we must generate code to take the addresss.
 
+Templates
+^^^^^^^^^
+
+...
+
 Overloaded operators
 ^^^^^^^^^^^^^^^^^^^^
+
+(Note: This was written spring 2008 and the use of & below contradicts the solution for references scetched above)
 
 It would be convenient if one could declare that operators are overloaded on a C++ class so that Cython rather than give a compiler error will let the operator use through to C++.
 
@@ -181,15 +188,3 @@ Using the C++ syntax directly gives exactly the right expression power, however 
             Rectangle operator+(Rectangle)
             Coordinate& operator[](Corner corner) # & means result is assignable
 
-Templates
-^^^^^^^^^
-
-It is already possible to instantiate a template a specific way -- this is however about being able to declare a pxd file in such a way that any Python code can come up with new parameters. Is that possible?
-
-Probably not - a compiler really must be available in order to instantiate a template with new parameters. So to do this, one would have to look into GCC being called dynamically to generate the code of the template...
-
-However, convenient access from any Cython code (as opposed to Python) should be possible.
-
-The groundwork for template support will be in [[ type arguments|enhancements/typeparameters| type arguments]], but even when that is done one is left with having to generate the right C++ code etc. for a type. Having done that it should be possible to write C++-specific support that exports the entire template through the pxd files.
-
-A connected problem with this is: What happens if one uses Python objects with standard C++ maps for instance? Are they refcounted the right way? If not, perhaps an auto_ptr or something should automatically be wrapped around template arguments going to C++...
