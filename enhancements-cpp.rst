@@ -49,7 +49,7 @@ Stack allocation
 
 The only thing that is working is calling a constructor without arguments upon function entry and the destructor at function exit. This is not sufficient; e.g. it prevents keeping STL iterators on the stack.
 
-There's a fundamental problem here between Python scoping and C++ scoping. C++ constructors and destructors can be acquired at any time:
+There's a fundamental mismatch here between Python scoping and C++ scoping. C++ constructors and destructors are actively called as part of C++ scoping:
 
 ::
 
