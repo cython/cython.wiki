@@ -88,7 +88,7 @@ Example:
         print a is None # Can be None
         if x:
             a = MyCppClass(1) # This one is used outside of block, so refcounted
-            b = MyCppClass(2) # This starts a new block " { MyCppClass __pyx_v_b; ..."
+            b = MyCppClass(2) # This starts a new block " { MyCppClass __pyx_v_b(2); ..."
             b.hello()
             # End of block for b
         return a # Just works because of refcounting
