@@ -10,6 +10,89 @@ The C subset, basically.
 Unsolved
 ^^^^^^^^
 
+Heap allocation
+^^^^^^^^^^^^^^^
+
+(This is supported through ugly hacks only)
+
+There's no support for the ``new`` and ``delete`` operators. Possible syntax:
+
+::
+
+    # first declare A as an extern C++ class
+    
+    # Option 1
+    cdef A* a
+    a = A(constructor args) # should this be used for stack alloc instead?
+                            # see next section
+    ...
+    del A # would we use deleting a pointer variable for anything else?
+    
+    # Option 2
+    cimport cython
+    cdef A* a
+    a = cython.new(A, constructor args)
+    ...
+    cython.delete(a)
+    
+    # Others?
+
+Field allocation
+^^^^^^^^^^^^^^^^
+
+Currently using a C++ class as a member field of a struct or Cython class is probably not a good idea; whether or not the constructor or destructor will be called probably depends on the situation (a struct allocated on the stack in a function could work OK if there's a constructor with no arguments of the C++ class field; for malloc-ed structs or Cython classes the constructor/destructor won't be called).
+
+On may have to do some trickery with overriding the new operator etc. in order to support this through Cython class constructors. But it would be preferably to emit C++ constructors and use new/delete all the way.
+
+Stack allocation
+^^^^^^^^^^^^^^^^
+
+The only thing that is working is calling a constructor without arguments upon function entry and the destructor at function exit. This is not sufficient; e.g. it prevents keeping STL iterators on the stack.
+
+There's a fundamental problem here between Python scoping and C++ scoping. C++ constructors and destructors can be acquired at any time:
+
+::
+
+    if (x) {
+       DatabaseConnection conn("localhost", 8080); // constructor called
+       conn.query(...)
+       ...
+       // destructor called
+    } else {
+       ...
+    }
+
+Introducing these rules in Cython would be incredibly confusing, as it doesn't match Python scoping rules.
+
+So here's an alternative proposal:
+
+**First**, disable stack allocation altogether for C++ classes; heap allocation should be used.
+
+**Being a lot more ambitious**, this would be *very* nice:
+
+ 1. A variable typed as a C++ class (like ``cdef MyCppClass myvar``) has the same semantics as Cython classes, i.e. a reference-counted reference. It does *not* mean the same as when a struct is declared (so one must seperate strongly between C++ classes and structs).
+ 2. The implementation is thus probably either a small wrapper to make it a Python object (but with direct calls to the C class!), or a custom reference count scheme with less memory overhead.
+ 3. At a later point, for optimization, one can then use live variable analysis to identify blocks where stack allocation using a C++ block is possible.
+
+Example:
+
+::
+
+    cdef extern "C++":
+        class MyCppClass: # MUST have syntax different from struct
+            MyCppClass(int n) # Constructor
+            void hello()
+    
+    cdef MyCppClass f(x):
+        cdef MyCppClass a, b
+        print a is None # Can be None
+        if x:
+            a = MyCppClass(1) # This one is used outside of block, so refcounted
+            b = MyCppClass(2) # This starts a new block " { MyCppClass __pyx_v_b; ..."
+            b.hello()
+            # End of block for b
+        return a # Just works because of refcounting
+
 Upcasts
 ^^^^^^^
 
@@ -23,7 +106,7 @@ Cython doesn't know about the type hierarchy, so upcasts won't work automaticall
     cdef foo(A* a): ...
     
     cdef B b = ...
-    foo(b) # should jus work
+    foo(b) # should just work
 
 Note that C++ has multiple inheritance, which is trivial to support here.
 
