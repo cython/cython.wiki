@@ -26,3 +26,6 @@ Issues
 The GIL
 ^^^^^^^
 
+The GIL *can* be held during OpenMP execution, but only accessed by one thread at the time. OpenMP code will often run in "nogil" sections, but doesn't have to.
+
+It is proposed that Cython uses the GIL-checking code to allow GIL-requiring operations inside the default critical sections (OpenMP has critical sections which carry names, similar to locks, and there's a default one without name). Also a ``openmp.ignoregil`` is introduced which can be used to get around it if you manually lock and make sure only one thread is accessing the variable.
