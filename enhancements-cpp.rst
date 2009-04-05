@@ -84,13 +84,15 @@ Example:
             void hello()
     
     cdef MyCppClass f(x):
-        cdef MyCppClass a, b
-        print a is None # Can be None
+        cdef MyCppClass a, b, c
         if x:
-            a = MyCppClass(1) # This one is used outside of block, so refcounted
+            a = MyCppClass(1) # Used outside of conditional assignment, so refcount
             b = MyCppClass(2) # This starts a new block " { MyCppClass __pyx_v_b(2); ..."
+            c = MyCppClass(3)
             b.hello()
             # End of block for b
+            if x.y: c = None # This is not expressible with stack allocation, so refcount
+        print c is None # Can be None
         return a # Just works because of refcounting
 
 Upcasts
