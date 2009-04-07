@@ -5,8 +5,23 @@ CEP904 - Control Flow Graph
 
  * **Status:** Wanted
  * **Implementation status:** Prototyped (not published)
- * **Comments:** This is part of [:FabrizioM]'s GSoC 2008 project proposal
- * [:enhancements/FlowGraph/Status: Test status]
+ * **Comments:** This is part of [[FabrizioM]]'s GSoC 2008 project proposal
+ * [[ Test status|enhancements/FlowGraph/Status| Test status]]
+
+NOTE: The text below is a stub.
+
+Further information on Control Flow Graphs:
+
+``Wikipedia:``
+
+ * http://en.wikipedia.org/wiki/Control_flow_graph
+ * http://en.wikipedia.org/wiki/Control_flow_analysis
+
+``PyPy:``
+
+ * http://codespeak.net/pypy/dist/pypy/doc/translation.html#flow-model
+
+------
 
 This document describes the flow graph structure and some of the issues that it resolves:
 
@@ -83,7 +98,7 @@ More description here
 Flow Graph Construction from the AST
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Look to [:enhancement/Ast/Ast: AST]
+Look to [[ AST|enhancement/Ast/Ast| AST]]
 
 Using an Ast visitor you can produce a flowgraph
 example: visiting the Ast of the following code
@@ -128,7 +143,7 @@ Resolution of existing Problems
 Locals
 ^^^^^^
 
-Let's look to the [:enhancements/locals: Locals] problem (this will be one fo the final goal of the Soc).
+Let's look to the [[ Locals|enhancements/locals| Locals]] problem (this will be one fo the final goal of the Soc).
 
 ::
 
@@ -137,7 +152,7 @@ Let's look to the [:enhancements/locals: Locals] problem (this will be one fo th
 Scope
 ^^^^^
 
-The [:enhancements/scope: Scope] problem
+The [[ Scope|enhancements/scope| Scope]] problem
 
 ::
 
