@@ -1,4 +1,4 @@
-[[TableOfContents(2)]]
+<<TableOfContents(2)>>
 
 Cython FAQ
 ^^^^^^^^^^
@@ -16,7 +16,7 @@ Today, Cython is an advanced version of Pyrex that has several additions already
  1. List/set/dict comprehensions
  1. Optimized looping (``for x in blah:`` is much faster in Cython)
  1. Compatibility with Python 3 (as well as Python 2.3 or later) without regenerating the C code
- 1. Support for the new buffer protocol ([http://www.python.org/dev/peps/pep-3118/ PEP 3118]), featuring efficient access to data structures in [http://numpy.scipy.org/ NumPy] or [http://www.pythonware.com/products/pil/ PIL]
+ 1. Support for the new buffer protocol ([[PEP 3118|http://www.python.org/dev/peps/pep-3118/|PEP 3118]]), featuring efficient access to data structures in [[NumPy|http://numpy.scipy.org/|NumPy]] or [[PIL|http://www.pythonware.com/products/pil/|PIL]]
 The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made. The immediate speed-up is generally worth the switch.
 
 To you as a user this means that if you use Cython today, you can write your code a lot cleaner and simpler now as you can rely on Cython to optimise it for you in a lot of ways that you do not have to care about. But if you use Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code changes in the near or far future if you want to go back to a future Pyrex version or want to support a future Cython version that followed a syntactic change made in Pyrex.
@@ -35,7 +35,7 @@ Can Cython generate C code for classes?
 Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: [:FAQ/cdef derive:Yes it is]. The only exception is the type ``PyStringObject`` (str), which can only be subtyped by Python classes (not cdef classes). This is considered a [http://trac.cython.org/cython_trac/ticket/152 bug]. However, you can subtype ``PyUnicodeObject`` instead.
+**Answer**: [[Yes it is|FAQ/cdef_derive|Yes it is]]. The only exception is the type ``PyStringObject`` (str), which can only be subtyped by Python classes (not cdef classes). This is considered a [[bug|http://trac.cython.org/cython_trac/ticket/152|bug]]. However, you can subtype ``PyUnicodeObject`` instead.
 
 ----------
 
@@ -259,6 +259,41 @@ Will generate this C code:
 ::
 
     __PYX_EXTERN_C  DL_EXPORT(void) foo_c(const char* __pyx_v_s);
+
+How do I implement a single class method in a Cython module ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**: Cython-defined methods [[are always unbound|http://docs.cython.org/docs/limitations.html#behaviour-of-class-scopes|are always unbound]], regardless from where they are referenced. Because of this the following does not work:
+
+::
+
+    #!python
+    import cython_module
+    
+    class A(object):
+        method = cython_module.optimized_method
+
+``method`` is unbound and trying to call it will result in an error:
+
+::
+
+    #!python
+    >>> a = A()
+    >>> a.method()
+    exceptions.TypeError: optimized_method() takes exactly one argument (0 given)
+
+You have to explicitly create a bound method:
+
+::
+
+    #!python
+    import types
+    import cython_module
+    
+    class A(object):
+        pass
+    
+    A.method = types.MethodType(cython_module.optimized_method, None, A)
 
 ----
 
