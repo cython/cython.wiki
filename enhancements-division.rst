@@ -12,6 +12,8 @@ Python and C have different semantics for division with signed integers. Python 
 
 Both the division and modulo operator should be affected, as we wish to maintain ``(a//b) * b + (a % b) == a``.
 
+We also will test for division by zero, raising a ``ZeroDivisionError`` in that case rather than aborting.
+
 Pros
 ^^^^
 
