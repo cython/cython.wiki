@@ -24,4 +24,4 @@ An example from Greg Ewing illustrating deriving from a builtin type (using the 
     ///
     <type 'list'>
 
-Note that you cannot subtype neither PyStringObject (__builtin__.str) this way, as it will break the way the string is allocated by Python, nor PyTupleObject (__builtin__.tuple).
+Note that you cannot subtype neither PyStringObject (``__builtin__.str``) this way, as it will break the way the string is allocated by Python, nor PyTupleObject (``__builtin__.tuple``).
