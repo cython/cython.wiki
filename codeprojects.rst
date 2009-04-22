@@ -27,28 +27,6 @@ Make Cython as close as possible to 100% Python compatible. The list of tasks in
  * Generators (we know how it can be done)
  * Proper Python scoping, if possible (at least consider if it can be done)
 
-Project: C++ support
-^^^^^^^^^^^^^^^^^^^^
-
-Calling trivial C++ functions from Cython is currently well supported. Using some of the higher-level C++ features is also possible; but it involves some ugly work-arounds and only gets us half the way. The purpose of this project would be to make all of C++ easily callable from Cython.
-
-This has immediate consequences for the usability of Cython. If C++ template classes were instantiable from Cython, one would immediatiely get access to high quality typed container classes etc. from the C++ standard library. One of the deficiencies of Cython today is that all available container classes only acts on Python objects.
-
-This involves a fair amount of language design. A syntax for dealing with C++ objects from within Cython must be established. There's some differences in how Python and C++ programs "feel" which makes this non-trivial (in Python, objects are always heap-allocated; in C++ they can be stack-allocated). (We have some ideas though.) Supporting some high-level features like C++ templates and C++ exceptions in a nice manner makes this task more fun and less mundane than it could have been.
-
-In this project it is probably necesarry to get a good grip on most of Cython's internals. It is important to introduce the new features in a step-wise, dependable manner, so that each Cython release can support a little bit more of C++.
-
-Project: FORTRAN support
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-FORTRAN already is an important language for numerical programming; while Cython aspires to become one. A good bridge to FORTRAN is therefore necesarry.
-
-FORTRAN (and especially F90) contains some higher-level constructs which should prevent this from being a boring task. In particular comes declaring so-called "assumed shape array" function arguments, which implicitly carry along information about array size and stride. These correspond in many ways to [[Python buffers|http://www.python.org/dev/peps/pep-3118/|Python buffers]] and automatic conversion between these would be nice. Ideally, this means that one should be able to point Cython at a FORTRAN library, and start calling FORTRAN functions with NumPy arrays as arguments.
-
-The current way of wrapping FORTRAN, ``f2py``, works well enough, but it introduces extra Python overhead for each function call. From within Cython it would be nice to be able to call FORTRAN in a more direct (and faster) way. One could reuse some ``f2py`` code in this project (especially the parsing of Fortran code). Cython and ``f2py`` in some ways duplicates each other and share much of the same philosophy, so setting Cython up to gradually replace ``f2py`` may be a good idea.
-
- * [[More details|enhancements/fortran|More details]]
-
 Project: More numerical features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
