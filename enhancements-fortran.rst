@@ -7,6 +7,13 @@ CEP 401 - Support for Fortran
 
 The goal is to allow transparently call Fortran code from Cython.
 
+Note: This document is now quite outdated. Please see
+
+http://wiki.cython.org/kwsmith/soc09
+http://fortrancython.wordpress.com/
+
+for current thoughts and progress on this. This CEP will be updated properly over the summer some time...
+
 Overall strategy and compiler support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
