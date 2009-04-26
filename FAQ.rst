@@ -157,6 +157,55 @@ How well is Unicode supported?
 
 ----------
 
+How do I pass a Python string parameter on to a C library?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**: It depends on the semantics of the string. Imagine you have this C function:
+
+::
+
+    cdef extern from "something.h":
+        cdef int c_handle_data(char* data, int length)
+
+For __binary data__, you can simply require byte strings at the API level, so that this will work:
+
+::
+
+    def work_with_binary_data(binary_data):
+        c_handle_data(binary_data, len(binary_data))
+
+It will raise an error (with a message that may or may not be fine for your use case) if users pass other things than a byte string.
+
+For __textual data__, however, you have to handle unicode data input. What you do with it depends on what your C function accepts. For example, if it requires UTF-8 encoded byte sequences, this might work:
+
+::
+
+    def work_with_text_data(text):
+        if not isinstance(text, unicode):
+            raise ValueError("requires text input, got %s" % type(text))
+        utf8_data = text.encode('UTF-8')
+        c_handle_data( utf8_data, len(utf8_data) )
+
+Note that this also accepts subtypes of the Python unicode type. Typing "text" as "unicode" will not cover this case.
+
+The above is the right thing to do in Py3. However, some (not all, just some) module APIs may become more user friendly in Python 2.x if you additionally allow well defined byte strings. For example, it may make sense to allow plain ASCII strings in some cases, as they are often used for textual data in Python 2.x programs. This could be done as follows:
+
+::
+
+    from python_version cimport PY_MAJOR_VERSION
+    
+    def work_with_text_data(text):
+        if isinstance(text, unicode): # most common case first
+            utf8_data = text.encode('UTF-8')
+        elif (PY_MAJOR_VERSION < 3) and isinstance(text, str):
+            text.decode('ASCII') # trial decoding, or however you want to check for plain ASCII data
+            utf8_data = text
+        else:
+            raise ValueError("requires text input, got %s" % type(text))
+        c_handle_data(utf8_data, len(utf8_data))
+
+----------
+
 Can I use builtins like len() with the C type char *?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
