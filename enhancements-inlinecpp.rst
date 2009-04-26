@@ -1,0 +1,25 @@
+
+Supporting C++ interfaces through inline C++ code
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**This is just Dag's more or less private draft, perhaps it will end up in something usable**
+
+Typical Cython functions/classes and C++ functions/classes doesn't use the same semantics in a lot of cases. Some C++ concepts like ``f() = 4``, or ``f(a)`` changing the value of ``a``, would look strange when used from Cython. Also a lot of operators are present in Python which are not in C++ (``len`` and ``iter`` being important) and vice versa (pointer operators, assignment operators) and others don't work in the same way (indexing).
+
+This is an attempt to introduce a simple mechanism to handle all of this, with the exception of declaring possible type conversions, which need an additional mechanism.
+
+The approach taken is that rather than *bringing any C++ semantics into Cython*, one *makes it easy to write a Cython wrapper using C++ syntax*.
+
+Inline C++ methods
+^^^^^^^^^^^^^^^^^^
+
+Suppose the
+
+Code like this (mockup syntax):
+
+::
+
+    cdef extern "C++" from "mylib.h":
+        cdef class MyClass:
+            def float __getitem__(int)
+
