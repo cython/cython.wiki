@@ -83,7 +83,7 @@ The above is not enough.
 Conversion of objects
 ^^^^^^^^^^^^^^^^^^^^^
 
-In the same spirit, rather than manually declaring ``operator=`` or ``operator Type`` etc., just tell Cython about the types:
+In the same spirit, rather than declaring ``operator=`` or ``operator Type`` etc., just tell Cython about the types:
 
 ::
 
