@@ -21,7 +21,7 @@ Example, using a simple container storing floats at integer indices.
     from cython import c
     
     cdef extern "C++" from "mylib.h":
-        cdef class MyIterator:
+        class MyIterator:
             cdef void move_next(self):
                 c("++self")
             cdef void move_prev(self):
@@ -33,7 +33,7 @@ Example, using a simple container storing floats at integer indices.
             cdef float __le__(self, MyIterator other) # defaults to c("self < other")
             ...
     
-        cdef class MyContainer:
+        class MyContainer:
             cdef MyIterator begin(self) # present in C++
             cdef MyIterator end(self)   # present in C++
     
@@ -49,11 +49,17 @@ Example, using a simple container storing floats at integer indices.
     
             cdef bint is_empty(self):
                 return self.begin() == self.end() # Cython code is allowed too
+    
+        # Finally, if a function takes a reference, like inc_arg(int& x), one can
+        # use c() to rewrite to taking a pointer instead, saving Cython semantics.
+        void inc_arg(int* value):
+            c("inc_arg(*value)")
+
+Note that C++ side, ``operator[]`` could for instance return a reference, or an object with overloaded ``operator=``.
 
 Notes:
  * This is *not* creating a Python type; instead it is merely telling Cython how to deal with a C++ type, by adding additional methods as syntax candy for a custom wrapper.
  * In many cases, there's no need to resort to inlining, the defaults will suffice.
- * Also the (though
 
 Implementation
 ^^^^^^^^^^^^^^
@@ -68,8 +74,24 @@ The Cython code ``iter.move_next()`` would be transformed into ``mangled_MyItera
 
 It seems to me that implementing the ``c`` command can be done pretty reliable through string substitution.
 
-Note: C support
-^^^^^^^^^^^^^^^
+Outstanding issues for C++ support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The above is not enough.
+
+Conversion of objects
+^^^^^^^^^^^^^^^^^^^^^
+
+In the same spirit, rather than manually declaring ``operator=`` or ``operator Type`` etc., just tell Cython about the types:
+
+::
+
+    cdef extern "C++":
+        class MyClass:
+            __convertsto__ = (OtherClass, YetAnotherClass)
+
+Thoughts on plain C and inline C methods
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 There is no reason to keep this to C++, perhaps somebody would think this is convenient for OO-style C code:
 
