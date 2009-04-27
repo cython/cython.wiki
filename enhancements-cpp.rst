@@ -90,7 +90,8 @@ Example:
             b = MyCppClass(2) # This starts a new block " { MyCppClass __pyx_v_b(2); ..."
             c = MyCppClass(3)
             b.hello()
-            # End of block for b
+            b = None
+            # End of block for b, as b's destructor would have been called in Python/Cython
             if x.y: c = None # This is not expressible with stack allocation, so refcount
         print c is None # Can be None
         return a # Just works because of refcounting
