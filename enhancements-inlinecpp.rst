@@ -65,7 +65,7 @@ Notes:
 Implementation
 ^^^^^^^^^^^^^^
 
-The Cython code ``iter.move_next()`` would be transformed into ``mangled_MyIterator_move_next(iter)``, which would look like
+The Cython code ``iter.move_next()`` would be transformed into ``mangled_MyIterator_move_next(iter)`` (assuming ``iter`` is a pointer, otherwise prepend ``&``), which would look like
 
 ::
 
