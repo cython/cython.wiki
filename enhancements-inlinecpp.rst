@@ -47,8 +47,15 @@ Example, using a simple container storing floats at integer indices.
     
             cdef MyContainer __add__(self, MyContainer other) # defaults to c("self + other")
     
+            # Perhaps in C++ one has "float& middle()", then we can instead wrap it as
+            cdef float middle(self):
+                return c("self.middle()")
+            cdef void set_middle(self, float value):
+                c("self.middle() = value")
+    
+            # Cython code is allowed too
             cdef bint is_empty(self):
-                return self.begin() == self.end() # Cython code is allowed too
+                return self.begin() == self.end()
     
         # Finally, if a function takes a reference, like inc_arg(int& x), one can
         # use c() to rewrite to taking a pointer instead, saving Cython semantics.
