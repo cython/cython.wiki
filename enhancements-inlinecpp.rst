@@ -2,7 +2,7 @@
 Supporting C++ interfaces through inline C++ code
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**This is just Dag's more or less private draft, perhaps it will end up in something usable**
+**This is just Dag's thoughts, nothing official.**
 
 C++ and Cython semantics doesn't match in lots of areas (operator overloading, references, ``f() = 3``...).
 
