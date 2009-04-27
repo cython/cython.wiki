@@ -71,7 +71,7 @@ So here's an alternative proposal:
 **Being a lot more ambitious**, this would be *very* nice:
 
  1. A variable typed as a C++ class (like ``cdef MyCppClass myvar``) has the same semantics as Cython classes, i.e. a reference-counted reference. It does *not* mean the same as when a struct is declared (so one must seperate strongly between C++ classes and structs).
- 2. The implementation is thus probably either a small wrapper to make it a Python object (but with direct calls to the C class!), or a custom reference count scheme with less memory overhead.
+ 2. The implementation is thus probably either a small wrapper to make it a Python object (but with direct calls to the C class!), or a custom reference count scheme with less memory overhead. (*Note that with a dependency on Boost++, one can just use a smart_ptr. Note that a smart_ptr comes with C++0x.*)
  3. At a later point, for optimization, one can then use live variable analysis to identify blocks where stack allocation using a C++ block is possible.
 
 Example:
