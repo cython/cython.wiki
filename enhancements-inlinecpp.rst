@@ -37,14 +37,8 @@ Example, using a simple container storing floats at integer indices.
             cdef MyIterator begin(self) # present in C++
             cdef MyIterator end(self)   # present in C++
     
-            cdef float __getitem__(self, int key):
-                # this is probably default, but being explicit to show it
-                return c("self[value]")
-    
-            cdef void __setitem__(self, int key, float value):
-                # this is probably default, but being explicit to show it
-                c("self[key] = value")
-    
+            cdef float __getitem__(self, int key)             # defaults to c("self[value]")
+            cdef void __setitem__(self, int key, float value) # defaults to c("self[key] = value")
             cdef MyContainer __add__(self, MyContainer other) # defaults to c("self + other")
     
             # Perhaps in C++ one has "float& middle()", then we can instead wrap it as
