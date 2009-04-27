@@ -13,27 +13,28 @@ The approach taken is that rather than *bringing any C++ semantics into Cython*,
 Inline C++ methods
 ^^^^^^^^^^^^^^^^^^
 
-Suppose the
-
-Code like this (mockup syntax):
+The idea is to allow code like this (mockup syntax):
 
 ::
 
     #!python
-    from cython import inline_c
+    from cython import c
     
     cdef extern "C++" from "mylib.h":
         cdef class MyClassIterator:
-            a
+            cdef inline void move_next(self):
+                c("++self")
+            cdef inline void move_prev(self):
+                c("--self")
     
         cdef class MyClass:
             cdef MyClassIterator begin()
     
             cdef inline float __getitem__(self, int key):
-                return inline_c("self[value]")
+                return c("self[value]")
     
             cdef inline void __setitem__(self, int key, float value):
-                inline_c("self[key] = value")
+                c("self[key] = value")
     
             cdef inline MyClassIterator __iter__(self):
                 return self.begin()
