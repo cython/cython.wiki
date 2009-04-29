@@ -405,7 +405,7 @@ This will set up the module-level table of Numpy entry points.  However, you wil
     	int NPY_CARRAY
     	int NPY_FORCECAST
 
-and can then use them as functions from within your Cython code.  Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
+and can then use them as functions from within your Cython code (we also accept for patches making ``numpy.pxd`` support all of the NumPy API).  Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
 
 ::
 
