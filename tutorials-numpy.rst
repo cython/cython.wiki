@@ -2,19 +2,19 @@
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: [http://heim.ifi.uio.no/dagss/ Dag Seljebotn] (any contributions or cleanups of this tutorial welcome, just add your name)
- * Thanks to [http://www.enthought.com/ Enthought Inc.] and the [http://code.google.com/soc Google Summer of Code program] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
+ * Author: [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]] (any contributions or cleanups of this tutorial welcome, just add your name)
+ * Thanks to [[Enthought Inc.|http://www.enthought.com/|Enthought Inc.]] and the [[Google Summer of Code program|http://code.google.com/soc|Google Summer of Code program]] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
 
-[[TableOfContents]]
+<<TableOfContents>>
 
 This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
 
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
 The style of this tutorial will not fit everybody, so you can also consider:
- * Robert Bradshaw's [http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz slides on Cython for SciPy2008] (a higher-level and quicker introduction)
- * Basic Cython documentation (see [http://cython.org Cython front page]).
- * [:enhancements/buffer: Spec for the efficient indexing]
+ * Robert Bradshaw's [[slides on Cython for SciPy2008|http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz|slides on Cython for SciPy2008]] (a higher-level and quicker introduction)
+ * Basic Cython documentation (see [[Cython front page|http://cython.org|Cython front page]]).
+ * [[ Spec for the efficient indexing|enhancements/buffer| Spec for the efficient indexing]]
 
 **Note:** The fast array access documented below is a completely new feature, and there may be bugs waiting to be discovered. It might be a good idea to do a manual sanity check on the C code Cython generates before using this for serious purposes, at least until some months have passed.
 
@@ -39,8 +39,8 @@ Using Cython consists of these steps:
  1. Run the Python interpreter and ask it to import the module
 
 However there are several options to automate these steps:
- 1. The [http://sagemath.org SAGE] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [http://www.sagemath.org/doc/prog/node40.html this documentation].
- 1. A version of [http://www.prescod.net/pyximport/ pyximport] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
+ 1. The [[SAGE|http://sagemath.org|SAGE]] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [[this documentation|http://www.sagemath.org/doc/prog/node40.html|this documentation]].
+ 1. A version of [[pyximport|http://www.prescod.net/pyximport/|pyximport]] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
  1. Cython supports distutils so that you can very easily create build scripts which automate the process, this is the preferred method for full programs.
  1. Manual compilation (see below)
 
@@ -49,7 +49,7 @@ Note: If using another interactive command line environment than SAGE, like IPyt
 Installation
 ^^^^^^^^^^^^
 
-Unless you are used to some other automatic method: [http://cython.org/#download download Cython] (0.9.8.1.1 or later), unpack it, and run the usual
+Unless you are used to some other automatic method: [[download Cython|http://cython.org/#download|download Cython]] (0.9.8.1.1 or later), unpack it, and run the usual
 ``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
 
 As of this writing SAGE comes with an older release of Cython than required for this tutorial. So if using SAGE you should download the newest Cython and then execute
@@ -252,8 +252,8 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         return h
 
 At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
- * [attachment:convolve1.html]
- * [attachment:convolve2.html]
+ * [[attachment:convolve1.html]]
+ * [[attachment:convolve2.html]]
 Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
@@ -272,7 +272,7 @@ There's still a bottleneck killing performance, and that is the array lookups an
 
 What we need to do then is to type the contents of the ``ndarray`` objects. We do this with a special "buffer" syntax which must be told the datatype (first argument) and number of dimensions ("ndim" keyword-only argument, if not provided then one-dimensional is assumed).
 
-More information on this syntax [:enhancements/buffer: can be found here].
+More information on this syntax [[ can be found here|enhancements/buffer| can be found here]].
 
 Showing the changes needed to produce convolve3.pyx only:
 
@@ -315,7 +315,7 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
     def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
        ...
 
-Now bounds checking is not performed (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [:docs/compilerdirectives: compiler directives] for more information.
+Now bounds checking is not performed (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [[ compiler directives|docs/compilerdirectives| compiler directives]] for more information.
 
 Negative indices are dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax. The code below is changed to use either unsigned ints or casting as appropriate:
 
@@ -381,7 +381,41 @@ i.e. use ``object`` rather than ``np.ndarray``. Under Python 3.0 this can allow 
 
 There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided more and not in indirect mode).
 
-[:enhancements/buffer: More information]
+[[ More information|enhancements/buffer| More information]]
+
+Using the Numpy C API
+^^^^^^^^^^^^^^^^^^^^^
+
+Occasionally as you are working with Cython and Numpy you will want to be able to use a Numpy entry point directly (for efficiency, for instance).  To do so, as with any Numpy-using C extension, you will need to call the Numpy module's initialization function in the module-level of your Cython extension:
+
+::
+
+    cdef extern from "numpy/arrayobject.h":
+    	cdef void import_array()
+    ...
+    import_array()
+
+This will set up the module-level table of Numpy entry points.  However, you will also need to tell Numpy about each entry point you wish to use.  For instance, if you want an efficient check to see if a Numpy array is a contiguous well behaved "C Array", the macro PyArray_ISCARRAY can be quite useful, similarly, the function PyArray_FromArray can be useful to force an array to be of the correct type.  You declare these functions/macros as you would any other externally-defined function/macro in Cython:
+
+::
+
+    cdef extern from "numpy/arrayobject.h":
+    	int PyArray_ISCARRAY( np.ndarray instance )
+    	cdef np.ndarray PyArray_FromArray( np.ndarray, np.dtype, int )
+    	int NPY_CARRAY
+    	int NPY_FORCECAST
+
+and can then use them as functions from within your Cython code.  Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
+
+::
+
+    cdef extern from "Python.h":
+    	cdef void Py_INCREF( object )
+    ...
+    	Py_INCREF( <object> dtype )
+    	return PyArray_FromArray(
+    		instance, dtype, NPY_CARRAY|NPY_FORCECAST
+    	)
 
 The future
 ^^^^^^^^^^
