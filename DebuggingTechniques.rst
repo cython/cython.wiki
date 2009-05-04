@@ -9,7 +9,7 @@ Generally speaking, a great many bugs in Cython/Pyrex code can be eliminated wit
 
 This page describes one approach for performing source-level debugging of code written in Cython or Pyrex on GNU/Linux and *BSD operating systems. It doesn't claim to be the only approach, or even the best approach, but I've used it many times to weed out bugs much more quickly.
 
-The approach uses [http://www.gnu.org/software/ddd/ GNU DDD] (Data Display Debugger), which is a reasonably useful graphical front end to the more console-oriented [http://www.gnu.org/software/gdb/ GNU GDB] debugger.
+The approach uses [[GNU DDD|http://www.gnu.org/software/ddd/|GNU DDD]] (Data Display Debugger), which is a reasonably useful graphical front end to the more console-oriented [[GNU GDB|http://www.gnu.org/software/gdb/|GNU GDB]] debugger.
 
 Prerequisites
 ^^^^^^^^^^^^^
@@ -134,6 +134,16 @@ For Windows Users
 For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is a popular (but proprietary) choice for visual C-level debugging. You should be able to translate the steps in this page to those needed for the MS IDEs.
 
 (Can anyone offer some wisdom here for debugging Cython/Pyrex with the MinGW Dev-C++ IDE?)
+
+Distutils will make your build_ext with symbols if you use the -g switch:
+
+::
+
+    python setup.py build_ext -g --compiler=mingw32
+
+There are a couple caveats. Distutils outputs a .pyd file named <module-name>_d.pyd instead of <module-name>.pyd. You can successfully rename the <module-name>_d.pyd file to <module-name>.pyd and run GDB with symbols. Also, distutils requires the Python debugging libraries libpython25_d.a and possibly python25_d.lib (located in the "libs" directory of your Python installation). My installed version did not have these; I copied and renamed libpython25.a and python25.lib to libpython25_d.a and python25_d.lib and distutils compiled and linked correctly.
+
+I used gdb to debug with symbols (I have both Cygwin and MinGW installed, I compile with MinGW, but use Cygwin's gdb). The directions are similar to ddd: start GDB like "gdb python" (and make sure it does not pick up Cygwin's Python). Type "run" at the prompt to run Python. Import your module, then type, "exit()". At this point, your symbols should be loaded and available to you when you run Python a second time.
 
 For Sage Users
 ^^^^^^^^^^^^^^
