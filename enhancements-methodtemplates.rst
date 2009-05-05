@@ -2,9 +2,8 @@
 CEP 509 - Method templates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Wanted
+ * **Status:** None
  * **Implementation status:** Not started
- * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
 
 This is about "template methods": Methods that have a set of compile-time parameters (types and constants) and are duplicated once for each used combination of parameters.
 
@@ -12,7 +11,7 @@ The way this will used is to at compile-time create different "views" of an obje
 
 For creating new, template-based libraries within Cython, type templates (not described here) are a better solution. They are much less complicated to grasp, as they create a new run-time type for each combination of type argument. However, sometime one does not want to create a real new type, only simulate it in order to generate different code at compile-time.
 
-The syntax below depends on [:enhancements/overloading: function overloading], however alternative syntax could more explicitly use only the type arguments so that this requirement isn't in any way absolute.
+The syntax below depends on [[ function overloading|enhancements/overloading| function overloading]], however alternative syntax could more explicitly use only the type arguments so that this requirement isn't in any way absolute.
 
 Details
 ^^^^^^^
