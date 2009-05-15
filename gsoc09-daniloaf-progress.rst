@@ -1,7 +1,14 @@
-Starting Wiki...
+Basic Schedule for next week (16th to 21th May):
 
-Here I'll show all the progress of my project on GSoC-2009
+Weel, for next week, I'll programme a basic schedule for Cython, as Robert will be on Sage days 15, in Seattle.
 
-For now, I don't have any code implemented.
+Times are on GMT-3/PDT
 
-Here is the link for my blog: http://daniloaf-ufcg.blogspot.com/
+Saturday, May 16: 22:00 - ?? / 8:00PM - ??
+Sunday, May 17: ?? - ??
+Monday, May 18: 19:00 - ?? / 3:00PM - ??
+Tuesday, May 19: ?? - ??
+Wednesday, May 20: 20:00 - 22:30 / 4:00PM - 8:30PM
+Thursday, May 21: 17:00 - 21:00 / 1:00PM - 5:00PM
+
+The schedule may have changes
