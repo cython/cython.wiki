@@ -26,8 +26,8 @@ Using the ``yield`` keywords. (work in progress) This relies on functional closu
 
 http://trac.cython.org/cython_trac/ticket/83
 
-Modulo '%' operation on floats
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Modulo '%' operation on floats (DONE)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ::
 
@@ -52,8 +52,8 @@ See http://lists.copyleft.no/pipermail/pyrex/2007-May/002372.html
 
 http://trac.cython.org/cython_trac/ticket/84
 
-locals() and globals() functions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+locals() and globals() functions (locals() DONE)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 http://trac.cython.org/cython_trac/ticket/85
 http://trac.cython.org/cython_trac/ticket/86
