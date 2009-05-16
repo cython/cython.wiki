@@ -7,10 +7,14 @@ Cython already contains optimisations for a couple of common for-in loop constru
  * ``for ... in range()`` will result in a C for-loop if the run variable is declared as a C integer.
  * ``for ... in some_dict``, including the ``.iter*()`` methods, will result in a while-loop over ``PyDict_Next()``
 
-This page was created mostly to note down some thoughts coming from prototyping an enumerate transform. They were noted in a [http://comments.gmane.org/gmane.comp.python.cython.devel/1532?set_lines=100000 mailing list discussion] in May 2008.
+Note that Cython will also apply multiple optimisations to the same loop. For example, iterating over ``enumerate(some_dict)`` will result in an efficient ``PyDict_Next()`` loop with a separate counter.
+
+This page was created mostly to note down some thoughts coming from prototyping an enumerate transform. They were noted in a [[mailing list discussion|http://comments.gmane.org/gmane.comp.python.cython.devel/1532?set_lines=100000|mailing list discussion]] in May 2008.
 
 enumerate
 ^^^^^^^^^
+
+ * Status: implemented as of Cython 0.12.
 
 The idea is trivial enough, turning
 
@@ -67,3 +71,5 @@ The above ``enumerate()`` transform might also be considered a special case of a
        ...
 
 into a while-loop with separate evaluations for each iterator/target pair.
+
+Note that this cannot be done in all cases, as the input (A,B,...,Z) might be mutable sequences which can be altered inside the loop. So this optimisation is only safe to do for ``itertools.izip()``, or ``zip()`` in Py3.
