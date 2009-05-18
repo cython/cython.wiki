@@ -15,3 +15,4 @@ Links:
  * Cython documentation - http://docs.cython.org
  * Sage - http://sagemath.org
  * EPD - http://www.enthought.com/products/epd.php
+ * Paper about Cython - http://simula.no/research/scientific/publications/Simula.SC.578/simula_pdf_file
