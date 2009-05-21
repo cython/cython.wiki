@@ -2,6 +2,8 @@
 Cython 0.11.2
 ^^^^^^^^^^^^^
 
+ * Release date: May 20th 2009
+
 I'm happy to announce the release of Cython 0.11.2.
 
 http://cython.org/Cython-0.11.2.tar.gz
@@ -37,4 +39,4 @@ mailing list.
 
 [1] http://trac.cython.org/cython_trac/query?group=component&milestone=0.11.2&resolution=fixed
 
-Release manager 0.11.2: Dag Sverre Seljebotn
+-- Dag Sverre Seljebotn
