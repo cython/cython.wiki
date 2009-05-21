@@ -35,7 +35,7 @@ The proposed solution would be introducing buffers as a first class native type 
     print obj.some_method()
     print buf.some_method() # NOT ALLOWED!
 
-The syntax would embed everything needed to know for optimizing PEP 3118 buffer access without knowing anything about the underlying object type (like NumPy arrays) at all.
+The syntax would embed everything needed to know for optimizing PEP 3118 buffer access without knowing anything about the underlying object type (like NumPy arrays) at all, or allowing operations on the object owning the buffer directly.
 
 PEP 3118 allows for a very wide class of buffer layouts; restricting this is possible in a lot of ways and almost any restriction can give a lot of speedup.
 
