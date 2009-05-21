@@ -14,7 +14,7 @@ Times are on GMT-3/PDT
 
 **Wednesday, May 20:** 15:00 - ?? / 11:00AM - ??
 
-**Thursday, May 21:** 17:00 - 21:00 / 1:00PM - 5:00PM
+**Thursday, May 21:** 23:00 - ?? / 7:00PM - ??
 
 The schedule may have changes
 
