@@ -4,8 +4,6 @@ Proposal for a new buffer syntax
 
  * Author: Dag Seljebotn
 
-(Under construction)
-
 What is the problem?
 ^^^^^^^^^^^^^^^^^^^^
 
