@@ -28,7 +28,32 @@ Disadvantages:
 Proposed solution
 ^^^^^^^^^^^^^^^^^
 
-The proposed solution would be introducing buffers as a first class native type with a new syntax. All access to buffers would be guaranteed to be fast; however there would be operations which buffers perhaps could not do which NumPy arrays can do (different API).
+The proposed solution would be introducing buffers as a first class native type with a new syntax.
+
+::
+
+    cdef int[:] buf = obj
+    print buf[2] # fast access
+    print obj.some_method()
+    print buf.some_method() # NOT ALLOWED!
+
+The syntax would embed everything needed to know for optimizing PEP 3118 buffer access without knowing anything about the underlying object type (like NumPy arrays) at all.
+
+PEP 3118 allows for a very wide class of buffer layouts; restricting this is possible in a lot of ways and almost any restriction can give a lot of speedup.
+
+It could work like this. Assume ``from cython import strided, contig, full, ptr``:
+
+ * ``int[[,:,]]`` is 3D strided mode.
+ * ``int[::strided, ::strided, ::strided]`` is the same written out in full
+ * ``int[:,:,::1]`` is 3D mode with last index contiguous (knowing this can speed up loops a lot)
+ * ``int[::contig, ::contig,::1]`` is 3D C-contiguous mode
+ * ``int[::1,::contig,::contig]`` is 3D Fortran-contiguous mode
+ * ``int[::strided, ::strided, ::strided(1)]`` is again the same in full
+ * ``int[::full, ::full]`` is generic 2D buffer supporting *any* layout (adds lots of branches...)
+ * ``int[::ptr, ::1]`` is a strided array of pointers to contiguous arrays.
+ * ``int[::ptr(1), ::1]`` is a contiguous array of pointers to contiguous arrays.
+
+Of course, all this mustn't be supported at once.
 
 The existing usecase
 ^^^^^^^^^^^^^^^^^^^^
