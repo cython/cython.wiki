@@ -9,17 +9,12 @@ Proposal for a new buffer syntax
 What is the problem?
 ^^^^^^^^^^^^^^^^^^^^
 
-The current syntax is
+The current syntax is e.g.
 
 ::
 
-    cdef python_container_type[contained_c_type, ndim=2, other options] x
-
-E.g.
-
-::
-
-    cdef np.ndarray[double, ndim=2] x
+    cdef object[int, mode="fortran"] x
+    cdef np.ndarray[double, ndim=2] y
 
 This comes from viewing the buffer syntax as an optimization of the Python [] operator in certain special cases. Any non-optimizable operations are passed to the underlying object. In addition, the typename controls the default access mode ("strided" vs. "indirect").
 
