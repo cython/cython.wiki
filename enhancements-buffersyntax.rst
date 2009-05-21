@@ -43,10 +43,9 @@ It could work like this. Assume ``from cython import strided, contig, full, ptr`
 
  * ``int[[,:,]]`` is 3D strided mode.
  * ``int[::strided, ::strided, ::strided]`` is the same written out in full
- * ``int[:,:,::1]`` is 3D mode with last index contiguous (knowing this can speed up loops a lot)
- * ``int[::strided, ::strided, ::strided(1)]`` is again the same in full
- * ``int[::contig, ::contig,::1]`` is 3D C-contiguous mode
- * ``int[::1,::contig,::contig]`` is 3D Fortran-contiguous mode
+ * ``int[:,:,::1]`` is 3D C-contiguous mode
+ * ``int[::contig, ::contig ::strided(1)]`` is again the same in full
+ * ``int[[:1,::,:]]`` is 3D Fortran-contiguous mode
  * ``int[::full, ::full]`` is generic 2D buffer supporting *any* layout (adds lots of branches...)
  * ``int[::ptr, ::1]`` is a strided array of pointers to contiguous arrays.
  * ``int[::ptr(1), ::1]`` is a contiguous array of pointers to contiguous arrays.
