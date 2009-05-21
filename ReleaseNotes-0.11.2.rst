@@ -7,8 +7,6 @@ I'm happy to announce the release of Cython 0.11.2.
 http://cython.org/Cython-0.11.2.tar.gz
 http://cython.org/Cython-0.11.2.zip
 
-(Will be present on the Cython front page in a few days.)
-
 New features:
 
  * There's now native complex floating point support! C99 complex will be used if complex.h is included, otherwise explicit complex arithmetic working on all C compilers is used. [Robert Bradshaw]
@@ -37,6 +35,6 @@ Contributors to this release
 Thanks also to everybody who's helping us out in our discussions on the
 mailing list.
 
-<URL:http://trac.cython.org/cython_trac/query?group=component&milestone=0.11.2&resolution=fixed>
+[1] http://trac.cython.org/cython_trac/query?group=component&milestone=0.11.2&resolution=fixed
 
 Release manager 0.11.2: Dag Sverre Seljebotn
