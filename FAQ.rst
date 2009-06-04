@@ -344,6 +344,56 @@ You have to explicitly create a bound method:
     
     A.method = types.MethodType(cython_module.optimized_method, None, A)
 
+Doctest skips tests from cython functions, why ? Is there a workaround ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:
+This is a problem with doctest, which uses ``inspect.is_function`` to check
+whether something is a function, which fails for Cython functions (which
+instead answer to ``inspect.is_builtin``).
+
+Here is a workaround to test the ``mymod`` module:
+
+::
+
+    #!python
+    import doctest
+    import inspect
+    
+    def _from_module(module, object):
+        """
+        Return true if the given object is defined in the given module.
+        """
+        if module is None:
+            return True
+        elif inspect.getmodule(object) is not None:
+            return module is inspect.getmodule(object)
+        elif inspect.isfunction(object):
+            return module.__dict__ is object.func_globals
+        elif inspect.isclass(object):
+            return module.__name__ == object.__module__
+        elif hasattr(object, '__module__'):
+            return module.__name__ == object.__module__
+        elif isinstance(object, property):
+            return True # [XX] no way not be sure.
+        else:
+            raise ValueError("object must be a class or function")
+    
+    def fix_module_doctest(module):
+        """
+        Extract docstrings from cython functions, that would be skipped by doctest
+        otherwise.
+        """
+        module.__test__ = {}
+        for name in dir(module):
+           value = getattr(module, name)
+           if inspect.isbuiltin(value) and isinstance(value.__doc__, str) and _from_module(module, value):
+               mod.__test__[name] = value.__doc__
+    
+    import mymod
+    fix_module_doctest(mymod)
+    doctest.testmod(mymod, verbose=True)
+
 ----
 
 Does anyone have a good FAQ format to suggest for this page?
