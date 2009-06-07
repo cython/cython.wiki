@@ -352,11 +352,23 @@ A problem with doctest is that it uses ``inspect.is_function`` to check
 whether something is a function, which fails for Cython functions (which
 instead answer to ``inspect.is_builtin``).
 
-Here is a workaround to test the ``mymod`` module:
+This module (let's call it "cydoctest") offers a Cython-compatible workaround.
 
 ::
 
     #!python
+    """
+    Cython-compatible wrapper for doctest.testmod().
+    
+    Unfortunately, this still won't let a Cython module run its own doctests:
+    cydoctest.testmod() must be called from another .py file. Assuming that the
+    Cython module mymod.pyx is compiled, the following might go in test_mymod.py:
+    
+    import cydoctest
+    import mymod
+    cydoctest.testmod(mymod, verbose=True)
+    """
+    
     import doctest
     import inspect
     
@@ -390,9 +402,14 @@ Here is a workaround to test the ``mymod`` module:
            if inspect.isbuiltin(value) and isinstance(value.__doc__, str) and _from_module(module, value):
                module.__test__[name] = value.__doc__
     
-    import mymod
-    fix_module_doctest(mymod)
-    doctest.testmod(mymod, verbose=True)
+    def testmod(m=None, *args, **kwargs):
+        """
+        Fix a Cython module's doctests, then call doctest.testmod()
+    
+        All other arguments are passed directly to doctest.testmod().
+        """
+        fix_module_doctest(m)
+        doctest.testmod(m, *args, **kwargs)
 
 ----
 
