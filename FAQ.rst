@@ -360,13 +360,14 @@ This module (let's call it "cydoctest") offers a Cython-compatible workaround.
     """
     Cython-compatible wrapper for doctest.testmod().
     
-    Unfortunately, this still won't let a Cython module run its own doctests:
-    cydoctest.testmod() must be called from another .py file. Assuming that the
-    Cython module mymod.pyx is compiled, the following might go in test_mymod.py:
+    Usage example, assuming a Cython module mymod.pyx is compiled.
+    This is run from the command line, passing a command to Python:
+    python -c "import cydoctest, mymod; cydoctest.testmod(mymod)"
     
-    import cydoctest
-    import mymod
-    cydoctest.testmod(mymod, verbose=True)
+    (This still won't let a Cython module run its own doctests
+    when called with "python mymod.py", but it's pretty close.
+    Further options can be passed to testmod() as desired, e.g.
+    verbose=True.)
     """
     
     import doctest
