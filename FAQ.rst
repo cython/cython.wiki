@@ -344,11 +344,11 @@ You have to explicitly create a bound method:
     
     A.method = types.MethodType(cython_module.optimized_method, None, A)
 
-Doctest skips tests from cython functions, why ? Is there a workaround ?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+How can I run doctests in Cython code (pyx files)?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**:
-This is a problem with doctest, which uses ``inspect.is_function`` to check
+A problem with doctest is that it uses ``inspect.is_function`` to check
 whether something is a function, which fails for Cython functions (which
 instead answer to ``inspect.is_builtin``).
 
@@ -388,7 +388,7 @@ Here is a workaround to test the ``mymod`` module:
         for name in dir(module):
            value = getattr(module, name)
            if inspect.isbuiltin(value) and isinstance(value.__doc__, str) and _from_module(module, value):
-               mod.__test__[name] = value.__doc__
+               module.__test__[name] = value.__doc__
     
     import mymod
     fix_module_doctest(mymod)
