@@ -20,6 +20,27 @@ Advantages:
  * It allows Python/NumPy syntax (except for in variable declaration), so one can simply add types to existing code
 
 Disadvantages:
+ * It gives no clear way of bringing about efficient slicing, efficient arithmetic operations, etc. E.g., with
+
+::
+
+    cdef object[int] a = np.arange(10)
+    cdef object[int] b
+    b = a[5:] # made efficient
+    print b[0] # prints 5
+
+Now, which Python object does b refer to? The one of a?
+
+::
+
+    print b[<object>(0)] # huh, prints 0?
+
+Or, perhaps None?
+
+::
+
+    print b.foo() # crashes program
+
  * Often one forget to type the indices, or indices in the wrong way (arr[i][j]) or similar without a warning at all that the code will be slowed down by a factor of hundreds
  * The mechanism itself is rather crude (only optimizes one specific case), yet the syntax doesn't show this, and so one gets a "magic" feel to it.
 
