@@ -16,10 +16,10 @@ The current syntax is e.g.
 
 This comes from viewing the buffer syntax as an optimization of the Python [] operator in certain special cases. Any non-optimizable operations are passed to the underlying object. In addition, the typename controls the default access mode ("strided" vs. "indirect").
 
-Advantages:
+**Advantages:**
  * It allows Python/NumPy syntax (except for in variable declaration), so one can simply add types to existing code
 
-Disadvantages:
+**Disadvantages: **
  * It gives no clear way of bringing about efficient slicing, efficient arithmetic operations, etc. E.g., with
 
 ::
