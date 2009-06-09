@@ -24,10 +24,12 @@ The immediate problem
 
 Once [[#277|http://trac.cython.org/cython_trac/ticket/277|#277]] and [[#301|http://trac.cython.org/cython_trac/ticket/301|#301]] are fixed the limit is pretty much there for what we can do with buffers in Cython without a design overhaul.
 
-Some examples:
- * For calling external libraries more transparently, automatic copies must be made of non-contiguous buffers.
+The main question is: Are we better off stopping there? (After all, one should likely not add everything to a language which users want...)
+
+Some examples of such features:
+ * For calling external libraries more transparently than the case is today, automatic copies must be made of non-contiguous buffers.
  * Efficient slices are high on the wanted-list
- * Efficient expression computation -- turn "a = b + c + d" for three arrays b, c, and d into a loop adding them together.
+ * Efficient expression computation -- turn "a = b + c + d" for three arrays b, c, and d into a loop adding them together. (There's a lot to say here which I'm leaving out for now, but this is a complicated thing to wish for.)
 
 The problem here is that in each case, "new objects" must be created. The immediate way to support this within the current common usecase would be to construct new NumPy objects.
 
