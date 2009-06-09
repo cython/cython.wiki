@@ -26,7 +26,7 @@ Once [[#277|http://trac.cython.org/cython_trac/ticket/277|#277]] and [[#301|http
 
 The main question is: Are we better off stopping there? (After all, one should likely not add everything to a language which users want...)
 
-Some examples of such features:
+Some examples of features going beyond this:
  * For calling external libraries more transparently than the case is today, automatic copies must be made of non-contiguous buffers.
  * Efficient slices are high on the wanted-list
  * Efficient expression computation -- turn "a = b + c + d" for three arrays b, c, and d into a loop adding them together. (There's a lot to say here which I'm leaving out for now, but this is a complicated thing to wish for.)
