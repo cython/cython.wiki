@@ -7,7 +7,7 @@ Overall plan for numerics in Cython
 Different goals?
 ^^^^^^^^^^^^^^^^
 
-It was put nicely by a user in a [http://www.mail-archive.com/cython-dev@codespeak.net/msg05484.html|thread related to numerics]:
+It was put nicely by a user in a [[thread related to numerics|http://www.mail-archive.com/cython-dev@codespeak.net/msg05484.html|thread related to numerics]]:
 "*I wouldn't start a project with Cython. If I know from the beginning it is too slow in Python, then I do that directly in C/C++.*".
 
 It is certainly legitimate for Cython to stay within its niche. But for the record, the above is not how I feel -- I would like Cython to be usable as a "primary tool" for numeric computation, without having to step into C++ or Fortran for performance and convenience reasons alone.
@@ -22,7 +22,7 @@ It was decided to not make Cython know anything directly about NumPy, but rely o
 The immediate problem
 ^^^^^^^^^^^^^^^^^^^^^
 
-Once [http://trac.cython.org/cython_trac/ticket/277|#277] and [http://trac.cython.org/cython_trac/ticket/301|#301] are fixed the limit is pretty much there for what we can do with buffers in Cython without a design overhaul.
+Once [[#277|http://trac.cython.org/cython_trac/ticket/277|#277]] and [[#301|http://trac.cython.org/cython_trac/ticket/301|#301]] are fixed the limit is pretty much there for what we can do with buffers in Cython without a design overhaul.
 
 Some examples:
  * For calling external libraries more transparently, automatic copies must be made of non-contiguous buffers.
