@@ -12,7 +12,7 @@ It was put nicely by a user in a [[thread related to numerics|http://www.mail-ar
 
 It is certainly legitimate for Cython to stay within its niche. But for the record, the above is not how I feel -- I would like Cython to be usable as a "primary tool" for numeric computation, without having to step into C++ or Fortran for performance and convenience reasons alone.
 
-There's a lot of time to make that happen; Fortran has had a stranglehold on large parts of scientific computing for 30 years and isn't going to give it up soon. But even for the next small steps (Kurt's GSoC, or my own Cython projects over summer), questions like this can have a big impact on the technical solution chosen.
+Looking to Fortran though, Cython is lacking /a lot/. There's a lot of time to fix that -- Fortran has been around for 40 years and will likely be some more -- but the question is *if*. Is it worth it if it turns Cython into a Fortran clone? OTOH, going half the way like today is going to create a continuous demand for more until firm decisions are made about the issue.
 
 Earlier design decisions
 ^^^^^^^^^^^^^^^^^^^^^^^^
