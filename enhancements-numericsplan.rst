@@ -31,7 +31,7 @@ Some examples of such features:
  * Efficient slices are high on the wanted-list
  * Efficient expression computation -- turn "a = b + c + d" for three arrays b, c, and d into a loop adding them together. (There's a lot to say here which I'm leaving out for now, but this is a complicated thing to wish for.)
 
-The problem here is that in each case, "new objects" must be created. The immediate way to support this within the current common usecase would be to construct new NumPy objects.
+The problem here is that in each case, new objects must be created. Performance is one issue, but most important: How does one figure out what object to even create?
 
 Solutions I can think of
 ^^^^^^^^^^^^^^^^^^^^^^^^
