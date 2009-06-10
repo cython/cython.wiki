@@ -16,7 +16,7 @@ Arrays can
 The conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
 
 Features proposed right away (by the end of the year, hopefully summer):
- * Fast item access (``arr[obj]`` for a Python object ``obj`` would coerce the Python object to Py_ssize_t).
+ * Fast item access
  * Fast slices: ``cdef int[:] onedee = twodee[4,10:15]``
  * Automatically making copies when needed on function calls (see example below)
  * Member fields:
