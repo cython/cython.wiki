@@ -64,6 +64,7 @@ If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we c
 
 ::
 
+    #!python
     from cython.array import ptr
     import numpy
     cdef CMatrix_to_numpy(CMatrixRowPointers mat):
