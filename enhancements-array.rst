@@ -41,6 +41,7 @@ With this proposal, and Kurt's work on it over summer, one can simply do
 
 ::
 
+    #!python
     from cython.array import *
     cdef wrapperfunc(inout int[::contig, ::1] arr):
         clibfunc(arr.data, arr.shape[0], arr.shape[1])
@@ -52,6 +53,7 @@ In the other direction, support for many styles of external arrays would be made
 
 ::
 
+    #!python
     import numpy
     cdef CMatrix_to_numpy(CMatrixContiguous mat):
         cdef double[[,]] cythonarr = double[:mat.nrow, :mat.ncol](<double*>mat.data)
@@ -76,6 +78,7 @@ The current support for accessing buffers, like NumPy arrays, is very convenient
 
 ::
 
+    #!python
     cdef np.float64_t[[,]] arr = np.arange(100**2, dtype=np.float64).reshape(100,100)
     cdef np.float64_t[:] row
     cdef int i, j
