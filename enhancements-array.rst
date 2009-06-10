@@ -73,7 +73,7 @@ While the notation might seem complex, it should be quite obvious to power users
 Numerical calculations
 ^^^^^^^^^^^^^^^^^^^^^^
 
-The current support for accessing buffers, like NumPy arrays, is very convenient, but inherently can't be pushed much further within the current design constrains (e.g. no explicit NumPy support). While I expect this mode to continue to be useful, Cython arrays can be a "next step" when more speedups are needed.
+The current support for accessing buffers, like NumPy arrays, is very convenient, but inherently can't be pushed much further within the current design constrains (e.g. no explicit NumPy support in the Cython compiler). While I expect this mode to continue to be useful, Cython arrays can be a "next step" when more speedups are needed.
 
 ::
 
