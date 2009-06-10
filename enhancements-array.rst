@@ -35,7 +35,7 @@ Example scenarios
 Getting array data in and out of external libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Any current support here relies on first converting to/from a NumPy array, then using the NumPy C API. This is tedious, verbose, and can in some cases mean an extra array copy.
+Any current support here relies on first converting to/from a NumPy array, then using the NumPy C API. This is tedious and verbose.
 
 With this proposal, and Kurt's work on it over summer, one can simply do
 
