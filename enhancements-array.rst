@@ -6,7 +6,7 @@ This is a proposal to add a new array type to Cython. It is not quite like conve
 
 Arrays can
  * be allocated by Cython: ``cdef int[:] arr = int[:100]()``
- * access data in C pointers: ``cdef int[:] arr = int[:clen](some_c_int_ptr)``
+ * access data in C pointers: ``cdef int[:] arr = int[:some_len](some_c_int_ptr)``
  * access data in PEP 3118-supporting Python objects: ``cdef int[:] arr = obj``
  * they are reference counted, but are not full Python objects (custom reference counting)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
