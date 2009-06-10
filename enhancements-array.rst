@@ -4,7 +4,7 @@ Proposal: Cython array type
 
 ** This is a draft! Please do not read! ;-) **
 
-This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though, in that it is much more flexible regarding storage format and storage container.
+This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though -- it is much more flexible regarding storage format and storage container.
 
 Arrays can
  * be allocated by Cython: ``cdef int[:] arr = int[:100]()``
@@ -69,6 +69,8 @@ If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we c
         cdef double[[:ptr,]] cythonarr = double[:mat.nrow, :mat.ncol](<double**>mat.data)
         return numpy.array(cythonarr)
 
+While the notation might seem complex, it should be quite obvious to power users, and ``ctypedef``s can save the rest.
+
 Numerical calculations
 ^^^^^^^^^^^^^^^^^^^^^^
 
@@ -96,34 +98,12 @@ Pros and cons
 ^^^^^^^^^^^^^
 
 Pros:
- * The sky is the limit with regards to how convenient/optimized numerical programming can be made, it opens up a way to add all the features people have wished for (efficient slicing, more efficient arithmetic than NumPy and so on all cannot be done within the existing framework).
- * Allows conveniently writing methods that do reasonably complex things on any Python object or C buffer (i.e. don't have to convert things back and forth to NumPy to do operations on memory living in non-NumPy Python objects)
+ * The sky is the limit with regards to how convenient/optimized numerical programming in Cython can be made
+ * Convenient coding towards any array "backend", don't have to copy in and out of NumPy first
+ * Provides an array type, which has been requested now and then
+ * Can perhaps be justified on the grounds that it makes it easy to manipulate PEP 3118 memory, which is a likely reason for stepping from Python to compiled code in the first place. This doesn't have to be NumPy or science-related at all.
 
 Cons:
- * Cython-specific API
+ * New, Cython-specific API (which however will look awfully familiar to NumPy users...)
  * Isn't the main thought of Cython to only speed up Python code or wrap C code? This feels too much like adding something entirely new to the language.
- * Isn't it better to just use Fortran or Blitz++ than reimplementing them?
-
-Some details
-^^^^^^^^^^^^
-
-The memory layout model is modelled after PEP 3118, which conveniently is a superset of any kind of C or Fortran arrays.
-
-The full PEP 3118 makes for very slow access though (one if-test per dimension per access). Because of this it is possible to arbitrarily restrict the memory layouts an array variable supports.
-
-Assume ``from cython.buffer import *``. Then:
-||**Array data source**||**Making the Cython array**||
-||C: ``int c_arr[40][40]``||``cdef int[:,::1] arr = int[:40,:40](c_arr)``||
-||C: ``int** foo`` (pointers to contiguous rows)||{{{cdef int[:ptr,::1] arr = int[:nrow:ptr,:ncol:1](c_arr)||
-||Any NumPy array||{{{cdef int[[,]] arr = np_arr||
-||Faster access for NumPy array which is contiguous in one of the dimensions||{{{cdef int[:,::1] arr = np_arr||
-||Access NumPy array but ensure it is fully contiguous, for passing to external code||{{{cdef int[::contig,::1] arr = np_arr||
-
-The API
-^^^^^^^
-
- * ``arr.shape`` contains shape
- * ``arr.strides`` contains strides
- * ``arr.data`` contains a pointer to the buffer
- * ``arr.object`` contains a reference to the Python object backing up the storage for the array, or None if the storage is a C pointer. **Note** that the array can be a sub-slice of such an object; arr.object[3] is not == arr[3] in general.
- * In NumPy ``arr[i]`` is the same as ``arr[i, ...]`` (in more than one dimension, i.e. ``arr[i]`` takes a slice), this would likely be disabled at first (easier to add than to remove)
+ * Isn't it better to just use Fortran than reimplement it and bog down the Cython language?
