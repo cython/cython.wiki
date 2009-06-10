@@ -2,6 +2,8 @@
 Proposal: Cython array type
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+** This is a draft! Please do not read! ;-) **
+
 This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though, in that it is much more flexible regarding storage format and storage container.
 
 The type specifier of the array is proposed to be e.g. ``int[[,]]`` for a two-dimensional strided array (more on "strided" below).
