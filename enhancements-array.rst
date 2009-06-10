@@ -92,7 +92,7 @@ The current support for accessing buffers, like NumPy arrays, is very convenient
     arr *= arr**2 # In time, this could be allowed, being turned into a loop directly
     arr = np.sin(arr)
     # The above would have a Python call overhead, but PEP 3118 can
-    # at least ensure interopability with NumPy builtins.
+    # at least ensure interopability with NumPy functions.
     # If NumPy wishes, at any rate, it's up to them.
 
 Pros and cons
