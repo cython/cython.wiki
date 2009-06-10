@@ -7,11 +7,13 @@ Proposal: Cython array type
 This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though, in that it is much more flexible regarding storage format and storage container.
 
 Arrays can
- * be allocated by Cython: ``cdef int[:] arr = int[0:100]()``
- * access data in C pointers: ``cdef int[:] arr = int[0:clen](some_c_int_ptr)``
+ * be allocated by Cython: ``cdef int[:] arr = int[:100]()``
+ * access data in C pointers: ``cdef int[:] arr = int[:clen](some_c_int_ptr)``
  * access data in PEP 3118-supporting Python objects: ``cdef int[:] arr = obj``
  * they are reference counted, but are not full Python objects (custom reference counting)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
+ * supports any memory layout supported by PEP 3118
+ * because full PEP 3118 is very slow (one if-statement per dimension per access), it is possible to make a rich set of restrictions through the declaration syntax to fit the particular syntax, see examples below
 
 The last point in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Scatter(cythonarray)`` will work when NumPy and mpi4py supports PEP 3118.
 
@@ -24,23 +26,31 @@ Features proposed right away (by the end of the year, hopefully summer):
    * data return a C pointer to the data buffer
    * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
 
-::
-
-    cdef somefunc(inout int[::1] arr): # arr is contiguous
-        ...
-    
-    cdef int[:] arr = int[0:100]()
-    # arr[::2] is strided, so copy is made in and out of contiguous temporary copy
-    somefunc(arr[::2])
-
-This is especially useful for getting contiguous buffers to pass to external C or Fortran libraries.
-
-In time, we could look at:
+Features that is now made possible, but may not be done so soon:
  * Efficient arithmetic (``a + b`` turned into a loop on the arrays a and b)
  * Making cdef classes available in arrays
+ * To achieve full array manipulation speed, being able to (optionally!, as plugins to Cython) plug in e.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to make transparent parallell computations or arithmetic using a GPU.
 
-Also possible:
- * To achieve full array manipulation speed, being able to (optionally, as plugins to Cython) plug in e.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to make transparent parallell computations or arithmetic using a GPU.
+The last point seems ugly, but Cython is not going to get the metaprogramming capabilities making it possible to support it otherwise(?); and a plugin architecture with a default, C-based implementation is proposed. This is kind of orthogonal though.
+
+Example scenarios
+^^^^^^^^^^^^^^^^^
+
+Getting array data in and out of external libraries
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Any current support here relies on first converting to/from a NumPy array, then using the NumPy C API. This is tedious, verbose, and can in some cases mean an extra array copy.
+
+With this proposal, and Kurt's work on it over summer, one can simply do
+
+::
+
+    from cython.array import *
+    cdef wrapperfunc(inout int[::contig, ::1] arr):
+        clibfunc(arr.data, arr.shape[0], arr.shape[1])
+    
+
+Here, wrapperfunc is declared to accept C-contiguous arrays (::1 marks the contiguous dimension, which can be any one of them). Arrays that has such properties are passed straight through; otherwise data is copied both in and out (due to the inout specifier). Other possible specifiers are "in", "out" and "direct" (with direct, copies are disallowed, useful e.g. for "set_output_buffer"-type functions).
 
 Pros and cons
 ^^^^^^^^^^^^^
