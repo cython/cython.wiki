@@ -11,7 +11,7 @@ Arrays can
  * they are reference counted, but are not full Python objects (custom reference counting)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
  * supports any memory layout supported by PEP 3118 (contiguous, strided memory, indirect/pointer lookup, or any combination thereof on different dimensions)
- * because full PEP 3118 is very slow (one if-statement per dimension per access), it is possible to make a rich set of restrictions through the declaration syntax to fit the particular usecase, see examples below
+ * typically, a subset of the memory layouts supported is selected for speed reasons. This is done by declaring e.g. ``cdef int[::1]`` for a contiguous array -- more examples below.
 
 The conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
 
