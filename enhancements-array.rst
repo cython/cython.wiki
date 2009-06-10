@@ -13,9 +13,9 @@ Arrays can
  * they are reference counted, but are not full Python objects (custom reference counting)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
  * supports any memory layout supported by PEP 3118
- * because full PEP 3118 is very slow (one if-statement per dimension per access), it is possible to make a rich set of restrictions through the declaration syntax to fit the particular syntax, see examples below
+ * because full PEP 3118 is very slow (one if-statement per dimension per access), it is possible to make a rich set of restrictions through the declaration syntax to fit the particular usecase, see examples below
 
-The last point in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Scatter(cythonarray)`` will work when NumPy and mpi4py supports PEP 3118.
+The conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
 
 Features proposed right away (by the end of the year, hopefully summer):
  * Fast item access (``arr[obj]`` for a Python object ``obj`` would coerce the Python object to Py_ssize_t).
@@ -28,10 +28,8 @@ Features proposed right away (by the end of the year, hopefully summer):
 
 Features that is now made possible, but may not be done so soon:
  * Efficient arithmetic (``a + b`` turned into a loop on the arrays a and b)
- * Making cdef classes available in arrays
- * To achieve full array manipulation speed, being able to (optionally!, as plugins to Cython) plug in e.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to make transparent parallell computations or arithmetic using a GPU.
-
-The last point seems ugly, but Cython is not going to get the metaprogramming capabilities making it possible to support it otherwise(?); and a plugin architecture with a default, C-based implementation is proposed. This is kind of orthogonal though.
+ * Making cdef classes available as array dtype
+ * To achieve better array calculation speed, being able to (optionally!, as plugins to Cython) plug in e.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to do the computations in parallell or using a GPU.
 
 Example scenarios
 ^^^^^^^^^^^^^^^^^
@@ -52,15 +50,47 @@ With this proposal, and Kurt's work on it over summer, one can simply do
 
 Here, wrapperfunc is declared to accept C-contiguous arrays (::1 marks the contiguous dimension, which can be any one of them). Arrays that has such properties are passed straight through; otherwise data is copied both in and out (due to the inout specifier). Other possible specifiers are "in", "out" and "direct" (with direct, copies are disallowed, useful e.g. for "set_output_buffer"-type functions).
 
-In the other direction, support for many styles of external arrays would be made more easy:
+In the other direction, support for many styles of external arrays would be made more easy. Coerce a contiguous C matrix to memoryview and then a NumPy array:
 
 ::
 
-    cdef NVector_as_ndarray(NVector vec):
-        # wrap C pointer into a Python memory view,
-        # to make NumPy understand it
-        double[:] cythonarr = double[:vec.data.length](<double*>vec.data.buffer)
+    import numpy
+    cdef CMatrix_to_numpy(CMatrixContiguous mat):
+        cdef double[[,]] cythonarr = double[:mat.nrow, :mat.ncol](<double*>mat.data)
         return numpy.array(cythonarr)
+
+If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we can accomodate that as well:
+
+::
+
+    from cython.array import ptr
+    import numpy
+    cdef CMatrix_to_numpy(CMatrixRowPointers mat):
+        cdef double[[:ptr,]] cythonarr = double[:mat.nrow, :mat.ncol](<double**>mat.data)
+        return numpy.array(cythonarr)
+
+Numerical calculations
+^^^^^^^^^^^^^^^^^^^^^^
+
+The current support for accessing buffers, like NumPy arrays, is very convenient, but inherently can't be pushed much further within the current design constrains (e.g. no explicit NumPy support). While I expect this mode to continue to be useful, Cython arrays can be a "next step" when more speedups are needed.
+
+1) In particular arrays will allow efficient slicing:
+
+::
+
+    cdef np.float64_t[[,]] arr = np.arange(100**2, dtype=np.float64).reshape(100,100)
+    cdef np.float64_t[:] row
+    for i, row in enumerate(arr[startrow:endrow, ...]):
+        for j in row[10:30]:
+            row[j] = i * j
+    arr *= arr**2 # In time, this could be allowed, being turned into a loop directly
+    arr = np.sin(arr)
+    # Python call overhead, but PEP 3118 can ensure interopability with
+    # NumPy builtins. If NumPy wishes, at any rate.
+
+2) Automatic loops over arrays must be dealt with in further detail, but it seems clear that arrays make this a possible extension of the language.
+
+3) Being
 
 Pros and cons
 ^^^^^^^^^^^^^
