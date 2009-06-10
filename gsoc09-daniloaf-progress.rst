@@ -1,21 +1,25 @@
-Basic Schedule for next week (16th to 21th May):
+We are now working to write the created C++ classes on the code.
+Also, some features are being implemented, like allow two different object, but from the same type or inherited type to be attributed, and  also declare the inherited attributes on the type.
 
-Weel, for next week, I'll programme a basic schedule for Cython, as Robert will be on Sage days 15, in Seattle.
+An example file is being used to test this. It contains:
 
-Times are on GMT-3/PDT
+cdef extern from "foo.h" namespace something:
 
-**Saturday, May 16:** 22:00 - ?? / 8:00PM - ??
+    cdef cppclass Foo:
+        int do_something(int)
 
-**Sunday, May 17:** ?? - ??
+    cdef cppclass Foo2(Foo):
+        pass
 
-**Monday, May 18:** 19:00 - ?? / 3:00PM - ??
+    cdef *Foo make_Foo()
+    cdef *Foo2 make_Foo2()
 
-**Tuesday, May 19:** ?? - ??
+cdef Foo *a = make_Foo()
+cdef Foo2 *b = make_Foo2()
 
-**Wednesday, May 20:** 15:00 - ?? / 11:00AM - ??
+a.do_something(5)
+b.do_something(5)
 
-**Thursday, May 21:** 23:00 - ?? / 7:00PM - ??
+a = b
 
-The schedule may have changes
-
-All this time I'll be available on IRC and email and GTalk
+When Cython compiles this with no errors, this point may be finished, and we may work on other stuffs.
