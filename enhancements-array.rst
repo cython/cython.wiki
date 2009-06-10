@@ -105,3 +105,8 @@ Cons:
  * New, Cython-specific API (which however will look awfully familiar to NumPy users...)
  * Isn't the main thought of Cython to only speed up Python code or wrap C code? This feels too much like adding something entirely new to the language.
  * Isn't it better to just use Fortran than reimplement it and bog down the Cython language?
+
+Appendix: Pure Python mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+While being Cython-specific, making them available in pure Python mode shouldn't be that hard -- at least if one allow for the ``cython.array`` shadow-submodule to be written in Cython (then compiled and installed as part of Cython installation). Writing a "run-time" version of the above array object would not be hard (and if it is, just use NumPy), and the shadow types can be made to construct array types on ``__getindex__``.
