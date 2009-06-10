@@ -6,20 +6,23 @@ Proposal: Cython array type
 
 This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though, in that it is much more flexible regarding storage format and storage container.
 
-The type specifier of the array is proposed to be e.g. ``int[[,]]`` for a two-dimensional strided array (more on "strided" below).
-
 Arrays can
- * be allocated directly: ``cdef int[:] arr = int[0:100]()``
- * access data (in a more safe way) in C pointers: ``cdef int[:] arr = int[0:clen](cbuf)``
+ * be allocated by Cython: ``cdef int[:] arr = int[0:100]()``
+ * access data in C pointers: ``cdef int[:] arr = int[0:clen](some_c_int_ptr)``
  * access data in PEP 3118-supporting Python objects: ``cdef int[:] arr = obj``
+ * they are reference counted, but are not full Python objects (custom reference counting)
+ * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
 
-Arrays are reference counted, but are not full Python objects. They can be used without the GIL, although the act of acquisition from a Python object requires the GIL.
+The last point in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Scatter(cythonarray)`` will work when NumPy and mpi4py supports PEP 3118.
 
-Arrays have their own, Cython-specific API (although likely modelled closely after NumPy). At first, this would be allowed:
-
- * Fast item access (Note that ``arr[i]`` for a Python object ``i`` would actually coerce the Python object to Py_ssize_t, not invoke a Python [] operator).
- * Fast slices
- * Automatically making copies when needed on function calls:
+Features proposed right away (by the end of the year, hopefully summer):
+ * Fast item access (``arr[obj]`` for a Python object ``obj`` would coerce the Python object to Py_ssize_t).
+ * Fast slices: ``cdef int[:] onedee = twodee[4,10:15]``
+ * Automatically making copies when needed on function calls (see example below)
+ * Member fields:
+   * shape, strides, suboffsets gives the obvious information; most users will use shape a lot but not the others
+   * data return a C pointer to the data buffer
+   * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
 
 ::
 
