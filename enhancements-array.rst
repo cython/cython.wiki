@@ -52,6 +52,16 @@ With this proposal, and Kurt's work on it over summer, one can simply do
 
 Here, wrapperfunc is declared to accept C-contiguous arrays (::1 marks the contiguous dimension, which can be any one of them). Arrays that has such properties are passed straight through; otherwise data is copied both in and out (due to the inout specifier). Other possible specifiers are "in", "out" and "direct" (with direct, copies are disallowed, useful e.g. for "set_output_buffer"-type functions).
 
+In the other direction, support for many styles of external arrays would be made more easy:
+
+::
+
+    cdef NVector_as_ndarray(NVector vec):
+        # wrap C pointer into a Python memory view,
+        # to make NumPy understand it
+        double[:] cythonarr = double[:vec.data.length](<double*>vec.data.buffer)
+        return numpy.array(cythonarr)
+
 Pros and cons
 ^^^^^^^^^^^^^
 
