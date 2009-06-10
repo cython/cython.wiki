@@ -1,5 +1,5 @@
 
-Proposal: Cython array type
+CEDP 517: Cython array type
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though -- it is much more flexible regarding storage format and storage container.
