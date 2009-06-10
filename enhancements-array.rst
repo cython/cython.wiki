@@ -107,7 +107,6 @@ Pros:
 Cons:
  * New, Cython-specific API (which however will look awfully familiar to NumPy users...)
  * Isn't the main thought of Cython to only speed up Python code or wrap C code? This feels too much like adding something entirely new to the language.
- * Isn't it better to just use Fortran than reimplement it and bog down the Cython language?
 
 Appendix: Pure Python mode
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
