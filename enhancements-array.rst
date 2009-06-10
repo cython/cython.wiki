@@ -101,7 +101,6 @@ Pros and cons
 
 Pros:
  * The sky is the limit with regards to how convenient/optimized numerical programming in Cython can be made
- * Convenient coding towards any array "backend", don't have to copy in and out of NumPy first
  * Provides an array type, which has been requested now and then
  * Can perhaps be justified on the grounds that it makes it easy to manipulate PEP 3118 memory, which is a likely reason for stepping from Python to compiled code in the first place. This doesn't have to be NumPy or science-related at all.
 
