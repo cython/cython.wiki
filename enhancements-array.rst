@@ -74,23 +74,23 @@ Numerical calculations
 
 The current support for accessing buffers, like NumPy arrays, is very convenient, but inherently can't be pushed much further within the current design constrains (e.g. no explicit NumPy support). While I expect this mode to continue to be useful, Cython arrays can be a "next step" when more speedups are needed.
 
-1) In particular arrays will allow efficient slicing:
-
 ::
 
     cdef np.float64_t[[,]] arr = np.arange(100**2, dtype=np.float64).reshape(100,100)
     cdef np.float64_t[:] row
-    for i, row in enumerate(arr[startrow:endrow, ...]):
-        for j in row[10:30]:
-            row[j] = i * j
+    cdef int i, j
+    with nogil:
+        row = arr[3, :] # No Python operations here
+    
+        # Perhaps in time:
+        for i, row in enumerate(arr[startrow:endrow, ...]):
+            for j, value in enumerate(row[10:30]):
+                row[j] = i * j * value
     arr *= arr**2 # In time, this could be allowed, being turned into a loop directly
     arr = np.sin(arr)
-    # Python call overhead, but PEP 3118 can ensure interopability with
-    # NumPy builtins. If NumPy wishes, at any rate.
-
-2) Automatic loops over arrays must be dealt with in further detail, but it seems clear that arrays make this a possible extension of the language.
-
-3) Being
+    # The above would have a Python call overhead, but PEP 3118 can
+    # at least ensure interopability with NumPy builtins.
+    # If NumPy wishes, at any rate, it's up to them.
 
 Pros and cons
 ^^^^^^^^^^^^^
