@@ -27,7 +27,7 @@ Features proposed right away (by the end of the year, hopefully summer):
 Features that is now made possible, but may not be done so soon:
  * Efficient arithmetic (``a + b`` turned into a loop on the arrays a and b)
  * Making cdef classes available as array dtype
- * To achieve better array calculation speed, being able to (optionally!, as plugins to Cython) plug in e.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to do the computations in parallell or using a GPU.
+ * To achieve better array calculation speed, make it possible to make numerical plugins for Cython. E.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to do the computations in parallell or using a GPU.
 
 Example scenarios
 ^^^^^^^^^^^^^^^^^
