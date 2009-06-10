@@ -24,7 +24,7 @@ Features proposed right away (by the end of the year, hopefully summer):
    * data return a C pointer to the data buffer
    * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
 
-Features that is now made possible, but may not be done so soon:
+Features that are made possible syntax-wise, but require further discussion and available developer time:
  * Efficient arithmetic (``a + b`` turned into a loop on the arrays a and b)
  * Making cdef classes available as array dtype
  * To achieve better array calculation speed, make it possible to make numerical plugins for Cython. E.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to do the computations in parallell or using a GPU. This would provide a high-level seperation between expression of calculation and execution method (which doesn't matter that much if you're using Python anyway, but when one goes to Cython for speed, let's give'em the whole package).
