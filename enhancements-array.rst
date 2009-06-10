@@ -65,8 +65,7 @@ If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we c
     from cython.array import ptr
     import numpy
     cdef CMatrix_to_numpy(CMatrixRowPointers mat):
-        cdef double[[:ptr,]] cythonarr = double[:mat.nrow, :mat.ncol](<double**>mat.data)
-        return numpy.array(cythonarr)
+        return numpy.array(double[:mat.nrow, :mat.ncol](<double**>mat.data))
 
 While the notation might seem complex, it should be quite obvious to power users, and ``ctypedef``s can save the rest.
 
