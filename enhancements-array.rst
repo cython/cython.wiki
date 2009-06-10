@@ -56,8 +56,7 @@ In the other direction, support for many styles of external arrays would be made
     #!python
     import numpy
     cdef CMatrix_to_numpy(CMatrixContiguous mat):
-        cdef double[[,]] cythonarr = double[:mat.nrow, :mat.ncol](<double*>mat.data)
-        return numpy.array(cythonarr)
+        return numpy.array(double[:mat.nrow, :mat.ncol](<double*>mat.data))
 
 *Note* that in this example, modifying the resulting NumPy array would also modify the given CMatrixContiguous object.
 If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we can accomodate that as well:
