@@ -23,6 +23,7 @@ Features proposed right away (by the end of the year, hopefully summer):
    * shape, strides, suboffsets gives the obvious information; most users will use shape a lot but not the others
    * data return a C pointer to the data buffer
    * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
+ * Perhaps: A copy method (taking an optional parameter for which memory layout to use)
 
 Features that are made possible syntax-wise, but require further discussion and available developer time:
  * Arithmetic (``a + b`` turned into a loop on the arrays a and b)
@@ -59,6 +60,7 @@ In the other direction, support for many styles of external arrays would be made
         return numpy.array(double[:mat.nrow, :mat.ncol](<double*>mat.data))
 
 *Note* that in this example, modifying the resulting NumPy array would also modify the given CMatrixContiguous object.
+
 If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we can accomodate that as well:
 
 ::
@@ -68,6 +70,14 @@ If CMatrix is using the ``double**`` format instead, i.e. pointers to rows, we c
     import numpy
     cdef CMatrix_to_numpy(CMatrixRowPointers mat):
         return numpy.array(double[:mat.nrow:ptr, :mat.ncol](<double**>mat.data))
+
+This relies on numpy.array making copies if it cannot accomodate the memory layout. But we could introduce a copy method to make explicit copies; using mock syntax:
+
+::
+
+    #!python
+    ...
+        return numpy.array(double[:mat.nrow:ptr, :mat.ncol](<double**>mat.data).copy(double[:,::1]))
 
 While the notation might seem complex, it should be quite obvious to power users, and ``ctypedef``s can save the rest.
 
