@@ -11,8 +11,8 @@ cdef extern from "foo.h" namespace something:
     cdef cppclass Foo2(Foo):
         pass
 
-    cdef *Foo make_Foo()
-    cdef *Foo2 make_Foo2()
+    cdef Foo *make_Foo()
+    cdef Foo2 *make_Foo2()
 
 cdef Foo *a = make_Foo()
 cdef Foo2 *b = make_Foo2()
