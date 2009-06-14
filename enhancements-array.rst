@@ -2,15 +2,15 @@
 CEP 517: Cython array type
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This is a proposal to add a new array type to Cython. It is not quite like conventional arrays though -- it is much more flexible regarding storage format and storage container.
+This is a proposal to add a new, multidimensional array type to Cython. It is not quite like conventional arrays though -- it is much more flexible regarding storage format and storage container.
 
 Arrays can
- * be allocated by Cython: ``cdef int[:] arr = int[:100]()``
- * access data in C pointers: ``cdef int[:] arr = int[:some_len](some_c_int_ptr)``
- * access data in PEP 3118-supporting Python objects: ``cdef int[:] arr = obj``
- * they are reference counted, but are not full Python objects (custom reference counting)
+ * be allocated by Cython: ``cdef int[[,]] arr = int[:100,:100]()``
+ * access data in C pointers: ``cdef int[[,]] arr = int[:nrow, :ncol](some_c_int_ptr)``
+ * access data in PEP 3118-supporting Python objects: ``cdef int[[,]] arr = obj``
+ * they represent seperate views to the same underlying buffer (refcounted etc.)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
- * supports any memory layout supported by PEP 3118 (contiguous, strided memory, indirect/pointer lookup, or any combination thereof on different dimensions)
+ * supports any memory layout supported by PEP 3118
  * typically, a subset of the memory layouts supported is selected for speed reasons. This is done by declaring e.g. ``cdef int[::1]`` for a contiguous array -- more examples below.
 
 The conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
