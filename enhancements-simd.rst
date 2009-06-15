@@ -30,3 +30,12 @@ The NumPy broadcasting rules will apply. This deals with how situations is handl
  * http://www.onlamp.com/pub/a/python/2000/09/27/numerically.html
 
 Doing arithmetic with one array and one scalar is seen as a special case of this; the scalar operates with every element in the array.
+
+Motivation and implementation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The idea is to turn an expression into a single pass over the data. In many situations this can reduce memory bus traffic over the common Python approach (which is to evaluate each subexpression fully for all array elements into a temporary buffer). There seems to be only two possible ways of achieving this at compile-time; one is building it into the language and the other is using the powerful metaprogramming capabilities of C++ and wrap a C++ library.
+
+Because the way numerical computations like this can vary depending on usecase and available compilers/CPU instructions/libraries we could
+ 1. Implement a reference implementation creating naive C loops, not caring too much about efficiency
+ 2. Make it possible to develop plugins with other backends for higher performance (e.g. use Blitz++ or eigen or BLAS calls, at least for strided or contiguous data).
