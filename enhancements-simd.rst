@@ -26,7 +26,7 @@ Broadcasting
 
 The NumPy broadcasting rules will apply. This deals with how situations is handled for array with different sizes. The basic idea is that arrays with lower dimensionality gets added 1-length dimensions, and dimensions of length 1 can be repeated. See e.g.:
 
-http://docs.scipy.org/doc/numpy/reference/ufuncs.html#ufuncs
-http://www.onlamp.com/pub/a/python/2000/09/27/numerically.html
+ * http://docs.scipy.org/doc/numpy/reference/ufuncs.html#ufuncs
+ * http://www.onlamp.com/pub/a/python/2000/09/27/numerically.html
 
 Doing arithmetic with one array and one scalar is seen as a special case of this; the scalar operates with every element in the array.
