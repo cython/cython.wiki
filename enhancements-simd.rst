@@ -2,9 +2,14 @@
 SIMD array operations
 ^^^^^^^^^^^^^^^^^^^^^
 
-This proposal is about adding SIMD behaviour to the arrays proposed in [[CEP 517|enhancements/array|CEP 517]], mainly through arithmetic operators but also in function calls.
+This proposal is about adding SIMD behaviour/elementwise behaviour to the arrays proposed in [[CEP 517|enhancements/array|CEP 517]], mainly in arithmetic operators but also in function calls.
 
 Noone stands ready to implement this at the moment, it mainly serves as a potential future development direction in order to discuss the merits of CEP 517. Discussing minute details in this proposal should therefore probably wait.
+
+What will this make possible that is currently not possible?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The idea is to turn a longer expression into a single pass over the data. In many situations this can reduce memory bus traffic over the common Python approach (which is to evaluate each subexpression fully for all array elements into a temporary buffer). There seems to be only two possible ways of achieving this at compile-time; one is building it into the language and the other is using the powerful metaprogramming capabilities of C++ and wrap a C++ library.
 
 Basic example
 ^^^^^^^^^^^^^
@@ -16,6 +21,8 @@ Basic example
     
     cdef double[[] radius(double[]] x, double[:] y):
         return sqrt(x*x + y*y)
+
+This would correspond to a loop containing roughly ``tmp[idx] = sqrt(x[idx]*x[idx] + y[idx]*y[idx])`` (though implementations could use faster methods).
 
  * The operations are element-wise, so that the result is the same length as x and y. x and y must in general have the same length (but see "broadcasting" below).
  * All arithmetic operations have the same effect and is valid in the same situations as the corresponding Cython operation on the array base type, on each element; e.g. you cannot add two pointers.
@@ -31,10 +38,8 @@ The NumPy broadcasting rules will apply. This deals with how situations is handl
 
 Doing arithmetic with one array and one scalar is seen as a special case of this; the scalar operates with every element in the array.
 
-Motivation and implementation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The idea is to turn an expression into a single pass over the data. The example above would thus create a loop containing roughly ``tmp[idx] = sqrt(x[idx]*x[idx] + y[idx]*y[idx])``. In many situations this can reduce memory bus traffic over the common Python approach (which is to evaluate each subexpression fully for all array elements into a temporary buffer). There seems to be only two possible ways of achieving this at compile-time; one is building it into the language and the other is using the powerful metaprogramming capabilities of C++ and wrap a C++ library.
+Implementation
+^^^^^^^^^^^^^^
 
 Because the way numerical computations like this can vary depending on usecase and available compilers/CPU instructions/libraries we could
  1. Implement a reference implementation creating naive C loops, not caring too much about efficiency
