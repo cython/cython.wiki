@@ -45,6 +45,15 @@ Slices follow the NumPy syntax (pass ... for "the rest of the dimensions", pass 
 
 *Resizing* might never happen, as PEP 3118 does not support it (though we could make custom extensions to the API...). But we could provide utility functions to concatenate arrays etc. into new buffers.
 
+Intrusions on the Cython language
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * ``int[:]`` etc. would be a new syntax used for this purpose
+ * A new magic module, ``cython.array``, which may contain some special methods for use with these arrays:
+   * ``ndenumerate`` etc., for constructing efficient loops over the arrays
+   * ``cat``, ``rcat``, ``ccat`` -- Respectively concatenation of 1D arrays, and row/column concatenation of 2D arrays
+   * Possibly some compiler directives
+
 Example scenarios
 ^^^^^^^^^^^^^^^^^
 
