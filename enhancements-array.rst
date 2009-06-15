@@ -7,11 +7,26 @@ This is a proposal to add a new, multidimensional array type to Cython. It is no
 Arrays can
  * be allocated by Cython: ``cdef int[[,]] arr = int[:100,:100]()``
  * access data in C pointers: ``cdef int[[,]] arr = int[:nrow, :ncol](some_c_int_ptr)``
- * access data in PEP 3118-supporting Python objects: ``cdef int[[,]] arr = obj``
+ * access data in any PEP 3118-supporting Python objects: ``cdef int[[,]] arr = obj``.
 
-Details:
- * they represent seperate views to the same underlying buffer (refcounted etc.)
- * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object -- this in turn facilitates interopability with Python libraries
+Arrays can be indexed, or taken sub-slices of.
+
+What does this make possible that can't be done otherwise?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It seems clear that some mechanism for conveniently accessing PEP 3118 buffers and C array data in the same way, and pass the data between Python and C, would be nice to have.
+
+This can be done through a library though. The reason it is proposed to build it in is:
+ * A convenient syntax, which also allows being more explicit about buffer access than [[the current solution|enhancements/buffer|the current solution]].
+ * It facilitates effici. This means that one can index using {{{arr[None, ent slices.
+ * It is strictly required for [[SIMD operations|enhancements/simd|SIMD operations]], which can then be supported in the future.
+
+Details
+^^^^^^^
+
+Arrays
+ * represent seperate views to the same underlying buffer (refcounted etc.)
+ * convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object -- this in turn facilitates interopability with Python libraries
  * supports any memory layout supported by PEP 3118 (though typically a subset of the memory layouts is selected on a variable for speed reasons; e.g. ``int[:,::1]`` could be contiguous on second dimension)
 
 Features proposed:
@@ -26,15 +41,7 @@ Features proposed:
 
 See [[SIMD operations|enhancements/simd|SIMD operations]] for ideas on arithmetic operator behaviour.
 
-What does this make possible that can't be done otherwise?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-It seems clear that some mechanism for conveniently accessing PEP 3118 buffers and C array data in the same way, and pass the data between Python and C, would be nice to have.
-
-This can be done through a library though. The reason it is proposed to build it in is:
- * A convenient syntax, which also allows being more explicit about buffer access than [[the current solution|enhancements/buffer|the current solution]].
- * It facilitates efficient slices.
- * It is strictly required for [[SIMD operations|enhancements/simd|SIMD operations]], which can then be supported in the future.
+Slices follow the NumPy syntax (pass ... for "the rest of the dimensions", pass ``None`` to create a new, 1-length dimension).
 
 Example scenarios
 ^^^^^^^^^^^^^^^^^
