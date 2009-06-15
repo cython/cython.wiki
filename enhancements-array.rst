@@ -9,7 +9,7 @@ Arrays can
  * access data in C pointers: ``cdef int[[,]] arr = int[:nrow, :ncol](some_c_int_ptr)``
  * access data in any PEP 3118-supporting Python objects: ``cdef int[[,]] arr = obj``.
 
-Arrays can be indexed, or taken sub-slices of.
+Arrays can be indexed and sliced.
 
 What does this make possible that can't be done otherwise?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
