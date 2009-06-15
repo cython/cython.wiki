@@ -29,6 +29,7 @@ This would correspond to a loop containing roughly ``tmp[idx] = sqrt(x[idx]*x[id
  * The operations are element-wise, so that the result is the same length as x and y. x and y must in general have the same length (but see "broadcasting" below).
  * Element-wise operations have Cython semantics (Cython semantics for integer division; one cannot add two pointers; etc.)
  * For function calls like sqrt above, functions must have arguments typed as the base-type of the array. If they take ``object`` this is interpreted as the entire array coerced to an object, not element-wise behaviour.
+ * Side-effects in functions calls happen once for each element in the array -- this is just part of convention (and could be the case with Python functions as well if they have a decorator repeating the call)
 
 Broadcasting
 ^^^^^^^^^^^^
