@@ -8,14 +8,15 @@ Arrays can
  * be allocated by Cython: ``cdef int[[,]] arr = int[:100,:100]()``
  * access data in C pointers: ``cdef int[[,]] arr = int[:nrow, :ncol](some_c_int_ptr)``
  * access data in PEP 3118-supporting Python objects: ``cdef int[[,]] arr = obj``
+
+Details:
  * they represent seperate views to the same underlying buffer (refcounted etc.)
  * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
+ * the conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
  * supports any memory layout supported by PEP 3118
  * typically, a subset of the memory layouts supported is selected for speed reasons. This is done by declaring e.g. ``cdef int[::1]`` for a contiguous array -- more examples below.
 
-The conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
-
-Features proposed right away (by the end of the year, hopefully summer):
+Features proposed:
  * Fast item access
  * Fast slices: ``cdef int[:] onedee = twodee[4,10:15]``
  * Automatically making copies when needed on function calls (see example below)
@@ -25,10 +26,17 @@ Features proposed right away (by the end of the year, hopefully summer):
    * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
  * Perhaps: A copy method (taking an optional parameter for which memory layout to use)
 
-Features that are made possible syntax-wise, but require further discussion and available developer time:
- * Arithmetic (``a + b`` turned into a loop on the arrays a and b)
- * Making cdef classes available as array dtype
- * To achieve better array calculation speed, make it possible to make numerical plugins for Cython. E.g. Blitz++ to generate Blitz++ C++ code for the arrays, or other plugins to do the computations in parallell or using a GPU. This would provide a high-level seperation between expression of calculation and execution method (which doesn't matter that much if you're using Python anyway, but when one goes to Cython for speed, let's give'em the whole package).
+See [[SIMD operations|enhancements/simd|SIMD operations]] for ideas on arithmetic operator behaviour.
+
+What does this make possible that can't be done otherwise?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It seems clear that some mechanism for conveniently accessing PEP 3118 buffers and C array data in the same way, and pass the data between Python and C, would be nice to have.
+
+This can be done through a library though. The reason it is proposed to build it in is:
+ * Making it a library either requires lots of classes like "Array2dStrided", or more sophisticated template abilities.
+ * It facilitates efficient slices.
+ * It is strictly required for [[SIMD operations|enhancements/simd|SIMD operations]], which can then be supported in the future.
 
 Example scenarios
 ^^^^^^^^^^^^^^^^^
@@ -99,11 +107,6 @@ The current support for accessing buffers, like NumPy arrays, is very convenient
         for i, row in enumerate(arr[startrow:endrow, ...]):
             for j, value in enumerate(row[10:30]):
                 row[j] = i * j * value
-    arr *= arr**2 # In time, this could be allowed, being turned into a loop directly
-    arr = np.sin(arr)
-    # The above would have a Python call overhead, but PEP 3118 can
-    # at least ensure interopability with NumPy functions.
-    # If NumPy wishes, at any rate, it's up to them.
 
 Pros and cons
 ^^^^^^^^^^^^^
