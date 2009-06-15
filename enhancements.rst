@@ -62,7 +62,8 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 514 - Native buffer interface syntax support|enhancements/buffer| CEP 514 - Native buffer interface syntax support]] (Done)
  * [[ CEP 515 - Compiler directives|enhancements/compilerdirectives| CEP 515 - Compiler directives]] (Done)
  * [[ CEP 516 - Division Semantics|enhancements/division| CEP 516 - Division Semantics]] (Done)
- * [[ CEP 517 - PEP-3118-compliant array types|enhancements/array| CEP 517 - PEP-3118-compliant array types]] (Not voted for yet)
+ * [[ CEP 517 - Array type|enhancements/array| CEP 517 - Array type]] (Not voted for yet)
+ * [[ CEP 518 - SIMD operations on Cython arrays|enhancements/array| CEP 518 - SIMD operations on Cython arrays]] (Not voted for yet)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
