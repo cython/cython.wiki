@@ -18,7 +18,7 @@ It seems clear that some mechanism for conveniently accessing PEP 3118 buffers a
 
 This can be done through a library though. The reason it is proposed to build it in is:
  * A convenient syntax, which also allows being more explicit about buffer access than [[the current solution|enhancements/buffer|the current solution]].
- * It facilitates effici. This means that one can index using {{{arr[None, ent slices.
+ * It facilitates efficient slices.
  * It is strictly required for [[SIMD operations|enhancements/simd|SIMD operations]], which can then be supported in the future.
 
 Details
