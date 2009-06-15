@@ -9,7 +9,7 @@ Noone stands ready to implement this at the moment, it mainly serves as a potent
 What will this make possible that is currently not possible?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The idea is to turn a longer expression into a single pass over the data. In many situations this can reduce memory bus traffic over the common Python approach (which is to evaluate each subexpression fully for all array elements into a temporary buffer). There seems to be only two possible ways of achieving this at compile-time; one is building it into the language and the other is using the powerful metaprogramming capabilities of C++ and wrap a C++ library.
+The idea is to turn a longer expression into a single pass over the data. In many situations this can reduce memory bus traffic over the common Python approach (which is to evaluate each subexpression one by one into temporary buffers). There seems to be only two possible ways of achieving this at compile-time; one is building it into the language and the other is using the powerful metaprogramming capabilities of C++ and wrap a C++ library.
 
 Basic example
 ^^^^^^^^^^^^^
