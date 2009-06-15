@@ -14,7 +14,7 @@ Arrays can be indexed, or taken sub-slices of.
 What does this make possible that can't be done otherwise?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It seems clear that some mechanism for conveniently accessing PEP 3118 buffers and C array data in the same way, and pass the data between Python and C, would be nice to have.
+It would be nice to have some mechanism for accessing PEP 3118 buffers and C array data in the same way, and conveniently pass handles to array data between Python and C.
 
 This can be done through a library though. The reason it is proposed to build it in is:
  * A convenient syntax, which also allows being more explicit about buffer access than [[the current solution|enhancements/buffer|the current solution]].
