@@ -11,10 +11,8 @@ Arrays can
 
 Details:
  * they represent seperate views to the same underlying buffer (refcounted etc.)
- * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object
- * the conversion to memoryview in turn allows PEP 3118-smart Python types to convert from them, e.g. ``numpy.array(cythonarray)`` and ``mpi4py.MPI.Send(...cythonarray...)`` will work when NumPy and mpi4py supports PEP 3118.
- * supports any memory layout supported by PEP 3118
- * typically, a subset of the memory layouts supported is selected for speed reasons. This is done by declaring e.g. ``cdef int[::1]`` for a contiguous array -- more examples below.
+ * they convert to the Python 3 memoryview type (or possibly a subclass thereof) when converting to object -- this in turn facilitates interopability with Python libraries
+ * supports any memory layout supported by PEP 3118 (though typically a subset of the memory layouts is selected on a variable for speed reasons; e.g. ``int[:,::1]`` could be contiguous on second dimension)
 
 Features proposed:
  * Fast item access
@@ -34,7 +32,7 @@ What does this make possible that can't be done otherwise?
 It seems clear that some mechanism for conveniently accessing PEP 3118 buffers and C array data in the same way, and pass the data between Python and C, would be nice to have.
 
 This can be done through a library though. The reason it is proposed to build it in is:
- * A convenient syntax, which also allows being more explicit buffer access than [[the current solution|enhancements/buffer|the current solution]].
+ * A convenient syntax, which also allows being more explicit about buffer access than [[the current solution|enhancements/buffer|the current solution]].
  * It facilitates efficient slices.
  * It is strictly required for [[SIMD operations|enhancements/simd|SIMD operations]], which can then be supported in the future.
 
