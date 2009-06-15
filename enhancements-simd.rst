@@ -2,7 +2,7 @@
 SIMD array operations
 ^^^^^^^^^^^^^^^^^^^^^
 
-This proposal is about adding SIMD behaviour/elementwise behaviour to the arrays proposed in [[CEP 517|enhancements/array|CEP 517]], mainly in arithmetic operators but also in function calls.
+This proposal is about adding SIMD behaviour/elementwise behaviour to the arrays proposed in [[CEP 517|enhancements/array|CEP 517]], in arithmetic operators and function calls.
 
 Noone stands ready to implement this at the moment, it mainly serves as a potential future development direction in order to discuss the merits of CEP 517. Discussing minute details in this proposal should therefore probably wait.
 
