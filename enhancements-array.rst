@@ -43,6 +43,8 @@ See [[SIMD operations|enhancements/simd|SIMD operations]] for ideas on arithmeti
 
 Slices follow the NumPy syntax (pass ... for "the rest of the dimensions", pass ``None`` to create a new, 1-length dimension).
 
+*Resizing* might never happen, as PEP 3118 does not support it (though we could make custom extensions to the API...). But we could provide utility functions to concatenate arrays etc. into new buffers.
+
 Example scenarios
 ^^^^^^^^^^^^^^^^^
 
