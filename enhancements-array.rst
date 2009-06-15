@@ -40,7 +40,7 @@ Features proposed:
  * A copy method (taking an optional parameter for which memory layout to use)
  * A new magic module, ``cython.array``, which may contain some special methods for use with these arrays:
    * ``ndenumerate`` etc., for constructing efficient loops over the arrays
-   * ``cat``, ``rcat``, ``ccat`` -- Respectively concatenation of 1D arrays, and row/column concatenation of 2D arrays
+   * Perhaps ``cat``, ``rcat``, ``ccat``... -- Respectively concatenation of 1D arrays, and row/column concatenation of 2D arrays
    * Possibly some compiler directives
  * Possibly one could declare ``int[...]`` (e.g. ellipsis instead of slices), which would be an array for which ndim is not known. Such an array *can* be efficiently enumerated (``ndenumerate``) and be subject to SIMD operations etc.. However direct item access/indexing would be disallowed.
 
