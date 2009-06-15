@@ -37,22 +37,18 @@ Features proposed:
    * shape, strides, suboffsets gives the obvious information; most users will use shape a lot but not the others
    * data return a C pointer to the data buffer
    * object returns a reference to the object owning the memory (None in the case of a converted C pointer). Note that the array may be a sub-slice out of this memory!
- * Perhaps: A copy method (taking an optional parameter for which memory layout to use)
+ * A copy method (taking an optional parameter for which memory layout to use)
+ * A new magic module, ``cython.array``, which may contain some special methods for use with these arrays:
+   * ``ndenumerate`` etc., for constructing efficient loops over the arrays
+   * ``cat``, ``rcat``, ``ccat`` -- Respectively concatenation of 1D arrays, and row/column concatenation of 2D arrays
+   * Possibly some compiler directives
+ * Possibly one could declare ``int[...]`` (e.g. ellipsis instead of slices), which would be an array for which ndim is not known. Such an array *can* be efficiently enumerated (``ndenumerate``) and be subject to SIMD operations etc.. However direct item access/indexing would be disallowed.
 
 See [[SIMD operations|enhancements/simd|SIMD operations]] for ideas on arithmetic operator behaviour.
 
 Slices follow the NumPy syntax (pass ... for "the rest of the dimensions", pass ``None`` to create a new, 1-length dimension).
 
 *Resizing* might never happen, as PEP 3118 does not support it (though we could make custom extensions to the API...). But we could provide utility functions to concatenate arrays etc. into new buffers.
-
-Intrusions on the Cython language
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * ``int[:]`` etc. would be a new syntax used for this purpose
- * A new magic module, ``cython.array``, which may contain some special methods for use with these arrays:
-   * ``ndenumerate`` etc., for constructing efficient loops over the arrays
-   * ``cat``, ``rcat``, ``ccat`` -- Respectively concatenation of 1D arrays, and row/column concatenation of 2D arrays
-   * Possibly some compiler directives
 
 Example scenarios
 ^^^^^^^^^^^^^^^^^
