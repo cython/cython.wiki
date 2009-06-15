@@ -27,7 +27,7 @@ Basic example
 This would correspond to a loop containing roughly ``tmp[idx] = sqrt(x[idx]*x[idx] + y[idx]*y[idx])`` (though implementations could use faster methods).
 
  * The operations are element-wise, so that the result is the same length as x and y. x and y must in general have the same length (but see "broadcasting" below).
- * All arithmetic operations have the same effect and is valid in the same situations as the corresponding Cython operation on the array base type, on each element; e.g. you cannot add two pointers.
+ * Element-wise operations have Cython semantics (Cython semantics for integer division; one cannot add two pointers; etc.)
  * For function calls like sqrt above, functions must have arguments typed as the base-type of the array. If they take ``object`` this is interpreted as the entire array coerced to an object, not element-wise behaviour.
 
 Broadcasting
