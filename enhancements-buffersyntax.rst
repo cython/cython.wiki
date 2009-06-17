@@ -4,6 +4,8 @@ Proposal for a new buffer syntax
 
  * Author: Dag Seljebotn
 
+This propsal is **obsolete**, please see the [[Cython array type CEP|enhancements/array|Cython array type CEP]].
+
 What is the problem?
 ^^^^^^^^^^^^^^^^^^^^
 
