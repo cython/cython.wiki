@@ -2,7 +2,9 @@
 C arrays deserve better language support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Original proposal by [http://comments.gmane.org/gmane.comp.python.cython.devel/984?set_lines=100000 Brian Granger].
+**Note:** This CEP should might possibly be merged into the [[Cython array CEP|enhancements/array|Cython array CEP]].
+
+Original proposal by [[Brian Granger|http://comments.gmane.org/gmane.comp.python.cython.devel/984?set_lines=100000|Brian Granger]].
 
 Things that could be improved:
 
