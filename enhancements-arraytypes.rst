@@ -77,7 +77,7 @@ It may be worthwhile to add such functionality into the language itself, or via 
 Syntax
 ^^^^^^
 
-What syntax would we use. In light of the recent buffer interface, what about ``carray[int]`` for the type and ``carray[int](size)`` as a constructor?
+What syntax would we use. In light of the recent buffer interface, what about ``carray[int]`` for the type and ``carray[int](size)`` as a constructor? Some another alternative is ``[int]``.
 
 Discussion
 ^^^^^^^^^^
