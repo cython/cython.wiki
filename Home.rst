@@ -42,6 +42,8 @@ Quick Links
   * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
   * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
   * [[ Dynamic Memory Allocation (malloc, realloc, free)|DynamicMemoryAllocation| Dynamic Memory Allocation (malloc, realloc, free)]]
+  * [[Profiling]]
+  * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
  * [[ Projects using Cython|projects| Projects using Cython]]
  * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
 
