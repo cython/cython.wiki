@@ -2,6 +2,8 @@
 Improved support for C++
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
+This is being worked on as part of a Google Summer of Code project by Danilo Freitas. See [[gsoc09/daniloaf]].
+
 Solved
 ^^^^^^
 
