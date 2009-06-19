@@ -167,6 +167,23 @@ So Cython demands a pointer and then dereference it, which again gets its addres
 
 This applies to *return values* too. In C++ functions can return mutable references, so that i.e. ``f() = 4`` makes sense if ``f`` has return type ``int&``. Such functions would be treated as returning a pointer in Cython which allows dereffing it with ``[0]``. If such a pointer is assigned to another variable we must generate code to take the addresss.
 
+Namespaces
+^^^^^^^^^^
+
+Probably one of
+
+::
+
+    cdef extern from "foo.h" namespace Project.Foo:
+        ...
+
+or
+
+::
+
+    cdef extern from "foo.h" namespace "Project::Foo":
+        ...
+
 Templates
 ^^^^^^^^^
 
