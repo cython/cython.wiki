@@ -64,7 +64,6 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 516 - Division Semantics|enhancements/division| CEP 516 - Division Semantics]] (Done)
  * [[ CEP 517 - Array type|enhancements/array| CEP 517 - Array type]] (Not voted for yet)
  * [[ CEP 518 - SIMD operations on Cython arrays|enhancements/simd| CEP 518 - SIMD operations on Cython arrays]] (Not voted for yet)
- * [[ CEP 519 - Array type and memory views|enhancements/arraysandviews| CEP 519 - Array type and memory views]] (Not voted for yet)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
