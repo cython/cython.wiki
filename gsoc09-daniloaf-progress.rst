@@ -27,3 +27,92 @@ Python Syntax:
     -Create weird stuff like __inc__, __deref__, etc.
 
 Anyway, the work should be the same (or something close to this).
+
+For example, the following code generates the first 100 elements of fibonacci, in python:
+
+::
+
+    L = [1] * 100
+    
+    for i in range(2, len(L)):
+       L[i] = L[i-1] + L[i-2]
+    
+    for a in L:
+       print a
+
+Using the C++ vector, we have this:
+
+::
+
+    #include <vector>
+    #include <iostream>
+    
+    int main()
+    {
+        std::vector<int> L;
+    
+        L.push_back(1);
+        L.push_back(1);
+    
+        for (int i = 2; i < 100; i++)
+        {
+            L.push_back(L.[i-1] + L.get[i-2]);
+        }
+    
+        for (int i = 0; i < 100; i++)
+        {
+            std::cout << L.at(i) << std::endl;
+        }
+        return 0;
+    }
+
+Wrapping vector to Cython:
+
+C++ Syntax:
+
+::
+
+    cdef extern from "<vector>" namespace std:
+    
+        cdef cppclass vector[type]: #wrapping the class vector, with template. For now, we'll use []'s to get the type
+            vector() # a simple constructor
+            void push_back(type)
+            type operator[](int) #overloading the [] operator. Same as __getitem__ on Python
+            vector operator=(vector&) #assingment operator
+            bool operator==(vector&)
+            bool operator!=(vector&)
+            ...
+    
+    #So, we may use the wrapped methods
+    cdef vector[int] L #bracket syntax
+    vector.push_back(1)
+    vector.push_back(2)
+    ...
+    
+    print vector[0]
+    print vector[1]
+
+Python Syntax:
+
+::
+
+    cdef extern from "<vector>" namespace std:
+    
+        cdef cppclass vector[type]: #wrapping the class vector, with template. For now, we'll use []'s to get the type
+            __init__() # a simple constructor
+            void push_back(type)
+            type __getitem__(int) #overloading the [] operator. Same as __getitem__ on Python
+            vector __new__(vector&) #assingment operator
+            bool __cmp__(vector&)
+            ...
+    
+    #The use will be the same as C++ Syntax
+    cdef vector[int] L #bracket syntax
+    vector.push_back(1)
+    vector.push_back(2)
+    ...
+    
+    print vector[0]
+    print vector[1]
+
+The exactly Python syntax is not defined. But I think it will be this way, or something like it. I think "def" or "cdef" statements won't be necessary (or allowed).
