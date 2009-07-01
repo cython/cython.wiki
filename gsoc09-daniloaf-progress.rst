@@ -77,10 +77,12 @@ C++ Syntax:
         cdef cppclass vector[type]: #wrapping the class vector, with template. For now, we'll use []'s to get the type
             vector() # a simple constructor
             void push_back(type)
-            type operator[](int) #overloading the [] operator. Same as __getitem__ on Python
+            type& operator[](int) #overloading the [] operator. Same as __getitem__ and __setitem__ (together) on Python
             vector operator=(vector&) #assingment operator
             bool operator==(vector&)
             bool operator!=(vector&)
+            iterator begin() #iterator introduced
+            iterator end()
             ...
     
     #So, we may use the wrapped methods
@@ -88,6 +90,8 @@ C++ Syntax:
     vector.push_back(1)
     vector.push_back(2)
     ...
+    
+    vector[2] = 20 #assignment is valid
     
     print vector[0]
     print vector[1]
@@ -102,8 +106,10 @@ Python Syntax:
             __init__() # a simple constructor
             void push_back(type)
             type __getitem__(int) #overloading the [] operator. Same as __getitem__ on Python
+            type __setitem__(int, type) #assignment of an element in a specific index (e. g. L[0] = 10)
             vector __new__(vector&) #assingment operator
             bool __cmp__(vector&)
+            iterator __iter__()
             ...
     
     #The use will be the same as C++ Syntax
@@ -114,5 +120,26 @@ Python Syntax:
     
     print vector[0]
     print vector[1]
+
+On "iterator __iter__()" there is an issue.
+How to get "begin" or "end" iterators?
+My idea is passing a string as arg, like "begin" and "end". (L.tp_iter("begin"))
+Other suggestion is returning only the begin iterator, and instead using something like
+
+::
+
+    vector[int] L
+    cdef iterator iter = L.tp_iter("begin")
+    while iter != L.tp_iter("end"):
+        ...
+
+Use:
+
+::
+
+    vector[int L
+    cdef iterator iter = L.tp_iter()
+    while iter.next(): #we could have something like iter.has_next()
+        ...
 
 The exactly Python syntax is not defined. But I think it will be this way, or something like it. I think "def" or "cdef" statements won't be necessary (or allowed).
