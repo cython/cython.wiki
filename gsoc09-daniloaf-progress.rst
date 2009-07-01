@@ -121,7 +121,13 @@ Python Syntax:
     print vector[0]
     print vector[1]
 
-On "iterator __iter__()" there is an issue.
+On
+
+::
+
+                iterator __iter__()
+
+there is an issue.
 How to get "begin" or "end" iterators?
 My idea is passing a string as arg, like "begin" and "end". (L.tp_iter("begin"))
 Other suggestion is returning only the begin iterator, and instead using something like
