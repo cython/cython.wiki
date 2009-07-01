@@ -125,7 +125,7 @@ On
 
 ::
 
-                iterator __iter__()
+            iterator __iter__()
 
 there is an issue.
 How to get "begin" or "end" iterators?
