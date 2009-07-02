@@ -7,7 +7,7 @@ C++ Syntax:
 
     Pros:
     -Less work for parsing methods, more work for parsing references.
-    -Readability (operator+, operator[], etc., instead of __add__, __getitem__, __setitem__, etc.)
+    -Readability for C++ users (operator+, operator[], etc., instead of __add__, __getitem__, __setitem__, etc.)
     -C++ feature, C++ syntax (for some)
     
     Cons:
