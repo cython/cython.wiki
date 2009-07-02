@@ -145,7 +145,7 @@ Use:
 
 ::
 
-    vector[int L
+    vector[int] L
     cdef iterator iter = L.tp_iter()
     while iter.next(): #we could have something like iter.has_next()
         ...
