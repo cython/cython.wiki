@@ -132,6 +132,8 @@ How to get "begin" or "end" iterators?
 My idea is passing a string as arg, like "begin" and "end". (L.tp_iter("begin"))
 Other suggestion is returning only the begin iterator, and instead using something like
 
+robertwb: They're just ordinary methods, so we can just call them.
+
 ::
 
     vector[int] L
