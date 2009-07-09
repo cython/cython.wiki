@@ -1,3 +1,10 @@
+
+TODO
+^^^^
+
+ * If new constructors are declared, the old ones are not inherited.
+ * Figure exactly what the specs for "promotion" are for function overloading.
+
 We have an issue about the choose of the syntax for C++ operators.
 We have some pros/cons for each one:
 
