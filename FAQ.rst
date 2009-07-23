@@ -313,6 +313,8 @@ This will result in an error "Cannot convert 'int *' to Python object." This is 
         global data
         data = malloc(n * sizeof(int))
 
+See http://docs.python.org/tutorial/classes.html#python-scopes-and-name-spaces for more details.
+
 ----
 
 How do I use 'const'?
