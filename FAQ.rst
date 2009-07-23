@@ -39,10 +39,10 @@ Is it possible to make a cdef'd class that derives from a builtin Python type su
 
 ----------
 
-Can I place the output under the BSD licence, or does it have to be the python-licence as well?
+Can I place the output under the BSD license, or does it have to be the python-license as well?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: You can use the output of Pyrex/Cython however you like (and lincense it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
+**Answer**: You can use the output of Pyrex/Cython however you like (and license it how you like - be it BSD, public domain, GPL, all rights reserved, whatever).
 
 More details: The Python License is different from the GPL used for GCC, for example. GCC requires a special exception clause for its output as it is *linked* against the library part of GCC, i.e. against GPL software, which triggers the GPL restrictions.
 
