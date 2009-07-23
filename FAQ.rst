@@ -291,6 +291,30 @@ How do I declare a global variable?
 
 ----
 
+How do I assign to a global variable?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You need to declare the variable to be local (see above) before trying to assign to it. Often this occurs when one has code like
+
+::
+
+    int *data
+    
+    def foo(n):
+        data = malloc(n * sizeof(int))
+
+This will result in an error "Cannot convert 'int *' to Python object." This is because, as in Python, assignment declares a local variable. Instead, you must write
+
+::
+
+    int *data
+    
+    def foo(n):
+        global data
+        data = malloc(n * sizeof(int))
+
+----
+
 How do I use 'const'?
 ^^^^^^^^^^^^^^^^^^^^^
 
