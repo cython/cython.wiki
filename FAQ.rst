@@ -294,7 +294,7 @@ How do I declare a global variable?
 How do I assign to a global variable?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-You need to declare the variable to be local (see above) before trying to assign to it. Often this occurs when one has code like
+You need to declare the variable to be global (see above) before trying to assign to it. Often this occurs when one has code like
 
 ::
 
