@@ -5,6 +5,13 @@
     Profiling Cython extensions
 
     
+    cProfile
+    --------
+
+    
+    Support for Python's cProfile was recently added to Cython http://hg.cython.org/cython-devel/rev/181618626844. This lets one profile code across the Python/C boundary.
+    
+    
     Linux
     -----
 
