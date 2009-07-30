@@ -1,14 +1,17 @@
 
-Embedding Cython HOWTO
-^^^^^^^^^^^^^^^^^^^^^^
+Embedding Cython
+^^^^^^^^^^^^^^^^
 
 Background
 ^^^^^^^^^^
 
- * This page is derived from [http://www.freenet.org.nz/python/embeddingpyrex/ David McNab's] idea for embedding Pyrex.  Please see that page for the concept.
- * See also [http://thread.gmane.org/gmane.comp.python.cython.devel/669 this] email thread.
+ * See also [[this|http://thread.gmane.org/gmane.comp.python.cython.devel/669|this]] email thread, and also more [[embedding discussion here|http://thread.gmane.org/gmane.comp.python.cython.devel/5512/focus=5517|embedding discussion here]] and a script to "freeze" Cython modules (like Python freeze).
+
+ * This page is derived from [[David McNab's|http://www.freenet.org.nz/python/embeddingpyrex/|David McNab's]] idea for embedding Pyrex.  The concepts there have been implemented in the --embed flag for Python.
 
 Status
 ^^^^^^
 
-This page is in the process of being created.
+This has been implemented--simply run cython with the --embed option and a .c file with a main method is created and the module's name will be set to ``__main__``. Compile the .c file linking with the Python library. Running the resulting executable execute the module.
+
+A demo is up at [[http://hg.cython.org/cython/file/tip/Demos/embed]].
