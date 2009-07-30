@@ -7,7 +7,7 @@ Background
 
  * See also [[this|http://thread.gmane.org/gmane.comp.python.cython.devel/669|this]] email thread, and also more [[embedding discussion here|http://thread.gmane.org/gmane.comp.python.cython.devel/5512/focus=5517|embedding discussion here]] and a script to "freeze" Cython modules (like Python freeze).
 
- * This page is derived from [[David McNab's|http://www.freenet.org.nz/python/embeddingpyrex/|David McNab's]] idea for embedding Pyrex.  The concepts there have been implemented in the --embed flag for Python.
+ * This page is derived from [[David McNab's|http://www.freenet.org.nz/python/embeddingpyrex/|David McNab's]] idea for embedding Pyrex.  The concepts there have been implemented in the ``--embed`` flag for Python.
 
 Status
 ^^^^^^
