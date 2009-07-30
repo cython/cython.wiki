@@ -2,6 +2,8 @@
 Embedding Cython
 ^^^^^^^^^^^^^^^^
 
+Typically Cython is used to create extension modules for use from Python programs. One may, however, one want to write a standalone program in Cython. This is done via embedding the Python interpreter with the ``--embed`` option.
+
 Background
 ^^^^^^^^^^
 
