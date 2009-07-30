@@ -44,7 +44,7 @@ Quick Links
   * [[ Dynamic Memory Allocation (malloc, realloc, free)|DynamicMemoryAllocation| Dynamic Memory Allocation (malloc, realloc, free)]]
   * [[Profiling]]
   * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
-  * [[embedding Python|EmbeddingCython|embedding Python]] to create standalone Cython programs.
+  * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
  * [[ Projects using Cython|projects| Projects using Cython]]
  * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
 
