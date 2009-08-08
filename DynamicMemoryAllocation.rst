@@ -26,7 +26,7 @@ A very simple example of malloc usage is the following:
 ::
 
     import random
-    include "stdlib.pxi"
+    from stdlib cimport *
     
     def random_noise(int number=1):
         cdef double *my_array = <double *>malloc(number * sizeof(double))
