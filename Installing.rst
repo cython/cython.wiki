@@ -20,6 +20,6 @@ Manual installation
  2. Run (as superuser or similar) ``python setup.py install``
 
 In addition, a C compiler and the necesarry headers are needed:
- * **Ubuntu/Debian**: ``sudo apt-get install python-dev build-essential``
+ * **Ubuntu/Debian**: ``sudo apt-get install python-dev build-essential`` (untested, please report back if more packages are needed here)
  * **Mac OS X**: Install XCode (usually bundled with the Mac OS X installation disks)
  * **Windows**: See InstallingOnWindows.
