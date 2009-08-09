@@ -16,7 +16,8 @@ Ubuntu 9.4 contains Cython 0.10.
 Manual installation
 ^^^^^^^^^^^^^^^^^^^
 
- 0. (On Ubuntu, make sure to uninstall the ``cython`` package, which takes precedence.)
+(On Ubuntu, make sure to first uninstall the ``cython`` package, which takes precedence.)
+
  1. Download latest release from http://cython.org and untar or unzip it
  2. Run (as superuser or similar) ``python setup.py install``
 
