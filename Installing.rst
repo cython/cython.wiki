@@ -18,4 +18,8 @@ Manual installation
 
  1. Download latest release from http://cython.org and untar or unzip it
  2. Run (as superuser or similar) ``python setup.py install``
- 3. That's it!, unless you are using Windows, in which case you also need to get and set up a C compiler. See InstallingOnWindows.
+
+In addition, a C compiler and the necesarry headers are needed:
+ * **Ubuntu/Debian**: ``sudo apt-get install python-dev build-essential``
+ * **Mac OS X**: Install XCode (usually bundled with the Mac OS X installation disks)
+ * **Windows**: See InstallingOnWindows.
