@@ -203,12 +203,15 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
     # this has is to a) insert checks that the function arguments really are
     # NumPy arrays, and b) make some attribute access like f.shape[0] much
     # more efficient. (In this example this doesn't matter though.)
-    def naive_convolve(np.ndarray f, np.ndarray g):
+    # The "not None" will enforce that an exception is raised if None is passed in.
+    # If the "not None" is left out, the function will accept either an ndarray or a None,
+    # but the None will cause problems later if not explicitly handled.
+    def naive_convolve(np.ndarray f not None, np.ndarray g not None):
         if g.shape[0] % 2 != 1 or g.shape[1] % 2 != 1:
             raise ValueError("Only odd dimensions on filter supported")
         assert f.dtype == DTYPE and g.dtype == DTYPE
         # The "cdef" keyword is also used within functions to type variables. It
-        # can only be used at the top indendation level (there are non-trivial
+        # can only be used at the top indentation level (there are non-trivial
         # problems with allowing them in other places, though we'd love to see
         # good and thought out proposals for it).
         #
@@ -280,7 +283,8 @@ Showing the changes needed to produce convolve3.pyx only:
 
     #!python
     ...
-    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
+    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f not None,
+                       np.ndarray[DTYPE_t, ndim=2] g not None):
        ...
        cdef np.ndarray[DTYPE_t, ndim=2] h = ...
 
@@ -312,7 +316,8 @@ The code above is explicitly coded so that it doesn't use negative indices, and 
     ...
     cimport cython
     @cython.boundscheck(False) # turn of bounds-checking for entire function
-    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f, np.ndarray[DTYPE_t, ndim=2] g):
+    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f not None,
+                       np.ndarray[DTYPE_t, ndim=2] g not None):
        ...
 
 Now bounds checking is not performed (and, as a side-effect, if you *do* happen to access out of bounds you will in the best case crash your program and in the worst case corrupt data). It is possible to switch bounds-checking mode in many ways, see [[ compiler directives|docs/compilerdirectives| compiler directives]] for more information.
@@ -367,6 +372,20 @@ Warning!
 Speed comes with some cost. Especially it can be dangerous to set typed objects (like ``f``, ``g`` and ``h`` in our sample code) to None. Setting such objects to None is entirely legal, but all you can do with them is check whether they are None. All other use (attribute lookup or indexing) can potentially segfault or corrupt data (rather than raising exceptions as they would in Python).
 
 The actual rules are a bit more complicated but the main message is clear: Do not use typed objects without knowing that they are not set to None.
+
+ === Passing None (or not) into a function ===
+
+By default, when you declare type in the function signature, Cython will raise an exception if the function is called with another type passed in. However, It will also except None, so that there is a way to signify "no value". However, if that None is not handled properly and used in an indexing operation, you can get a segfault or bus error or other hard crash. If you want your function not to be able to accept None, you can use the "not None" declaration, as so:
+
+::
+
+    #!python
+    ...
+    def naive_convolve(np.ndarray[DTYPE_t, ndim=2] f not None,
+                       np.ndarray[DTYPE_t, ndim=2] g not None):
+    ...
+
+It's probably a good practice to always use "not None" unless you write code that explicitly checks for None.
 
 More generic code
 ^^^^^^^^^^^^^^^^^
