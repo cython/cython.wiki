@@ -23,4 +23,4 @@ Here's a basic setup.py:
       ext_modules = ext_modules
     )
 
-Attaching [[attach:cblas.h]] in case you don't have it. NumPy should come with the necesarry BLAS libraries.
+Attaching [[attachment:cblas.h]] in case you don't have it. NumPy should come with the necesarry BLAS libraries.
