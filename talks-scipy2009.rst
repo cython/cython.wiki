@@ -1,0 +1,26 @@
+
+Cython tutorial & talk at SciPy 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * http://conference.scipy.org
+
+Tutorial material
+^^^^^^^^^^^^^^^^^
+
+Here's a basic setup.py:
+
+::
+
+    from distutils.core import setup
+    from distutils.extension import Extension
+    from Cython.Distutils import build_ext
+    
+    ext_modules = [Extension("ex1", ["ex1.pyx"])]
+    
+    setup(
+      name = 'Demos',
+      cmdclass = {'build_ext': build_ext},
+      ext_modules = ext_modules
+    )
+
+Attaching [[attach:cblas.h]] in case you don't have it. NumPy should come with the necesarry BLAS libraries.
