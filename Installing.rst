@@ -8,7 +8,7 @@ Distributions
 Last update: 2009-08-09
 
 Getting a *scientific Python distribution* will often include a working Cython out of the box:
- * [[Sage|http://sagemath.org|Sage]] (Sage 4.1.1 is soon to be released and will include Cython 0.11.2; current Sage include an older Cython version)
+ * [[Sage|http://sagemath.org|Sage]] (Sage 4.1.1 (available in source form as of this writing) includes Cython 0.11.2)
  * [[Python(x,y)|http://pythonxy.com|Python(x,y)]] Works on Windows too, contains Cython 0.11.2
 
 Ubuntu 9.4 contains Cython 0.10.
