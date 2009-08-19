@@ -373,7 +373,8 @@ Speed comes with some cost. Especially it can be dangerous to set typed objects 
 
 The actual rules are a bit more complicated but the main message is clear: Do not use typed objects without knowing that they are not set to None.
 
- === Passing None (or not) into a function ===
+Passing None (or not) into a function
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 By default, when you declare type in the function signature, Cython will raise an exception if the function is called with another type passed in. However, It will also except None, so that there is a way to signify "no value". However, if that None is not handled properly and used in an indexing operation, you can get a segfault or bus error or other hard crash. If you want your function not to be able to accept None, you can use the "not None" declaration, as so:
 
@@ -385,6 +386,7 @@ By default, when you declare type in the function signature, Cython will raise a
                        np.ndarray[DTYPE_t, ndim=2] g not None):
     ...
 
+In this case the function will raise an exception immediately if the argument is None.
 It's probably a good practice to always use "not None" unless you write code that explicitly checks for None.
 
 More generic code
