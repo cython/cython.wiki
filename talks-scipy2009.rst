@@ -4,6 +4,13 @@ Cython tutorial & talk at SciPy 2009
 
  * http://conference.scipy.org
 
+Doc links
+^^^^^^^^^
+
+ * http://docs.cython.org
+ * Longer full-day tutorial material: [[talks/notur2009]]
+ * [[attachment:slides.pdf]] Slides for today
+
 Tutorial material
 ^^^^^^^^^^^^^^^^^
 
