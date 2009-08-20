@@ -1,6 +1,6 @@
 
-Cython tutorial & talk at SciPy 2009
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Cython tutorial at SciPy 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * http://conference.scipy.org
 
