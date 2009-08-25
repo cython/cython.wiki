@@ -540,26 +540,35 @@ allowing the C compiler to handle things going from C to C, Cython's support for
 It is also possible to use distutils by adding the file cslurp.c (or your files name) to the list of files to be compiled for the extension.
 ----
 
-Why does a function that I have provided type def'd parameter to accept None?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Why does a function that I have provided cdef'd parameter to accept None?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: It is a fairly common idom in Python to use None
+**Answer**: It is a fairly common idiom in Python to use ``None`` as a way to mean "no value" or "invalid". This doesn't play well with C, as ``None`` is not the same type as anything else. To accommodate this, the default behavior is for functions with cdefed parameters also to accept None. This behavior was inherited from Pyrex, and while it has been proposed that it be changed, it will likely stay (at least for a while) for backwards capability.
 
-See the following example code:
+You have three choices for how to handle ``None`` in your code:
 
-slurp.h
-^^^^^^^
+ 1. If you do want ``None`` to be able to be used no mean invalid input, then you need to write code that checks for it, and raised an appropriate exception.
+
+ 2. If you want Cython to raise an exception if ``None`` is passed in, you can use the ``not None`` declaration:
 
 ::
 
-    #include <sys/types.h>
-    #include <stdio.h>
-    #include <stdlib.h>
-    
-    ----------
+    def foo(MyClass a not None): <...>
 
-    Does anyone have a good FAQ format to suggest for this page?
-    
-     * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
-     * To accompany the bug tracker: https://answers.launchpad.net/cython/
-    
+which is a short-hand for
+
+::
+
+    def foo(MyClass a):
+         if a is None: raise <...>
+         <...>
+
+ 3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
+will slow things down, as it is adding a check on every access, rather that once on function call.
+
+----------
+
+Does anyone have a good FAQ format to suggest for this page?
+
+ * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
+ * To accompany the bug tracker: https://answers.launchpad.net/cython/
