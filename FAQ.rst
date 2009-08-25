@@ -538,9 +538,28 @@ allowing the C compiler to handle things going from C to C, Cython's support for
     cc -shared -I/usr/include -I./ -I/usr/local/include/python2.5 -L/usr/local/lib -lpthread -lpython2.5 cslurp.c slurp.c -o slurp.so
 
 It is also possible to use distutils by adding the file cslurp.c (or your files name) to the list of files to be compiled for the extension.
-----------
+----
 
-Does anyone have a good FAQ format to suggest for this page?
+Why does a function that I have provided type def'd parameter to accept None?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
- * To accompany the bug tracker: https://answers.launchpad.net/cython/
+**Answer**: It is a fairly common idom in Python to use None
+
+See the following example code:
+
+slurp.h
+^^^^^^^
+
+::
+
+    #include <sys/types.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    ----------
+
+    Does anyone have a good FAQ format to suggest for this page?
+    
+     * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
+     * To accompany the bug tracker: https://answers.launchpad.net/cython/
+    
