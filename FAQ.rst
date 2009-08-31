@@ -171,12 +171,12 @@ For __binary data__, you can simply require byte strings at the API level, so th
 
 ::
 
-    def work_with_binary_data(binary_data):
+    def work_with_binary_data(bytes binary_data):
         c_handle_data(binary_data, len(binary_data))
 
-It will raise an error (with a message that may or may not be fine for your use case) if users pass other things than a byte string.
+It will raise an error (with a message that may or may not be appropriate for your use case) if users pass other things than a byte string.
 
-For __textual data__, however, you have to handle unicode data input. What you do with it depends on what your C function accepts. For example, if it requires UTF-8 encoded byte sequences, this might work:
+For __textual data__, however, you must handle Unicode data input. What you do with it depends on what your C function accepts. For example, if it requires UTF-8 encoded byte sequences, this might work:
 
 ::
 
