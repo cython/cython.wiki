@@ -1,5 +1,5 @@
 
-CEP 109: String Literals
+CEP 108: String Literals
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 Status: Under discussion.
