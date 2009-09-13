@@ -14,6 +14,7 @@ Improvement for specific usecases or libraries. These are bigger end-goals drivi
  * [[ CEP 105 - Syntax highlighting for common editors|enhancements/syntaxhighlighting| CEP 105 - Syntax highlighting for common editors]]
  * [[ CEP 106 - Package pxds for common libraries with Cython|declaration| CEP 106 - Package pxds for common libraries with Cython]]
  * [[ CEP 107 - a special compilation mode that adds safety checks at various places|enhancements/safetymode| CEP 107 - a special compilation mode that adds safety checks at various places]]
+ * [[ CEP 108 - better handling of string literals in Python 3|enhancements/stringliterals| CEP 108 - better handling of string literals in Python 3]]
 
 CEP 2xx - Frontend
 ^^^^^^^^^^^^^^^^^^
