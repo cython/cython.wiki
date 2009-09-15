@@ -23,9 +23,17 @@ Unmarked string literals, when used in a Python context, would be of the environ
 ||<)>``u"abc"``||``unicode``||``str``||
 
 Also, the ``str`` builtin in Cython would get mapped to the ``str`` builtin in both Python 2 and Python 3. The builtin names ``bytes`` and ``unicode`` would be provided by Cython under both environments (with the obvious identification with ``str`` in each case).
-String literals used in a C context would remain as they are now, and conversion to/from ``char*`` would only happen via the ``bytes`` type.
+
+String literals used in a C context would remain as they are now.
 
 The transition would happen with a warning emitted for unmarked string literals for the 0.11.3 release, with a changeover in 0.12.
+
+Coercion
+^^^^^^^^
+
+Conversion to/from ``char*`` can only happen via the ``bytes`` type. An attempted assignment between ``str``/``unicode`` and ``char*`` should lead to a meaningful error message, such as "Coercing str to char* is not portable to Python 3, please use the bytes type instead" and "Coercing unicode to char* requires an explicit encoding step".
+
+Assignments between the three string types will be forbidden, i.e. ``bytes`` != ``str`` != ``unicode`` != ``bytes``.
 
 Current State
 ^^^^^^^^^^^^^
