@@ -31,8 +31,3 @@ Here's a basic setup.py:
     )
 
 Attaching [[attachment:cblas.h]] in case you don't have it. NumPy should come with the necesarry BLAS libraries.
-
-Papers
-^^^^^^
-
- * PREPRINT: Fast numerical computations with Cython -- [[attachment: numerical-cython-preprint.pdf]]
