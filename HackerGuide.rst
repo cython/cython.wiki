@@ -128,14 +128,16 @@ You can express assertions using a simple ``XPath``-like language called ``TreeP
 As known from ``XPath``, you can use
 
 ||!NodeName||for a Node of type '!NodeName'||
-||@name||for an attribute||
+||*||for a Node of any type||
+||@name||for an attribute value||
 ||//||to descend into a subtree||
 ||/||to access a direct child||
 ||.||to refer to the current node||
-||*||to refer to any node||
-||[...]||to insert a predicate, which itself is a ``TreePath`` expression||
+||[ ... ]||to evaluate a predicate (which itself is a ``TreePath`` expression) at the current node||
+||[@name = value]||to compare an attribute value (integer values, "string", 'string' and boolean True/False are supported)||
+||[... and ...]||to connect two predicates with a boolean 'and'||
 
-The [[test suite|http://hg.cython.org/cython-unstable/file/tip/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains more examples for accepted path expressions.
+The [[test suite|http://hg.cython.org/cython-unstable/file/tip/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains some examples of accepted path expressions.
 
 To test for more than one path, you can pass multiple path strings to each decorator. It is good practice to add partial paths before the complete test path, as this leads to better error messages if a subtree exists but does not fulfill the entire expression - especially if there is overlap with a fail-if path. Example:
 
