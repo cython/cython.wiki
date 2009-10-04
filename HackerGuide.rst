@@ -125,6 +125,8 @@ You can express assertions using a simple ``XPath``-like language called ``TreeP
     def f():
         foo()
 
+The [[test suite|http://hg.cython.org/cython-unstable/file/tip/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains more examples for accepted path expressions.
+
 To test for more than one path, you can pass multiple path strings to each decorator. It is good practice to add partial paths before the complete test path, as this leads to better error messages if a subtree exists but does not fulfill the entire expression - especially if there is overlap with a fail-if path. Example:
 
 ::
