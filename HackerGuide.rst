@@ -107,6 +107,42 @@ The important thing to know here is that the doctest in ``__doc__`` will be exec
 
 Please also note that the docstring must be a unicode string. Otherwise, it will not be executed under Python 3.x.
 
+Parse tree assertions
+^^^^^^^^^^^^^^^^^^^^^
+
+Since Cython 0.12, you can add assertions for the parse tree. This is required when testing for optimisations that do not change the behaviour. Otherwise, it would be impossible to tell if an optimisation strikes or not, thus rendering the test useless if the optimisation ever fails to apply for some reason.
+
+You can express assertions using a simple ``XPath``-like language called ``TreePath`` that traverses the parse tree. Nodes are referred to by their type name (inheritance is not considered). For example, to make sure that a Python function call "foo()" gets replaced by a C-API call to "c_foo()", you can write a test as follows:
+
+::
+
+    #!python
+    
+    cimport cython
+    
+    @cython.testFailIfPathExists("//SimpleCallNode//NameNode[@name = 'foo']")
+    @cython.testAssertPathExists("//SimpleCallNode//NameNode[@name = 'c_foo']")
+    def f():
+        foo()
+
+To test for more than one path, you can pass multiple path strings to each decorator. It is good practice to add partial paths before the complete test path, as this leads to better error messages if a subtree exists but does not fulfill the entire expression - especially if there is overlap with a fail-if path. Example:
+
+::
+
+    #!python
+    
+    cimport cython
+    
+    @cython.testFailIfPathExists("//SimpleCallNode//NameNode[@name = 'foo']")
+    @cython.testAssertPathExists("//SimpleCallNode//NameNode",
+                                 "//SimpleCallNode//NameNode[@name = 'c_foo']")
+    def f():
+        foo()
+
+These assertions can only be applied to functions, as it is good practice to split tests into test functions anyway. The test runner script (see below) enables the tree assertions in the test run, which are otherwise disabled in the normal compiler runs.
+
+Note that the ``TreePath`` language is not a complete XPath implementation, so conditions are restricted to simple string comparisons for now.
+
 Running the CPython test suite
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
