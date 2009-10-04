@@ -153,7 +153,7 @@ To test for more than one path, you can pass multiple path strings to each decor
 
 These assertions can only be applied to functions, as it is good practice to split tests into test functions anyway. The test runner script (see below) enables the tree assertions in the test run, which are otherwise disabled in the normal compiler runs.
 
-Note that the ``TreePath`` language is not a complete XPath implementation, so conditions are restricted to simple string comparisons for now.
+Note that the ``TreePath`` language is not a complete XPath implementation, so conditions are restricted to node/attribute tests and simple string comparisons for attribute values.
 
 Running the CPython test suite
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
