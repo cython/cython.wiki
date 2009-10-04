@@ -110,7 +110,7 @@ Please also note that the docstring must be a unicode string. Otherwise, it will
 Parse tree assertions
 ^^^^^^^^^^^^^^^^^^^^^
 
-Since Cython 0.12, you can add assertions for the parse tree. This is required when testing for optimisations that do not change the behaviour. Otherwise, it would be impossible to tell if an optimisation strikes or not, thus rendering the test useless if the optimisation ever fails to apply for some reason.
+Since Cython 0.12, you can add assertions for the parse tree. This is required when testing for optimisations that only impact the performance and do not change the behaviour. Otherwise, it would be impossible to tell if an optimisation strikes or not, thus rendering the test useless if the optimisation ever fails to apply for some reason.
 
 You can express assertions using a simple ``XPath``-like language called ``TreePath`` that traverses the parse tree. Nodes are referred to by their type name (inheritance is not considered). For example, to make sure that a Python function call "foo()" gets replaced by a C-API call to "c_foo()", you can write a test as follows:
 
