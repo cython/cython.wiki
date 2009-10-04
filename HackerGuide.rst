@@ -120,8 +120,8 @@ You can express assertions using a simple ``XPath``-like language called ``TreeP
     
     cimport cython
     
-    @cython.testFailIfPathExists("//SimpleCallNode//NameNode[@name = 'foo']")
-    @cython.testAssertPathExists("//SimpleCallNode//NameNode[@name = 'c_foo']")
+    @cython.test_fail_if_path_exists("//SimpleCallNode//NameNode[@name = 'foo']")
+    @cython.test_assert_path_exists("//SimpleCallNode//NameNode[@name = 'c_foo']")
     def f():
         foo()
 
@@ -133,9 +133,9 @@ To test for more than one path, you can pass multiple path strings to each decor
     
     cimport cython
     
-    @cython.testFailIfPathExists("//SimpleCallNode//NameNode[@name = 'foo']")
-    @cython.testAssertPathExists("//SimpleCallNode//NameNode",
-                                 "//SimpleCallNode//NameNode[@name = 'c_foo']")
+    @cython.test_fail_if_path_exists("//SimpleCallNode//NameNode[@name = 'foo']")
+    @cython.test_assert_path_exists("//SimpleCallNode//NameNode",
+                                    "//SimpleCallNode//NameNode[@name = 'c_foo']")
     def f():
         foo()
 
