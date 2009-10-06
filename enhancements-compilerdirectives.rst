@@ -15,7 +15,7 @@ Available directives
 ||``cdivision``||True/False||``Version >= 0.12``||If set to True, Cython will adjust the remainder and quotient operators C types to match those of Python ints (which differ when the operands have opposite signs) and raise a ``ZeroDivisionError`` when the right operand is 0. This has about a 35% speed penalty. See [[CEP 516|enhancements/division|CEP 516]]||
 ||``cdivision_warnings``||True/False||False||If set to True, Cython will emit a runtime warning whenever division is performed with negative operands. See [[CEP 516|enhancements/division|CEP 516]]||
 ||``always_allow_keywords``||True/False||False||Avoid the ``METH_NOARGS`` and ``METH_O`` when constructing functions/methods which take zero or one arguments. Has no effect on special methods and functions with more than one argument. These use provide faster calling conventions but disallow the use of keywords.||
-||``profile``||True/False||True||Add hooks for Python profilers into the compiled C code. (Not yet released.)||
+||``profile``||True/False||True||Add hooks for Python profilers into the compiled C code.||
 
 How to set directives
 ^^^^^^^^^^^^^^^^^^^^^
