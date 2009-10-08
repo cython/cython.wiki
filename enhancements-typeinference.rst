@@ -4,7 +4,7 @@ Enhancement proposal: Basic Type Inference
 
 Author: Robert Bradshaw
 
-Status: Wishlist
+Status: First pass implemented, not on by default.
 
 Justification
 ^^^^^^^^^^^^^
@@ -14,7 +14,7 @@ Cython makes most of its speed gains, and derives it's ability to efficiently wr
 Proposal
 ^^^^^^^^
 
-I propose that undeclared variables be typed according to the union of the types of their assignments. Many objects (e.g. literal integers, lists, etc.) would already have types associated to them which would be propagated throughout the code. The most generic type would be a Python object. Thus for
+I propose that as a first pass undeclared variables be typed according to the union of the types of their assignments. Many objects (e.g. literal integers, lists, etc.) would already have types associated to them which would be propagated throughout the code. The most generic type would be a Python object. Thus for
 
 ::
 
@@ -29,6 +29,13 @@ The type of ``a`` would be a c double, the type of ``b`` a c int, and the type o
 
 This would probably require a new phase (specifically, splitting analyze_types into two distinct phases, with a type resolution step between them). It would also probably require more unification of the Python and non-python types, which should be looked at in the context of the other proposals.
 
+A more complete and powerful type inference engine should be developed, but would necessarily be more complicated as well.
+
+Implementation
+^^^^^^^^^^^^^^
+
+The current implementation can be enabled with the infer_types directive. Circular inference is only supported for a single variable.
+
 Comments
 ^^^^^^^^
 
@@ -36,4 +43,4 @@ Comments
 
 DagSverreSeljebotn:
 
-[:enhancements/parsetreetransforms: tree transforms] can be used for this (and that also advocates a split of analyze_types). An implementation strategy would then be first applying a more generic "find usages" transform that records all usages of a symbol and links them together, and then have a seperate type inference transform afterwards (the find usages transform has a lot more uses).
+[[ tree transforms|enhancements/parsetreetransforms| tree transforms]] can be used for this (and that also advocates a split of analyze_types). An implementation strategy would then be first applying a more generic "find usages" transform that records all usages of a symbol and links them together, and then have a seperate type inference transform afterwards (the find usages transform has a lot more uses).
