@@ -2,7 +2,7 @@
 CEP 108: String Literals
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Status: Under discussion.
+Status: Implemented, Cython 0.12.
 
 Background
 ^^^^^^^^^^
@@ -33,7 +33,22 @@ Coercion
 
 Conversion to/from ``char*`` can only happen via the ``bytes`` type. An attempted assignment between ``str``/``unicode`` and ``char*`` should lead to a meaningful error message, such as "Coercing str to char* is not portable to Python 3, please use the bytes type instead" and "Coercing unicode to char* requires an explicit encoding step".
 
-Assignments between the three string types will be forbidden, i.e. ``bytes`` != ``str`` != ``unicode`` != ``bytes``.
+Assignments between the three string types will be forbidden, i.e. ``bytes`` != ``str`` != ``unicode`` != ``bytes``. The only exception is an assignment from a literal ``str`` to a ``bytes`` or ``char*`` type such as in
+
+::
+
+    cdef bytes b = "abcdefg"
+    cdef char* s = "abcdefg"
+
+This makes sense considering that the ``bytes`` type is more or less the Python representation of the ``char*`` type.
+
+It will not be allowed to do this:
+
+::
+
+    cdef unicode u = "abcdefg"
+
+Assignments to a unicode type will require a unicode literal on the right.
 
 Current State
 ^^^^^^^^^^^^^
