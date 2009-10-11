@@ -12,6 +12,8 @@ Opinions range from wanting things to be as trivial as possible for the user (wi
 
 This proposal only treats how string literals, and the ``str`` builtin, is handled in Python 3.
 
+Note that it does not impact the behaviour of the ``unicode_literals`` future import, which will instruct the parser to read all unprefixed string literals as if they were prefixed with a ``u``. When the future import is used, this CEP no longer applies.
+
 Proposal
 ^^^^^^^^
 
@@ -75,7 +77,7 @@ Depending on whether the string is read as unicode string or byte string by the 
 
 If ``\xFF`` is interpreted as byte sequence here, the string cannot be decoded as UTF-8. If it is interpreted as a unicode character, i.e. the string is read as a unicode string, the character can be encoded to UTF-8 to result in a valid two byte sequence. However, it is not clear if this is what a user expects. Also, Python 2.6 reads the above string as a four byte string, not a five byte UTF-8 string.
 
-The only obvious way to prevent both confusion and runtime errors is to disallow unprefixed strings that cannot be decoded under the current source code encoding. Following Python 2 string semantics, Cython will therefore read ``str`` literals as byte strings, try to decode them using the source code encoding at compile time and reject strings that fail to decode.
+The only obvious way to prevent both confusion and runtime errors is to disallow unprefixed strings that cannot be decoded under the current source code encoding. Following Python 2 string semantics, Cython will therefore read ``str`` literals as byte strings, and then try to decode them using the source code encoding at compile time. All strings that fail to decode will be rejected.
 
 Current State
 ^^^^^^^^^^^^^
