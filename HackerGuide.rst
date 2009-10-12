@@ -51,6 +51,8 @@ Luckily, the Cython compiler has a couple of debug features that you can use to 
 
 It's usually best to write a test case for the code you want to debug. See the next section on how to do this.
 
+To get a general idea about the different code modules of the Cython compiler, you might want to skip through [[Josh Kantor's Cython notes|http://sage.math.washington.edu/home/jkantor/cython_notes.pdf|Josh Kantor's Cython notes]].
+
 The test suite
 ^^^^^^^^^^^^^^
 
