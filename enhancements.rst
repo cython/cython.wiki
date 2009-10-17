@@ -97,5 +97,6 @@ Exploring new concepts
  * [[ If and how to intregrate stuff from PEX|enhancements/pex| If and how to intregrate stuff from PEX]]
 
  * [[ Parallel execution support|enhancements/parallel| Parallel execution support]]
+ * OpenCL support (since cython compiles into c and OpenCL is a subset of c99)
 
  * Supporting C-level conditional compilation (e.g. emitting #ifdef)
