@@ -566,9 +566,64 @@ which is a short-hand for
  3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
 will slow things down, as it is adding a check on every access, rather that once on function call.
 
+----
+
+How do I work around the "unable to find vcvarsall.bat" error when using MinGW as the compiler (on Windows)?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**: This may be fixed in the latest version of Cython, therefore download and install the latest version.
+
+If this is unsucessful, try the following workarounds:
+
+If no python libraries are imported, define the compiler by adding the following statement:
+{{{{
+--compiler=mingw32
+}}}}
+Therefore, the line should read:
+{{{{
+python pyprog.py build_ext --compiler=mingw32 --inplace
+}}}}
+This, however, does not solve the issue when using the pyximport method (see the tutorial).
+
+Alternatively, the following patch can be applied. NOTE: This is untested.
+
+Open the file pyximport/pyxbuild.py and add the four lines marked with "+" at the appropriate place.
+{{{{
+diff -r 7fbe931e5ab7 pyximport/pyxbuild.py
+--- a/pyximport/pyxbuild.py Wed Sep 16 15:50:00 2009 +0200
++++ b/pyximport/pyxbuild.py Fri Sep 18 12:39:51 2009 -0300
+@@ -55,6 +55,11 @@
+build = dist.get_command_obj('build')
+build.build_base = pyxbuild_dir
+
++ config_files = dist.find_config_files()
++ try: config_files.remove('setup.cfg')
++ except ValueError: pass
++ dist.parse_config_files(config_files)
++
+try:
+ok = dist.parse_command_line()
+except DistutilsArgError:
+}}}}
+
+Finally, if this does not work, create a file called "pydistutils.cfg" in notepad and give it
+the contents:
+{{{{
+[build_ext]
+compiler=mingw32
+}}}}
+Save this to the home directory, which can be found by typing at the command
+prompt:
+{{{{
+import os
+os.path.expanduser('~')
+}}}}
 ----------
 
 Does anyone have a good FAQ format to suggest for this page?
 
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
  * To accompany the bug tracker: https://answers.launchpad.net/cython/
+
+----------
+
