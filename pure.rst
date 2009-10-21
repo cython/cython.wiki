@@ -22,7 +22,7 @@ y = cython.declare(cython.double, 0.57721) # cdef double y = 0.57721
   {{{
 cython.declare(x=cython.int, y=cython.double) # cdef int x; cdef double y
 
- * **locals** is a decorator that is used to specify the types of local variables in the function body (including, any or all of the argument types)
+ * **locals** is a decorator that is used to specify the types of local variables in the function body (including any or all of the argument types)
 
   {{{
 @cython.locals(a=cython.double, b=cython.double, n=cython.p_double)
