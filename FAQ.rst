@@ -55,31 +55,45 @@ Also, all of the copyright holders of Pyrex/Cython stated in mailing list that p
 ''Why does ** on int literals not work (as it seems to do in Pyrex)?''
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
+It works as expected in recent versions of Cython.
 
-This is the only case I can think of that valid Pyrex is not valid Cython.
+In older versions, it was considered that the fact that a binary operation on two integer types returned a float was counter-intuitive (both compared to every other kind of binary op in C, and the "expected" behavior from python). We discovered it because it was causing errors (e.g. in functions that were expecting an integer value but getting a float) and after much discussion decided that disabling this behavior was better than letting it go. Also a**b will (silently) overflow as an int/be inexact as a double except for very small values of b. If one *wants* the old behavior, one can always do, e.g, 13.0**5, where it is much clearer what's going on. One would have to do <int>(13**5) in pyrex anyway, which looks kind of strange.
 
 ----------
 
-How to pass string buffers that may contain 0 to Cython?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+How to pass string buffers that may contain 0 bytes to Cython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: There currently is no way of doing this directly into C code. You will have to accept the string buffer as an object. For efficient work with it, through a char *data, int size pair, you need to cimport Python C/API.
+You need to use either a Python byte string object or a char*/length pair of variables.
 
-See the following example code:
+The normal way to convert a char* to a Python byte string is as follows:
 
 ::
 
     #!python
-        cdef extern from "Python.h":
-            object PyString_FromStringAndSize(char *v, int len)
-            int PyString_AsStringAndSize(object obj, char **buffer, Py_ssize_t* length) except -1
-        #copy a string by converting it to C values and back
-        cdef copyString(object input_string):
-            cdef char *buffer
-            cdef Py_ssize_t len
-            PyString_AsStringAndSize(input_string, &buffer, &len)
-            return PyStringFromStringAndSize(buffer, len) #return a new string object
+    cdef char* s = "a normal C byte string"
+    a_python_byte_string = s
+
+However, this will not work for C strings that contain 0 bytes, as a 0 byte is the normal C way of terminating a string. So the above method will cut the string at the first 0 byte. To handle this case correctly, you have to specify the total length of the string that you want to convert:
+
+::
+
+    #!python
+    cdef char* s = "an unusual \0 containing C byte string"
+    a_python_byte_string = s[:21]    #  take the first 21 bytes of the string, including the \0 byte
+
+Note that this will not handle the case that the specified slice length is longer than the actual C string.
+
+Since Cython 0.12, there is also support for decoding a C string slice efficiently into a Python unicode string. Just do this:
+
+::
+
+    #!python
+    # -*- coding: ISO8859-15
+    cdef char* s = "a UTF-8 encoded C string with fünny chäräctörs"
+    cdef Py_ssize_t byte_length = 46
+    
+    a_python_unicode_string = s[:byte_length].decode('ISO8859-15')
 
 ----------
 
@@ -108,9 +122,11 @@ and then define it as a Cython function as follows:
         cdef int _value
         def __init__(self):
             raise TypeError("This class cannot be instantiated from Python")
+    
     cdef extern from "theheader.h":
         # macro call to 't->tp_new()' for fast instantiation
         cdef ExampleClass NEW_EXAMPLE_CLASS "PY_NEW" (object t)
+    
     cdef ExampleClass _factory():
         cdef ExampleClass instance
         instance = NEW_EXAMPLE_CLASS(ExampleClass)
