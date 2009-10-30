@@ -16,7 +16,7 @@ Available directives
 ||``cdivision_warnings``||True/False||False||If set to True, Cython will emit a runtime warning whenever division is performed with negative operands. See [[CEP 516|enhancements/division|CEP 516]]||
 ||``always_allow_keywords``||True/False||False||Avoid the ``METH_NOARGS`` and ``METH_O`` when constructing functions/methods which take zero or one arguments. Has no effect on special methods and functions with more than one argument. These use provide faster calling conventions but disallow the use of keywords.||
 ||``profile``||True/False||False||Add hooks for Python profilers into the compiled C code.||
-||``infer_types``||True/False||False||Infer types of untyped variables in function bodies.||
+||``infer_types``||True/False||False||Infer types of untyped variables in function bodies. (Cython 0.12+)||
 
 How to set directives
 ^^^^^^^^^^^^^^^^^^^^^
