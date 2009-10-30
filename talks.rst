@@ -2,6 +2,7 @@
 Talks on Cython
 ^^^^^^^^^^^^^^^
 
- * [[Dag Sverre Seljebotn -- SciPy 2009|talks/scipy2009|Dag Sverre Seljebotn -- SciPy 2009]]
- * [[Dag Sverre Seljebotn -- NOTUR 2009|talks/notur2009|Dag Sverre Seljebotn -- NOTUR 2009]]
- * [[Robert Bradshaw -- SciPy 2008|http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz|Robert Bradshaw -- SciPy 2008]]
+ * [[Dag Sverre Seljebotn -- Cython Tutorial|talks/scipy2009|Dag Sverre Seljebotn -- Cython Tutorial]] at [[SciPy 2009|http://conference.scipy.org/|SciPy 2009]]
+ * [[Dag Sverre Seljebotn -- Doing computations with Cython|talks/notur2009|Dag Sverre Seljebotn -- Doing computations with Cython]] at [[NOTUR 2009|http://www.notur.no/notur2009/programme.html|NOTUR 2009]]
+ * [[Robert Bradshaw -- Writing optimized extensions with Cython|http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz|Robert Bradshaw -- Writing optimized extensions with Cython]] at [[SciPy 2008|http://conference.scipy.org/SciPy2008/|SciPy 2008]]
+ * [[Stefan Behnel -- Using the Cython Compiler to write fast Python Code|http://behnel.de/cython200910/talk.html|Stefan Behnel -- Using the Cython Compiler to write fast Python Code]] at [[FACETS CodeJam #3 workshop 2009|http://neuralensemble.org/meetings/CodeJam3.html|FACETS CodeJam #3 workshop 2009]]
