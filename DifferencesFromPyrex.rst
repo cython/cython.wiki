@@ -3,6 +3,8 @@
 Differences between Cython and Pyrex
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+In general, Cython compiled modules are a lot faster than with Pyrex, as Cython specialises the generated code much better and thus generates more optimal code. Major examples include loops or function argument unpacking.
+
 Package names and cross-directory imports
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -106,7 +108,7 @@ to ``for i from ...`` when i is any cdef'd integer type, and the direction
 WARNING: This may change the semantics if the range causes assignment to
 i to overflow. Specifically, if this option is set, an error will be
 raised before the loop is entered, whereas without this option the loop
-will execute until a overflowing value is encountered. If this affects you
+will execute until a overflowing value is encountered. If this affects you,
 change ``Cython/Compiler/Options.py`` (eventually there will be a better
 way to set this).
 
