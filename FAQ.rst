@@ -635,8 +635,8 @@ import os
 os.path.expanduser('~')
 }}}}
 
-How do I work the ``-Wno-long-double`` error when installing on OS X
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+How do I work the -Wno-long-double error when installing on OS X
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**:
 
