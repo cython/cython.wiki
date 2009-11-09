@@ -4,6 +4,7 @@ CEP 516 - Division Semantics
 
  * **Status:** Accepted
  * **Implementation status:** Implemented, disabled by default until 0.12
+ * **Discussion:** http://thread.gmane.org/gmane.comp.python.cython.devel/4769
 
 Abstract
 ^^^^^^^^
