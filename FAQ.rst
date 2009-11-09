@@ -634,6 +634,29 @@ prompt:
 import os
 os.path.expanduser('~')
 }}}}
+
+How do I work the ``-Wno-long-double`` error when installing on OS X
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:
+
+This is a known issue in OS X with some Python installs. It has nothing to do with Cython, and you will run
+on the same trouble **every** time you want to build an C extension
+module.
+
+This is the most sane (if not the only) way to fix it:
+
+1) Enter Python prompt, and type this:
+
+::
+
+    >>> from distutils import sysconfig
+    >>> sysconfig.get_makefile_filename()
+
+That should output the full path of a 'Makefile'... Open that file
+with any text editor and remove  all occurrences of '-Wno-long-double'
+flag.
+
 ----------
 
 Does anyone have a good FAQ format to suggest for this page?
