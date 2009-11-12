@@ -32,6 +32,15 @@ Not officially, no. However, it compiles quite a lot of normal Python code, whic
 
 ----------
 
+Is Cython faster than CPython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For most things, yes. For example, Cython can compile most of [[pybench|http://svn.python.org/projects/python/trunk/Tools/pybench/|pybench]] by now, and runs it [[more than 30% faster|http://codespeak.net/pipermail/cython-dev/attachments/20091001/444742ad/attachment-0001.txt|more than 30% faster]] in total, while being 60-90% faster on control structures like ``if-elif-else`` and ``for``-loops.
+
+However the main advantage of Cython is that it scales very well to even greater performance requirements. For numerical code, speed-ups of [[100-1000 times|http://thread.gmane.org/gmane.comp.python.cython.devel/4602/focus=4619|100-1000 times]] compared to CPython are not unusual, and are achieved by simply adding static type declarations to performance critical parts of the code, thus trading Python's dynamic typing for speed. As this can be done at any granularity in the code, Cython makes it easy to write simple Python code that is fast enough, and just tune the critical 5% of your code into maximum performance by using static C types in just the right places.
+
+----------
+
 Can Cython generate C code for classes?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
