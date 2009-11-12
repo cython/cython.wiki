@@ -19,9 +19,16 @@ Today, Cython is an advanced version of Pyrex that has several additions already
  1. Support for the new buffer protocol ([[PEP 3118|http://www.python.org/dev/peps/pep-3118/|PEP 3118]]), featuring efficient access to data structures in [[NumPy|http://numpy.scipy.org/|NumPy]] or [[PIL|http://www.pythonware.com/products/pil/|PIL]]
 The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made. The immediate speed-up is generally worth the switch.
 
-To you as a user this means that if you use Cython today, you can write your code a lot cleaner and simpler now as you can rely on Cython to optimise it for you in a lot of ways that you do not have to care about. But if you use Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code changes in the near or far future if you want to go back to a future Pyrex version or want to support a future Cython version that followed a syntactic change made in Pyrex.
+To you as a user this means that if you use Cython today, you can write your code a lot cleaner and simpler now as you can rely on Cython to optimise it for you in a lot of ways that you do not have to care about. But if you use Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code changes in the near or far future if you want to go back to a future Pyrex version. In general, however, both Pyrex and Cython try to adhere to the existing Python syntax as close as possible, so these cases should be rare.
 
-Cython used to follow a 4-digit versioning scheme that keeps the corresponding Pyrex version in the first three digits.  As most of the development in Cython is now completely independent from  what is going on with Pyrex, we have broken with this scheme.
+In early versions, Cython used to follow a 4-digit versioning scheme that keeps the corresponding Pyrex version in the first three digits.  As most of the development in Cython is now completely independent from  what is going on with Pyrex, we have broken with this scheme, so Cython versions are now unrelated to Pyrex versions.
+
+----------
+
+Is Cython a Python implementation?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Not officially, no. However, it compiles quite a lot of normal Python code, which gets it pretty close to a real Python implementation. In any case, it is an official goal for Cython 1.0 to compile regular Python code and run (most of) the normal Python test suite - obviously faster than CPython. ;-)
 
 ----------
 
@@ -97,14 +104,30 @@ Since Cython 0.12, there is also support for decoding a C string slice efficient
 
 ----------
 
-Can Cython create objects or apply operators to locally created  objects as pure C code?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Can Cython create objects or apply operators to locally created objects as pure C code?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: No you can't. For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects. There is no way to avoid a Python call when constructing a class, except you would call ``__new__`` and do it manually as a work around.
+For methods like ``__init__`` and ``__getitem__`` the Python calling convention is mandatory and identical for all objects, so Cython cannot provide a major speed-up for them.
 
-If speed of object creation or access matters, it is recommended to use a struct and free functions declared cpdef that work on the struct. The code should be equivalent, but can avoid the Python calls completely.
+To instantiate an extension type in Cython 0.12, however, the fastest way is to actually use the normal Python idiom of calling the ``__new__()`` method of a type:
 
-To get an equivalent of the ``__new__()`` technique, you can define this PY_NEW macro in a C header file ("theheader.h"):
+::
+
+    #!python
+    cdef class ExampleClass:
+        cdef int _value
+        def __init__(self):
+            # calling "__new__()" will not call "__init__()" !
+            raise TypeError("This class cannot be instantiated from Python")
+    
+    cdef ExampleClass _factory():
+        cdef ExampleClass instance = ExampleClass.__new__(ExampleClass)
+        instance._value = 1
+        return instance
+
+Note that this has similar restrictions as the normal Python code: it will not call the ``__init__()`` method (which makes it quite a bit faster). Also, while all Python class members will be initialised to None, you have to take care to initialise the C members. Either the ``__cinit__()`` method or a factory function like the one above are good places to do so.
+
+In Cython 0.11 and older versions, you had to use the following C-ish hack in an external header file:
 
 ::
 
@@ -118,22 +141,14 @@ and then define it as a Cython function as follows:
 ::
 
     #!python
-    cdef class ExampleClass:
-        cdef int _value
-        def __init__(self):
-            raise TypeError("This class cannot be instantiated from Python")
-    
     cdef extern from "theheader.h":
         # macro call to 't->tp_new()' for fast instantiation
         cdef ExampleClass NEW_EXAMPLE_CLASS "PY_NEW" (object t)
     
     cdef ExampleClass _factory():
-        cdef ExampleClass instance
-        instance = NEW_EXAMPLE_CLASS(ExampleClass)
+        cdef ExampleClass instance = NEW_EXAMPLE_CLASS(ExampleClass)
         instance._value = 1
         return instance
-
-This is the fastest way to instantiate an extension class, even without a call to ``__init__``. Note: while all Python class members will be initialised to None, you have to take care to initialise the C members. A factory function is a good place to do so.
 
 ----------
 
@@ -169,7 +184,7 @@ This is considered a BUG and will change in the future.
 How well is Unicode supported?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: The support for Unicode is as good as CPythons, as long as you are using  Unicode. But there is no C type available for Unicode strings and treating  them as char * is not going to be correct.
+**Answer**: The support for Unicode is as good as CPythons, as long as you are using the Python ``unicode`` string type. But there is no equivalent C type available for Unicode strings. To prevent user errors, Cython will also disallow any implicit conversion to char* as this not going to be correct.
 
 ----------
 
@@ -202,7 +217,7 @@ For __textual data__, however, you must handle Unicode data input. What you do w
         utf8_data = text.encode('UTF-8')
         c_handle_data( utf8_data, len(utf8_data) )
 
-Note that this also accepts subtypes of the Python unicode type. Typing "text" as "unicode" will not cover this case.
+Note that this also accepts subtypes of the Python unicode type. Typing the "text" parameter as "unicode" will not cover this case.
 
 The above is the right thing to do in Py3. However, some (not all, just some) module APIs may become more user friendly in Python 2.x if you additionally allow well defined byte strings. For example, it may make sense to allow plain ASCII strings in some cases, as they are often used for textual data in Python 2.x programs. This could be done as follows:
 
@@ -239,7 +254,7 @@ How can I interface numpy arrays using Cython?
 Is it possible to call my Python code from C?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**:  Yes, easily. Follow the example in Demos/callback/ in the pyrex sources.
+**Answer**:  Yes, easily. Follow the example in Demos/callback/ in the Cython source distribution.
 
 ----------
 
