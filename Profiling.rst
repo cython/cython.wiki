@@ -17,6 +17,7 @@
 
 ::
 
+    
     >>> from profile_profile import *
     
     >>> time time_cdef_prof(10**8)
@@ -43,6 +44,8 @@
     6.2000000000000001e-09
     >>> (2.08 - 2.03) / 10**7
     5.0000000000000266e-09
+
+[[attachment:profile_profile.pyx]]
 
 In each case, with profiling support compiled, but not used, the overhead was on the order of several nanoseconds, or a dozen clock cycles. If the function bodies were at all non-trivial, one probably wouldn't notice at all.
 
