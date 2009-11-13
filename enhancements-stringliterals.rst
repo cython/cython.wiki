@@ -10,7 +10,7 @@ Background
 The handling of strings in Cython has been a topic of much discussion. [Link to some of the more significant thread postings...]
 Opinions range from wanting things to be as trivial as possible for the user (with implicit encoding and decoding of unicode happening under the hood) to the attitude that if you're not explicitly dealing with encodings (and prefixing Py2 strings with 'u' for unicode) your code is already broken. The shift from byte strings to unicode strings in Python 3 further complicates matters.
 
-This proposal only treats how string literals, and the ``str`` builtin, is handled in Python 3.
+This proposal only treats how string literals, and the ``str`` builtin, are handled in Python 3.
 
 Note that it does not impact the behaviour of the ``unicode_literals`` future import, which will instruct the parser to read all unprefixed string literals as if they were prefixed with a ``u``. When the future import is used, this CEP no longer applies.
 
