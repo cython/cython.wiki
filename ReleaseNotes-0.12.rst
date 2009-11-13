@@ -1,0 +1,41 @@
+
+Cython 0.12
+^^^^^^^^^^^
+
+Release date: November XX 2009
+
+Release Candidate: http://cython.org/Cython-0.12.rc0.tar.gz
+
+Milestone: http://trac.cython.org/cython_trac/query?group=component&milestone=0.12
+
+New features
+^^^^^^^^^^^^
+
+[TODO]
+
+Semantic Changes
+^^^^^^^^^^^^^^^^
+
+This revision to introduces some backwards incompatible changes to more closely align Cython with the Python language. They are
+
+ * Division involving negative C integers now follow Python semantics rather than C semantics. Division by zero also now raises a Python exception. See [[CEP 516|enhancements/division|CEP 516]] This has been optional for several releases, and is now the default. It can be disabled on a per-function or per-file basis, or from the command line (see [[enhancements/compilerdirectives]])
+
+ * Unmarked strings are now of type ``str`` in both Python 2.x and Python 3.x. Byte strings may be marked as ``b"..."`` and unicode strings as ``u"..."`` no matter what the runtime environment. See [[CEP 108|enhancements/stringliterals|CEP 108]]
+
+ * The boolean expressions ``x or y`` and ``x and y`` return either ``x`` or ``y`` just like in Python, even when ``x`` and ``y`` are c types. This means that the types must be compatible. Previously ``x`` and ``y`` were coerced into truth values first, and either ``1`` or ``0`` was returned.
+
+Contributors to this release
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Peter Alexander
+ * Stefan Behnel
+ * Robert Bradshaw
+ * David Cournapeau
+ * Lisandro Dalcin
+ * Mark Lodato
+ * Sturla Molden
+ * Dag Sverre Seljebotn
+ * Holger ???
+
+Thanks also to everybody who's helping us out in our discussions on the
+mailing list.
