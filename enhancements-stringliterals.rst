@@ -2,7 +2,7 @@
 CEP 108: String Literals
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Status: Implemented, Cython 0.12.
+Status: Accepted and implemented, Cython 0.12.
 
 Background
 ^^^^^^^^^^
