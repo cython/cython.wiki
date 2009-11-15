@@ -50,7 +50,16 @@ python setup.py build_ext --inplace
 now start up python and import primes
 and you're done :-)
 
-Troobleshooting
+Running runtests.py with mingw32
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You may need to modify runtests.py to get it to run with mingw32, see:
+http://thread.gmane.org/gmane.comp.python.cython.devel/8280/
+
+Also, you may need to disable the refnanny:
+http://thread.gmane.org/gmane.comp.python.cython.devel/8325/focus=8332
+
+Troubleshooting
 ^^^^^^^^^^^^^^^
 
 To compile the .pyx files you need a .a version of the python library.
@@ -81,7 +90,7 @@ In this procedure we will assume:
 Same steps applies to different python version, just change 24 to your XX version.
 
 Procedure:
-   1. Download [http://www.emmestech.com/software/pexports-0.43/download_pexports.html pexport]
+   1. Download [[pexport|http://www.emmestech.com/software/pexports-0.43/download_pexports.html|pexport]]
    1. Get python24.dll (somewhere in your hardrive, search for python24.dll).
    1. Run : pexports python24.dll > python24.def
       This will extract all symbols from python24.dll and write them into python24.def.
@@ -91,9 +100,9 @@ Procedure:
 
  Note::
       If for whatever reason pexport does not works on your box(eg on x64), you can skip the first step and continue the procedure by using the attached defs:
-       * attachment:python25.def  (XXX this is not so clean but works :) )
-       * attachment:python24.def
-       * attachment:python23.def
+       * [[attachment:python25.def]]  (XXX this is not so clean but works :) )
+       * [[attachment:python24.def]]
+       * [[attachment:python23.def]]
 
  Note::
        libpython25.a is ALREADY present in the Python 2.5 distribution, so you shouldn't need this procedure.
