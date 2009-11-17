@@ -169,15 +169,19 @@ The definition of the public Python generator function is replaced by the follow
 ::
 
     def my_generator(arg1, arg2, int arg3, str arg4):
-        cdef coroutine co = PY_NEW(coroutine)
-        co._run = _my_generator_c_function
-        co._closure = PY_NEW(my_generator_closure)
-        co._closure._resume_label = NULL
-        # potentially make sure all temp fields are set to NULL
-        co._closure.arg1 = arg1
-        co._closure.arg2 = arg2
-        co._closure.arg3 = arg3
+        cdef coroutine co
+        cdef my_generator_closure closure = PY_NEW(my_generator_closure)
+        closure._resume_label = NULL
+        # ... potentially make sure all temp fields are set to NULL?
+        closure.arg1 = arg1
+        closure.arg2 = arg2
+        closure.arg3 = arg3
         # ... further arg assignments ...
+    
+        co = PY_NEW(coroutine)
+        co._run = _my_generator_c_function
+        co._running = 0
+        co._closure = closure
         return co
 
 Note that all parameters of the original generator function have been moved into the closure and are set up here. Thus, closures must provide the following additional content:
