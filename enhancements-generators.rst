@@ -2,8 +2,9 @@
 Generators and PEP 342 Coroutines
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Status:** in work, undecided
 **Author:** Stefan Behnel
+
+**Status:** in work, undecided
 
 Coroutines (as defined in [[PEP 342|http://www.python.org/dev/peps/pep-0342/|PEP 342]]) are a major feature of the Python language, often considered a killer feature. Their support for suspending and resuming the execution at virtually any point inside of a function body enables various interaction patterns between function objects.
 
