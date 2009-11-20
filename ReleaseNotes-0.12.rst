@@ -11,7 +11,17 @@ Milestone: http://trac.cython.org/cython_trac/query?group=component&milestone=0.
 New features
 ^^^^^^^^^^^^
 
-[TODO]
+ * Type inference with the infer_types directive
+
+ * Seamless C++ complex support
+
+ * Better Py3 support
+
+ * pyximport improvements
+
+ * More complete numpy.pxd
+
+ * Many bug fixes and optimizations
 
 Semantic Changes
 ^^^^^^^^^^^^^^^^
