@@ -19,9 +19,15 @@ New features
 
  * pyximport improvements
 
+ * unittest support
+
+ * ``for ... in`` looping over ``char*`` and (sliced) pointers
+
  * More complete numpy.pxd
 
  * Many bug fixes and optimizations
+
+There has also been a lot of work behind the scenes to improve temp handling, streamline writing optimizations, and cleanup code in general.
 
 Semantic Changes
 ^^^^^^^^^^^^^^^^
