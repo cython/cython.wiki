@@ -25,6 +25,8 @@ New features
 
  * More complete numpy.pxd
 
+ * cython_freeze improvements
+
  * Many bug fixes and optimizations
 
 There has also been a lot of work behind the scenes to improve temp handling, streamline writing optimizations, and cleanup code in general.
