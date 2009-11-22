@@ -145,7 +145,9 @@ Implementing generator functions
 With the above preparation, implementing generator functions becomes easy. The main theme is to implement the ``yield`` keyword as a ``YieldNode`` and let ``sendval = (yield [expr])`` emit the following code:
 
  * store away all current temp values in the closure
- * set ``closure._resume_label`` to the resume label (see below, uses the C operator ``&&``)
+ * depending on the C compiler's support for computed gotos:
+   * set ``closure._resume_label`` to the resume label (``void*`` using the C operator ``&&``), or
+   * set ``closure._resume_label`` to the resume label number (``int`` or ``size_t``)
  * return the expression result (or None) - return immediately without cleanup (the temp that holds the expression result must be unmanaged to prevent ``DECREF()``-ing on resume; ``INCREF()``-ing the return value will keep it alive for too long)
  * here goes the resume label ( ``__Lxyz_resume_from_yield:`` )
  * reset all saved temp values from the closure
@@ -155,7 +157,18 @@ With the above preparation, implementing generator functions becomes easy. The m
 The generator C function itself basically implements ``coroutine.send(x)``. It takes two parameters, the closure and the current send value. All original parameters must be moved into the closure. At the start of the function body, the following code is inserted:
 
  * if ``closure._resume_label`` is not NULL, jump to the label
- * if the label pointer is NULL, check ``x``
+   * if the C compiler supports computed gotos, use a direct goto to ``*closure._resume_label``
+   * otherwise, use a switch statement with gotos like the following:
+     {{{
+     switch (closure._resume_label) {
+     case 1: goto __L1_resume_from_yield;
+     case 2: goto __L2_resume_from_yield;
+     ...
+     case 0: break /* run initial function code */
+     default: assert 0;
+     }
+     }}}
+ * if the label is empty (``NULL`` or ``0`` resp.), check ``x``
    * if ``None``, execute the function body normally
    * if ``NULL``, take the normal exception handling path (``.throw()`` was called, or the generator was terminated before even starting)
    * otherwise, raise ``TypeError: can't send non-None value to a just-started generator``
