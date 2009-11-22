@@ -201,4 +201,4 @@ Note that all parameters of the original generator function have been moved into
 
  * the set of function parameters
  * the set of temps
- * the resume label pointer (``void*``)
+ * the resume label pointer (``void*``) or the resume label number (``int`` or ``size_t``)
