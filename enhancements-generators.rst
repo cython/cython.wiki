@@ -184,7 +184,7 @@ The definition of the public Python generator function is replaced by the follow
     def my_generator(arg1, arg2, int arg3, str arg4):
         cdef coroutine co
         cdef my_generator_closure closure = PY_NEW(my_generator_closure)
-        closure._resume_label = NULL
+        closure._resume_label = NULL # or 0 if computed gotos are not supported
         # ... potentially make sure all temp fields are set to NULL?
         closure.arg1 = arg1
         closure.arg2 = arg2
