@@ -165,7 +165,7 @@ The generator C function itself basically implements ``coroutine.send(x)``. It t
      case 2: goto __L2_resume_from_yield;
      ...
      case 0: break /* run initial function code */
-     default: assert 0;
+     default: assert(0);
      }
      }}}
  * if the label is empty (``NULL`` or ``0`` resp.), check ``x``
