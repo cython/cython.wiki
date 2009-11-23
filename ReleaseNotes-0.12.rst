@@ -2,9 +2,9 @@
 Cython 0.12
 ^^^^^^^^^^^
 
-Release date: November XX 2009
+Release date: November 23 2009
 
-Release Candidate: http://cython.org/release/Cython-0.12.rc1.tar.gz
+Tarball: http://cython.org/release/Cython-0.12.tar.gz
 
 Milestone: http://trac.cython.org/cython_trac/query?group=component&milestone=0.12
 
