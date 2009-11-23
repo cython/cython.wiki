@@ -27,7 +27,7 @@ New features
 
  * Looping over c pointers: ``for i in intptr[:50]``.
 
- * Many other optimisation, e.g. ``enumerate()`` loops, parallel swap assignments (``a,b = b,a``) or ``unicode.encode()``
+ * Many other optimisation, e.g. ``enumerate()`` loops, parallel swap assignments (``a,b = b,a``), and ``unicode.encode()``
 
  * More complete numpy.pxd
 
