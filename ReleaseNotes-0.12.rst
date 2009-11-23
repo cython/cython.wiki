@@ -25,6 +25,8 @@ New features
 
  * Optimised handling of C strings (``char*``): ``for c in cstring[2:50]`` and ``cstring.decode()``
 
+ * Looping over c pointers: ``for i in intptr[:50]``.
+
  * Many other optimisation, e.g. ``enumerate()`` loops, parallel swap assignments (``a,b = b,a``) or ``unicode.encode()``
 
  * More complete numpy.pxd
@@ -59,7 +61,7 @@ Contributors to this release
  * Mark Lodato
  * Sturla Molden
  * Dag Sverre Seljebotn
- * Holger ???
+ * Holger
 
 Thanks also to everybody who's helping us out in our discussions on the
 mailing list.
