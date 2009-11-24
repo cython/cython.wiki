@@ -22,5 +22,7 @@ Projects using Cython
  * [[Python::OpenCL|http://python-opencl.next-touch.com|Python::OpenCL]] A Pythonic wrapper for OpenCL.
  * [[PyAFS|http://pypi.python.org/pypi/PyAFS/|PyAFS]] A wrapper for the AFS libraries.
  * [[tichy|http://code.google.com/p/tichy/|tichy]] python applets manager for small devices
- *
+ * [[PyYAML|http://pyyaml.org/|PyYAML]] YAML parser and emitter for Python
+ * [[python-edje|http://pypi.python.org/pypi/python-edje/|python-edje]] Python bindings for Edje, part of Enlightenment Foundation Libraries
+ * [[pyutmp|http://www.clapper.org/software/python/pyutmp/|pyutmp]] Python binding for Unix utmp file
  * others...
