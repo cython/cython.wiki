@@ -60,8 +60,8 @@ Contributors to this release
  * Lisandro Dalcin
  * Mark Lodato
  * Sturla Molden
+ * Holger Rapp
  * Dag Sverre Seljebotn
- * Holger
 
 Thanks also to everybody who's helping us out in our discussions on the
 mailing list.
