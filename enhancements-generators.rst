@@ -145,37 +145,37 @@ Implementing generator functions
 With the above preparation, implementing generator functions becomes easy. The main theme is to implement the ``yield`` keyword as a ``YieldNode`` and let ``sendval = (yield [expr])`` emit the following code:
 
  * store away all current temp values in the closure
- * depending on the C compiler's support for computed gotos:
-   * set ``closure._resume_label`` to the resume label (``void*`` using the C operator ``&&``), or
-   * set ``closure._resume_label`` to the resume label number (``int`` or ``size_t``)
+ * set ``closure._resume_label`` to the resume label number (``int``)
  * return the expression result (or None) - return immediately without cleanup (the temp that holds the expression result must be unmanaged to prevent ``DECREF()``-ing on resume; ``INCREF()``-ing the return value will keep it alive for too long)
- * here goes the resume label ( ``__Lxyz_resume_from_yield:`` )
+ * here goes the resume label (``__Lxyz_resume_from_yield:``)
  * reset all saved temp values from the closure
- * if the sent value is NULL, an exception is to be raised (gen.throw() was called, which has already set the exception externally) => use the normal exception handling path
+ * if the sent value is NULL, an exception is to be raised (``gen.throw()`` was called, which has already set the exception externally) => use the normal exception handling path
  * set the result temp of the yield node to the send value argument that was passed (INCREF or not, as for parameters)
 
 The generator C function itself basically implements ``coroutine.send(x)``. It takes two parameters, the closure and the current send value. All original parameters must be moved into the closure. At the start of the function body, the following code is inserted:
 
- * if ``closure._resume_label`` is not NULL, jump to the label
-   * if the C compiler supports computed gotos, use a direct goto to ``*closure._resume_label``
-   * otherwise, use a switch statement with gotos like the following:
-     {{{
-     switch (closure._resume_label) {
-     case 1: goto __L1_resume_from_yield;
-     case 2: goto __L2_resume_from_yield;
-     ...
-     case 0: break /* run initial function code */
-     default: assert(0);
-     }
-     }}}
- * if the label is empty (``NULL`` or ``0`` resp.), check ``x``
-   * if ``None``, execute the function body normally
+ * if ``closure._resume_label`` is not 0, jump to the label using a switch statement with gotos like the following:
+   {{{
+   switch (closure._resume_label) {
+   case 1: goto __L1_resume_from_yield;
+   case 2: goto __L2_resume_from_yield;
+   ...
+   case 0: break /* run initial function code (right below) */
+   default: assert(0);
+   }
+   }}}
+   The single-yield case can also be implemented as follows:
+   {{{
+   if (likely(closure._resume_label)) goto __L1_resume_from_yield;
+   }}}
+ * if the label is ``0``, check ``x``
+   * if ``None``, execute the function body normally (``next()`` was called on an uninitialised generator/coroutine)
    * if ``NULL``, take the normal exception handling path (``.throw()`` was called, or the generator was terminated before even starting)
    * otherwise, raise ``TypeError: can't send non-None value to a just-started generator``
  * final termination label goes here
  * raise ``StopIteration``
 
-This header is followed by the original function body, without further modifications. When normally returning from the generator function (i.e. when the generator terminates), the resume label must be set to the final termination label generated above, so that subsequent calls to the generator will continue to raise ``StopIteration``.
+This header is followed by the original function body, without further modifications. When normally returning from the generator function or when raising an uncaught exception (i.e. when the generator terminates in any way other than a ``yield``), the resume label must be set to the final termination label generated above, so that subsequent calls to the generator will continue to raise ``StopIteration``. This case could also be handled by the ``coroutine`` class.
 
 The definition of the public Python generator function is replaced by the following pseudo code:
 
@@ -184,7 +184,7 @@ The definition of the public Python generator function is replaced by the follow
     def my_generator(arg1, arg2, int arg3, str arg4):
         cdef coroutine co
         cdef my_generator_closure closure = PY_NEW(my_generator_closure)
-        closure._resume_label = NULL # or 0 if computed gotos are not supported
+        closure._resume_label = 0   # jumps to initial function code
         # ... potentially make sure all temp fields are set to NULL?
         closure.arg1 = arg1
         closure.arg2 = arg2
@@ -201,4 +201,6 @@ Note that all parameters of the original generator function have been moved into
 
  * the set of function parameters
  * the set of temps
- * the resume label pointer (``void*``) or the resume label number (``int`` or ``size_t``)
+ * the resume label number (``int``)
+
+Also note that it is a compile time syntax error if a generator function contains a return statement with an explicit value (even ``None`` is not allowed). CPython raises ``SyntaxError: 'return' with argument inside generator``.
