@@ -4,7 +4,9 @@ Projects using Cython
 
  * [[Sage|http://sagemath.org|Sage]] math software
  * [[lxml|http://codespeak.net/lxml/|lxml]] XML processing library
+ * [[SciPy|http://scipy.org|SciPy]] Scientific Tools for Python
  * [[yacairo|http://htom.de/gitweb?p=tom/python-yacairo;a=summary|yacairo]] yet another cairo binding (alpha)
+ * [[FEMhub|http://femhub.org/|FEMhub]] Finite Element package
  * [[CDS Invenio|http://cdsware.cern.ch/invenio/index.html|CDS Invenio]] CERN Document Server Invenio
  * [[Python-EFL|http://staff.get-e.org/|Python-EFL]] Python-EFL (under e17/proto/python-efl)
  * [[Plasticity|http://plasticity.googlecode.com|Plasticity]] Synaptic Modification in Rate-Based Neurons (simulation package)
@@ -18,4 +20,7 @@ Projects using Cython
  * [[Crux|http://www.canonware.com/Crux/|Crux]] Software toolkit for molecular phylogenetic inference
  * [[Kapteyn Package|http://www.astro.rug.nl/software/kapteyn/|Kapteyn Package]] Tools for astronomy (WCS, map plotting, and more)
  * [[Python::OpenCL|http://python-opencl.next-touch.com|Python::OpenCL]] A Pythonic wrapper for OpenCL.
+ * [[PyAFS|http://pypi.python.org/pypi/PyAFS/|PyAFS]] A wrapper for the AFS libraries.
+ * [[tichy|http://code.google.com/p/tichy/|tichy]] python applets manager for small devices
+ *
  * others...
