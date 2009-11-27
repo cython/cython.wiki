@@ -1,6 +1,6 @@
 
-Generators and PEP 342 Coroutines
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 307: Generators and PEP 342 Coroutines
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Author:** Stefan Behnel
 
