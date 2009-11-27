@@ -73,9 +73,11 @@ Here is the expected code for the type:
 
 ::
 
+        ctypedef object (*generator_function)(object, object)
+    
         cdef class coroutine:
             cdef object _closure
-            cdef generator_function* _run
+            cdef generator_function _run
             cdef bint _running
             cdef object __weakref__
     
