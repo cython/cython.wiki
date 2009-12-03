@@ -681,6 +681,38 @@ That should output the full path of a 'Makefile'... Open that file
 with any text editor and remove  all occurrences of '-Wno-long-double'
 flag.
 
+How do I use variable args.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It can't be done cleanly yet, but the code below works:
+
+::
+
+    cdef extern from "stdarg.h":
+        ctypedef struct va_list:
+            pass
+        ctypedef struct fake_type:
+            pass
+        void va_start(va_list, void* arg)
+        void* va_arg(va_list, fake_type)
+        void va_end(va_list)
+        fake_type int_type "int"
+    
+    cdef int foo(int n, ...):
+        print "starting"
+        cdef va_list args
+        va_start(args, <void*>n)
+        while n != 0:
+            print n
+            n = <int>va_arg(args, int_type)
+        va_end(args)
+        print "done"
+    
+    def call_foo():
+        foo(1, 2, 3, 0)
+        foo(1, 2, 0)
+    
+
 ----------
 
 Does anyone have a good FAQ format to suggest for this page?
