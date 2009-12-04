@@ -320,7 +320,7 @@ with simple test:
     x = file_example.ExampleUsingFile()
     x.printSomething(sys.stdout, "hello world!\n")
 
-----
+----------
 
 How do I declare a global variable?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -331,7 +331,7 @@ How do I declare a global variable?
 
     global variable
 
-----
+----------
 
 How do I assign to a global variable?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -357,7 +357,7 @@ This will result in an error "Cannot convert 'int *' to Python object." This is 
 
 See http://docs.python.org/tutorial/classes.html#python-scopes-and-name-spaces for more details.
 
-----
+----------
 
 How do I use 'const'?
 ^^^^^^^^^^^^^^^^^^^^^
@@ -376,6 +376,8 @@ Will textually replace the type ``const_char_ptr`` by ``const char*`` and genera
 ::
 
     __PYX_EXTERN_C  DL_EXPORT(void) foo_c(const char* __pyx_v_s);
+
+----------
 
 How do I implement a single class method in a Cython module ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -411,6 +413,8 @@ You have to explicitly create a bound method:
         pass
     
     A.method = types.MethodType(cython_module.optimized_method, None, A)
+
+----------
 
 How can I run doctests in Cython code (pyx files)?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -480,7 +484,7 @@ This module (let's call it "cydoctest") offers a Cython-compatible workaround.
         fix_module_doctest(m)
         doctest.testmod(m, *args, **kwargs)
 
-----
+----------
 
 How to wrap C code that uses the restrict qualifier?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -580,7 +584,8 @@ allowing the C compiler to handle things going from C to C, Cython's support for
     cc -shared -I/usr/include -I./ -I/usr/local/include/python2.5 -L/usr/local/lib -lpthread -lpython2.5 cslurp.c slurp.c -o slurp.so
 
 It is also possible to use distutils by adding the file cslurp.c (or your files name) to the list of files to be compiled for the extension.
-----
+
+----------
 
 Why does a function that I have provided cdef'd parameter to accept None?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -608,7 +613,7 @@ which is a short-hand for
  3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
 will slow things down, as it is adding a check on every access, rather that once on function call.
 
-----
+----------
 
 How do I work around the "unable to find vcvarsall.bat" error when using MinGW as the compiler (on Windows)?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -661,8 +666,10 @@ import os
 os.path.expanduser('~')
 }}}}
 
-How do I work the -Wno-long-double error when installing on OS X
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------
+
+How do I work around the -Wno-long-double error when installing on OS X
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**:
 
@@ -682,6 +689,8 @@ This is the most sane (if not the only) way to fix it:
 That should output the full path of a 'Makefile'... Open that file
 with any text editor and remove  all occurrences of '-Wno-long-double'
 flag.
+
+----------
 
 How do I use variable args.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
