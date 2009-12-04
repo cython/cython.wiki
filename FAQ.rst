@@ -249,7 +249,9 @@ The above is the right thing to do in Py3. However, some (not all, just some) mo
 Can I use builtins like len() with the C type char *?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: Yes you can. But the generated code will be inefficient, as len() only works  on Python strings, so a temporary object needs to be created. It's better to  use strlen() instead.
+**Answer**: Yes you can. Cython 0.12.1 and later map ``len(char*)`` directly to ``strlen()``. Similarly, ``(char*).decode(...)`` is optimised into a C-API call since 0.12.
+
+For other Python operations on ``char*``, the generated code may be inefficient, as a temporary object may have to get created. If you notice this for your code and think that Cython can do better, please speak up on the mailing list.
 
 ----------
 
@@ -369,7 +371,7 @@ How do I use 'const'?
     cdef public void foo_c(const_char_ptr s):
         print s
 
-Will generate this C code:
+Will textually replace the type ``const_char_ptr`` by ``const char*`` and generate this C code:
 
 ::
 
