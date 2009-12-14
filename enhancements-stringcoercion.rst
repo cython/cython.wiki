@@ -58,7 +58,7 @@ C-to-Python
 
 It seems that the conversion from ``char*`` to bytes/unicode is easily handled using either implicit coercion from ``char*`` to bytes or explicit decoding using ``cstring.decode(enc)`` or ``cstring[:length].decode(enc)``. These patterns are rather intuitive and the decoding is explicit.
 
-If users want to allow C strings to become both bytes or unicode in Python 2 to improve the efficiency on that platform (as opposed to always using unicode), it is likely application/context specific what kind of strings should be represented as byte strings instead of unicode strings, so it is rather unlikely that Cython can automate anything here.
+If users want to allow C strings to become both bytes or unicode in Python 2 to improve the efficiency on that platform (as opposed to always using unicode), it is likely application/context specific what kind of strings should be represented as byte strings instead of unicode strings, so it is rather unlikely that Cython can automate anything here. There is a proposal to add a new builtin function ``cython.str(char* [, enc])`` that would convert a ``char*`` to a byte string in Python 2 and decode it to a unicode string in Python 3, based on a C compile time switch.
 
 It has been proposed to support some kind of implicit decoding from ``char*`` to unicode as an optional alternative to the coercion to bytes. In this case, the original coercion of ``char*`` to bytes would be spelled using an explicit cast: ``<bytes>cstring``. The encoding used for the automatic coercion would be provided as a compiler directive.
 
