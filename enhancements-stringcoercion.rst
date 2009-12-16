@@ -25,7 +25,7 @@ For input, the code needs to encode any unicode input (Py2/Py3) to a byte string
 
 For output, the code must either convert ``char*`` values to a bytes object (in Py2, if applicable) or decode it to a unicode object (in Py2 and Py3).
 
-The encoding is determined by the C library, often UTF-8 or plain ASCII.
+The encoding is determined by the requirements of the C library being called, often UTF-8 or plain ASCII.
 
 Only C operations on strings
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
