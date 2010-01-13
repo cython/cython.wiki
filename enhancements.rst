@@ -94,6 +94,7 @@ Exploring new concepts
  * [[ The uneval psuedo-function (unifying metaprogramming approaches)|enhancements/uneval| The uneval psuedo-function (unifying metaprogramming approaches)]]
  * [[ An approach to ctypes/types in numpy|enhancements/runtimectypes| An approach to ctypes/types in numpy]]
  * [[ Assumptions|enhancements/assumptions| Assumptions]]
+ * [[ Vtab optimizations|enhancements/vtab_optimizations | Vtab optimizations]]
 
  * [[ If and how to intregrate stuff from PEX|enhancements/pex| If and how to intregrate stuff from PEX]]
 
@@ -101,3 +102,4 @@ Exploring new concepts
  * OpenCL support (since cython compiles into c and OpenCL is a subset of c99)
 
  * Supporting C-level conditional compilation (e.g. emitting #ifdef)
+
