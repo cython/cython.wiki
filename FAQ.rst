@@ -567,12 +567,12 @@ slurp.pyx
             while True:
                 buf = fp.readline()
                 if not buf: break
-                for key in self.map.keys():
-                    if th_match(buf, self.map[key][0]) == True:
-                        if self.map[key][2] == False:
-                            self.map[key][1](buf.strip())
+                for patt, cback, args in self.map.values():
+                    if th_match(buf, patt) == True:
+                        if args == False:
+                            cback(buf.strip())
                         else:
-                            self.map[key][1](buf.strip(), self.map[key][2])
+                            cback(buf.strip(), args)
 
 This avoids the problems using the restrict qualifiers (Such as are needed with the functions declared in regex.h on FreeBSD [at least 7.X]) by
 allowing the C compiler to handle things going from C to C, Cython's support for this even using the "const trick" doesn't seem to behave properly
