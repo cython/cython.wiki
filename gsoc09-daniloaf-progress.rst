@@ -5,7 +5,7 @@ What we have:
 C++ classes declarations
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-It's very simple. For that, a new statement (cppclass) is used. It's important to know that C++ classes need to be exern. For example:
+It's very simple. For that, a new statement (cppclass) is used. It's important to know that C++ classes need to be extern. For example:
 
 We have a file "a.h" with the following:
 
@@ -39,7 +39,7 @@ Inheritance
 ^^^^^^^^^^^
 
 C++ supports multiple inheritance, and that is fully supported in Cython.
-For example, if we have tha class C that inherits from A and B, we write:
+For example, if we have the class C that inherits from A and B, we write:
 
 ::
 
@@ -69,7 +69,7 @@ To instanciate a C++ class, we need to use the "new" operator.
     cdef Foo *foo = new Foo(10)
     ...
 
-We also may declare without a contructor. When this is done, a default constructor is declared:
+We also may declare without a constructor. When this is done, a default constructor is declared:
 
 ::
 
@@ -115,7 +115,7 @@ And now we want to use it in Cython:
 Polymorphism
 ^^^^^^^^^^^^
 
-As Cython supports inheritance, it also needs to support polymorphims. Polymorphic functions work normally:
+As Cython supports inheritance, it also needs to support polymorphim. Polymorphic functions work normally:
 
 ::
 
