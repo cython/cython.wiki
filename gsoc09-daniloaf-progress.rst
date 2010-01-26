@@ -138,7 +138,3 @@ As Cython supports inheritance, it also needs to support polymorphims. Polymorph
     
     del a, b
 
-Operators overloading
-^^^^^^^^^^^^^^^^^^^^^
-
-For now, we are using a C++ syntax for overloading operators. We use the keyword "operator" followed by the operator to overload. For example:
