@@ -112,3 +112,33 @@ And now we want to use it in Cython:
     cdef extern from "foo.h" namespace foo:
         ...
 
+Polymorphism
+^^^^^^^^^^^^
+
+As Cython supports inheritance, it also needs to support polymorphims. Polymorphic functions work normally:
+
+::
+
+    cdef extern from *:
+        cdef cppclass A:
+            int a
+            int getA()
+        cdef cppclass B(A):
+            int b
+            int getB()
+    
+    cdef void print_a(A a):
+        print a.getA()
+    
+    cdef A *a = new A()
+    cdef B *b = new B()
+    
+    print_a(a)
+    print_a(b) #works fine
+    
+    del a, b
+
+Operators overloading
+^^^^^^^^^^^^^^^^^^^^^
+
+For now, we are using a C++ syntax for overloading operators. We use the keyword "operator" followed by the operator to overload. For example:
