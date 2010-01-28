@@ -138,3 +138,71 @@ As Cython supports inheritance, it also needs to support polymorphim. Polymorphi
     
     del a, b
 
+Overloading Operators
+^^^^^^^^^^^^^^^^^^^^^
+
+For that, we're using C++ syntax (maybe we change this later). It's very simple to use this feature:
+
+::
+
+    cdef extern from "foo.h":
+        cdef cppclass Foo:
+            Foo* operator+(Foo*)
+            Foo* operator-(Foo)
+            int operator*(Foo*)
+            int operator/(int)
+    
+    cdef Foo* foo = new Foo()
+    cdef int x
+    
+    cdef Foo* foo2 = foo[0] + foo
+    foo2 = foo[0] - foo[0]
+    
+    x = foo[0] * foo2
+    x = foo[0] / 1
+    
+    cdef Foo f #Please avoid declaring C++ objects this way. Use 'cdef Foo *f = new Foo()'
+    foo = f + &f
+    foo2 = f - f
+    
+    del foo, foo2
+
+Templates
+^^^^^^^^^
+
+We're using a bracket syntax. We declare the type names after declaring something. For example:
+
+::
+
+    #This example is from a test file from Cython (tests/compile/cpp_templates.pyx)
+    cdef extern from "templates.h":
+        cdef cppclass TemplateTest1[T]:
+            TemplateTest1()
+            T value
+            int t
+            T getValue()
+    
+        cdef cppclass TemplateTest2[T, U]:
+            TemplateTest2()
+            T value1
+            U value2
+            T getValue1()
+            U getValue2()
+    
+    cdef TemplateTest1[int] a
+    cdef TemplateTest1[int]* b = new TemplateTest1[int]()
+    
+    cdef int c = a.getValue()
+    c = b.getValue()
+    
+    cdef TemplateTest2[int, char] d
+    cdef TemplateTest2[int, char]* e = new TemplateTest2[int, char]()
+    
+    c = d.getValue1()
+    c = e.getValue2()
+    
+    cdef char f = d.getValue2()
+    f = e.getValue2()
+    
+    del b, e
+
