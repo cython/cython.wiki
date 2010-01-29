@@ -1,4 +1,4 @@
-A simple tutorial about what was done for C++ in Cython.
+A simple tutorial about what is done for C++ in Cython, to be merged in 0.13.
 
 What we have:
 
