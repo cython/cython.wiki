@@ -14,10 +14,11 @@ Distutils is the standard way to build Cython extension modules for large projec
  * Cython-aware dependancy tracking
  * in-file directives for language, libraries, compiler flags, etc.
  * efficient multi-file compilation (especially with shared deep cimports)
- * sharing common utility code in a single ``.h`` file, possibly even cimported type declaration code declarations as well.
+ * sharing common utility code in a single ``.h`` file
+ * shared cimported type declaration code (?)
  * whole-program type inference or other analysis
 
-This will resolve other nuisances such as the difficulty in supporting parallel Pyrex and Cython installs, or relying on distutils to know about Cython at all. Disentangling the Cythonization phase from the compile process and using in-file directives will allow better support for other build systems as well.
+This will resolve other nuisances such as the difficulty in supporting parallel Pyrex and Cython installs, or relying on distutils to know about Cython at all. Disentangling the Cythonization phase from the compile process and using in-file directives will allow easier support for other build systems as well.
 
 Example
 ^^^^^^^
