@@ -206,9 +206,38 @@ We're using a bracket syntax. We declare the type names after declaring somethin
     
     del b, e
 
-Overloading Functios
+Function Overloading
 ^^^^^^^^^^^^^^^^^^^^
 
-Well, we are now full supporting this yet, but we are on something close to it. So, for now, we can't use it.
+Suppose one has square.h:
 
-A ticket about this will be created soon.
+::
+
+    int square(int x) {
+        return x*x;
+    }
+    
+    double square(double x) {
+        return x*x;
+    }
+    
+    void square(double* res, double x) {
+        *res = x*x;
+    }
+
+Then one can use these from a Cython file as
+
+::
+
+    cdef extern from "square.h":
+        int square(int n)
+        double square(double x)
+        void square(double* res, double x)
+    
+    cdef int a = 3
+    cdef int b = square(a)
+    cdef double x = square(3.14159)
+    cdef double res
+    square(&res, 0.57721566)
+
+Note that the exact function resolution depends on the notion of conversion and promotion, which for integral types may not be known until C compile time. This is ongoing work, a ticket about this will be created soon.
