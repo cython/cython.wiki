@@ -127,14 +127,11 @@ As Cython supports inheritance, it also needs to support polymorphim. Polymorphi
             int b
             int getB()
     
-    cdef void print_a(A a):
-        print a.getA()
-    
     cdef A *a = new A()
     cdef B *b = new B()
     
-    print_a(a)
-    print_a(b) #works fine
+    print a.getA()
+    print b.getA() # works fine, but not really polymorphism. (A good test though.)
     
     del a, b
 
