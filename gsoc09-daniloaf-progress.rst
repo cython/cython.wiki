@@ -206,3 +206,9 @@ We're using a bracket syntax. We declare the type names after declaring somethin
     
     del b, e
 
+Overloading Functios
+^^^^^^^^^^^^^^^^^^^^
+
+Well, we are now full supporting this yet, but we are on something close to it. So, for now, we can't use it.
+
+A ticket about this will be created soon.
