@@ -1,6 +1,7 @@
 This is a list of some of the stuff that we'd may like to see in Cython, and hopefully will be some of the coding sprints at [[http://wiki.sagemath.org/dev1]] or perhaps even as [[Google Summer of Code|http://wiki.python.org/moin/SummerOfCode|Google Summer of Code]] projects.
 
 CEPs are isolated ideas and concepts. They do not need to be full specifications; once it is believed that a concept is understood in enough detail that it won't be refactored into other pieces it is a good candidate for a CEP. However as CEPs are implemented they should develop towards a higher level of specificity (and eventually serve as documentation of the feature).
+Collections of more general enhancement ideas, especially if they are not specific enough to determine what "done" means, should usually be linked under [[Exploring new concepts|#explore|Exploring new concepts]].
 
 CEP 1xx - User experience
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -86,6 +87,8 @@ Changes in the internal Cython implementation.
  * [[ CEP 904 - Control flow graph|enhancements/FlowGraph| CEP 904 - Control flow graph]]
  * [[ CEP 905 - Separate phases|enhancements/phaseseperation| CEP 905 - Separate phases]]
  * [[ CEP 906 - Refnanny|enhancements/refnanny| CEP 906 - Refnanny]]
+
+<<Anchor(explore)>>
 
 Exploring new concepts
 ^^^^^^^^^^^^^^^^^^^^^^
