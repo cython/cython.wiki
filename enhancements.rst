@@ -22,7 +22,7 @@ CEP 2xx - Frontend
 
 Build system, command-line interface, library interface
 
- * [[ CEP 201 - build system|enhancements/build| CEP 201 - build system]]
+ * CEP 201 - [enhancements/distutils_preprocessing|Distutils Preprocessing]
  * CEP 202 - Plugin framework
 
 CEP 3xx - Pure Python support
@@ -100,6 +100,7 @@ Exploring new concepts
  * [[ Vtab optimizations|enhancements/vtab_optimizations | Vtab optimizations]]
 
  * [[ If and how to intregrate stuff from PEX|enhancements/pex| If and how to intregrate stuff from PEX]]
+ * [[ CEP 201 - build system|enhancements/build| CEP 201 - build system]]
 
  * [[ Parallel execution support|enhancements/parallel| Parallel execution support]]
  * OpenCL support (since cython compiles into c and OpenCL is a subset of c99)
