@@ -9,7 +9,7 @@ CEP 201 - Distutils Preprocessing
 Concept
 ^^^^^^^
 
-Distutils is the standard way to build Cython extension modules for large projects. Typically one invokes setup(...) which then indirectly invokes Cython when a ``.pyx`` source file is encountered. This limits the control we have over the ``pyx->c`` compilation process. This proposal is to make a standard Cython method that "preparses" the list of Extension modules and converts all ``.pyx`` source files to ``.c(pp)`` ones before passing them off to distutils. Doing this step ourselves, all at once, would have several advantages including:
+Distutils is the standard way to build Cython extension modules for large projects. Typically one invokes setup(...) which then indirectly invokes Cython when a ``.pyx`` source file is encountered. This limits the control we have over the ``pyx`` to ``c`` compilation process. This proposal is to make a standard Cython method that "preparses" the list of Extension modules and converts all ``.pyx`` source files to ``.c(pp)`` ones before passing them off to distutils. Doing this step ourselves, all at once, would have several advantages including:
 
  * Cython-aware dependancy tracking
  * in-file directives for language, libraries, compiler flags, etc.
