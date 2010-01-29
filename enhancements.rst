@@ -22,7 +22,7 @@ CEP 2xx - Frontend
 
 Build system, command-line interface, library interface
 
- * CEP 201 - [enhancements/distutils_preprocessing|Distutils Preprocessing]
+ * CEP 201 - [[Distutils Preprocessing|enhancements/distutils_preprocessing|Distutils Preprocessing]]
  * CEP 202 - Plugin framework
 
 CEP 3xx - Pure Python support
