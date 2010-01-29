@@ -5,6 +5,8 @@ Build System
 --Much of this is taken care of in the experimental build system for Sage I am working on that is licensed under BSD.  It is specifically designed to be a general build system so that it can be used by other cython projects
   --Gary Furnish
 
+-- The above is over two years old, and Gary Furnish is no longer (as far as I know) involved in Sage or Cython.
+
 pxd
 ^^^
 
