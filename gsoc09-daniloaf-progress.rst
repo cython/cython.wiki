@@ -35,24 +35,6 @@ Now we want to use it in Cython. Just do:
 
 As you can see, we don't use "cdef" statement to declare the class attributes.
 
-Inheritance
-^^^^^^^^^^^
-
-C++ supports multiple inheritance, and that is fully supported in Cython.
-For example, if we have the class C that inherits from A and B, we write:
-
-::
-
-    cdef extern from "cpp_classes.h":
-        cdef cppclass A:
-            ...
-    
-        cdef cppclass B:
-            ...
-    
-        cdef cppclass C(A, B):
-            ...
-
 new and del operators
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -92,6 +74,30 @@ Now, when we don't need an object anymore, we want to delete it from memory, to 
     del foo
 
 The statement "del" can be used with more than one argument (e. g. "del foo1, foo2, foo3").
+
+Inheritance
+^^^^^^^^^^^
+
+C++ supports multiple inheritance, and that is fully supported in Cython.
+For example, if we have the class C that inherits from A and B, we write:
+
+::
+
+    cdef extern from "cpp_classes.h":
+        cdef cppclass A:
+            ...
+    
+        cdef cppclass B:
+            ...
+    
+        cdef cppclass C(A, B):
+            ...
+    
+    cdef A *a = new C()
+    cdef B *b = new C()
+    
+    del a, b
+    
 
 Namespace
 ^^^^^^^^^
