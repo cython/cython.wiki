@@ -16,7 +16,7 @@ New Features
    There have been several bug fixes and improvements to the type inferencer.
    Notably, there is now a "safe" mode enabled by  setting the ``infer_types`` directive to ``None``.
    (The ``None`` here refers to the "default" mode, which will be the default in 0.13.) This safe mode limits inference to
-   Python object types and C ``double``s, which should speed up execution without affecting any semantics such as integer overflow behavior like ``infer_types=True`` might. There is also a ``verbose`` which allows one to see what types are inferred.
+   Python object types and C ``double``s, which should speed up execution without affecting any semantics such as integer overflow behavior like ``infer_types=True`` might. There is also an ``infer_types.verbose`` option which allows one to see what types are inferred.
 
  * The ``boundscheck`` directive works for lists and tuples as well as buffers.
  * ``len(s)`` and ``s.decode("encoding")`` are efficiently supported for ``char* s``.
