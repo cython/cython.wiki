@@ -19,9 +19,9 @@ New Features
    Python object types and C ``double``s, which should speed up execution without affecting any semantics such as integer overflow behavior like ``infer_types=True`` might. There is also a ``verbose`` which allows one to see what types are inferred.
 
  * The ``boundscheck`` directive works for lists and tuples as well as buffers.
+ * ``len(s)`` and ``s.decode("encoding")`` are efficiently supported for ``char* s``.
  * Cython's ``INLINE`` macro has been renamed to ``CYTHON_INLINE`` to reduce conflict and has better support for Windows.
  * Revision history is now omitted from the source package, resulting in a 85% size reduction. Typing ``make repo`` will download the this history and turn the directory into a complete working repository.
- * ``len(s)`` and ``s.decode("encoding")`` are efficiently supported for ``char* s``.
  * Cython modules don't need to be recompiled when the size of an external type grows. (A warning, rather than an error, is produced.) This should be helpful for binary distributions relying on NumPy.
 
 Several other bugs and minor improvements have been made. This release should be fully backwards compatible with 0.12.
