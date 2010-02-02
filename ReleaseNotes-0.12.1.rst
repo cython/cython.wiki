@@ -36,7 +36,6 @@ Contributors to this release
  * Mark Lodato
  * Dag Sverre Seljebotn
 
-Thanks also to everybody who's helping us out in our discussions on the
-mailing list.
+Thanks also to the many who've submitted feedback and contributed to discussions on the mailing list.
 
 http://trac.cython.org/cython_trac/query?group=component&milestone=0.12.1
