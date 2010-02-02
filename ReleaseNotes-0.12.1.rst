@@ -3,12 +3,9 @@ Cython 0.11.2
 ^^^^^^^^^^^^^
 
  * Release date: February 2, 2010
+ * Download: http://cython.org/release/Cython-0.12.1.tar.gz http://cython.org/release/Cython-0.12.1.zip
 
 I'm happy to announce the release of Cython 0.12.1.
-
-http://cython.org/release/Cython-0.12.1.tar.gz
-
-http://cython.org/release/Cython-0.12.1.zip
 
 New Features
 ^^^^^^^^^^^^
