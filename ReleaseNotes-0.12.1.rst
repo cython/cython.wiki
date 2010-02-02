@@ -2,7 +2,7 @@
 Cython 0.11.2
 ^^^^^^^^^^^^^
 
- * Release date: February X, 2010
+ * Release date: February 2, 2010
 
 I'm happy to announce the release of Cython 0.12.1.
 
