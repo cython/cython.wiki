@@ -15,7 +15,7 @@ Most of the reference counting code is concentrated in two places:
 
  * In ``Nodes.py``, the ``generate_function_definitions`` method for ``FuncDefNode`` emits all the code for reference counting that goes at the top or bottom of a C function.
 
- * In ``ExprNodes.py``, the ``generate_assignment_code`` method for ``NameNode`` does all the decision-making for reference counting around an equality statement.
+ * In ``ExprNodes.py``, the ``generate_assignment_code`` method for ``NameNode`` does all the decision-making for reference counting around an assignment statement.
 
 What are the reference counting operations?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
