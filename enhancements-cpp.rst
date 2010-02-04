@@ -2,18 +2,13 @@
 Improved support for C++
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-This was being worked on as part of a Google Summer of Code project by Danilo Freitas. See [[gsoc09/daniloaf]] and [[gsoc09/daniloaf/progress]].
-
-Solved
-^^^^^^
-
-The C subset, basically.
-
-Unsolved
-^^^^^^^^
+This was being worked on as part of a Google Summer of Code project by Danilo Freitas mentored by Robert Bradshaw. See [[gsoc09/daniloaf]] and [[gsoc09/daniloaf/progress]].
 
 Heap allocation
 ^^^^^^^^^^^^^^^
+
+Discussion
+^^^^^^^^^^
 
 (This is supported through ugly hacks only)
 
