@@ -7,6 +7,16 @@ This was being worked on as part of a Google Summer of Code project by Danilo Fr
 Heap allocation
 ^^^^^^^^^^^^^^^
 
+Status
+^^^^^^
+
+The syntax is:
+
+::
+
+    cdef A* a = new A(...)
+    del a
+
 Discussion
 ^^^^^^^^^^
 
@@ -167,15 +177,6 @@ This applies to *return values* too. In C++ functions can return mutable referen
 Namespaces
 ^^^^^^^^^^
 
-Probably one of
-
-::
-
-    cdef extern from "foo.h" namespace Project.Foo:
-        ...
-
-or
-
 ::
 
     cdef extern from "foo.h" namespace "Project::Foo":
@@ -188,6 +189,14 @@ Templates
 
 Overloaded operators
 ^^^^^^^^^^^^^^^^^^^^
+
+Status
+^^^^^^
+
+Implemented as below, with C++ style operatorX declarations.
+
+Discussion
+^^^^^^^^^^
 
 (Note: This was written spring 2008 and the use of & below contradicts the solution for references scetched above)
 
