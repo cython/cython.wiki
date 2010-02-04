@@ -25,4 +25,5 @@ Projects using Cython
  * [[PyYAML|http://pyyaml.org/|PyYAML]] YAML parser and emitter for Python
  * [[python-edje|http://pypi.python.org/pypi/python-edje/|python-edje]] Python bindings for Edje, part of Enlightenment Foundation Libraries
  * [[pyutmp|http://www.clapper.org/software/python/pyutmp/|pyutmp]] Python binding for Unix utmp file
+ * [[pyOpenGL|http://pyopengl.sourceforge.net/|pyOpenGL]] Python bindings for OpenGL: The main bindings use ctypes, but the "accelerate" module uses Cython
  * others...
