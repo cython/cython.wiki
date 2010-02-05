@@ -62,11 +62,11 @@ First version I got working
 What I did differently:
 ^^^^^^^^^^^^^^^^^^^^^^^
 
- * removed the makePallet code -- it's only done once, no need for Cython
+ * moved the ``makePallet`` code out of cython -- it's only done once, no need for Cython
  * changed the colors to be numbers (RGB) rather than hex strings.
  * had create_fractal take a numpy array of pixels as input. The code then loops through the pixels and sets their color. Since I'm setting each pixel, there is none of that line-drawing stuff, so it's pretty simple.
 
-I put very simple timing code in the wx wrapper (see below for that), and this takes about 5.9 seconds to run, on a 500x500 image -- increasing the interations doesn't change it much -- I think it's stopping far short of the max iterations much of the time anyway. I don't know how this compares to the OP's version -- I never did get that runnin on my machine.
+I put very simple timing code in the wx wrapper (see below for that), and this takes about 5.9 seconds to run, on a 500x500 image -- increasing the iterations doesn't change it much -- I think it's stopping far short of the max iterations much of the time anyway. I don't know how this compares to the OP's version -- I never did get that running on my machine.
 
 What I haven't done:
 
@@ -75,8 +75,8 @@ Adding numpy arrays
 
 I haven't told Cython that this is a numpy array -- Cython understands numpy arrays; I suspect that will make a big difference:
 
-1) make the colours sequence a numpy array:
-      return np.array(colours, dtype=np.uint8)
+1) make the ``colours`` sequence a numpy array:
+      ``return np.array(colours, dtype=np.uint8)``
 WOW! that sped it up by about a factor or two (2.8 seconds), even without telling Cython that it was a numpy array!
 
 2) let cython know it's a numpy array:
@@ -92,7 +92,7 @@ WOW! that sped it up by about a factor or two (2.8 seconds), even without tellin
                         np.ndarray colours not None,
                         np.ndarray image not None):
 
-The "not None" means that you'll get an exception if you pass in None -- That's left over from Pyrex, where None can be used to mean "not a valid value" for a dtype that doesn't have a NaN or anything.
+The ``not None`` means that you'll get an exception if you pass in ``None`` -- That's left over from Pyrex, where ``None`` can be used to mean "not a valid value" for a dtype that doesn't have a NaN or anything.
 
 note that you need to tell the compiler where to find the numpy headers. I do this in the setup.py I'm using to build it:
 
@@ -117,7 +117,7 @@ But we can tell Cython what data types to expect:
                         np.ndarray[np.uint8_t, ndim=2, mode="c"] colours not None,
                         np.ndarray[np.uint8_t, ndim=3, mode="c"] image not None):
 
-So it now knows that colours and image are arrays of unsigned 8 bit integers, and what their dimensions are. The "mode = 'c'" means that the array is c-contiguous (rather than fortran order). Interestingly, this didn't help speed any ... yet.
+So it now knows that ``colours`` and ``image`` are arrays of unsigned 8 bit integers, and what their dimensions are. The "mode = 'c'" means that the array is c-contiguous (rather than fortran order). Interestingly, this didn't help speed any ... yet.
 
 Turning off bounds checking:
 
@@ -128,7 +128,7 @@ Turning off bounds checking:
 
 not much change there, either.
 
-oops, I forgot to tell cython that "colour" is an int, so it had to convert it to a generic python object, and then back again, inside the loop:
+oops, I forgot to tell cython that ``colour`` is an int, so it had to convert it to a generic python object, and then back again, inside the loop:
 
 ::
 
