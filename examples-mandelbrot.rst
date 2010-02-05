@@ -218,6 +218,27 @@ Here is that version ( I also tweaked the inputs a little to make it a bit easie
                 image[x, y, 1] = colours[ colour%nb_colours, 1 ]
                 image[x, y, 2] = colours[ colour%nb_colours, 2 ]
 
+and the setup.py:
+
+::
+
+    #!/usr/bin/env python
+    
+    """
+    setup.py  to build mandelbot code with cython
+    """
+    from distutils.core import setup
+    from distutils.extension import Extension
+    from Cython.Distutils import build_ext
+    import numpy # to get includes
+    
+    
+    setup(
+        cmdclass = {'build_ext': build_ext},
+        ext_modules = [Extension("mandelcy", ["mandelcy.pyx"], )],
+        include_dirs = [numpy.get_include(),],
+    )
+
 And here is the wx code to view it:
 
 ::
@@ -339,25 +360,4 @@ And here is the wx code to view it:
     frame = DemoFrame()
     frame.Show()
     app.MainLoop()
-
-and the setup.py:
-
-::
-
-    #!/usr/bin/env python
-    
-    """
-    setup.py  to build mandelbot code with cython
-    """
-    from distutils.core import setup
-    from distutils.extension import Extension
-    from Cython.Distutils import build_ext
-    import numpy # to get includes
-    
-    
-    setup(
-        cmdclass = {'build_ext': build_ext},
-        ext_modules = [Extension("mandelcy", ["mandelcy.pyx"], )],
-        include_dirs = [numpy.get_include(),],
-    )
 
