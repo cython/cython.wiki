@@ -21,10 +21,10 @@ Quick Links
  * RecentChanges to this wiki
  * [[Bug and Feature Tracker|http://trac.cython.org/cython_trac/|Bug and Feature Tracker]]
  * [[Mercurial Repository|http://hg.cython.org/|Mercurial Repository]] (and [[Change Log|http://hg.cython.org/cython|Change Log]])
- * **Cython Installers** (May be very old versions.)
+ * **Cython Installers**
    * [[PyPi|http://pypi.python.org/pypi/Cython/|PyPi]] via ``easy_install``
-   * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]]
-   * [[Debian package|http://packages.debian.org/sid/cython|Debian package]]
+   * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]] (very old)
+   * [[Debian package|http://packages.debian.org/sid/cython|Debian package]] (not always up to date)
    * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
  * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
  * [[ Unsupported Python features|Unsupported| Unsupported Python features]] (aka TODO list)
