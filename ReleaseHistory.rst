@@ -1,4 +1,6 @@
-There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version.
+There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version. The current release is always linked to from the main site, old releases can be found at http://cython.org/release/.
+
+ * [[ReleaseNotes-0.12.1]]
 
  * [[ReleaseNotes-0.12]]
 
