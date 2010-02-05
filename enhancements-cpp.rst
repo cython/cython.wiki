@@ -4,6 +4,8 @@ Improved support for C++
 
 This was being worked on as part of a Google Summer of Code project by Danilo Freitas mentored by Robert Bradshaw, and will be released as part of Cython 0.13. See [[gsoc09/daniloaf]] and [[gsoc09/daniloaf/progress]].
 
+<<TableOfContents(2)>>
+
 Heap allocation
 ^^^^^^^^^^^^^^^
 
