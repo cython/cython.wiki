@@ -18,7 +18,8 @@ Quick Links
 
  * [[ The Cython FAQ|FAQ| The Cython FAQ]]
  * [[ Release History|ReleaseHistory| Release History]] and older versions.
- * RecentChanges to this wiki
+ * [[Documentation|http://docs.cython.org/|Documentation]]
+ * [[Example|examples/mandelbrot|Example]] (Mandelbrot fractal)
  * [[Bug and Feature Tracker|http://trac.cython.org/cython_trac/|Bug and Feature Tracker]]
  * [[Mercurial Repository|http://hg.cython.org/|Mercurial Repository]] (and [[Change Log|http://hg.cython.org/cython|Change Log]])
  * **Cython Installers**
