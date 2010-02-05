@@ -2,8 +2,6 @@
 Examples
 ^^^^^^^^
 
- * Author: Chris Barker
-
 This page has links to various examples of cython use.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
