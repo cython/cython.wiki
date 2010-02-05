@@ -2,6 +2,12 @@
 Optimizing Cython for Mandelbrot fractal calculations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+
+
+.. image:: examples-mandelbrot/mandelbrot.png
+
+
+
 This is a continuation of of a series of blog postings found here:
 
 http://aroberge.blogspot.com/2010/01/profiling-adventures-and-cython-setting.html
