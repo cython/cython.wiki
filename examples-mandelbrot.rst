@@ -130,7 +130,7 @@ Turning off bounds checking:
 ::
 
     @cython.boundscheck(False)
-    def create_fractal( double min_x,
+    def create_fractal( double min_x, ...):
 
 not much change there, either.
 
