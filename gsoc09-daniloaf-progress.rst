@@ -150,6 +150,7 @@ For that, we're using C++ syntax (maybe we change this later). It's very simple 
 
     cdef extern from "foo.h":
         cdef cppclass Foo:
+            Foo()
             Foo* operator+(Foo*)
             Foo* operator-(Foo)
             int operator*(Foo*)
@@ -244,3 +245,226 @@ Then one can use these from a Cython file as
     square(&res, 0.57721566)
 
 Note that the exact function resolution depends on the notion of conversion and promotion, which for integral types may not be known until C compile time. This is ongoing work, a ticket about this will be created soon.
+
+Examples
+^^^^^^^^
+
+Let's wrap a bigger code to Cython. For example, if we have the following "Shapes.h" file:
+
+::
+
+    #include <vector>
+    
+    
+    
+    using namespace std;
+    
+    
+    
+    namespace shapes
+    
+    {
+    
+    
+    
+        template<class T>
+    
+        class Point
+    
+        {
+    
+        private:
+    
+            T x;
+    
+            T y;
+    
+        public:
+    
+            Point(T x, T y);
+    
+            virtual ~Point();
+    
+            T getX();
+    
+            T getY();
+    
+            Point operator+(Point p);
+    
+            Point operator-(Point p);
+    
+        };
+    
+    
+    
+        template<class T>
+    
+            class Polygon
+    
+            {
+    
+            protected:
+    
+            vector<Point<T> > points;
+    
+            public:
+                Polygon();
+    
+            Polygon(vector<Point<T> > points);
+    
+            virtual ~Polygon();
+    
+            vector<Point<T> > getPoints();
+    
+            virtual T area();
+    
+            };
+    
+    
+    
+            template<class T>
+    
+            class RegularPolygon : public Polygon<T>
+    
+            {
+    
+        protected:
+    
+            T side;
+    
+        public:
+            RegularPolygon();
+    
+            RegularPolygon(vector<Point<T> > points, T side);
+    
+            virtual ~RegularPolygon();
+    
+            T getSide();
+    
+            virtual T area();
+    
+        };
+    
+    
+    
+            template<class T>
+    
+            class Rectangle : public Polygon<T>
+    
+            {
+    
+            public:
+                Rectangle();
+    
+            Rectangle(Point<T> downLeft, Point<T> upRight);
+    
+            virtual ~Rectangle();
+    
+            };
+    
+    
+    
+        template<class T>
+    
+            class Square : public Rectangle<T>, RegularPolygon<T>
+    
+            {
+    
+            public:
+    
+            Square(Point<T> downLeft, T side);
+    
+            virtual ~Square();
+            virtual T area();
+    
+            };
+    
+    
+    
+    }
+
+Now, we want to use them on Cython.
+
+::
+
+    cdef extern from "<vector>" namespace std:
+    
+        cdef cppclass vector[T]:
+    
+            void push_back(T)
+    
+    
+    
+    cdef extern from "Shapes.h" namespace shapes:
+    
+        cdef cppclass Point[T]:
+    
+            Point(T, T)
+    
+            Point operator+(Point)
+    
+            Point operator-(Point)
+    
+    
+    
+        cdef cppclass Polygon[T]:
+            Polygon()
+    
+            Polygon(vector[Point[T]])
+    
+            T area()
+    
+        cdef cppclass RegularPolygon[T](Polygon):
+            RegularPolygon()
+            RegularPolygon(vector[Point[T]], T)
+            T getSide()
+            #T area() - not necessary
+    
+    
+    
+        cdef cppclass Rectangle[T](Polygon):
+            Rectangle()
+    
+            Rectangle(Point[T], Point[T])
+    
+    
+    
+        cdef cppclass Square[T](Rectangle, RegularPolygon):
+    
+            Square(Point[T], int)
+    
+    
+    
+    cdef Point[double] *p1 = new Point[double](0, 0)
+    
+    cdef Point[double] *p2 = new Point[double](10, 0)
+    
+    cdef Point[double] *p3 = new Point[double](0, 10)
+    
+    cdef Point[double] *p4 = new Point[double](10, 10)
+    
+    
+    
+    cdef vector[Point[double]] *points = new vector[Point[double]]()
+    
+    points.push_back(p1[0])
+    
+    points.push_back(p2[0])
+    
+    points.push_back(p3[0])
+    
+    points.push_back(p4[0])
+    
+    
+    
+    cdef Polygon[double] *polygon = new Polygon[double](points[0])
+    
+    cdef Rectangle[double] *rec = new Rectangle[double](p1[0], p4[0])
+    
+    cdef Square[double] *sqr = new Square[double](p1[0], 10)
+    
+    
+    del p1, p2, p3, p4, points, polygon, rec, sqr
+    
+
+So, we have an example using some C++ features.
