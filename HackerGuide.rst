@@ -13,19 +13,19 @@ The Cython project is strongly driven by interest and has a rather free and open
 
 In order try to keep the intervals between releases short, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
- 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?).
+ 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but a trac ticket helps prevent valuable fixes from getting lost over time.
 
  All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest __should__ also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
 
  2. Every trac ticket must have a bug test case associated with it. Fairly often, users who report a problem add an example to the ticket description anyway, but it definitely makes the life of the developers easier when they do so in form of a readily usable test case. Otherwise, the developers have to write it up themselves, in addition to fixing the bug. Please see the section about the test suite below to find out how to write a good test.
 
- Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the ``tests/bugs/`` directory that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical for knowing when it's fixed and for not breaking it in the future.
+ Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the appropriate ``tests/`` directory (preferably ``tests/run``) that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical for knowing when it's fixed and for not breaking it in the future. Broken examples are listed in the ``tests/bugs.txt`` file, and are skipped during normal testing (this makes it easier to detect regressions when doing other work).
 
- 3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please use Mercurial's ``hg export`` in this case to attach name, date and commit comment to the patch. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost.
+ 3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please use Mercurial's ``hg export`` in this case to attach name, date and commit comment to the patch. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost. The source distribution does not contain the entire repository for size reasons, but running ``make repo`` will download the revision history and allow you to commit and export any changes inplace.
 
- 4. The Cython developers will assign priorities and milestones to trac tickets. Tickets with working patches will usually be handled with priority and should at least receive a timely review. If you feel that you have waited long enough for your patch to go in and there still isn't any change to the ticket, please speak up on the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]].
+ 4. Feel free assign priorities and milestones to trac tickets, though they may be revised. Tickets with working patches will usually be handled with priority and should at least receive a timely review. It's often useful to make a note of the patch on the  [[developer mailing list|http://codespeak.net/mailman/listinfo/cython-dev|developer mailing list]] as well.
 
- 5. When a bug is fixed, the test case will be copied from the ``tests/bugs/`` directory to ``tests/run/`` (or another suitable place where it is run automatically) and the test suite must pass.
+ 5. When a bug is fixed, the test case will be removed from the ``tests/bugs.txt`` list.
 
 The Mercurial Project Repositories
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -36,7 +36,9 @@ We generally use three different Mercurial repositories for development:
 
  * [[cython|http://hg.cython.org/cython|cython]] is the release branch that contains the latest release and possibly some important bug fixes that will go into the next bug-fix release.
  * [[cython-devel|http://hg.cython.org/cython-devel|cython-devel]] is the main development branch where all the major development work happens. We regularly release cython-devel into the cython release branch. Changes that go into this repository should therefore never make the branch unreleasable (even if minor breakages can happen from time to time).
- * [[cython-unstable|http://hg.cython.org/cython-unstable|cython-unstable]] is a separate repository for major changes, cleanups or restructurings that can make the branch unstable for a while. It should be used when a change is likely to break the normal cython-devel branch and would thus prevent a release in the nearer future.
+ * [[cython-docs|http://hg.cython.org/cython-docs|cython-docs]] is used to edit the online [[reference manual|http://docs.cython.org/|reference manual]].
+
+There are sometimes other repositories of a more transient nature, for example we find it useful for Google Summer of Code students to have their own repositories which periodically get merged into main when they are ready. Being a distributed revision control system, anyone is free to host a personal respiratory elsewhere as well.
 
 A new release typically comes every third month or so.
 
@@ -61,7 +63,7 @@ A very good place to start understanding Cython is the [[test suite|http://hg.cy
 ::
 
     python runtests.py}}}
-    To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions.
+    To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful hit to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests.
     
 
 Tests
@@ -91,23 +93,21 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
 
 ::
 
-    #!python
-    __doc__ = u"""
+    def f():
+        """
         >>> 1 + 2
         3
         >>> f()
         3
         >>> b
         3
-    """
-    def f():
+        """
         a = 1 + 2
         return a
+    
     b = 1 + 2
 
-The important thing to know here is that the doctest in ``__doc__`` will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
-
-Please also note that the docstring must be a unicode string. Otherwise, it will not be executed under Python 3.x.
+The important thing to know here is that the doctest will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
 
 Parse tree assertions
 ^^^^^^^^^^^^^^^^^^^^^
