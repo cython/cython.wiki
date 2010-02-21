@@ -13,7 +13,7 @@ The Cython project is strongly driven by interest and has a rather free and open
 
 In order try to keep the intervals between releases short, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
- 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but a trac ticket helps prevent valuable fixes from getting lost over time.
+ 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but opening a trac ticket right away helps prevent valuable fixes from getting lost in the shuffle.
 
  All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest __should__ also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
 
