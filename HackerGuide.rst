@@ -58,24 +58,23 @@ To get a general idea about the different code modules of the Cython compiler, y
 The test suite
 ^^^^^^^^^^^^^^
 
-A very good place to start understanding Cython is the [[test suite|http://hg.cython.org/cython-devel/file/tip/tests/|test suite]], which lives in the "tests" directory of the source repository.  The tests in runtests.py extend the [[unittest module|http://docs.python.org/lib/module-unittest.html|unittest module]] of Python.  It contains lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [[code coverage tool|http://nedbatchelder.com/code/modules/coverage.html|code coverage tool]] or debugger to see what happens. You run the test suite with this command:
+A very good place to start understanding Cython is the [[test suite|http://hg.cython.org/cython-devel/file/tip/tests/|test suite]], which lives in the "tests" directory of the source repository.  The tests (collected and run by runtests.py) extend the [[unittest module|http://docs.python.org/lib/module-unittest.html|unittest module]] of Python.  They contain lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [[code coverage tool|http://nedbatchelder.com/code/modules/coverage.html|code coverage tool]] or debugger to see what happens. You run the test suite with this command:
 
 ::
 
-    python runtests.py}}}
-    To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful hit to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests.
-    
+    python runtests.py
+
+To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful hit to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
 
 Tests
 ^^^^^
 
-    The test suite is split over three different directories:
-    
-     * compile: tests that are only compiled, not run
-     * errors:  tests that check for compile errors
-     * run:     tests that are compiled and run using doctest
-    A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
-    
+The test suite is split over three different directories:
+
+ * compile: tests that are only compiled, not run
+ * errors:  tests that check for compile errors
+ * run:     tests that are compiled and run using doctest
+A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
 
 ::
 
@@ -87,14 +86,16 @@ Tests
     2:13:Use spam() rather than spam(void) to declare a function with no arguments.
     """
 
-This is valid Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
+This is regular Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
 
-Runnable tests in the "tests/run/" directory start with a module docstring that contains a doctest, as the following example:
+Runnable tests in the "tests/run/" directory start use docstrings that contains doctests, as in the following example:
 
 ::
 
     def f():
         """
+        This doctest runs in Python:
+    
         >>> 1 + 2
         3
         >>> f()
@@ -102,8 +103,12 @@ Runnable tests in the "tests/run/" directory start with a module docstring that 
         >>> b
         3
         """
+        # this is code that Cython executes when the doctest calls the function:
+    
         a = 1 + 2
         return a
+    
+    # this is code that Cython executes at module initialisation time:
     
     b = 1 + 2
 
