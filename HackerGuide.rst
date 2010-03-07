@@ -88,13 +88,13 @@ A test consists of a .pyx file that Cython compiles, possibly accompanied by a c
 
 This is regular Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
 
-Runnable tests in the "tests/run/" directory start use docstrings that contains doctests, as in the following example:
+Runnable tests in the "tests/run/" directory use doctests, as in the following example:
 
 ::
 
     def f():
         """
-        This doctest runs in Python:
+        This doctest runs in plain Python:
     
         >>> 1 + 2
         3
