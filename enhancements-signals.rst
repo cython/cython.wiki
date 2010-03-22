@@ -12,6 +12,14 @@ and
 
 ::
 
+    @cython.signals.???
+    def foo(...):
+        ...
+
+and
+
+::
+
     with cython.signals.ensure_signals(condition=True):
        ...
 
