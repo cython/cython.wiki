@@ -12,7 +12,12 @@ and
 
 ::
 
-    with cython.signals.?:
+    with cython.signals.ensure_signals(condition=True):
+       ...
+
+::
+
+    with cython.signals.setup_signals(condition=True):
        ...
 
 ::
