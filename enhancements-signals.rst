@@ -1,4 +1,14 @@
 
+Enhancement proposal: Native C signal handling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Status**: Discussion on mailing list.
+
+It would be nice to do something like Sage's ``_sig_on/_sig_off``, though we can improve on that too (e.g. not require the user to remember to pair things up properly.
+
+Syntax
+^^^^^^
+
 ::
 
     cimport cython
