@@ -176,9 +176,6 @@ So Cython demands a pointer and then dereference it, which again gets its addres
 
 This applies to *return values* too. In C++ functions can return mutable references, so that i.e. ``f() = 4`` makes sense if ``f`` has return type ``int&``. Such functions would be treated as returning a pointer in Cython which allows dereffing it with ``[0]``. If such a pointer is assigned to another variable we must generate code to take the addresss.
 
-Namespaces
-^^^^^^^^^^
-
 ::
 
     cdef extern from "foo.h" namespace "Project::Foo":
@@ -216,3 +213,7 @@ Using the C++ syntax directly gives exactly the right expression power, however 
             Rectangle operator+(Rectangle)
             Coordinate& operator[](Corner corner) # & means result is assignable
 
+Exceptions
+^^^^^^^^^^
+
+Currently, we can translate (external) C++ exceptions into Python exceptions with the ``except +`` syntax. It may be nice to be able to raise and catch these things in Cython directly (perhaps using ``try...except``). Also, it could be good to provide proper cleanup when such exceptions are propagated (currently it's possible to leak references).
