@@ -67,6 +67,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 516 - Division Semantics|enhancements/division| CEP 516 - Division Semantics]] (Done)
  * [[ CEP 517 - Array type|enhancements/array| CEP 517 - Array type]] (Not voted for yet)
  * [[ CEP 518 - SIMD operations on Cython arrays|enhancements/simd| CEP 518 - SIMD operations on Cython arrays]] (Not voted for yet)
+ * [[ CEP 519 - Signal handling|enhancements/signals| CEP 519 - Signal handling]]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -100,7 +101,7 @@ Exploring new concepts
  * [[ Vtab optimizations|enhancements/vtab_optimizations | Vtab optimizations]]
 
  * [[ If and how to intregrate stuff from PEX|enhancements/pex| If and how to intregrate stuff from PEX]]
- * [[ CEP 201 - build system|enhancements/build| CEP 201 - build system]]
+ * [[ - build system|enhancements/build| - build system]]
 
  * [[ Parallel execution support|enhancements/parallel| Parallel execution support]]
  * OpenCL support (since cython compiles into c and OpenCL is a subset of c99)
