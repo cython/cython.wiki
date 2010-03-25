@@ -18,7 +18,8 @@ We have a file "a.h" with the following:
     {
     public:
         int getNumber();
-    private:
+        int something;
+    private
         int number;
     };
     
@@ -31,7 +32,7 @@ Now we want to use it in Cython. Just do:
     cdef extern from "a.h":
         cdef cppclass A:
             int getNumber()
-            int number
+            int something
 
 As you can see, we don't use "cdef" statement to declare the class attributes.
 
