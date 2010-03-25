@@ -98,24 +98,24 @@ cdef class A:
     cpdef foo(self, int i):
         print "Big" if i > 1000 else "Small"
 
-Also note that the cython module can be imported and used within the augmenting .pxd file.  This makes it possible to add types to a pure python file without changing the file itself.  For example, the following python file ``tot.py``:
+The special ``cython`` module can also be imported and used within the augmenting .pxd file.  This makes it possible to add types to a pure python file without changing the file itself.  For example, the following python file ``dostuff.py``:
  {{{
-def tot(n):
+def dostuff(n):
     t = 0
     for i in range(n):
         t += i
     return t
 
-could be augmented with the following .pxd file ``tot.pxd``
+could be augmented with the following .pxd file ``dostuff.pxd``
  {{{
 import cython
 
 @cython.locals(t = cython.int, i = cython.int)
-cpdef int tot(int n)
+cpdef int dostuff(int n)
 
-Besides the locals decorator, the declare function can also be used to add types to global variables in the augmenting .pxd file.
+Besides the ``cython.locals`` decorator, the ``cython.declare()`` function can also be used to add types to global variables in the augmenting .pxd file.
 
-The locals decorator can not be used in an augmenting .pxd file for python functions that can't be cython cdef functions (if they have *args for instance) even though the locals decorator would work in the original .py file in that case.
+Note that normal Python (``def``) functions cannot be declared in .pxd files, so it is currently impossible to override the types of Python functions in .pxd files if they use ``*args`` or ``**kwargs`` in their signature, for instance.
 
 Types
 ^^^^^
