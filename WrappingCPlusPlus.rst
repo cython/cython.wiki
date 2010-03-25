@@ -1,6 +1,6 @@
 
-Wrapping C++ Classes in Pyrex/Cython
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Wrapping C++ Classes in Cython
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ----
 
@@ -9,9 +9,9 @@ Overview
 
 This page aims to get you quickly up to speed so you can wrap C++ interfaces with a minimum of pain and 'surprises'.
 
-In the past, Pyrex only supported wrapping of C APIs, and not C++. To wrap C++, one had to write a pure-C shim, containing functions for constructors/destructors and method invocations. Object pointers were passed around as opaque void pointers, and cast to/from object pointers as needed. This approach did work, but it got awfully messy and error-prone when trying to wrap APIs with large class hierarchies and lots of inheritance.
+In the past, Pyrex (and later, Cython) only supported wrapping of C APIs, and not C++. To wrap C++, one had to write a pure-C shim, containing functions for constructors/destructors and method invocations. Object pointers were passed around as opaque void pointers, and cast to/from object pointers as needed. This approach did work, but it got awfully messy and error-prone when trying to wrap APIs with large class hierarchies and lots of inheritance. Later versions of Pyrex and Cython simplified this somewhat by allowing textual definitions that would get generated literally into the output sources. This was still error prone but was at least capable of interfacing with a lot of existing code through a somewhat self-contained declaration.
 
-These days, though, Pyrex offers an adequate bare minimum of C++ support, which Cython has inherited. The approach described in this document will help you wrap a lot of C++ code with only moderate effort. There are some limitations, which we will discuss at the end of the document.
+Since then, a lot of work went into improving Cython and starting with version 0.13, it offers heavily extended support for C++ code in 'real' language syntax. The approach described in this document will help you wrap a lot of C++ code with only little effort. Due to the vast landscape that C++ considers valid syntax, there are still some limitations, which we will discuss at the end of the document.
 
 ----
 
@@ -51,7 +51,7 @@ This is pretty dumb, but should suffice to demonstrate the steps involved. An im
 Specify C++ language in setup.py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Pyrex/Cython ``setup.py`` scripts, one normally instantiates an ``Extension`` object. To make Pyrex/Cython generate and compile a C++ source, you just need to add a keyword to your ``Extension`` construction statement, as in:
+In Cython ``setup.py`` scripts, one normally instantiates an ``Extension`` object. To make Cython generate and compile a C++ source, you just need to add a keyword to your ``Extension`` construction statement, as in:
 
 ::
 
@@ -65,7 +65,7 @@ In Pyrex/Cython ``setup.py`` scripts, one normally instantiates an ``Extension``
         cmdclass = {'build_ext': build_ext}
         )
 
-With the ``language="c++"`` keyword, Pyrex/Cython distutils will generate a C++ file.
+With the ``language="c++"`` keyword, Cython distutils will generate a C++ file.
 
 ----
 
@@ -83,7 +83,7 @@ This will make the C++ class def for ``Rectangle`` available.
 Declare class with "cdef cppclass"
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class def from ``Rectangle.h`` and adjust for Pyrex/Cython syntax, so now it becomes:
+Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class def from ``Rectangle.h`` and adjust for Cython syntax, so now it becomes:
 
 ::
 
@@ -135,7 +135,7 @@ Note that, like C++, if the class has only one constructor and it is a default o
 Caveats and Limitations
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-In this document, we have discussed a relatively straightforward way of wrapping C++ classes with Pyrex/Cython. However, there are some limitations in this approach, some of which could be overcome with clever workarounds (anyone here want to share some?), but some of which will require new features in Pyrex/Cython.
+In this document, we have discussed a relatively straightforward way of wrapping C++ classes with Cython. However, there are some limitations in this approach, some of which could be overcome with clever workarounds (anyone here want to share some?), but some of which will require new features in Cython.
 
 The major limitations I'm most immediately aware of (and there will be many more) include:
 
@@ -147,7 +147,7 @@ Presently, it's not easy to overload methods or constructors, but there may be a
 Access to C-only functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Whenever generating C++ code, Pyrex/Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Pyrex/Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
+Whenever generating C++ code, Cython generates declarations of and calls to functions assuming these functions are C++ (ie, not declared as ``extern "C" {...} ``. This is ok if the C functions have C++ entry points, but if they're C only, you will hit a roadblock. If you have a C++ Cython module needing to make calls to pure-C functions, you will need to write a small C++ shim module which:
 
  * includes the needed C headers in an ``extern "C"`` block
  * contains minimal forwarding functions in C++, each of which calls the respective pure-C function
@@ -165,7 +165,7 @@ If you have a class ``Foo`` with a child class ``Bar``, and ``Foo`` has a method
             def myfunc(self):
                 ...
                 b.fred()   # wrong, won't work
-                (<Foo *>(self.b)).fred() # should work, Pyrex now thinks it's a 'Foo'
+                (<Foo *>(self.b)).fred() # should work, Cython now thinks it's a 'Foo'
 
 It might take some experimenting by others (you?) to find the most elegant ways of handling this issue.
 
@@ -175,7 +175,7 @@ Advanced C++ features
 Exceptions
 ^^^^^^^^^^
 
-Cython cannot throw C++ exceptions, or catch them with a try-except statement,
+Cython cannot raise C++ exceptions, or catch them with a try-except statement,
 but it is possible to declare a function as potentially raising an C++ exception and converting
 it into a Python exception. For example,
 
