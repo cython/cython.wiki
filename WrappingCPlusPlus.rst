@@ -19,10 +19,9 @@ Procedure Overview
 ^^^^^^^^^^^^^^^^^^
 
  * Specify C++ language in ``setup.py`` script
- * Create ``cdef extern from`` blocks and declare classes as ``ctypedef struct`` blocks
- * Create constructors and destructors
- * Add class methods as function pointers
- * Create Pyrex wrapper class
+ * Create ``cdef extern from`` blocks with the optional ``namespace`` (if exists) and the namespace name as string
+ * Declare classes as ``cdef cppclass`` blocks
+ * Declare public attributes (variables, methods and constructors)
 ----
 
 An example C++ API
@@ -32,16 +31,18 @@ Here is a tiny C++ API which we will use as an example throughout this document.
 
 ::
 
-    class Rectangle {
-    public:
-      int x0, y0, x1, y1;
-      Rectangle(int x0, int y0, int x1, int y1);
-      ~Rectangle();
-      int getLength();
-      int getHeight();
-      int getArea();
-      void move(int dx, int dy);
-    };
+    namespace shapes {
+      class Rectangle {
+      public:
+        int x0, y0, x1, y1;
+        Rectangle(int x0, int y0, int x1, int y1);
+        ~Rectangle();
+        int getLength();
+        int getHeight();
+        int getArea();
+        void move(int dx, int dy);
+      };
+    }
 
 This is pretty dumb, but should suffice to demonstrate the steps involved. An implementation is needed as well to test it out.
 
@@ -75,11 +76,11 @@ The procedure for wrapping a C++ class is quite similar to that for wrapping nor
 
 ::
 
-    cdef extern from "Rectangle.h":
+    cdef extern from "Rectangle.h" namespace "shapes":
 
 This will make the C++ class def for ``Rectangle`` available.
 
-Declare class as a ctypedef struct
+Declare class with "cdef cppclass"
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class def from ``Rectangle.h`` and adjust for Pyrex/Cython syntax, so now it becomes:
@@ -87,89 +88,47 @@ Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy
 ::
 
     cdef extern from "Rectangle.h":
-        # known in Pyrex/Cython namespace as 'c_Rectangle' but in C++ as 'Rectangle'
-        ctypedef struct c_Rectangle "Rectangle":
-            int x0, y0, x1, y1
+        cdef cppclass Rectangle:
 
-We don't have any way of accessing the constructor/destructor or methods, but we'll cover this now.
+Add public attributes
+^^^^^^^^^^^^^^^^^^^^^
 
-Add constructors and destructors
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-We now need to expose a constructor and destructor into the Pyrex/Cython namespace. Again, we'll be using C name specifications:
+We now need to declare the attributes for use on Cython:
 
 ::
 
     cdef extern from "Rectangle.h":
-        ctypedef struct c_Rectangle "Rectangle":
-            int x0, y0, x1, y1
-        c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
-        void del_Rectangle "delete" (c_Rectangle *rect)
-
-Add class methods
-^^^^^^^^^^^^^^^^^
-
-Now, let's add the class methods. You can circumvent Pyrex/Cython syntax limitations by declaring these as function pointers. Recall that in the C++ class we have:
-
-::
-
-      int getLength();
-      int getHeight();
-      int getArea();
-      void move(int dx, int dy);
-
-So if we convert each of these to function pointers and stick them in our extern block, we now get:
-
-::
-
-    cdef extern from "Rectangle.h":
-        ctypedef struct c_Rectangle "Rectangle":
+        cdef cppclass Rectangle:
+            Rectangle(int, int, int, int)
             int x0, y0, x1, y1
             int getLength()
             int getHeight()
             int getArea()
-            void move(int dx, int dy)
-        c_Rectangle *new_Rectangle "new Rectangle" (int x0, int y0, int x1, int y1)
-        void del_Rectangle "delete" (c_Rectangle *rect)
+            void move(int, int)
 
-This will fool Pyrex/Cython into generating C++ method calls even though Pyrex/Cython is mostly oblivious to C++.
+Declare a var with the wrapped C++ class
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Pyrex you must explicitly declare these as function pointers, i.e. ``(int *getArea)()``.
-
-----
-
-Create Pyrex wrapper class
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-At this point, we have exposed into our pyx file's namespace a struct which gives us access to the interface of a C++ ``Rectangle`` type. Now, we need to make this accessible from external Python code (which is our whole point).
-
-Common programming practice is to create a Pyrex/Cython extension type which holds a C++ instance pointer as an attribute ``thisptr``, and create a bunch of forwarding methods. So we can implement the Python extension type as:
+Now, we use "cdef" to declare a var of the class with the know C++ "new" statement
 
 ::
 
-    cdef class Rectangle:
-        cdef c_Rectangle *thisptr      # hold a C++ instance which we're wrapping
-        def __cinit__(self, int x0, int y0, int x1, int y1):
-            self.thisptr = new_Rectangle(x0, y0, x1, y1)
-        def __dealloc__(self):
-            del_Rectangle(self.thisptr)
-        def getLength(self):
-            return self.thisptr.getLength()
-        def getHeight(self):
-            return self.thisptr.getHeight()
-        def getArea(self):
-            return self.thisptr.getArea()
-        def move(self, dx, dy):
-            self.thisptr.move(dx, dy)
+    cdef Rectangle *rec = new Rectangle(1, 2, 3, 4)
+    cdef int recLength = rec.getLength()
+    ...
+    del rec #delete heap allocated object
 
-And there we have it. From a Python perspective, this extension type will look and feel just like a natively defined ``Rectangle`` class. If you want to give attribute access, you could just implement some properties:
+It's also possible to declare a stack allocated object, but it's necessary to have a "default" constructor
 
 ::
 
-        property x0:
-            def __get__(self): return self.thisptr.x0
-            def __set__(self, x0): self.thisptr.x0 = x0
-        ...
+    cdef extern from "Foo.h":
+        cdef cppclass Foo:
+            Foo()
+    
+    cdef Foo foo
+
+Note that, like C++, if the class has only one constructor and it is a default one, it's note necessary to declare it.
 
 ----
 
@@ -300,4 +259,4 @@ A great many existing C++ classes can be wrapped using these techniques, in a wa
 
 If you do have any problems, I'd be happy to hear from you: rebirth_REMOVETHISPART@orcon.net.nz
 
-The full examples used on this page are [attachment:Setup.py], [attachment:cpp_rect.cpp], [attachment:cpp_rect.h], and [attachment:rectangle.pyx].
+The full examples used on this page are [[attachment:Setup.py]], [[attachment:cpp_rect.cpp]], [[attachment:cpp_rect.h]], and [[attachment:rectangle.pyx]].
