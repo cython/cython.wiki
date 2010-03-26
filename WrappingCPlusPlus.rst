@@ -78,7 +78,7 @@ The procedure for wrapping a C++ class is quite similar to that for wrapping nor
 
     cdef extern from "Rectangle.h" namespace "shapes":
 
-This will make the C++ class def for ``Rectangle`` available.
+This will make the C++ class definition for ``Rectangle`` available by including its header file.
 
 Declare class with ``cdef cppclass``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
