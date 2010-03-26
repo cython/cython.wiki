@@ -80,14 +80,14 @@ The procedure for wrapping a C++ class is quite similar to that for wrapping nor
 
 This will make the C++ class definition for ``Rectangle`` available by including its header file.
 
-Declare class with ``cdef cppclass``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Declare class with cdef cppclass
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class def from ``Rectangle.h`` and adjust for Cython syntax, so now it becomes:
+Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class name from ``Rectangle.h`` and adjust for Cython syntax, so now it becomes:
 
 ::
 
-    cdef extern from "Rectangle.h":
+    cdef extern from "Rectangle.h" namespace "shapes":
         cdef cppclass Rectangle:
 
 Add public attributes
@@ -97,7 +97,7 @@ We now need to declare the attributes for use on Cython:
 
 ::
 
-    cdef extern from "Rectangle.h":
+    cdef extern from "Rectangle.h" namespace "shapes":
         cdef cppclass Rectangle:
             Rectangle(int, int, int, int)
             int x0, y0, x1, y1
@@ -128,7 +128,7 @@ It's also possible to declare a stack allocated object, but it's necessary to ha
     
     cdef Foo foo
 
-Note that, like C++, if the class has only one constructor and it is a default one, it's note necessary to declare it.
+Note that, like C++, if the class has only one constructor and it is a default one, it's not necessary to declare it.
 
 Overloading
 ^^^^^^^^^^^
@@ -209,7 +209,7 @@ Cython uses a bracket syntax for templating. A simple example for wrapping C++ v
     
     del v
 
-Multiple templates may be define just using ',', like ``[T, U, V]`` and ``[int, bool, char]``.
+Multiple template parameters can be defined as a list, such as ``[T, U, V]`` or ``[int, bool, char]``.
 ----
 
 Caveats and Limitations
