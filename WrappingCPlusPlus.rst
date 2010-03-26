@@ -80,8 +80,8 @@ The procedure for wrapping a C++ class is quite similar to that for wrapping nor
 
 This will make the C++ class def for ``Rectangle`` available.
 
-Declare class with "cdef cppclass"
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Declare class with ``cdef cppclass``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Now, let's add the ``Rectangle`` class to this ``extern from`` block - just copy the class def from ``Rectangle.h`` and adjust for Cython syntax, so now it becomes:
 
@@ -109,7 +109,7 @@ We now need to declare the attributes for use on Cython:
 Declare a var with the wrapped C++ class
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Now, we use "cdef" to declare a var of the class with the know C++ "new" statement
+Now, we use ``cdef`` to declare a var of the class with the know C++ ``new`` statement
 
 ::
 
@@ -130,6 +130,86 @@ It's also possible to declare a stack allocated object, but it's necessary to ha
 
 Note that, like C++, if the class has only one constructor and it is a default one, it's note necessary to declare it.
 
+Overloading
+^^^^^^^^^^^
+
+Overloading is very simple. Just declare the method with different parameters and use any of them.
+
+::
+
+    cdef extern from "Foo.h":
+        cdef cppclass Foo:
+            Foo(int)
+            Foo(bool)
+            Foo(int, bool)
+            Foo(int, int)
+
+Overloading operators
+^^^^^^^^^^^^^^^^^^^^^
+
+Cython uses C++  for overloading operators.
+
+::
+
+    cdef extern from "foo.h":
+        cdef cppclass Foo:
+            Foo()
+            Foo* operator+(Foo*)
+            Foo* operator-(Foo)
+            int operator*(Foo*)
+            int operator/(int)
+    
+    cdef Foo* foo = new Foo()
+    cdef int x
+    
+    cdef Foo* foo2 = foo[0] + foo
+    foo2 = foo[0] - foo[0]
+    
+    x = foo[0] * foo2
+    x = foo[0] / 1
+    
+    cdef Foo f
+    foo = f + &f
+    foo2 = f - f
+    
+    del foo, foo2
+
+Templates
+^^^^^^^^^
+
+Cython uses a bracket syntax for templating. A simple example for wrapping C++ vector:
+
+::
+
+    from cython.operator cimport dereference as deref, preincrement as inc #dereference and increment operators
+    
+    cdef extern from "<vector>" namespace "std":
+        cdef cppclass vector[T]:
+            cdef cppclass iterator:
+                T operator*()
+                iterator operator++()
+                bint operator==(iterator)
+                bint operator!=(iterator)
+            vector()
+            void push_back(T&)
+            T& operator[](int)
+            T& at(int)
+            iterator begin()
+            iterator end()
+    
+    cdef vector[int] *v = new vector[int]()
+    cdef int i
+    for i in range(10):
+        v.push_back(i)
+    
+    cdef vector[int].iterator it = v.begin()
+    while it != v.end():
+        print deref(it)
+        inc(it)
+    
+    del v
+
+Multiple templates may be define just using ',', like ``[T, U, V]`` and ``[int, bool, char]``.
 ----
 
 Caveats and Limitations
@@ -138,11 +218,6 @@ Caveats and Limitations
 In this document, we have discussed a relatively straightforward way of wrapping C++ classes with Cython. However, there are some limitations in this approach, some of which could be overcome with clever workarounds (anyone here want to share some?), but some of which will require new features in Cython.
 
 The major limitations I'm most immediately aware of (and there will be many more) include:
-
-Overloading
-^^^^^^^^^^^
-
-Presently, it's not easy to overload methods or constructors, but there may be a workaround if you try some creative C name specifications
 
 Access to C-only functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -198,52 +273,6 @@ This will catch any C++ error and raise a Python MemoryError in its place. (Any 
         cdef int something_dangerous() except +raise_py_error
 
 If ``something_dangerous`` raises a C++ exception then ``raise_py_error`` will be called, which allows one to do custom C++ to Python error "translations." If ``raise_py_error`` does not actually raise an exception a RuntimeError will be raised.
-
-Templates
-^^^^^^^^^
-
-Cython does not natively understand C++ templates but we can put them to use in some way. As an example consider an STL vector of C ints:
-
-::
-
-    cdef extern from "some .h file which includes <vector>":
-        ctypedef struct intvec "std::vector<unsigned int>":
-            void (* push_back)(int elem)
-        intvec intvec_factory "std::vector<unsigned int>"(int len)
-
-now we can use the vector like this:
-
-::
-
-    cdef intvec v = intvec_factory(2)
-    v.push_back(2)
-
-Overloading
-^^^^^^^^^^^
-
-To support function overloading simply add a different alias to each signature, so if you have e.g.
-
-::
-
-    int foo(int a);
-    int foo(int a, int b);
-
-in your C++ header then interface it like this in your
-
-::
-
-    int fooi "foo"(int)
-    int fooii "foo"(int, int)
-
-Operators
-^^^^^^^^^
-
-Some operators (e.g. +,-,...) can be accessed from Cython like this:
-
-::
-
-    ctypedef struct c_Rectangle "Rectangle":
-       c_Rectangle add "operator+"(c_Rectangle right)
 
 Declaring/Using References
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
