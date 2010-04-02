@@ -106,3 +106,49 @@ Procedure:
 
  Note::
        libpython25.a is ALREADY present in the Python 2.5 distribution, so you shouldn't need this procedure.
+
+MinGW + NumPy + pyximport at runtime
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Setting all the environment variables necessary to use Cython with NumPy and MinGW at runtime is a handy alternative to having to instruct your users to muck around with setting their ``PATH`` and editing ``distutils.cfg`` manually.  In other words, you'll be less likely to hear your users complain about the ``Unable to find vcvarsall.bat`` error.
+
+Here is one way to do it:
+
+::
+
+    import os
+    import numpy
+    import pyximport
+    
+    if os.name == 'nt':
+        if os.environ.has_key('CPATH'):
+            os.environ['CPATH'] = os.environ['CPATH'] + numpy.get_include()
+        else:
+            os.environ['CPATH'] = numpy.get_include()
+    
+        # XXX: we're assuming that MinGW is installed in C:\MinGW (default)
+        if os.environ.has_key('PATH'):
+            os.environ['PATH'] = os.environ['PATH'] + ';C:\MinGW\bin'
+        else:
+            os.environ['PATH'] = 'C:\MinGW\bin'
+    
+        mingw_setup_args = { 'options': { 'build_ext': { 'compiler': 'mingw32' } } }
+        pyximport.install(setup_args=mingw_setup_args)
+    
+    elif os.name == 'posix':
+        if os.environ.has_key('CFLAGS'):
+            os.environ['CFLAGS'] = os.environ['CFLAGS'] + ' -I' + numpy.get_include()
+        else:
+            os.environ['CFLAGS'] = ' -I' + numpy.get_include()
+    
+        pyximport.install()
+    
+
+I have this in a module that I call cython.py.  Then, in other modules, I can do the following:
+
+::
+
+    import cython
+    import mycythonmodule
+
+where ``mycythonmodule.pyx`` is a Cython module.
