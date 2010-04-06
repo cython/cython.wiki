@@ -212,12 +212,12 @@ Thanks!
 
 Thanks for the encouragement and suggestion from the Cython community, especially Craig Citro, Stefan Behnel, Robert Bradshaw, Dag Sverre Seljebotn and Ondrej Certik!
 
-1http://wiki.cython.org/pure
+http://wiki.cython.org/pure
 
-2http://codespeak.net/pipermail/cython-dev/2008-November/002925.html
+http://codespeak.net/pipermail/cython-dev/2008-November/002925.html
 
 <<Anchor(3)>> http://trac.cython.org/cython_trac/ticket/399
 
 <<Anchor(4)>> http://trac.cython.org/cython_trac/ticket/422
 
-5PEP 3107. http://www.python.org/dev/peps/pep-3107/
+PEP 3107. http://www.python.org/dev/peps/pep-3107/
