@@ -26,23 +26,26 @@ Fix Python 3 related bugs
 
 Regarding Python 3 support, currently Cython has the following minor flaws: (Cython trac ticket number is noted in the bracket accordingly)
 
-Need a ``cython3`` command, and corresponding directives for Python 3
-    * Cython need this to know it is parsing Python 3 code or Python 2 code, as there ambiguous exists (eg. ``print()`` )
+* Need a ``cython3`` command, and corresponding directives for Python 3
+  Cython need this to know it is parsing Python 3 code or Python 2 code, as ambiguous exists (eg. ``print()`` )
 
-Support for exception chaining (#423)
-    * Both the syntax and the behavior should be supported.
+* Support for exception chaining (#423)
 
-  * Change of scoping for catch exception in Python 3
-  * Emulate Python 3 ``print()`` for Python <2.6 (#69)
-Support 'nonlocal' and the behavior (#490)
-    * With upcoming closure support in Cython, this could be implemented.
+* Both the syntax and the behavior should be supported.
 
-  * ``with`` with multiple managers (#487)
-Proper binding behavior for list comprehension (#465)
-    * The variable binding behavior should conform with Python 3.
+* Change of scoping for catch exception in Python 3
 
-  * ``from __future__ import division`` is not respected by C int (#259)
-  * support for Ellipsis ('...') (#488)
+* Emulate Python 3 ``print()`` for Python <2.6 (#69)
+
+* Support 'nonlocal' and the behavior (#490)
+  With upcoming closure support in Cython, this could be implemented.
+
+* ``with`` with multiple managers (#487)
+* Proper binding behavior for list comprehension (#465)
+* The variable binding behavior should conform with Python 3.
+
+* ``from __future__ import division`` is not respected by C int (#259)
+* support for Ellipsis ('...') (#488)
 
 Besides the above listed flaws, any Python 3 related bug emerged during the project will be also get fixed.
 
