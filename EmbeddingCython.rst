@@ -7,7 +7,7 @@ Typically Cython is used to create extension modules for use from Python program
 Background
 ^^^^^^^^^^
 
- * See also [[this|http://thread.gmane.org/gmane.comp.python.cython.devel/669|this]] email thread, and also more [[embedding discussion here|http://thread.gmane.org/gmane.comp.python.cython.devel/5512/focus=5517|embedding discussion here]] and a [[script|http://github.com/MarkLodato/cython_freeze/tree/master|script]] to "freeze" Cython modules (like Python freeze).
+ * See also [[this|http://thread.gmane.org/gmane.comp.python.cython.devel/669|this]] email thread, and also more [[embedding discussion here|http://thread.gmane.org/gmane.comp.python.cython.devel/5512/focus=5517|embedding discussion here]] and a [[http://hg.cython.org/cython/file/8bff3332e34f/bin/cython_freeze]] to "freeze" Cython modules (like Python freeze).
 
  * This page is derived from [[David McNab's|http://www.freenet.org.nz/python/embeddingpyrex/|David McNab's]] idea for embedding Pyrex.  The concepts there have been implemented in the ``--embed`` flag for Python.
 
