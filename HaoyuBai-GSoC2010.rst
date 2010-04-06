@@ -26,26 +26,26 @@ Fix Python 3 related bugs
 
 Regarding Python 3 support, currently Cython has the following minor flaws: (Cython trac ticket number is noted in the bracket accordingly)
 
-* Need a ``cython3`` command, and corresponding directives for Python 3
-  Cython need this to know it is parsing Python 3 code or Python 2 code, as ambiguous exists (eg. ``print()`` )
+  * Need a ``cython3`` command, and corresponding directives for Python 3
+    Cython need this to know it is parsing Python 3 code or Python 2 code, as ambiguous exists (eg. ``print()`` )
 
-* Support for exception chaining (#423)
+  * Support for exception chaining (#423)
 
-* Both the syntax and the behavior should be supported.
+  * Both the syntax and the behavior should be supported.
 
-* Change of scoping for catch exception in Python 3
+  * Change of scoping for catch exception in Python 3
 
-* Emulate Python 3 ``print()`` for Python <2.6 (#69)
+  * Emulate Python 3 ``print()`` for Python <2.6 (#69)
 
-* Support 'nonlocal' and the behavior (#490)
-  With upcoming closure support in Cython, this could be implemented.
+  * Support 'nonlocal' and the behavior (#490)
+    With upcoming closure support in Cython, this could be implemented.
 
-* ``with`` with multiple managers (#487)
-* Proper binding behavior for list comprehension (#465)
-* The variable binding behavior should conform with Python 3.
+  * ``with`` with multiple managers (#487)
+  * Proper binding behavior for list comprehension (#465)
+  * The variable binding behavior should conform with Python 3.
 
-* ``from __future__ import division`` is not respected by C int (#259)
-* support for Ellipsis ('...') (#488)
+  * ``from __future__ import division`` is not respected by C int (#259)
+  * support for Ellipsis ('...') (#488)
 
 Besides the above listed flaws, any Python 3 related bug emerged during the project will be also get fixed.
 
@@ -150,11 +150,13 @@ Clear the minor issues related to Python 3 (3 weeks)
     * Support ``nonlocal`` keyword (#490)
     * ``with`` with multiple managers (#487)
     * ``from __future__ import division`` is not respected by C int (#259)
- These are relative easy but important tickets. Get them done earlier could improve my understanding of Cython.
+    These are relative easy but important tickets. Get them done earlier could improve my understanding of Cython.
+
   * Week 2:
     * Add a ``cython3`` command, and corresponding directives for Python 3
     * Support for exception chaining (#423)
     * Change of scoping for catch exception in Python 3
+
   * Week 3:
     * Proper binding behavior for list comprehension (#465)
     * Support for Ellipsis ('...') (#488)
@@ -164,15 +166,19 @@ Function annotation support (3 weeks)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
   * Week 4: Export the __annotations__ slot via C-API PyFunction_SetAnnotations()
- Currently the annotation information is parsed and saved in the Cython parse tree, but code need to be written to propagate them to the generated extension module.
+    Currently the annotation information is parsed and saved in the Cython parse tree, but code need to be written to propagate them to the generated extension module.
+
   * Week 5: Write tests and code for using annotation to declare type of argument and return value
+
   * Week 6: Write code and document for annotation support
 
 Enhancement of the decorator support (3 weeks)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
   * Week 7: Write test cases for decorator support, and write tests to assure the namespace of the ``cython`` module is compatible between pure Python and Cython. Then start coding.
+
   * Week 8: Coding for decorator support
+
   * Week 9: Get pure Python mode fully documented
 
 Final clean up (1 week)
