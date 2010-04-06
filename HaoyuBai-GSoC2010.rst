@@ -187,7 +187,7 @@ I am a graduate student currently study in National University of Singapore. I h
 
 I like the idea of Cython that write program as fast as in C using the lovely Python language. So I'd like to push the compatibility and convenience of using Cython with Python 3. Hopefully one day we can compile every piece of Python code and gain amazing speedup!
 
-To understand Cython codebase, I started to fix some easy Cython bugs. Two patches produced so far 3 4. The code of Cython is very clear and nice for me to understand. It really demonstrates the power of Python.
+To understand Cython codebase, I started to fix some easy Cython bugs. Two patches produced so far [[#3]] [[#4]]. The code of Cython is very clear and nice for me to understand. It really demonstrates the power of Python.
 
 Contact Info
 ^^^^^^^^^^^^
@@ -207,8 +207,8 @@ Thanks for the encouragement and suggestion from the Cython community, especiall
 
 2http://codespeak.net/pipermail/cython-dev/2008-November/002925.html
 
-3http://trac.cython.org/cython_trac/ticket/399
+<<Anchor(3)>> http://trac.cython.org/cython_trac/ticket/399
 
-4http://trac.cython.org/cython_trac/ticket/422
+<<Anchor(4)>> http://trac.cython.org/cython_trac/ticket/422
 
 5PEP 3107. http://www.python.org/dev/peps/pep-3107/
