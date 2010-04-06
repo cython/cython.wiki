@@ -63,7 +63,7 @@ Cython supports a pure Python mode 1 that can compile Python code, meanwhile kee
         another_var = cython.declare(cython.int)
         ...
 
-Now with Python 3 function annotation 5, myfunc could be declared in a more convenient way:
+Now with Python 3 function annotation, myfunc could be declared in a more convenient way:
 
 ::
 
