@@ -126,11 +126,11 @@ Put them together, we could have a complete example for the features will be imp
     class Foo:
         @cfunc
         @C.locals(a=C.int, b=C.double)
-        def __init__(self):
+        def bar(self):
             ...
     
         @ccall
-        def bar(self, x:C.p_char):
+        def bar2(self, x:C.p_char):
             y = C.declare(C.p_char)
             ...
 
