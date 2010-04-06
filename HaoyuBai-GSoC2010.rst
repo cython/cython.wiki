@@ -165,7 +165,7 @@ Clear the minor issues related to Python 3 (3 weeks)
 Function annotation support (3 weeks)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-  * Week 4: Export the __annotations__ slot via C-API PyFunction_SetAnnotations()
+  * Week 4: Export the ``__annotations__`` slot via ``C-API PyFunction_SetAnnotations()``
     Currently the annotation information is parsed and saved in the Cython parse tree, but code need to be written to propagate them to the generated extension module.
 
   * Week 5: Write tests and code for using annotation to declare type of argument and return value
