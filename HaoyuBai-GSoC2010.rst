@@ -30,7 +30,7 @@ Regarding Python 3 support, currently Cython has the following minor flaws: (lin
 
   * Need a ``cython3`` command, and corresponding directives for Python 3. Cython needs this to know it is parsing Python 3 code or Python 2 code, as ambiguities exist (e.g., ``print()``).
   * Support for exception chaining as defined in [[ PEP 3134|http://www.python.org/dev/peps/pep-3134/ | PEP 3134]] ([[#423|http://trac.cython.org/cython_trac/ticket/423|#423]])
-  * Change of scoping for catching exceptions in Python 3 according to the semantic changes descirbed in [[ PEP 3110|http://www.python.org/dev/peps/pep-3110/| PEP 3110]].
+  * Change of scoping for catching exceptions in Python 3 according to the semantic changes described in [[ PEP 3110|http://www.python.org/dev/peps/pep-3110/| PEP 3110]].
   * Emulate Python 3 ``print()`` for Python versions ``< 2.6`` ([[#69|http://trac.cython.org/cython_trac/ticket/69|#69]])
   * Support the 'nonlocal' keyword and the corresponding behavior ([[#490|http://trac.cython.org/cython_trac/ticket/490|#490]]). The imminent closure support in Cython makes implementing this much more feasible.
   * 'with' statement with multiple managers ([[#487|http://trac.cython.org/cython_trac/ticket/487|#487]])
