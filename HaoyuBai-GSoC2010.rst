@@ -1,3 +1,5 @@
+#pragma section-numbers on
+
 ~+Cython and Python 3+~
 
 <<TableOfContents(2)>>
@@ -26,7 +28,7 @@ Fix Python 3 related bugs
 
 Regarding Python 3 support, currently Cython has the following minor flaws: (links in parentheses are to existing Cython trac tickets)
 
-  * Need a ``cython3`` command, and corresponding directives for Python 3. Cython needs this to know it is parsing Python 3 code or Python 2 code, as ambiguities exist (e.g., ``print()``).
+  * Need a ``cython3`` command, and corresponding directives for Python 3. Cython needs this to know it is parsing Python 3 code or Python 2 code, as ambiguities exist (e.g., ``print()``, ``__future__`` directives).
   * Support for exception chaining as defined in [[ PEP 3134|http://www.python.org/dev/peps/pep-3134/ | PEP 3134]] ([[#423|http://trac.cython.org/cython_trac/ticket/423|#423]])
   * Change of scoping for catching exceptions in Python 3 according to the semantic changes described in [[ PEP 3110|http://www.python.org/dev/peps/pep-3110/| PEP 3110]].
   * Emulate Python 3 ``print()`` for Python versions ``< 2.6`` ([[#69|http://trac.cython.org/cython_trac/ticket/69|#69]])
