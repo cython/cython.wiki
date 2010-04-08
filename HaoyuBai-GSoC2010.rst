@@ -1,6 +1,4 @@
-
-Cython and Python 3
-^^^^^^^^^^^^^^^^^^^
+~+Cython and Python 3+~
 
 <<TableOfContents(2)>>
 
