@@ -163,3 +163,18 @@ Cons:
  * Working control flow analysis in the compiler would make such an annotation less interesting, as the compiler could then see where potential None values can make operations unsafe and generate a None check in those places. It cannot replace the use case of an initial None check, though, as the usage of the value can well appear within a loop, where a None check can induce a serious performance impact.
 
  * Passing None for a builtin type cannot currently lead to a crash, so this may not be worth breaking existing code.
+
+Open Issues
+^^^^^^^^^^^
+
+ * It is currently unclear what the semantics of the builtin type 'object' should be. Should the following be allowed?
+
+   {{{
+   def func(object o not None):
+       ...
+   }}}
+   If so, this would suggest that the following also be allowed:
+   {{{
+   def func(o not None):
+       ...
+   }}}
