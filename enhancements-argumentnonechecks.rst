@@ -1,0 +1,129 @@
+
+CEP 520: None checks for extension type arguments in functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Currently, Cython allows users to annotate typed Python function arguments with a "not None" syntax, as in
+
+::
+
+    def func(MyExtType ext not None):
+        return ext.some_c_method()
+
+In the above example, a None check is required to prevent a crash when accessing the C-level method.
+
+This CEP proposes to
+
+a) replace the "not None" annotation that forbids None values with an "or None" annotation that allows them, for example:
+
+  {{{
+  def func(MyExtType ext or None):
+      if ext is None:
+          doSomethingElse()
+      else:
+          ext.some_c_method()
+  }}}
+
+b) change the default behaviour of extension type arguments in functions to __reject__ the value None and raise a ``TypeError`` for it.
+
+Background
+^^^^^^^^^^
+
+1) In version 0.9.9, Pyrex has shifted from a negative "not None" annotation to a positive "or None" annotation for function arguments.
+
+2) In wrapper code, it is extremely common to pass extension type proxies into functions or methods. None of them must ever be None, so users are required to make sure the either check the input value themselves or add the "not None" annotation. This is very easy to forget and leads to crash bugs.
+
+3) Especially for new users, it is extremely easy to miss the fact that an extension type argument allows None as a value, so it is easy to write code that crashes on None input.
+
+Proposal
+^^^^^^^^
+
+The CEP proposes to replace the "not None" annotation by a reversed "or None" annotation, and to change the default behaviour from accepting None as a value for extension type arguments to rejecting it.
+
+* Example 1:
+  {{{
+  def func(MyExtType ext not None):
+      return ext.some_c_method()
+  }}}
+  would become
+  {{{
+  def func(MyExtType ext):
+      return ext.some_c_method()
+  }}}
+
+* Example 2:
+  {{{
+  def func(MyExtType ext):
+      if ext is None:
+          doSomethingElse()
+      else:
+          ext.some_c_method()
+  }}}
+  would become
+  {{{
+  def func(MyExtType ext or None):
+      if ext is None:
+          doSomethingElse()
+      else:
+          ext.some_c_method()
+  }}}
+
+* Example 3:
+  {{{
+  def func(MyExtType ext=None):
+      if ext is None:
+          doSomethingElse()
+      else:
+          ext.some_c_method()
+  }}}
+  would behave as before. Here, the ``None`` default value would simply be special cased in the compiler.
+
+* Example 4:
+  {{{
+  def func(MyExtType ext not None = None):
+      ...
+  }}}
+  would become
+  {{{
+  def func(MyExtType ext = None):
+      ...
+  }}}
+  and would be a compile time error in both cases.
+
+* Example 5 (using the proposed syntax):
+  {{{
+  def func(MyExtType ext or None = None):
+      ...
+  }}}
+  would be redundant but allowed.
+
+* Example 6 (using the proposed syntax):
+  {{{
+  def func(MyExtType ext or None = DEFAULT_VALUE):
+      ...
+  }}}
+  would be required to allow None in addition to a non-None default value or one that is not known to be None at compile time.
+
+Discussion
+^^^^^^^^^^
+
+Pro:
+^^^^
+
+* Typed argument values that must reject None are more common than those than can safely allow them (without being optional arguments). So the current syntax requires more overhead on the user side than the proposed syntax.
+
+* This change touches on input argument checking and makes it easier to write code that doesn't crash on unexpected input. Currently, Cython raises a ``TypeError`` for all input that does not match the declared type of a parameter (e.g. when coercing numeric values), except when receiving None for a declared extension type argument.
+
+* It is easier to read ``MyExtType ext or None`` than to remember that ``MyExtType ext`` allows None as input.
+
+* Functions that require None to be allowed as input value are easy to spot due to the ``TypeError`` that they will generate with the proposed change. This is much easier to change than to debug a function that crashes hard somewhere within a deep call stack.
+
+* The automatically generated docstring signature will make it much more explicit where a None value is allowed than the current syntax.
+
+Cons:
+^^^^^
+
+* The current semantics for ``cdef MyExtType x`` allow the value None, so that and the semantics of arguments would differ in their default behaviour. Changing the behaviour of ``cdef MyExtType x`` is not an option as the variable requires an initial value and users must be able to set it to a neutral value to destroy the reference they contain.
+
+* None values can appear in other places, too (e.g. as return values from function calls). So even if argument types are an important place where Python values from the outside world must be validated, this would make them a special case without removing the problem completely.
+
+* Working control flow analysis in the compiler would make such an annotation less interesting, as the compiler could then see where potential None values can make operations unsafe and generate a None check in those places. It cannot replace the use case of an initial None check, though, as the usage of the value can well appear within a loop, where a None check can induce a serious performance impact.
