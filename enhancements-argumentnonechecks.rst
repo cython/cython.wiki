@@ -106,8 +106,8 @@ The CEP proposes to replace the "not None" annotation by a reversed "or None" an
 Discussion
 ^^^^^^^^^^
 
-Pro:
-^^^^
+Pros:
+^^^^^
 
  * Typed argument values that must reject None are more common than those than can safely allow them (without being optional arguments). So the current syntax requires more overhead on the user side than the proposed syntax.
 
