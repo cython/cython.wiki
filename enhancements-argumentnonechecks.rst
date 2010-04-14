@@ -115,14 +115,14 @@ Pros:
 
  * It is easier to read ``MyExtType ext or None`` than to remember that ``MyExtType ext`` allows None as input.
 
- * Functions that require None to be allowed as input value are easy to spot due to the ``TypeError`` that they will generate with the proposed change. This is much easier to change than to debug a function that crashes hard somewhere within a deep call stack.
+ * Functions that require None to be allowed as input value are easy to spot due to the ``TypeError`` that they will generate with the proposed change. This is much easier to fix than to debug a function that crashes hard somewhere within a deep call stack.
 
  * The automatically generated docstring signature will make it much more explicit where a None value is allowed than the current syntax.
 
 Cons:
 ^^^^^
 
- * The current semantics for ``cdef MyExtType x`` allow the value None, so that and the semantics of arguments would differ in their default behaviour. Changing the behaviour of ``cdef MyExtType x`` is not an option as the variable requires an initial value and users must be able to set it to a neutral value to destroy the reference they contain.
+ * The current semantics for ``cdef MyExtType x`` allow the value None, so that the semantics of arguments would differ in their default behaviour. Changing the behaviour of ``cdef MyExtType x`` is not an option as the variable requires an initial value and users must be able to set it to a neutral value to destroy the reference they contain.
 
  * None values can appear in other places, too (e.g. as return values from function calls). So even if argument types are an important place where Python values from the outside world must be validated, this would make them a special case without removing the problem completely.
 
