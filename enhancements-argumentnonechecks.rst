@@ -32,7 +32,7 @@ Background
 
  * In wrapper code, it is extremely common to pass extension type proxies into functions or methods. When accessing the C attributes or methods of these arguments, they must not be None, so programmers are required to make sure the either check the input value themselves or add the "not None" annotation. This is very easy to forget and leads to crash bugs.
 
- * Especially for new users, it is extremely easy to miss the fact that an extension type argument allows None as a value, so it is easy to write code that crashes on None input. The type annotation seems to suggest that the value is assured to have the requested type, which it does not in the case of a None value.
+ * Especially for new users, it is very easy to miss the fact that an extension type argument allows None as a value, so it is easy to write code that crashes on None input. The type annotation seems to suggest that the value is assured to have the requested type, which it does not in the case of a None value.
 
 Proposal
 ^^^^^^^^
@@ -109,13 +109,13 @@ Discussion
 Pros:
 ^^^^^
 
- * Typed argument values that must reject None are more common than those than can safely allow them (without being optional arguments). So the current syntax requires more overhead on the user side than the proposed syntax.
-
  * This change touches on input argument checking and makes it easier to write code that doesn't crash on unexpected input. Currently, Cython raises a ``TypeError`` for all input that does not match the declared type of a parameter (e.g. when coercing numeric values), except when receiving None for a declared extension type argument.
+
+ * Typed argument values that must reject None are more common than those that can safely allow them without being optional arguments. So the current syntax requires more overhead on the user side than the proposed syntax.
 
  * It is easier to read ``MyExtType ext or None`` than to remember that ``MyExtType ext`` allows None as input.
 
- * Functions that require None to be allowed as input value are easy to spot due to the ``TypeError`` that they will generate with the proposed change. This is much easier to fix than to debug a function that crashes hard somewhere within a deep call stack.
+ * Functions that require None to be allowed as input value are easy to spot due to the ``TypeError`` that they will generate with the proposed change. This is much easier to fix than to debug a function that crashes hard somewhere within a deep call stack because the None case was not properly handled.
 
  * The automatically generated docstring signature will make it much more explicit where a None value is allowed than the current syntax.
 
