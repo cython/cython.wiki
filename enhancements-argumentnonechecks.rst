@@ -13,7 +13,7 @@ In the above example, a None check is required to prevent a crash when accessing
 
 This CEP proposes to
 
- a. replace the "not None" annotation that forbids None values with an "or None" annotation that allows them, for example:
+ a. replace (or accompany) the "not None" annotation that forbids None values with an "or None" annotation that allows them, for example:
 
     {{{
     def func(MyExtType ext or None):
@@ -23,7 +23,16 @@ This CEP proposes to
             ext.some_c_method()
     }}}
 
+ a. allow the 'not None' / 'or None' annotations also for builtin types, e.g.
+
+    {{{
+    def func(list L or None):
+        ...
+    }}}
+
  a. change the default behaviour of extension type arguments in functions to __reject__ the value None and raise a ``TypeError`` for it.
+
+ a. add a new directive ``allow_none_for_extension_args`` that allows to control the default behaviour.
 
 Background
 ^^^^^^^^^^
@@ -33,6 +42,8 @@ Background
  * In wrapper code, it is extremely common to pass extension type proxies into functions or methods. When accessing the C attributes or methods of these arguments, they must not be None, so programmers are required to make sure the either check the input value themselves or add the "not None" annotation. This is very easy to forget and leads to crash bugs.
 
  * Especially for new users, it is very easy to miss the fact that an extension type argument allows None as a value, so it is easy to write code that crashes on None input. The type annotation seems to suggest that the value is assured to have the requested type, which it does not in the case of a None value.
+
+ * It is currently impossible to write ``def func(list a not None):``. While this cannot currently lead to a crash (as long as the struct fields of builtin type are not properly supported), it seems inconsistent considering that builtin types are not very different from extension types.
 
 Proposal
 ^^^^^^^^
@@ -103,6 +114,27 @@ The CEP proposes to replace the "not None" annotation by a reversed "or None" an
    }}}
    would be required to allow None in addition to a non-None default value or one that is not known to be None at compile time.
 
+ * Example 7 (using the proposed syntax):
+
+   {{{
+   def func(list L or None):
+       print (None if L is None else L[0])
+
+   def func_not_None(list L not None):
+       print L[0]
+   }}}
+
+ * Example 8 (using the proposed directive):
+
+   {{{
+   @cython.allow_none_for_extension_args(True)
+   def func(MyExtType x):
+       if ext is None:
+           doSomethingElse()
+       else:
+           ext.some_c_method()
+   }}}
+
 Discussion
 ^^^^^^^^^^
 
@@ -119,6 +151,8 @@ Pros:
 
  * The automatically generated docstring signature will make it much more explicit where a None value is allowed than the current syntax.
 
+ * Supporting builtin types removes an inconsistency between extension type arguments and builtin type arguments.
+
 Cons:
 ^^^^^
 
@@ -127,3 +161,5 @@ Cons:
  * None values can appear in other places, too (e.g. as return values from function calls). So even if argument types are an important place where Python values from the outside world must be validated, this would make them a special case without removing the problem completely.
 
  * Working control flow analysis in the compiler would make such an annotation less interesting, as the compiler could then see where potential None values can make operations unsafe and generate a None check in those places. It cannot replace the use case of an initial None check, though, as the usage of the value can well appear within a loop, where a None check can induce a serious performance impact.
+
+ * Passing None for a builtin type cannot currently lead to a crash, so this may not be worth breaking existing code.
