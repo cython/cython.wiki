@@ -9,7 +9,7 @@ Currently, Cython allows users to annotate typed Python function arguments with 
     def func(MyExtType ext not None):
         return ext.some_c_method()
 
-In the above example, a None check is required to prevent a crash when accessing the C-level method.
+In the above example, a None check is required to prevent a crash when accessing the C-level method, as the ``MyExtType`` declaration allows None as a valid argument, in addition to all instances of ``MyExtType`` or a subtype.
 
 This CEP proposes to
 
@@ -30,7 +30,7 @@ This CEP proposes to
         ...
     }}}
 
- a. change the default behaviour of extension type arguments in functions to __reject__ the value None and raise a ``TypeError`` for it.
+ a. change the default behaviour of extension/builtin type arguments in functions to strictly test the type of the argument, i.e. to __reject__ the value None and raise a ``TypeError`` for it.
 
  a. add a new directive ``allow_none_for_extension_args`` that allows to control the default behaviour.
 
@@ -48,7 +48,7 @@ Background
 Proposal
 ^^^^^^^^
 
-The CEP proposes to replace the "not None" annotation by a reversed "or None" annotation, and to change the default behaviour from accepting None as a value for extension type arguments to rejecting it.
+The CEP proposes to replace the "not None" annotation by a reversed "or None" annotation, and to change the default behaviour from accepting None as a value for extension type arguments to a strict type test that rejects it.
 
  * Example 1:
    {{{
@@ -105,17 +105,20 @@ The CEP proposes to replace the "not None" annotation by a reversed "or None" an
    def func(MyExtType ext or None = None):
        ...
    }}}
-   would be redundant but allowed.
+   would be redundant but allowed and is identical to
+   {{{
+   def func(MyExtType ext = None):
+       ...
+   }}}
 
  * Example 6 (using the proposed syntax):
    {{{
    def func(MyExtType ext or None = DEFAULT_VALUE):
        ...
    }}}
-   would be required to allow None in addition to a non-None default value or one that is not known to be None at compile time.
+   would be the required syntax to allow None in addition to a non-None default value or one that is not known to be None at compile time.
 
  * Example 7 (using the proposed syntax):
-
    {{{
    def func(list L or None):
        print (None if L is None else L[0])
@@ -125,7 +128,6 @@ The CEP proposes to replace the "not None" annotation by a reversed "or None" an
    }}}
 
  * Example 8 (using the proposed directive):
-
    {{{
    @cython.allow_none_for_extension_args(True)
    def func(MyExtType x):
@@ -135,13 +137,22 @@ The CEP proposes to replace the "not None" annotation by a reversed "or None" an
            ext.some_c_method()
    }}}
 
+ * Example 9:
+   {{{
+   def func1(object o not None):
+       ...
+   def func2(o not None):
+       ...
+   }}}
+   would be allowed and reject None, which would otherwise be allowed by the strict type test (because ``isinstance(None, object) == True``!).
+
 Discussion
 ^^^^^^^^^^
 
 Pros:
 ^^^^^
 
- * This change touches on input argument checking and makes it easier to write code that doesn't crash on unexpected input. Currently, Cython raises a ``TypeError`` for all input that does not match the declared type of a parameter (e.g. when coercing numeric values), except when receiving None for a declared extension type argument.
+ * This change touches on input argument checking and makes it easier to write code that doesn't crash on unexpected input. Currently, Cython raises a ``TypeError`` for all input that does not match the declared type of a parameter (e.g. when coercing numeric values), except when receiving None for a declared extension type argument. This special case would disappear.
 
  * Typed argument values that must reject None are more common than those that can safely allow them without being optional arguments. So the current syntax requires more overhead on the user side than the proposed syntax.
 
@@ -156,25 +167,10 @@ Pros:
 Cons:
 ^^^^^
 
- * The current semantics for ``cdef MyExtType x`` allow the value None, so that the semantics of arguments would differ in their default behaviour. Changing the behaviour of ``cdef MyExtType x`` is not an option as the variable requires an initial value and users must be able to set it to a neutral value to destroy the reference they contain.
+ * The current semantics for declaring a typed variable (``cdef MyExtType x``) allows the value None, so that the semantics of arguments would differ in the default behaviour. Changing the behaviour of ``cdef MyExtType x`` is not an option as the variable requires an initial value and users must be able to set it to a neutral value to destroy the reference they contain.
 
- * None values can appear in other places, too (e.g. as return values from function calls). So even if argument types are an important place where Python values from the outside world must be validated, this would make them a special case without removing the problem completely.
+ * None values can appear in other places, too (e.g. as return values from function calls). So even if argument types are an important place where Python values from the outside world must be validated, this would make their type checking a special case without removing the problem completely.
 
  * Working control flow analysis in the compiler would make such an annotation less interesting, as the compiler could then see where potential None values can make operations unsafe and generate a None check in those places. It cannot replace the use case of an initial None check, though, as the usage of the value can well appear within a loop, where a None check can induce a serious performance impact.
 
  * Passing None for a builtin type cannot currently lead to a crash, so this may not be worth breaking existing code.
-
-Open Issues
-^^^^^^^^^^^
-
- * It is currently unclear what the semantics of the builtin type 'object' should be. Should the following be allowed?
-
-   {{{
-   def func(object o not None):
-       ...
-   }}}
-   If so, this would suggest that the following also be allowed:
-   {{{
-   def func(o not None):
-       ...
-   }}}
