@@ -1,0 +1,34 @@
+
+Cython 0.13
+^^^^^^^^^^^
+
+ * Release date: ...
+ * Download: [[Cython-0.13.tar.gz|http://cython.org/release/Cython-0.13.tar.gz|Cython-0.13.tar.gz]] [[Cython-0.13.zip|http://cython.org/release/Cython-0.13.zip|Cython-0.13.zip]]
+
+The Cython project is happy to announce the release of Cython 0.13.
+
+This release is another major step on the path towards Python compatibility that brings major new features and improvements for the usability of the Cython language.
+
+New Features
+^^^^^^^^^^^^
+
+ * Closures have (hopefully) landed. Cython supports inner functions and lambda statements.
+
+ * Proper C++ support. Cython knows about C++ classes, templates and overloaded function signatures, so that Cython code can interact with them in a straight forward way.
+
+ * Type inference is enabled by default for safe C types (e.g. double, bint, C++ classes) and known extension types. This reduces the need for explicit type declarations and can improve the performance of untyped code in some cases.
+
+ * Cython's for-loop can iterate over C arrays and sliced pointers.
+
+ * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings.
+
+Python compatibility
+^^^^^^^^^^^^^^^^^^^^
+
+ * Pure Python mode no longer disallows non-Python keywords like 'cdef', 'include' or 'cimport'.
+
+ * Parsing has improved for Python 3 syntax in Python code.
+
+ * ``from __future__ import print_function`` is supported in Python 2.6 and later.
+
+ * ``print >> stream``
