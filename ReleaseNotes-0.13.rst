@@ -2,7 +2,7 @@
 Cython 0.13
 ^^^^^^^^^^^
 
- * Release date: ...
+ * Release date: __TO BE DETERMINED__
  * Download: [[Cython-0.13.tar.gz|http://cython.org/release/Cython-0.13.tar.gz|Cython-0.13.tar.gz]] [[Cython-0.13.zip|http://cython.org/release/Cython-0.13.zip|Cython-0.13.zip]]
 
 The Cython project is happy to announce the release of Cython 0.13.
@@ -18,9 +18,11 @@ New Features
 
  * Type inference is enabled by default for safe C types (e.g. double, bint, C++ classes) and known extension types. This reduces the need for explicit type declarations and can improve the performance of untyped code in some cases.
 
- * Cython's for-loop can iterate over C arrays and sliced pointers.
+ * Cython's for-in-loop can iterate over C arrays and sliced pointers.
 
  * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings.
+
+ * The built-in functions ``any()`` and ``all()`` are inlined when used on generator expressions. Note that generator expressions are not generally supported apart from this feature. Also note that the current scoping rules for the loop variables in the generator expressions do not follow the scoping rules in CPython yet, i.e. they currently leak into the surrounding scope. This is a bug that will be fixed in a later release version, do not rely on it!
 
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
