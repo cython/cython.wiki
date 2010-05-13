@@ -8,7 +8,7 @@ CEP 307: Generators and PEP 342 Coroutines
 
 Coroutines (as defined in [[PEP 342|http://www.python.org/dev/peps/pep-0342/|PEP 342]]) are a major feature of the Python language, often considered a killer feature. Their support for suspending and resuming the execution at virtually any point inside of a function body enables various interaction patterns between function objects.
 
-As of version 0.12, Cython does not support this feature. This CEP is designed to outline the path towards an efficient implementation.
+As of version 0.13, Cython does not support this feature. This CEP is designed to outline the path towards an efficient implementation.
 
 Overview
 ^^^^^^^^
@@ -20,7 +20,7 @@ The implementation is expected to require the following major steps:
  3. support for writing utility code in Cython instead of C
  4. implement a generic, builtin ``coroutine`` type in Cython code
  5. support temporary variables in closures
- 6. implement generator functions based on the ``generator`` type and the ``yield`` keyword
+ 6. implement generator functions based on the ``coroutine`` type and the ``yield`` keyword
 
 Closure support
 ^^^^^^^^^^^^^^^
