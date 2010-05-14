@@ -12,7 +12,7 @@ This release is another major step on the path towards Python compatibility that
 New Features
 ^^^^^^^^^^^^
 
- * Closures have (hopefully) landed. Cython supports inner functions and lambda statements.
+ * Closures have (hopefully) landed. Cython supports inner functions and lambda expressions.
 
  * Proper C++ support. Cython knows about C++ classes, templates and overloaded function signatures, so that Cython code can interact with them in a straight forward way.
 
