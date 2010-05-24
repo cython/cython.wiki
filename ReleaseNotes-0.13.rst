@@ -22,10 +22,12 @@ New Features
 
  * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced strings, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
 
- * The built-in functions ``any()`` and ``all()`` are inlined when used on generator expressions. Note that generator expressions are not generally supported apart from this feature. Also note that the current scoping rules for the loop variables in the generator expressions do not follow the scoping rules in CPython yet, i.e. they currently leak into the surrounding scope. This is a bug that will be fixed in a later release version, do not rely on it!
+ * The built-in functions ``any()`` and ``all()`` are inlined when used on generator expressions. Note that generator expressions are not generally supported apart from this feature.
 
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
+
+ * Variable scoping in list/set/dict comprehensions now follows the fix in Python 3, i.e. the loop variables no longer leak into the outer scope. The same applies to inlined generator expressions.
 
  * Pure Python mode no longer disallows non-Python keywords like 'cdef', 'include' or 'cimport'.
 
