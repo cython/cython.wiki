@@ -12,7 +12,7 @@ This release is another major step on the path towards Python compatibility that
 New Features
 ^^^^^^^^^^^^
 
- * Closures have (hopefully) landed. Cython supports inner functions and lambda expressions.
+ * Closures have (hopefully) landed. Cython supports inner functions and lambda expressions. Generators and generator expressions are __not__ supported in this release.
 
  * Proper C++ support. Cython knows about C++ classes, templates and overloaded function signatures, so that Cython code can interact with them in a straight forward way.
 
@@ -20,7 +20,7 @@ New Features
 
  * Cython's for-in-loop can iterate over C arrays and sliced pointers. The type of the loop variable will be inferred automatically in this case.
 
- * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced strings, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
+ * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced string objects, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
 
  * The built-in functions ``any()`` and ``all()`` are inlined when used on generator expressions. Note that generator expressions are not generally supported apart from this feature.
 
