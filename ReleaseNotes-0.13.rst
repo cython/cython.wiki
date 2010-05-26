@@ -27,12 +27,10 @@ New Features
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
 
- * Variable scoping in list/set/dict comprehensions now follows the fix in Python 3, i.e. the loop variables no longer leak into the outer scope. The same applies to inlined generator expressions.
+ * Pure Python mode no longer disallows non-Python keywords like 'cdef', 'include' or 'cimport'. It also no longer recognises syntax extensions like the for-from loop.
 
- * Pure Python mode no longer disallows non-Python keywords like 'cdef', 'include' or 'cimport'.
+ * Parsing has improved for Python 3 syntax in Python code, although not all features are correctly supported. Additional Python 3 features will be worked on during this summer.
 
- * Parsing has improved for Python 3 syntax in Python code.
-
- * ``from __future__ import print_function`` is supported in Python 2.6 and later.
+ * ``from __future__ import print_function`` is supported in Python 2.6 and later. Note that there is no emulation for earlier Python versions, so code that uses ``print()`` with this future import will require at least Python 2.6.
 
  * ``print >> stream``
