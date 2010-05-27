@@ -22,7 +22,7 @@ New Features
 
  * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced string objects, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
 
- * The built-in functions ``any()``, ``all()`` and ``sum()`` are inlined as plain loops when used on generator expressions. Note that generator expressions are not generally supported apart from this feature.
+ * The built-in functions ``any()``, ``all()``, ``sum()``, ``list()``, ``set()`` and ``dict()`` are inlined as plain for loops when called on generator expressions. Note that generator expressions are not generally supported apart from this feature.
 
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
