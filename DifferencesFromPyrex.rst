@@ -10,13 +10,24 @@ Package names and cross-directory imports
 
 Just like in python.
 
-List/Set/Dict Comprehensions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+List/Set/Dict comprehensions and inlined generator expressions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``[expr(x) for x in A if predicate(x)]`` is available, implementing the full specification at http://www.python.org/dev/peps/pep-0202/ . Set and dict comprehensions, as introduced in Python 3.0, are equally supported. In Python 2.3, set comprehensions will automatically use the implementation in the ``sets`` module, whereas later Python versions will use the faster builtin type.
 
 Looping is optimized if A is a list or tuple. The for ... from syntax is also available, e.g.
 ``[i*i for i from 0 <= i < 10]``
+
+As of Cython 0.13, inlined generator expressions are supported in some cases, so that these will work:
+
+::
+
+    a = sum(i*i for i in range(100))
+    b = any(x for x in seq)
+    c = all(t[0] for t in tuples if len(t) > 0)
+    d = list(items[0] for items in seq)   # same for set/dict
+
+Note that generator expressions are not supported in general, except for the special cases above.
 
 Conditional expressions "x if b else y" (python 2.5)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
