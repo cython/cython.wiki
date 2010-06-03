@@ -689,6 +689,16 @@ This is the most sane (if not the only) way to fix it:
 That should output the full path of a 'Makefile'... Open that file
 with any text editor and remove  all occurrences of '-Wno-long-double'
 flag.
+----------
+
+How do I raise an exception in Cython code that will be visible to ancestor (in the callstack) CPython code?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:
+
+If your cdef or cpdef function or method does not declare a return type (as is normal in CPython code), then you get exceptions without any extra effort.
+
+If your cdef or cpdef function or method declares a C-style return type, then look [[here|http://docs.cython.org/src/reference/language_basics.html#error-and-exception-handling|here]].
 
 ----------
 
@@ -733,3 +743,6 @@ Does anyone have a good FAQ format to suggest for this page?
 
 ----------
 
+----
+
+CategoryCythonDoc
