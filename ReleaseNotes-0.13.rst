@@ -20,7 +20,7 @@ New Features
 
  * Cython's for-in-loop can iterate over C arrays and sliced pointers. The type of the loop variable will be inferred automatically in this case.
 
- * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced string objects, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
+ * The ``Py_UNICODE`` integer type for Unicode code points is fully supported, including for-loops and 'in' tests on unicode strings. It coerces from and to single character unicode strings. Note that untyped for-loop variables will automatically be inferred as ``Py_UNICODE`` when iterating over a unicode string. In most cases, this will be much more efficient than yielding sliced string objects, but can also have a negative performance impact when the variable is used in a Python context multiple times, so that it needs to coerce to a unicode string object more than once. If this happens, typing the loop variable as ``unicode`` or ``object`` will help.
 
  * The built-in functions ``any()``, ``all()``, ``sum()``, ``list()``, ``set()`` and ``dict()`` are inlined as plain for loops when called on generator expressions. Note that generator expressions are not generally supported apart from this feature. Also, ``tuple(genexpr)`` is not currently supported - use ``tuple([listcomp])`` instead.
 
@@ -31,6 +31,10 @@ Python compatibility
 
  * Parsing has improved for Python 3 syntax in Python code, although not all features are correctly supported. Additional Python 3 features will be worked on during this summer.
 
- * ``from __future__ import print_function`` is supported in Python 2.6 and later. Note that there is no emulation for earlier Python versions, so code that uses ``print()`` with this future import will require at least Python 2.6.
+ * ``from __future__ import print_function`` is supported in Python 2.6 and later. Note that there is currently no emulation for earlier Python versions, so code that uses ``print()`` with this future import will require at least Python 2.6.
+
+ * New compiler directive ``language_level`` (valid values: 2 or 3) with corresponding command line options ``-2`` and ``-3`` requests source code compatibility with Python 2.x or Python 3.x respectively. Language level 3 currently enforces unicode literals for unprefixed string literals, enables the print function (requires Python 2.6 or later) and keeps loop variables in list comprehensions from leaking.
+
+ * Loop variables in set/dict comprehensions no longer leak into the surrounding scope (following Python 2.7). List comprehensions are unchanged in language level 2.
 
  * ``print >> stream``
