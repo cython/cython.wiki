@@ -38,3 +38,21 @@ Python compatibility
  * Loop variables in set/dict comprehensions no longer leak into the surrounding scope (following Python 2.7). List comprehensions are unchanged in language level 2.
 
  * ``print >> stream``
+
+Incompatible changes
+^^^^^^^^^^^^^^^^^^^^
+
+ * The availability of type inference by default means that Cython will also infer the type of pointers on assignments. Previously, code like this
+ {{{
+ cdef char* s = ...
+ untyped_variable = s
+ }}}
+ would convert the ``char*`` to a Python bytes string and assign that. This is no longer the case. The correct way of doing this is through an explicit cast or by typing the target variable, i.e.
+ {{{
+ cdef char* s = ...
+ untyped_variable1 = <bytes>s
+ untyped_variable2 = <object>s
+
+ cdef object py_object = s
+ cdef bytes  bytes_string = s
+ }}}
