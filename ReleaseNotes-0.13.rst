@@ -24,6 +24,8 @@ New Features
 
  * The built-in functions ``any()``, ``all()``, ``sum()``, ``list()``, ``set()`` and ``dict()`` are inlined as plain for loops when called on generator expressions. Note that generator expressions are not generally supported apart from this feature. Also, ``tuple(genexpr)`` is not currently supported - use ``tuple([listcomp])`` instead.
 
+ * More standard library declarations, see, e.g., http://hg.cython.org/cython-devel/file/db3c8a2f8285/Cython/Includes/libc . The shipped ``python_*`` and ``stdlib/stdio`` ``.pxd`` files have been deprecated in favor of ``clib.*`` and ``cpython[.*]``.
+
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
 
