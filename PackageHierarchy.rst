@@ -2,10 +2,19 @@
 How To Create A Hierarchy Of Modules In A Package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Summary
+^^^^^^^
+
+  * Set up your source directory with .pyx, .py, and __init__.py files as you normally would.
+
+  * Make sure to add "." to the include_dirs list in the Extension constructor call.
+
+This should just work.
+
 Introduction
 ^^^^^^^^^^^^
 
-This page is based on my own experiences writing the [http://www.freenet.org.nz/dvedit DVEdit] video editing framework, and discusses some of the practicalities of laying out a hierarchy of extension modules in a Cython project, where such modules are ``cimport``ing stuff from other modules.
+This page is based on my own experiences writing the [[DVEdit|http://www.freenet.org.nz/dvedit|DVEdit]] video editing framework, and discusses some of the practicalities of laying out a hierarchy of extension modules in a Cython project, where such modules are ``cimport``ing stuff from other modules.
 
 It initially took me many hours to get it right, by reading docs, and trial and error. Hopefully this page will make it easier for you.
 
@@ -170,4 +179,4 @@ One non-intuitive pitfall was the need to put ``"."`` into the ``include_dirs`` 
 Discussion
 ^^^^^^^^^^
 
-Some attached files: [[AttachList]]
+Some attached files: <<AttachList>>
