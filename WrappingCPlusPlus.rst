@@ -185,7 +185,7 @@ Cython uses a bracket syntax for templating. A simple example for wrapping C++ v
     
     cdef extern from "<vector>" namespace "std":
         cdef cppclass vector[T]:
-            cdef cppclass iterator:
+            cppclass iterator:
                 T operator*()
                 iterator operator++()
                 bint operator==(iterator)
