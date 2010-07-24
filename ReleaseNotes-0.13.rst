@@ -8,16 +8,16 @@ Cython 0.13
 
 The Cython project is happy to announce the release of Cython 0.13.
 
-This release is another major step on the path towards Python compatibility that brings major new features and improvements for the usability of the Cython language.
+This release sets another milestone on the path towards Python compatibility and brings major new features and improvements for the usability of the Cython language.
 
 New Features
 ^^^^^^^^^^^^
 
- * Closures have (hopefully) landed. Cython supports inner functions and lambda expressions. Generators and generator expressions are __not__ supported in this release.
+ * Closures are fully supported for Python functions. Cython supports inner functions and lambda expressions. Generators and generator expressions are __not__ supported in this release.
 
  * Proper C++ support. Cython knows about C++ classes, templates and overloaded function signatures, so that Cython code can interact with them in a straight forward way.
 
- * Type inference is enabled by default for safe C types (e.g. double, bint, C++ classes) and known extension types. This reduces the need for explicit type declarations and can improve the performance of untyped code in some cases.
+ * Type inference is enabled by default for safe C types (e.g. double, bint, C++ classes) and known extension types. This reduces the need for explicit type declarations and can improve the performance of untyped code in some cases. There is also a verbose compile mode for testing the impact on user code.
 
  * Cython's for-in-loop can iterate over C arrays and sliced pointers. The type of the loop variable will be inferred automatically in this case.
 
@@ -25,14 +25,14 @@ New Features
 
  * The built-in functions ``any()``, ``all()``, ``sum()``, ``list()``, ``set()`` and ``dict()`` are inlined as plain for loops when called on generator expressions. Note that generator expressions are not generally supported apart from this feature. Also, ``tuple(genexpr)`` is not currently supported - use ``tuple([listcomp])`` instead.
 
- * More shipped standard library declarations. The ``python_*`` and ``stdlib/stdio`` ``.pxd`` files have been deprecated in favor of ``clib.*`` and ``cpython[.*]``.
+ * More shipped standard library declarations. The ``python_*`` and ``stdlib/stdio`` ``.pxd`` files have been deprecated in favor of ``clib.*`` and ``cpython[.*]`` and may get removed in a future release.
 
 Python compatibility
 ^^^^^^^^^^^^^^^^^^^^
 
  * Pure Python mode no longer disallows non-Python keywords like 'cdef', 'include' or 'cimport'. It also no longer recognises syntax extensions like the for-from loop.
 
- * Parsing has improved for Python 3 syntax in Python code, although not all features are correctly supported. Additional Python 3 features will be worked on during this summer.
+ * Parsing has improved for Python 3 syntax in Python code, although not all features are correctly supported. The missing Python 3 features are being worked on for the next release.
 
  * ``from __future__ import print_function`` is supported in Python 2.6 and later. Note that there is currently no emulation for earlier Python versions, so code that uses ``print()`` with this future import will require at least Python 2.6.
 
@@ -50,7 +50,7 @@ Incompatible changes
  cdef char* s = ...
  untyped_variable = s
  }}}
- would convert the ``char*`` to a Python bytes string and assign that. This is no longer the case. The correct way of doing this is through an explicit cast or by typing the target variable, i.e.
+ would convert the ``char*`` to a Python bytes string and assign that. This is no longer the case and no coercion will happen in the example above. The correct way of doing this is through an explicit cast or by typing the target variable, i.e.
  {{{
  cdef char* s = ...
  untyped_variable1 = <bytes>s
