@@ -3,6 +3,7 @@ Cython 0.13
 ^^^^^^^^^^^
 
  * Release date: Early August, 2010
+ * Beta: [[Cython-0.13.beta0.tar.gz|http://cython.org/release/Cython-0.13.beta0.tar.gz|Cython-0.13.beta0.tar.gz]] [[Cython-0.13.beta0.zip|http://cython.org/release/Cython-0.13.beta0.zip|Cython-0.13.beta0.zip]]
  * Download: [[Cython-0.13.tar.gz|http://cython.org/release/Cython-0.13.tar.gz|Cython-0.13.tar.gz]] [[Cython-0.13.zip|http://cython.org/release/Cython-0.13.zip|Cython-0.13.zip]]
 
 The Cython project is happy to announce the release of Cython 0.13.
