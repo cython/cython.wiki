@@ -1,5 +1,5 @@
 
-Cython 0.11.2
+Cython 0.12.1
 ^^^^^^^^^^^^^
 
  * Release date: February 2, 2010
