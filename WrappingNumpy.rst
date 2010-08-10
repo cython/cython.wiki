@@ -6,7 +6,7 @@ Create ``matrix.pyx``:
 
 ::
 
-    cdef extern from "arrayobject.h":
+    cdef extern from "numpy/arrayobject.h":
         ctypedef int intp
         ctypedef extern class numpy.ndarray [object PyArrayObject]:
             cdef char *data
@@ -72,4 +72,4 @@ and the soon to be deprecated:
 
     numpy/doc/pyrex
 
-You can also browse the sources of [http://www.sagemath.org/download.html Sage], which is a production usage of Cython.
+You can also browse the sources of [[Sage|http://www.sagemath.org/download.html|Sage]], which is a production usage of Cython.
