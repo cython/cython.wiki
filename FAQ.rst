@@ -738,6 +738,16 @@ It can't be done cleanly yet, but the code below works:
 
 ----------
 
+How do I declare an object of type bool?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Well, that depends on whether you want the C99/C++ ``bool`` or the Python ``bool``. Previously, Cython always defaulted to the Python ``bool`` type, which led to hard-to-debug issues when users unsuspectingly used ``bool`` in wrapping C++ code. We decided to make the choice explicit -- you can import whichever you'd like:
+
+ * For the Python type, do ``from cpython cimport bool``.
+ * For the C++ type, do ``from libcpp cimport bool``.
+
+----------
+
 Does anyone have a good FAQ format to suggest for this page?
 
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
