@@ -65,7 +65,7 @@ Incompatible changes
 Contributors
 ^^^^^^^^^^^^
 
-A huge number of people contributed to this release, including:
+Many people contributed to this release, including:
 
  * David Barnett
  * Stefan Behnel
