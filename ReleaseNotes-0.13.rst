@@ -59,3 +59,25 @@ Incompatible changes
  cdef object py_object = s
  cdef bytes  bytes_string = s
  }}}
+
+ * ``bool`` is no longer a valid type name by default. The problem is that it's not clear whether ``bool`` should refer to the Python type or the C++ type, and expecting one and finding the other has already led to several hard-to-find bugs. Both types are available for importing: you can use ``from cpython cimport bool`` for the Python ``bool`` type, and ``from libcpp cimport bool`` for the C++ type.
+
+Contributors
+^^^^^^^^^^^^
+
+A huge number of people contributed to this release, including:
+
+ * David Barnett
+ * Stefan Behnel
+ * Chuck Blake
+ * Robert Bradshaw
+ * Craig Citro
+ * Bryan Cole
+ * Lisandro Dalcin
+ * Eric Firing
+ * Danilo Freitas
+ * Christoph Gohlke
+ * Dag Sverre Seljebotn
+ * Kurt Smith
+ * Erik Tollerud
+ * Carl Witty
