@@ -30,7 +30,7 @@ Quick Links
  * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
  * [[ Unsupported Python features|Unsupported| Unsupported Python features]] (aka TODO list)
  * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
- * [[ Enhancement proposals|enhancements| Enhancement proposals]]
+ * [[ Enhancement proposals|enhancements| Enhancement proposals]] (CEPs)
  * Tips and Tricks
   * [[ Getting started|quickstart| Getting started]]
   * [[ Tutorial for NumPy users|tutorials/numpy| Tutorial for NumPy users]]
