@@ -3,7 +3,6 @@ Cython 0.13
 ^^^^^^^^^^^
 
  * Release date: August 25, 2010
- * Beta: [[Cython-0.13.beta0.tar.gz|http://cython.org/release/Cython-0.13.beta0.tar.gz|Cython-0.13.beta0.tar.gz]] [[Cython-0.13.beta0.zip|http://cython.org/release/Cython-0.13.beta0.zip|Cython-0.13.beta0.zip]]
  * Download: [[Cython-0.13.tar.gz|http://cython.org/release/Cython-0.13.tar.gz|Cython-0.13.tar.gz]] [[Cython-0.13.zip|http://cython.org/release/Cython-0.13.zip|Cython-0.13.zip]]
 
 The Cython project is happy to announce the release of Cython 0.13.
@@ -60,7 +59,7 @@ Incompatible changes
  cdef bytes  bytes_string = s
  }}}
 
- * ``bool`` is no longer a valid type name by default. The problem is that it's not clear whether ``bool`` should refer to the Python type or the C++ type, and expecting one and finding the other has already led to several hard-to-find bugs. Both types are available for importing: you can use ``from cpython cimport bool`` for the Python ``bool`` type, and ``from libcpp cimport bool`` for the C++ type.
+ * ``bool`` is no longer a valid type name by default. The problem is that it's not clear whether ``bool`` should refer to the Python type or the C++ type, and expecting one and finding the other has already led to several hard-to-find bugs. Both types are available for importing: you can use ``from cpython cimport bool`` for the Python ``bool`` type, and ``from libcpp cimport bool`` for the C++ type. It is still a valid object, i.e. one can write ``bool(x)``.
 
 Contributors
 ^^^^^^^^^^^^
