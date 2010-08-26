@@ -128,6 +128,8 @@ A possibility for later optimisation would be a dedicated coroutine type for eac
 
 It may or may not be possible to make the ``coroutine`` type inherit from CPython's ``GeneratorType``. This would enhance the interoperability, but it would also mean some unnecessary instance size overhead. Additionally, it is required to prevent the base-type from doing anything, including initialisation and final cleanup. This is the main reason why this will be hard to do.
 
+Potentially, the closure class for a generator function could also be a subtype of the above ``coroutine`` type. That would remove the need for a dedicated closure reference.
+
 Support temporary variables in closures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
