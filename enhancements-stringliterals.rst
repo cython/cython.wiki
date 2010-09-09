@@ -2,7 +2,7 @@
 CEP 108: String Literals
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Status: Accepted and implemented, Cython 0.12.
+Status: Accepted and implemented, Cython 0.12. Later changes are listed below.
 
 Background
 ^^^^^^^^^^
@@ -138,3 +138,19 @@ A motivating example
         else:
             raise ValueError, "Unknown algorithm: %s" % algorithm
 
+Changes in Cython 0.13.1
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython 0.13 introduced a syntax mode that is compatible with Python 3 ("-3" option to cython). Amongst other things, this mode changes unprefixed string literals to Unicode strings. However, unprefixed literals are often used for C (``char*``) strings as well. It was not considered user friendly to require prefixing all C strings with 'b', the Python byte string prefix. It was therefore decided to keep support for unprefixed C string literals as follows.
+
+* The parser was changed to parse unprefixed literals as both Unicode strings and byte strings in parallel.
+
+* When such a literal is used in a C string context, it is replaced by the byte string literal.
+
+* When Python 3 mode is enabled, byte strings are rejected that contain non-ASCII literal characters, following Python 3 syntax. Escaped byte values are not affected. This effectively disables support for automatically coercing non-ASCII Unicode literals to byte strings in Python 3 mode.
+
+* [TODO] When Unicode character escapes are found in unprefixed string literals used in a C string context, a compile time warning is issued, as these will not be resolved in the resulting byte string. It is therefore likely that the escape sequence was written down in error. This warning is easy to work around by either escaping the leading backslash of the escape sequence or by prefixing the string literal with a 'b', thus clearly marking it as an intended byte string.
+
+The result in Python 2 mode is that unprefixed string literals that are used in a C context continue to be ported over to the C code in their exact byte sequence, just like Python byte strings.
+
+The result in Python 3 mode is that unprefixed plain ASCII strings can be used as literals in a C string context. They may contain arbitrary escaped byte values but no non-ASCII literal characters. Their C string representation is the exact byte string equivalent of the original literal.
