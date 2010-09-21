@@ -3,7 +3,7 @@ CEP 201 - Distutils Preprocessing
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Draft
- * **Implementation status:** Much has been implemented in Sage's setup.py
+ * **Implementation status:** http://hg.cython.org/cython-devel/file/b5feecf8ec4b/tests/build/inline_distutils.srctree
  * **Discussion:**
 
 Concept
