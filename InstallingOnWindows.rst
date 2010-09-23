@@ -100,6 +100,9 @@ Procedure:
 
  Note::
       If for whatever reason pexport does not works on your box(eg on x64), you can skip the first step and continue the procedure by using the attached defs:
+       * [[attachment:python31.def]]
+       * [[attachment:python27.def]]
+       * [[attachment:python26.def]]
        * [[attachment:python25.def]]  (XXX this is not so clean but works :) )
        * [[attachment:python24.def]]
        * [[attachment:python23.def]]
