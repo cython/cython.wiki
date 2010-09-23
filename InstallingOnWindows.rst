@@ -103,7 +103,7 @@ Procedure:
        * [[attachment:python31.def]]
        * [[attachment:python27.def]]
        * [[attachment:python26.def]]
-       * [[attachment:python25.def]]  (XXX this is not so clean but works :) )
+       * [[attachment:python25.def]]
        * [[attachment:python24.def]]
        * [[attachment:python23.def]]
 
