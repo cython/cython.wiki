@@ -1,3 +1,12 @@
+
+Precompiled binaries
+^^^^^^^^^^^^^^^^^^^^
+
+[[Christoph Gohlke|http://www.lfd.uci.edu/~gohlke/|Christoph Gohlke]] maintains an unofficial set of Cython [[windows binaries|http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython|windows binaries]] for various Python versions, in both 32 and 64 bits.
+
+Building Cython in Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 This is a short description of the installation process on Windows, using the MinGW compiler (also known as mingw32, see http://www.mingw.org/mingwfaq.shtml#faq-what)
 The information has been collected from the web, but it is useful to have a (hopefully) coherent description in a single place.
 A very useful link is the following
