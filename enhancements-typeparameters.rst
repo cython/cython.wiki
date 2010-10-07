@@ -158,7 +158,29 @@ Guido's blog post: http://www.artima.com/weblogs/viewpost.jsp?thread=86641 follo
 
 DagSverreSeljebotn: I must say I very much prefer the latter one -- it is always clear what is a type, what is a call to a constructor, and what it means to declare something of a type vs. calling a type for construction.
 
-robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. I'll have to give this more thought.
+robertwb: Hmm... the type(params) seems more natural to me, but in this context it does have issues. The call syntax can accept keywords arguments as valid Python code. On the other hand, we have settled on square brackets for C++ and numpy parameterization.
+
+Implementation
+^^^^^^^^^^^^^^
+
+Given that static binding is one of the primary benefits of Cython, it seems clear that we want to implement this via specialization. There are several issues with this.
+
+* Code bloat. One problem with C++ templates is that they have to be re-compiled for every type. In Cython this would mean that they would have to be compiled for every used type in every module, and the implementation code would have to sit in the .pxd file. As an alternative, the number of types could be fixed ahead of time, i.e.
+
+    {{{
+cdef class MyWrapper[T]:
+    T x
+    cdef T get()
+    cdef void set(T)
+
+# These will be compiled as part of the module
+MyWrapper[int]
+MyWrapper[void*]
+MyWrapper[object]
+
+    Whole-program compilation may help here as well. If each module does compile in each specialization, it may make sense to have a global dict to re-use types across modules. Subclasses of object could all be (mostly?) the same underlying type.
+
+* Runtime-generated types? This may be possible for Python types. They could be accessed via ``__getitem__`` on the "generic type" object.
 
 Work so far
 ^^^^^^^^^^^
