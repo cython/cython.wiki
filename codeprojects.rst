@@ -51,3 +51,4 @@ Further ideas
 ^^^^^^^^^^^^^
 
 The [[ enhancement specification list|enhancements| enhancement specification list]] also contains some ideas. For instance metaprogramming and type-generic programming might make interesting projects. Also, getting Python compatability to 100% is always a stated goal.
+This [[poker en francais|http://www.pokerenfrancais.eu/|poker en francais]] is a good informational casino site for online players with information on gambling, news and poker.
