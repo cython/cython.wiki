@@ -26,4 +26,7 @@ Projects using Cython
  * [[python-edje|http://pypi.python.org/pypi/python-edje/|python-edje]] Python bindings for Edje, part of Enlightenment Foundation Libraries
  * [[pyutmp|http://www.clapper.org/software/python/pyutmp/|pyutmp]] Python binding for Unix utmp file
  * [[pyOpenGL|http://pyopengl.sourceforge.net/|pyOpenGL]] Python bindings for OpenGL: The main bindings use ctypes, but the "accelerate" module uses Cython
+ * [[PyTables|http://www.pytables.org|PyTables]] Hierarchical datasets in Python.  Leverages a combination of HDF5, Numexpr and Blosc.
+ * [[carray|http://github.com/FrancescAlted/carray|carray]] An in-memory data container that can be compressed for both space efficiency and speed.
+
  * others...
