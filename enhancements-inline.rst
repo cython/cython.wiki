@@ -17,3 +17,12 @@ One very useful feature for fast prototyping of code is [[weave.inline|http://do
     
     cython.inline("print x*x", x=3)
 
+Assuming we can get the source, accepting something like
+
+::
+
+    @cython.compile
+    def f(x, y, z):
+        ...
+
+would be cool as well (potentially doing this lazily, to lump functions together, and also possibly specializing on types).
