@@ -32,7 +32,7 @@ Supporting more features for pure Python code (without Cython syntax extensions)
 
  * [[ CEP 301 - from blah import *|enhancements/import| CEP 301 - from blah import *]] (Done)
  * [[ CEP 302 - with statements|enhancements/with| CEP 302 - with statements]] (Done)
- * [[ CEP 303 - closures|enhancements/closures| CEP 303 - closures]]
+ * [[ CEP 303 - closures|enhancements/closures| CEP 303 - closures]] (Done)
  * [[ CEP 304 - decorators|enhancements/decorators| CEP 304 - decorators]] (Done)
  * [[ CEP 305 - semantically correct scope|enhancements/scope| CEP 305 - semantically correct scope]]
  * [[ CEP 306 - better local variable handling|enhancements/locals| CEP 306 - better local variable handling]]
