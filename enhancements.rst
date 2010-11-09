@@ -70,6 +70,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 518 - SIMD operations on Cython arrays|enhancements/simd| CEP 518 - SIMD operations on Cython arrays]] (Not voted for yet)
  * [[ CEP 519 - Signal handling|enhancements/signals| CEP 519 - Signal handling]]
  * [[ CEP 520 - None checks for extension type arguments|enhancements/argumentnonechecks | CEP 520 - None checks for extension type arguments]]
+ * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
