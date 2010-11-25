@@ -169,6 +169,8 @@ Running the CPython test suite
 
 To test the compatibility with CPython (the standard Python distribution), you can copy the directory ``Lib/test`` in the Python source distribution over to the directory ``tests/pyregr`` (not *into* this directory, *as* this directory!) in the Cython source tree. The test runner will then compile all unit test modules with Cython and run them.
 
+To avoid doing this over and over for different CPython versions, there is an option ``--sys-pyregr`` that you can pass to the test runner. If the installation of the running Python version contains the regression test package (simply called 'test'), the test runner will pick it up from the standard library automatically. However, note that many Python distributions do not include this package.
+
 Tip to create doctest scripts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
