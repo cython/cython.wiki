@@ -86,7 +86,7 @@ A test consists of a .pyx file that Cython compiles, possibly accompanied by a c
     2:13:Use spam() rather than spam(void) to declare a function with no arguments.
     """
 
-This is regular Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme.
+This is regular Cython code, so you can compile this file yourself to see the error. However, the test runner splits the source file at the line starting with "_ERRORS" and parses the rest of the file for error output. That includes all lines that follow a "LINE:COLUMN:error message" scheme. The error lines are then compared against the actual output of the compiler run.
 
 Runnable tests in the "tests/run/" directory use doctests, as in the following example:
 
