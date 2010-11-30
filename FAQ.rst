@@ -738,6 +738,13 @@ It can't be done cleanly yet, but the code below works:
 
 ----------
 
+How do I use a Cython class in a C++ framework
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+See, for example, http://bitbucket.org/binet/cy-cxxfwk/src and http://groups.google.com/group/cython-users/browse_thread/thread/bc007d85b2ccc518 .
+
+----------
+
 How do I declare an object of type bool?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
