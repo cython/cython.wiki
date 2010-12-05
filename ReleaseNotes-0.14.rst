@@ -15,15 +15,25 @@ New Features
 ^^^^^^^^^^^^
 
  * Python classes can now be nested and receive a proper closure at definition time.
+
  * Redefinition is supported for Python functions, even within the same scope.
+
  * Lambda expressions are supported in class bodies and at the module level.
+
  * Metaclasses are supported for Python classes, both in Python 2 and Python 3 syntax. The Python 3 syntax (using a keyword argument in the type declaration) is preferred and optimised at compile time.
+
  * "final" extension classes prevent inheritance in Python space. This feature is available through the new "cython.final" decorator. In the future, these classes may receive further optimisations.
+
  * "internal" extension classes do not show up in the module dictionary. This feature is available through the new "cython.internal" decorator.
- * extension type inheritance from builtin types, i.e. "``cdef class MyUnicode(unicode)``" now works without further external type redeclarations (which are also strongly discouraged now and continue to issue a warning).
+
+ * Extension type inheritance from builtin types, such as "``cdef class MyUnicode(unicode)``", now works without further external type redeclarations (which are also strongly discouraged now and continue to issue a warning).
+
  * build system
+
  * inline
+
  * gdb
+
  * ...
 
 General improvements and bug fixes
