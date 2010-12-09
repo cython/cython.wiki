@@ -3,7 +3,7 @@ Cython 0.14
 ^^^^^^^^^^^
 
  * Release date: December, 2010
- * Download: (beta) http://cython.org/release/Cython-0.14.beta1.tar.gz
+ * Download: (beta) http://cython.org/release/Cython-0.14.beta2.tar.gz
 
 The Cython project is happy to announce the release of Cython 0.14.
 
