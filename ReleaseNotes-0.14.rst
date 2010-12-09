@@ -68,12 +68,12 @@ Contributors
 
 Many people contributed to this release, including:
 
- * Corbin Simpson
- * Eric Huss
  * Haoyu Bai
+ * Stefan Behnel
+ * Robert Bradshaw
+ * Ondrej Certik
  * Lisandro Dalcin
  * Mark Florisson
- * Ondrej Certik
- * Robert Bradshaw
- * Stefan Behnel
+ * Eric Huss
  * Vitja Makarov
+ * Corbin Simpson
