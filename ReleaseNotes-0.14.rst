@@ -77,3 +77,4 @@ Many people contributed to this release, including:
  * Eric Huss
  * Vitja Makarov
  * Corbin Simpson
+ * Kurt Smith
