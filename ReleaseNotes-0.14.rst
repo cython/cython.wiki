@@ -53,8 +53,9 @@ General improvements and bug fixes
 
  * In addition to the previously supported inlined generator expressions in 0.13, "sorted(genexpr)" can now be used as well. Typing issues were fixed in "sum(genexpr)" that could lead to invalid C code being generated. Other known issues with inlined generator expressions were also fixed that make upgrading to 0.14 a strong recommendation for code that uses them. Note that general generators and generator expressions continue to be not supported.
 
-Python compatibility
-^^^^^^^^^^^^^^^^^^^^
+ * Iterating over arbitrary pointer types is now supported, as is an optimized version of the ``in`` operator, e.g. ``x in ptr[a:b]``.
+
+ * Inplace arithmetic operators now respect the cdivision directive and are supported for complex types.
 
 Incompatible changes
 ^^^^^^^^^^^^^^^^^^^^
