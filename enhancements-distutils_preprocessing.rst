@@ -80,8 +80,6 @@ When such declarations appear in ``.pxd`` files, they are transitive (if it make
 
 The cythonize command takes several options, including an ``nthreads`` parameter to use multiprocessing to compile ``.pyx`` files in parallel. See http://hg.cython.org/cython-devel/file/5a033978dd11/Cython/Build/Dependencies.py#l442 .
 
-These utilities may be useful for other (non-distutils) build systems to use as well.
-
 Issues
 ^^^^^^
 
