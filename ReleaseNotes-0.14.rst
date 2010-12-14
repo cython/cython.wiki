@@ -2,12 +2,12 @@
 Cython 0.14
 ^^^^^^^^^^^
 
- * Release date: December, 2010
+ * Release date: December 14, 2010
  * Download: (release candidate) http://cython.org/release/Cython-0.14.rc0.tar.gz
 
 The Cython project is happy to announce the release of Cython 0.14.
 
-This release fixes several bugs in the previous 0.13 release and heavily improves Python compatibility in terms of supported features.
+This release fixes several bugs in the previous 0.13 release, improved debugging and build support, and heavily improves Python compatibility in terms of supported features.
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.14&desc=1|list of the major improvements]]
 
