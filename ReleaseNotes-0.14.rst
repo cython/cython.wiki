@@ -28,11 +28,11 @@ New Features
 
  * Extension type inheritance from builtin types, such as "``cdef class MyUnicode(unicode)``", now works without further external type redeclarations (which are also strongly discouraged now and continue to issue a warning).
 
+ * GDB support. http://docs.cython.org/src/userguide/debugging.html
+
  * A new build system with support for inline distutils directives, correct dependency tracking, and parallel compilation. http://wiki.cython.org/enhancements/distutils_preprocessing
 
  * Support for dynamic compilation at runtime via the new ``cython.inline`` function and ``cython.compile`` decorator. http://wiki.cython.org/enhancements/inline
-
- * GDB support. http://docs.cython.org/src/userguide/debugging.html
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
