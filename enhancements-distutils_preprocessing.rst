@@ -68,7 +68,7 @@ The cythonize command takes a list of filenames/filename patterns and returns a 
       ext_modules = cythonize(ext_modules),
     )
 
-however the preferred way to specify distutils options is directly in the .pyx or .pxd file itself, via a comment similar to how cython directives are given. For example, one can write
+however the preferred way to specify distutils options is directly in the .pyx or .pxd file itself, via a comment similar to how module-level cython directives are given. For example, one can write
 
 ::
 
