@@ -3,7 +3,6 @@ CEP 109 - Runtime compilation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** Released as part of 0.14 (December 2010)
- * **Implementation status:** partial
 
 Concept
 ^^^^^^^
