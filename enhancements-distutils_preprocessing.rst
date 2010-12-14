@@ -78,6 +78,8 @@ however the preferred way to specify distutils options is directly in the .pyx o
 
 When such declarations appear in ``.pxd`` files, they are transitive (if it make sense), so modules cimporting from them will automatically propagate the right compile flags to use them as well.
 
+The cythonize command takes several options, including an ``nthreads`` parameter to use multiprocessing to compile ``.pyx`` files in parallel. See http://hg.cython.org/cython-devel/file/5a033978dd11/Cython/Build/Dependencies.py#l442 .
+
 Issues
 ^^^^^^
 
