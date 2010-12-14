@@ -2,9 +2,8 @@
 CEP 109 - Runtime compilation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** Draft
+ * **Status:** Released as part of 0.14 (December 2010)
  * **Implementation status:** partial
- * **Discussion:**
 
 Concept
 ^^^^^^^
@@ -17,7 +16,12 @@ One very useful feature for fast prototyping of code is [[weave.inline|http://do
     
     cython.inline("print x*x", x=3)
 
-Assuming we can get the source, accepting something like
+To get a result back, the ``return`` statement is used, e.g.
+
+a = 100.
+result = cython.inline("return a + 1")
+
+Assuming we can get the source, we can also do
 
 ::
 
@@ -25,4 +29,4 @@ Assuming we can get the source, accepting something like
     def f(x, y, z):
         ...
 
-would be cool as well (potentially doing this lazily, to lump functions together, and also possibly specializing on types).
+Numpy array types are optimized as well.
