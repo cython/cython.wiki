@@ -2,7 +2,7 @@
 Cygdb
 ^^^^^
 
-With Cython 0.14 comes a Cython and Python debugger, its documentation can be viewed here: [[docs.cython.org/src/userguide/debugging.html|http://docs.cython.org/src/userguide/debugging.html|docs.cython.org/src/userguide/debugging.html]]. This document covers how Cython code could previously be debugged.
+With Cython 0.14 comes a Cython and Python debugger, its documentation can be viewed here: [[docs.cython.org/src/userguide/debugging.html|http://docs.cython.org/src/userguide/debugging.html|docs.cython.org/src/userguide/debugging.html]]. The rest of this document will cover how Cython code could previously be debugged.
 
 Symbolic debugging of Cython/Pyrex Code
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
