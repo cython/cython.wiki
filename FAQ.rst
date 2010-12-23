@@ -8,7 +8,7 @@ What is the relation between Cython and Pyrex? Are the barriers between the two 
 
 **Answer**: Somewhat. Cython is much more open to extensions than Pyrex. Greg usually says that he's still "designing" Pyrex as a language, so he will sometimes reject patches for design reasons that solve practical problems in a practical way, and that therefore find (or found) their way into Cython. Eventually, these features might still make it into Pyrex in one way or another, but that usually means that Greg refactors or rewrites them his own way, which implies that he first has to find the time to do so.
 
-Cython can afford to be more agile and advanced although not always in line with future Pyrex versions.  However, both Greg Ewing and the Cython developers make reasonable effort to maintain compatibility.
+Cython can afford to be more agile and advanced even though doing so means that Cython will not always align with future Pyrex versions.  However, both Greg Ewing and the Cython developers make reasonable effort to maintain compatibility.
 
 Today, Cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
 
