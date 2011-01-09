@@ -271,6 +271,8 @@ After building this and continuing my (very informal) benchmarks, I get
 Cython specific methods
 ^^^^^^^^^^^^^^^^^^^^^^^
 
+This section is about the Cython's special features working with numpy arrays. The paper [[Fast numerical computations with Cython (2009)|http://conference.scipy.org/proceedings/SciPy2009/paper_2/|Fast numerical computations with Cython (2009)]] is a more up to date source on Cython's numpy specific features.
+
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
 
@@ -520,7 +522,7 @@ The following example demonstrates how to do this.
 
 For the time being, it is not possible to use array broadcasting using this method of implementing dimensionally complex functions. It is also not possible to have multiple special dimensions using this method. However, the [[Optimizing Iterator/UFunc Performance NEP|https://github.com/m-paradox/numpy/blob/mw_neps/doc/neps/new-iterator-ufunc.rst|Optimizing Iterator/UFunc Performance NEP]] will soon provide a more unified and convenient iteration interface which will support both features simultaneously and allow multiple special dimensions.
 
-Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a np.Py_INCREF of the dtype before passing it into the entry point:
+Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
 
 ::
 
