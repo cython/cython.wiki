@@ -2,7 +2,7 @@
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]] (any contributions or cleanups of this tutorial welcome, just add your name)
+ * Authors: [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], [[John Salvatier|http://sites.google.com/site/johnsalvatier/|John Salvatier]] (C-API section) (any contributions or cleanups of this tutorial welcome, just add your name)
  * Thanks to [[Enthought Inc.|http://www.enthought.com/|Enthought Inc.]] and the [[Google Summer of Code program|http://code.google.com/soc|Google Summer of Code program]] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
 
 <<TableOfContents>>
@@ -268,6 +268,9 @@ After building this and continuing my (very informal) benchmarks, I get
     In [22]: %timeit -n2 -r3 convolve2.naive_convolve(f, g)
     2 loops, best of 3: 828 ms per loop
 
+Cython specific methods
+^^^^^^^^^^^^^^^^^^^^^^^
+
 Efficient indexing
 ^^^^^^^^^^^^^^^^^^
 
@@ -407,35 +410,129 @@ There is some speed penalty to this though (as one makes more assumptions compil
 Using the Numpy C API
 ^^^^^^^^^^^^^^^^^^^^^
 
-Occasionally as you are working with Cython and Numpy you will want to be able to use a Numpy entry point directly (for efficiency, for instance).  To do so, as with any Numpy-using C extension, you will need to call the Numpy module's initialization function in the module-level of your Cython extension:
+If you're not writing a highly specialized function, you may want to write very general functions that work a lot like UFuncs. There are at least three generality features that numpy provides: handling of arbitrary dimensional arrays, array broadcasting and array type casting. The simplest way to take advantage of these features is to use the [[Numpy C-API|http://docs.scipy.org/doc/numpy/reference/c-api.html|Numpy C-API]].
+
+C-API initalization
+^^^^^^^^^^^^^^^^^^^
+
+To access the C-API you must cimport numpy and call import_array. If you also wish to use Python numpy functions, you must import that separately.
 
 ::
 
-    cdef extern from "numpy/arrayobject.h":
-    	cdef void import_array()
+    #!python
+    import numpy as np
+    cimport numpy as np
+    
+    np.import_array()
+
+Dimensionally simple functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If your function is dimensionally simple (no dimension is special), then it is easy to implement input array broadcasting by using multi-iterators to simultaneously iterate over multiple arrays. The [[API multi-iterator documentation|http://docs.scipy.org/doc/numpy/reference/c-api.array.html#broadcasting-multi-iterators|API multi-iterator documentation]] is useful here.
+
+The following example demonstrates how to do this.
+
+::
+
+    #!python
+    import numpy as np
+    cimport numpy as np
+    
+    np.import_array()
+    
+    def prod2(a, b):
+    
+    	#generate a new output array of the correct shape by broadcasting input arrays together
+    	out = np.empty(np.broadcast(a, b).shape, np.float)
+    
+    	#generate the iterator over the input and output arrays, does the same thing as
+    	# PyArray_MultiIterNew
+    
+    	cdef np.broadcast it = np.broadcast(a, b, out)
+    
+    	while np.PyArray_MultiIter_NOTDONE(it):
+    
+    		#PyArray_MultiIter_DATA is used to access the pointers the iterator points to
+    		aval = (<double*>np.PyArray_MultiIter_DATA(it, 0))[0]
+    		bval = (<double*>np.PyArray_MultiIter_DATA(it, 1))[0]
+    
+    		(<double*>np.PyArray_MultiIter_DATA(it, 2))[0] = aval * bval
+    
+    		#PyArray_MultiIter_NEXT is used to advance the iterator
+    		np.PyArray_MultiIter_NEXT(it)
+    
+    	return out
+
+Dimensionally complex functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sometimes your function will not be dimensionally simple. You may want to write general functions that can take an axis argument to treat a particular axis differently than other axes, for example for a moving average function.
+
+One way to implement a dimensionally complex function is to use [[PyArray_IterAllButAxis|http://docs.scipy.org/doc/numpy/reference/c-api.array.html#PyArray_IterAllButAxis|PyArray_IterAllButAxis]] to iterate over a single array but leave out iteration along the desired axis. The function then manually iterates over the distinct axis using pointer arithmetic. Manually iterating over the smallest axis also happens to be somewhat faster than using the iterator to iterate over it.
+
+The following example demonstrates how to do this.
+
+::
+
+    #!python
+    def ewma( a, double weight, int axis):
+    
+    	cdef int i
+    
+    	out = np.empty(a.shape, np.double)
+    
+    	cdef np.flatiter ita = np.PyArray_IterAllButAxis(a, &axis)
+    	cdef np.flatiter ito = np.PyArray_IterAllButAxis(out, &axis)
+    
+    	cdef int a_axis_stride = a.strides[axis]
+    	cdef int o_axis_stride = out.strides[axis]
+    
+    	cdef int axis_length = out.shape[axis]
+    
+    	cdef double avg
+    	cdef double value
+    
+    	while np.PyArray_ITER_NOTDONE(ita):
+    
+    		avg = 0.0
+    
+    		for i in range(axis_length):
+    
+    			"""
+    			PyArray_ITER_DATA is used to access the pointer of the iterator
+    			(<char*>pointer) + i * a_axis_stride) moves ahead the correct
+    			number of bytes to the next element. The result must then be
+    			dereferenced and cast to the correct type (<double*>(char_pointer))[0]
+    			"""
+    
+    			value = (<double*>((<char*>np.PyArray_ITER_DATA (ita)) + i*a_axis_stride))[0]
+    
+    			avg = value*weight + avg * (1.0 - weight)
+    
+    			#the result is written to the output array
+    			(<double*>((<char*>np.PyArray_ITER_DATA (ito)) + i*o_axis_stride))[0] = avg
+    
+    		#PyArray_ITER_NEXT increments the iterators
+    		np.PyArray_ITER_NEXT(ita)
+    		np.PyArray_ITER_NEXT(ito)
+    
+    	return out
+
+For the time being, it is not possible to use array broadcasting using this method of implementing dimensionally complex functions. It is also not possible to have multiple special dimensions using this method. However, the [[Optimizing Iterator/UFunc Performance NEP|https://github.com/m-paradox/numpy/blob/mw_neps/doc/neps/new-iterator-ufunc.rst|Optimizing Iterator/UFunc Performance NEP]] will soon provide a more unified and convenient iteration interface which will support both features simultaneously and allow multiple special dimensions.
+
+Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a np.Py_INCREF of the dtype before passing it into the entry point:
+
+::
+
+    #!python
+    from python_ref cimport Py_INCREF, Py_DECREF
+    cimport numpy as np
+    
+    np.import_array()
     ...
-    import_array()
-
-This will set up the module-level table of Numpy entry points.  However, you will also need to tell Numpy about each entry point you wish to use.  For instance, if you want an efficient check to see if a Numpy array is a contiguous well behaved "C Array", the macro PyArray_ISCARRAY can be quite useful, similarly, the function PyArray_FromArray can be useful to force an array to be of the correct type.  You declare these functions/macros as you would any other externally-defined function/macro in Cython:
-
-::
-
-    cdef extern from "numpy/arrayobject.h":
-    	int PyArray_ISCARRAY( np.ndarray instance )
-    	cdef np.ndarray PyArray_FromArray( np.ndarray, np.dtype, int )
-    	int NPY_CARRAY
-    	int NPY_FORCECAST
-
-and can then use them as functions from within your Cython code (we also accept for patches making ``numpy.pxd`` support all of the NumPy API).  Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
-
-::
-
-    cdef extern from "Python.h":
-    	cdef void Py_INCREF( object )
-    ...
-    	Py_INCREF( <object> dtype )
-    	return PyArray_FromArray(
-    		instance, dtype, NPY_CARRAY|NPY_FORCECAST
+    	Py_INCREF(dtype)
+    	return np.PyArray_FromArray(
+    		instance, dtype, np.NPY_CARRAY|np.NPY_FORCECAST
     	)
 
 The future
