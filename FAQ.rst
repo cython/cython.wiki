@@ -339,6 +339,8 @@ with simple test:
     x = file_example.ExampleUsingFile()
     x.printSomething(sys.stdout, "hello world!\n")
 
+**Note**: This does no longer work in Python 3, where file objects no longer exist at the C-API level.
+
 ----------
 
 How do I declare a global variable?
@@ -359,7 +361,7 @@ You need to declare the variable to be global (see above) before trying to assig
 
 ::
 
-    int *data
+    cdef int *data
     
     def foo(n):
         data = malloc(n * sizeof(int))
@@ -368,7 +370,7 @@ This will result in an error "Cannot convert 'int *' to Python object." This is 
 
 ::
 
-    int *data
+    cdef int *data
     
     def foo(n):
         global data
@@ -439,7 +441,10 @@ How can I run doctests in Cython code (pyx files)?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**:
-A problem with doctest is that it uses ``inspect.is_function`` to check
+
+Recent versions of Cython generate a ``__test__`` dictionary in the module that contains all docstrings of Python visible functions and classes that look like doctests (i.e. that contain ``>>>``). The doctest module will properly pick this up and run the doctests.
+
+Older Cython versions suffer from a problem with doctest because it uses ``inspect.is_function`` to check
 whether something is a function, which fails for Cython functions (which
 instead answer to ``inspect.is_builtin``).
 
@@ -606,27 +611,27 @@ It is also possible to use distutils by adding the file cslurp.c (or your files 
 
 ----------
 
-Why does a function that I have provided cdef'd parameter to accept None?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Why does a function with cdef'd parameters accept None?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: It is a fairly common idiom in Python to use ``None`` as a way to mean "no value" or "invalid". This doesn't play well with C, as ``None`` is not the same type as anything else. To accommodate this, the default behavior is for functions with cdefed parameters also to accept None. This behavior was inherited from Pyrex, and while it has been proposed that it be changed, it will likely stay (at least for a while) for backwards capability.
+**Answer**: It is a fairly common idiom in Python to use ``None`` as a way to mean "no value" or "invalid". This doesn't play well with C, as ``None`` is not compatible with any C type. To accommodate for this, the default behavior is for functions with cdefed parameters to also accept None. This behavior was inherited from Pyrex, and while it has been proposed that it be changed, it will likely stay (at least for a while) for backwards capability.
 
 You have three choices for how to handle ``None`` in your code:
 
- 1. If you do want ``None`` to be able to be used no mean invalid input, then you need to write code that checks for it, and raised an appropriate exception.
+ 1. If you want to consider ``None`` invalid input, then you need to write code that checks for it, and raised an appropriate exception.
 
- 2. If you want Cython to raise an exception if ``None`` is passed in, you can use the ``not None`` declaration:
+ 2. If you want Cython to raise an exception if ``None`` is passed in for an extension type parameter, you can use the ``not None`` declaration:
 
 ::
 
-    def foo(MyClass a not None): <...>
+    def foo(MyClass val not None): <...>
 
 which is a short-hand for
 
 ::
 
-    def foo(MyClass a):
-         if a is None: raise <...>
+    def foo(MyClass val):
+         if val is None: raise <...>
          <...>
 
  3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
