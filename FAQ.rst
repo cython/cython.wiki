@@ -298,7 +298,7 @@ For non-standard types, it's enough to provide Cython with a ``ctypedef`` declar
 
 ::
 
-    cdef extern from "...":
+    cdef extern from "someheader.h":
         ctypedef unsigned long MySpecialCInt_t
     
     cdef MySpecialCInt_t i
