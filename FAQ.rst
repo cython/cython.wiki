@@ -278,6 +278,8 @@ Can I use builtins like len() with the C type char *?
 
 **Answer**: Yes you can. Cython 0.12.1 and later map ``len(char*)`` directly to ``strlen()``. Similarly, ``(char*).decode(...)`` is optimised into a C-API call since 0.12.
 
+See the [[string tutorial|http://docs.cython.org/src/tutorial/strings.html|string tutorial]].
+
 For other Python operations on ``char*``, the generated code may be inefficient, as a temporary object may have to get created. If you notice this for your code and think that Cython can do better, please speak up on the mailing list.
 
 ----------
