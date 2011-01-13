@@ -68,7 +68,9 @@ Can Cython generate C code for classes?
 Is it possible to make a cdef'd class that derives from a builtin Python type such as list?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: [[Yes it is|FAQ/cdef_derive|Yes it is]]. The only exception is the type ``PyStringObject`` (str), which can only be subtyped by Python classes (not cdef classes). This is considered a [[bug|http://trac.cython.org/cython_trac/ticket/152|bug]]. However, you can subtype ``PyUnicodeObject`` instead.
+**Answer**: Yes, since Cython 0.14, you can just use the type as a base class in your cdef class declaration. Older versions of Cython required a [[work-around|FAQ/cdef_derive|work-around]] that has several drawbacks, especially for optimisations.
+
+The only exception are the types bytes ('str' in Python 2) and tuple, which can only be subtyped by Python classes (not cdef classes). This is considered a [[bug|http://trac.cython.org/cython_trac/ticket/152|bug]]. However, you can safely subtype 'unicode' and 'list' instead.
 
 ----------
 
@@ -277,6 +279,33 @@ Can I use builtins like len() with the C type char *?
 **Answer**: Yes you can. Cython 0.12.1 and later map ``len(char*)`` directly to ``strlen()``. Similarly, ``(char*).decode(...)`` is optimised into a C-API call since 0.12.
 
 For other Python operations on ``char*``, the generated code may be inefficient, as a temporary object may have to get created. If you notice this for your code and think that Cython can do better, please speak up on the mailing list.
+
+----------
+
+How do I declare numeric or integer C types?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**: In most cases, you don't need to. For types declared in ``stdint.h``, just ``cimport`` them from ``libc.stdint`` which comes with Cython, e.g.
+
+::
+
+    from libc.stdint cimport uint32_t, int64_t
+    cdef int64_t i = 5
+
+For non-standard types, it's enough to provide Cython with a ``ctypedef`` declaration that maps them to a closely related standard C type, e.g.
+
+::
+
+    cdef extern from "...":
+        ctypedef unsigned long MySpecialCInt_t
+    
+    cdef MySpecialCInt_t i
+
+Make sure you use the original C type name in declarations, not the replacement type you chose!
+
+The exact size of the type at C compile time is not that important because Cython generates automatic size detection code (evaluated at C compile time). However, when your code mixes different types in arithmetic code, Cython must know about the correct signedness and the approximate longness in order to infer the appropriate result type of an expression. Therefore, when using a ``ctypedef`` as above, try to come up with a good approximation of the expected C type. Since the largest type wins in mixed arithmetic expressions, it's usually not a problem if the type turns out to be somewhat larger than what the C compiler eventually determines for a given platform. In the worst case, if your replacement type is substantially larger than the real C type (say, 'long long' instead of 'int'), you may end up with slightly slower conversion code. However, if the type is declared too small and Cython considers it smaller than other types it is used together with, Cython may infer the wrong type for an expression and may end up generating incorrect coercion code. You may or may not get a warning by the C compiler in this case.
+
+Also note that Cython 0.14 and later will consider large integer literals (>32 bit unsigned) unsafe to use in C code and may therefore use Python objects to represent them. You can make sure a large literal is considered a safe C literal by appending a C suffix, such as 'LL' or 'UL'. Note that a single 'L' is not considered a C suffix in Python 2 code.
 
 ----------
 
