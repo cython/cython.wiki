@@ -97,6 +97,8 @@ In older versions, it was considered that the fact that a binary operation on tw
 How to pass string buffers that may contain 0 bytes to Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+See the [[string tutorial|http://docs.cython.org/src/tutorial/strings.html|string tutorial]].
+
 You need to use either a Python byte string object or a char*/length pair of variables.
 
 The normal way to convert a char* to a Python byte string is as follows:
@@ -214,10 +216,14 @@ How well is Unicode supported?
 
 Since Cython 0.13, there is also native support for the ``Py_UNICODE`` type that represents a single unicode character. In fact, Cython will try to infer this type for single character unicode literals, and avoid the creation of a unicode string object for them if possible. This is because many operations work much more efficiently (in plain C) on ``Py_UNICODE`` than on unicode objects.
 
+See the [[string tutorial|http://docs.cython.org/src/tutorial/strings.html|string tutorial]].
+
 ----------
 
 How do I pass a Python string parameter on to a C library?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+See the [[string tutorial|http://docs.cython.org/src/tutorial/strings.html|string tutorial]].
 
 **Answer**: It depends on the semantics of the string. Imagine you have this C function:
 
