@@ -291,7 +291,7 @@ Is it possible to call my Python code from C?
 What is the difference between a .pxd and .pxi file? When should either be used?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-SHORT **Answer**:  One should (almost) always use .pxd files.
+SHORT **Answer**:  You should always use .pxd files for declarations and .pxi files only for code that you want to include.
 
 MEDIUM **Answer**:  A .pxd files are lists of declarations, .pxi files are textually included, and their use for declarations is a historical artifact of the way common declarations were shared before .pxd files existed.
 
