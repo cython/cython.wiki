@@ -1,6 +1,14 @@
-Describe FAQ/cdef derive here.
+Note that this example further down is outdated as of Cython 0.14. Do not do this! Instead, inherit from the normal Python type, e.g.
 
-An example from Greg Ewing illustrating deriving from a builtin type (using the sage notebook):
+::
+
+    # Cython 0.14 and later
+    
+    cdef class ObjectList(list):
+        def foo(self):
+            return list(self)
+
+For Pyrex and older Cython versions, here is an example from Greg Ewing illustrating deriving from a builtin type (using the sage notebook):
 
 ::
 
@@ -24,4 +32,4 @@ An example from Greg Ewing illustrating deriving from a builtin type (using the 
     ///
     <type 'list'>
 
-Note that you cannot subtype neither PyStringObject (``__builtin__.str``) this way, as it will break the way the string is allocated by Python, nor PyTupleObject (``__builtin__.tuple``).
+Note that you cannot subtype neither ``PyStringObject`` (``__builtin__.str``) this way, as it will break the way the string is allocated by Python, nor ``PyTupleObject`` (``__builtin__.tuple``).
