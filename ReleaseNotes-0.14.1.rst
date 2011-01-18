@@ -22,7 +22,7 @@ Incompatible changes
 
  * Decorators on special methods of cdef classes now raise a compile time error rather than being ignored.
 
- strings?
+ * strings?
 
 Contributors
 ^^^^^^^^^^^^
