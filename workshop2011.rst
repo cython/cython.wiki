@@ -48,4 +48,4 @@ Assuming time and place is a good fit, I'll attend:
 ||Dag Sverre Seljebotn||Oslo, Norway ||Feb-Jul, Nov-Dec||
 ||Robert Bradshaw (?)|| || ||
 ||Mark Florisson||Enschede, Netherlands || Feb-Apr, Mid-Apr-Jun, Oct-Dec||
-||Vitja Makarov|| ?? || ?? ||
+||Vitja Makarov|| Moscow, Russia || Jeb-Apr, ?? ||
