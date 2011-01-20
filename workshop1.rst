@@ -27,6 +27,7 @@ Location
 ^^^^^^^^
 
  * undecided
+ * proposals: Munich/DE, Paris/FR (``EuroSciPy``), Berkeley/US
 
 Talks
 ^^^^^
