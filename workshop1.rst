@@ -14,7 +14,7 @@ See the NSF grant: http://wstein.org/grants/compmath09/
 
 Both developers and users should be welcome, and contents will be adjusted to the mix of people present. (We can't promise funding to everybody who wants to attend, but everybody who wants to do something is up for consideration for funding even if there's no previous contributions to Cython.)
 
-See the [[planning page|workshop2011|planning page]].
+See the [[planning page|workshop2011|planning page]]. Note that you need to be logged in to view that page.
 
 Possible themes
 ^^^^^^^^^^^^^^^
