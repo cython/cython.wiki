@@ -49,3 +49,4 @@ Assuming time and place is a good fit, I'll attend:
 ||Robert Bradshaw (?)|| || ||
 ||Mark Florisson||Enschede, Netherlands || Feb-Apr, Mid-Apr-Jun, Oct-Dec||
 ||Vitja Makarov|| Moscow, Russia || Feb-Mar, ??need visa?? ||
+||Pauli Virtanen||Wurzburg, Germany||||
