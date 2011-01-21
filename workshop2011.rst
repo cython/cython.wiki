@@ -36,6 +36,14 @@ Talks
 
 [SB]: It would be nice to include both a series of general Cython talks (for interested non-core developers and locals to join) and a series of core development talks, be it about things that were achieved but are worth noting/explaining or about future development directions.
 
+Talks for Cython core developers:
+
+ * ?
+
+General talks for Cython users:
+
+ * Cython tutorial (? Stefan?)
+ * Cython core development for beginners (?)
  * Cython gdb debugging tutorial (Mark)
 
 Attendees
