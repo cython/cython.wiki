@@ -25,7 +25,7 @@ Possible themes
 Locations
 ^^^^^^^^^
 
- * Munich works well (until end of April).
+ * Munich works well (until end of April), proposed: March 2-6 or March 30-April 3rd.
  * Probably, Berkeley would be able to host as well (looking at William's NSF grant)
  * How about in Paris, after or before EuroScipy. The EuroScipy organization can probably have rooms for free at ENS. Contact Gael Varoquaux if you are interested
      * Dag: I positively can't make it in August (can't make EuroScipy either :-( ). But the rest of you should feel free.
