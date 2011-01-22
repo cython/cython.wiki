@@ -276,7 +276,7 @@ The above is the right thing to do in Py3. However, some (not all, just some) mo
 Can I use builtins like len() with the C type char *?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: Yes you can. Cython 0.12.1 and later map ``len(char*)`` directly to ``strlen()``. Similarly, ``(char*).decode(...)`` is optimised into a C-API call since 0.12.
+**Answer**: Yes you can. Cython 0.12.1 and later map ``len(char*)`` directly to ``strlen()``, which means that it will count the number of characters up to the first 0 byte. Similarly, ``(char*).decode(...)`` is optimised into a C-API call since 0.12, and applying it to sliced ``char*`` values will skip the length counting step.
 
 See the [[string tutorial|http://docs.cython.org/src/tutorial/strings.html|string tutorial]].
 
