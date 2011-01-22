@@ -52,7 +52,7 @@ Attendees
 Assuming time and place is a good fit, I'll attend:
 
 ||**Who**||**Location**||**When, roughly, is a good time**||
-||Stefan Behnel||Munich, Germany||Feb-Apr, Jul, Oct-Dec ||
+||Stefan Behnel||Munich, Germany||Feb-early Mar, Apr, Jul, Oct-Dec ||
 ||Dag Sverre Seljebotn||Oslo, Norway ||Feb-Jul, Nov-Dec||
 ||Robert Bradshaw (?)|| || ||
 ||Mark Florisson||Enschede, Netherlands || Feb-Apr, Mid-Apr-Jun, Oct-Dec||
