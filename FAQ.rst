@@ -109,7 +109,7 @@ The normal way to convert a char* to a Python byte string is as follows:
 
     #!python
     cdef char* s = "a normal C byte string"
-    a_python_byte_string = s
+    cdef bytes a_python_byte_string = s
 
 However, this will not work for C strings that contain 0 bytes, as a 0 byte is the normal C way of terminating a string. So the above method will cut the string at the first 0 byte. To handle this case correctly, you have to specify the total length of the string that you want to convert:
 
@@ -119,7 +119,7 @@ However, this will not work for C strings that contain 0 bytes, as a 0 byte is t
     cdef char* s = "an unusual \0 containing C byte string"
     a_python_byte_string = s[:21]    #  take the first 21 bytes of the string, including the \0 byte
 
-Note that this will not handle the case that the specified slice length is longer than the actual C string.
+Note that this will not handle the case that the specified slice length is longer than the actual C string. This code will crash if the allocated memory area of the ``char*`` is shorter.
 
 Since Cython 0.12, there is also support for decoding a C string slice efficiently into a Python unicode string. Just do this:
 
@@ -376,7 +376,7 @@ with simple test:
     x = file_example.ExampleUsingFile()
     x.printSomething(sys.stdout, "hello world!\n")
 
-**Note**: This does no longer work in Python 3, where file objects no longer exist at the C-API level.
+**Note**: This does no longer work in Python 3, where file objects have no representation at the C-API level.
 
 ----------
 
