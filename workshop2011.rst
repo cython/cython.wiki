@@ -26,10 +26,11 @@ Locations
 ^^^^^^^^^
 
  * Munich works well (until end of April), proposed: March 2-6 or March 30-April 3rd.
- * Probably, Berkeley would be able to host as well (looking at William's NSF grant)
+ * Probably, Berkeley would be able to host as well (looking at William's NSF grant), as would University of Washington
  * How about in Paris, after or before EuroScipy. The EuroScipy organization can probably have rooms for free at ENS. Contact Gael Varoquaux if you are interested
      * Dag: I positively can't make it in August (can't make EuroScipy either :-( ). But the rest of you should feel free.
      * Gael: On a personal note: too bad, we'll miss you. With regards to the workshop, I extend my offer to help organizing it in Paris at any date if people are interested, but I can't warrant that anybody from the Paris crowd will come.
+ * For a hacking-oriented workshop, one thing that's worked well for Sage Days is to rent out a small house and all work from there.
 
 Talks
 ^^^^^
