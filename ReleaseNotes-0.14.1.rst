@@ -26,6 +26,8 @@ Incompatible changes
 
  * In Python 3 language level mode (``-3`` option), the 'str' type is now mapped to 'unicode', so that ``cdef str s`` declares a Unicode string even when running in Python 2.
 
+ * As a side effect of function redefinition working, using a function before it is defined now raises a ``NameError`` as it would in Python.
+
 Contributors
 ^^^^^^^^^^^^
 
