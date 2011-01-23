@@ -10,9 +10,9 @@ The Cython project is happy to announce the release of Cython 0.14.1. This relea
 New Features
 ^^^^^^^^^^^^
 
-* The ``gdb`` debugging support was extended to include all major Cython features, including closures.
+ * The ``gdb`` debugging support was extended to include all major Cython features, including closures.
 
-* ``raise MemoryError()`` is now safe to use as Cython replaces it with the correct C-API call.
+ * ``raise MemoryError()`` is now safe to use as Cython replaces it with the correct C-API call.
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -31,8 +31,12 @@ Contributors
 
 Many people contributed to this release, including:
 
-* Mark Florisson
+ * Stefan Behnel
+ * Alexey Borzenkov
+ * Robert Bradshaw
+ * Lisandro Dalcin
+ * Mark Florisson
+ * W. Trevor King
+ * Vitja Makarov
 
-* Stefan Behnel
-
-* Robert Bradshaw
+A special thanks also to the many people who did testing and contributed useful bug reports.
