@@ -27,6 +27,7 @@ Core development topics
 
  * generators
  * ``DefNode`` vs. ``CFuncDefNode`` split
+ * analyse_types() refactoring
  * dependency graph for ``NameNode``s
 
 Locations
