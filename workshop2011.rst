@@ -22,6 +22,13 @@ Possible themes
  * Push for Cython 1.0
  * Hashing out CEPs and find overall direction beyond 1.0
 
+Core development topics
+^^^^^^^^^^^^^^^^^^^^^^^
+
+ * generators
+ * ``DefNode`` vs. ``CFuncDefNode`` split
+ * dependency graph for ``NameNode``s
+
 Locations
 ^^^^^^^^^
 
