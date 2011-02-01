@@ -48,22 +48,22 @@ Getting started
 
 Most often, when you are new to Cython development, you have an idea about the Cython code you want to debug. So, looking at the generated C code, your main question will be: »where is that C code generated?«.
 
-Luckily, the Cython compiler has a couple of debug features that you can use to pin-point the relevant code sections. They can be enabled in the module [[Cython.Compiler.DebugFlags|http://hg.cython.org/cython-devel/file/tip/Cython/Compiler/DebugFlags.py|Cython.Compiler.DebugFlags]]. Read the comments in that file, enable the relevant debug features (usually ``debug_trace_code_generation`` to get started), and then read the C code that Cython generates to find out what is going on.
+Luckily, the Cython compiler has a couple of debug features that you can use to pin-point the relevant code sections. They can be enabled in the module [[Cython.Compiler.DebugFlags|https://github.com/cython/cython/blob/master/Cython/Compiler/DebugFlags.py|Cython.Compiler.DebugFlags]]. Read the comments in that file, enable the relevant debug features (usually ``debug_trace_code_generation`` to get started), and then read the C code that Cython generates to find out what is going on.
 
 It's usually best to write a test case for the code you want to debug. See the next section on how to do this.
 
-To get a general idea about the different code modules of the Cython compiler, you might want to skip through [[Josh Kantor's Cython notes|http://sage.math.washington.edu/home/jkantor/cython_notes.pdf|Josh Kantor's Cython notes]].
+To get a general idea about the different [[code modules|https://github.com/cython/cython/tree/master/Cython/Compiler|code modules]] of the Cython compiler, you might want to skip through [[Josh Kantor's Cython notes|http://sage.math.washington.edu/home/jkantor/cython_notes.pdf|Josh Kantor's Cython notes]].
 
 The test suite
 ^^^^^^^^^^^^^^
 
-A very good place to start understanding Cython is the [[test suite|http://hg.cython.org/cython-devel/file/tip/tests/|test suite]], which lives in the "tests" directory of the source repository.  The tests (collected and run by runtests.py) extend the [[unittest module|http://docs.python.org/lib/module-unittest.html|unittest module]] of Python.  They contain lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [[code coverage tool|http://nedbatchelder.com/code/modules/coverage.html|code coverage tool]] or debugger to see what happens. You run the test suite with this command:
+A very good place to start understanding Cython is the [[test suite|https://github.com/cython/cython/tree/master/tests/|test suite]], which lives in the "tests" directory of the source repository.  The tests (collected and run by [[runtests.py|https://github.com/cython/cython/blob/master/runtests.py|runtests.py]]) use the [[doctest module|http://docs.python.org/lib/module-doctest.html|doctest module]] of Python. They contain lots of little examples that Cython can compile, so if you want to understand a specific part of Cython or make a new feature work, it is a very good idea to look out for a related test case or to write one yourself, and then run Cython in a [[code coverage tool|http://nedbatchelder.com/code/modules/coverage.html|code coverage tool]] or debugger to see what happens. You run the test suite with this command:
 
 ::
 
     python runtests.py
 
-To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful hit to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
+To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
 
 Tests
 ^^^^^
@@ -73,6 +73,7 @@ The test suite is split over three different directories:
  * compile: tests that are only compiled, not run
  * errors:  tests that check for compile errors
  * run:     tests that are compiled and run using doctest
+
 A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
 
 ::
@@ -143,7 +144,7 @@ As known from ``XPath``, you can use
 ||[@name = value]||to compare an attribute value (integer values, "string", 'string' and boolean True/False are supported)||
 ||[... and ...]||to connect two predicates with a boolean 'and'||
 
-The [[test suite|http://hg.cython.org/cython-unstable/file/tip/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains some examples of accepted path expressions.
+The [[test suite|https://github.com/cython/cython/blob/master/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains some examples of accepted path expressions.
 
 To test for more than one path, you can pass multiple path strings to each decorator. It is good practice to add partial paths before the complete test path, as this leads to better error messages if a subtree exists but does not fulfill the entire expression - especially if there is overlap with a fail-if path. Example:
 
