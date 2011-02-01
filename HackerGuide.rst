@@ -27,8 +27,8 @@ In order try to keep the intervals between releases short, however, there are a 
 
  5. When a bug is fixed, the test case will be removed from the ``tests/bugs.txt`` list.
 
-The Mercurial Project Repositories
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The Git Project Repositories
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The obvious place to start is the [[source repository|https://github.com/cython/cython/|source repository]] of the development branch on [[github|http://github.com/|github]]. The Cython source is kept under [[git|http://git-scm.com/|git]] control. In case you don't want to use git, you can also use [[Mercurial|http://hg-git.github.com/|Mercurial]]. If you know Subversion or CVS, the most important difference that you need to know about is that the repository does not just reside on a server with which you have to interact. Instead, you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``git commit``) as you see fit, pull updates from the main repository (``git pull/fetch``) and then collect or select your changes to send them to the mailing list for approval. You can also clone the repository on github and trigger a pull request to let us review and merge your changes.
 
