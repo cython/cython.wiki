@@ -4,6 +4,8 @@ The 1st international symposium on advances in Cython
 
 See the [[planning page|workshop2011|planning page]]. Note that you need to be logged in to view that page.
 
+The program for the [[Open Cython Day|workshop1/OpenCythonDay|Open Cython Day]] has its own page.
+
 William Stein:
 
 ::
