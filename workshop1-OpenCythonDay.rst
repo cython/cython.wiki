@@ -3,6 +3,7 @@ Open Cython Day at the Munich Cython Workshop 2011
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Date**: afternoon of Thursday, March 31st, 2011
+
 **Venue**: LMU München (building to be determined, likely Oettingenstraße 67)
 
 The Open Cython Day aims to bring together core developers and (new) users of the Cython language.
