@@ -29,7 +29,7 @@ http://cython.org/
 
 Cython is an **innovative, general purpose and very dynamic programming language**. It is mostly compatible with the [[Python|http://www.python.org|Python]] language and as such supports different programming paradigms like **object oriented, aspect oriented and functional programming**. Its main advantage, however, is the **translation to C code**, which provides for **high performance execution** and **native interaction with C, C++ and Fortran code**.
 
-The Cython language has been applied to various application areas, with a constantly growing user base in the **scientific and high-performance computing** communities. It is often used to speed up Python code, to implement fast computational algorithms based on [[NumPy|http://numpy.scipy.org/|NumPy]] matrices, and to integrate external libraries into the CPython runtime environment. As an example, a large part of the computer algebra system [[Sage|http://sagemath.org|Sage]] is written in Cython.
+The Cython language has been applied to various application areas, with a large and constantly growing user base in the **scientific and high-performance computing** communities. It is often used to speed up Python code, to implement fast computational algorithms based on [[NumPy|http://numpy.scipy.org/|NumPy]] matrices, and to integrate external libraries into the CPython runtime environment. As a prime example, a large part of the computer algebra system [[Sage|http://sagemath.org|Sage]] is written in Cython.
 
 What is Python?
 ^^^^^^^^^^^^^^^
