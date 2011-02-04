@@ -8,7 +8,7 @@ Open Cython Day at the Munich Cython Workshop 2011
 
 The Open Cython Day aims to bring together core developers and (new) users of the Cython language.
 
-If you are interested in coming or have any questions, please contact Stefan Behnel <stefan_ml at behnel.de> to help us in getting an estimated number of attendees.
+If you are interested in coming or have any questions, please contact Stefan Behnel <stefan_ml at behnel.de> to help us in getting an estimate of the number of attendees.
 
 Programme
 ^^^^^^^^^
@@ -20,7 +20,7 @@ planned topics:
  * introduction to Python and Cython
  * tutorial on Cython programming and using external C libraries
  * tutorial on fast computation and [[NumPy|http://numpy.scipy.org/|NumPy]] interaction
- * Cython debugging tutorial using gdb
+ * tutorial on debugging Cython code
 
 What is Cython?
 ^^^^^^^^^^^^^^^
