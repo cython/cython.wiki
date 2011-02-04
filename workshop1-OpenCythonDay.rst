@@ -6,7 +6,16 @@ Open Cython Day at the Munich Cython Workshop 2011
 
 **Venue**: LMU München (building to be determined, likely Oettingenstraße 67)
 
-The Open Cython Day aims to bring together core developers and (new) users of the Cython language.
+Target Audience
+^^^^^^^^^^^^^^^
+
+The Open Cython Day aims to bring together core developers and (new/potential) users of the Cython language, specifically
+
+ * Software-Developers
+ * Students and scientists from technical fields with programming needs and experience
+ * Power-Users of scientific computation tools like MATLAB
+
+who either have Python experience or who are finally looking for a highly productive programming language that does not get in their way.
 
 If you are interested in coming or have any questions, please contact Stefan Behnel <stefan_ml at behnel.de> to help us in getting an estimate of the number of attendees.
 
