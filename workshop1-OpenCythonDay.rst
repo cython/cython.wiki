@@ -36,4 +36,4 @@ What is Python?
 
 http://www.python.org/
 
-Python is a very mature and easy to learn programming language. It was initiated in 1990 by Guido van Rossum. It uniquely combines simple and fast development with well readable and highly expressive code, a large standard library and an extremely large set of [[external libraries|http://pypi.python.org/|external libraries]] from diverse application areas. Python code tends to be up to ten times shorter than comparable Java code, which directly translated to shorter development cycles and simpler maintenance.
+Python is a very mature and easy to learn programming language. It was initiated in 1990 by Guido van Rossum. It uniquely combines simple and fast development with well readable and highly expressive code, a large standard library and an extremely large set of [[external libraries|http://pypi.python.org/|external libraries]] from diverse application areas. Python code tends to be up to ten times shorter than comparable Java code, which directly translates to shorter development cycles and simplified maintenance.
