@@ -29,6 +29,7 @@ Core development topics
  * ``DefNode`` vs. ``CFuncDefNode`` split
  * analyse_types() refactoring
  * dependency graph for ``NameNode``s
+ * improve the with statement (module scope, performance, etc.)
 
 Locations
 ^^^^^^^^^
