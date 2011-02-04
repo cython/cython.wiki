@@ -3,7 +3,7 @@ Cython 0.14.1
 ^^^^^^^^^^^^^
 
  * Release date: February 4, 2011
- * Download: http://cython.org/release/Cython-0.14.1rc3.tar.gz
+ * Download: http://cython.org/release/Cython-0.14.1.tar.gz
 
 The Cython project is happy to announce the release of Cython 0.14.1. This release is primarily a bug fix release.
 
