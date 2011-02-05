@@ -6,6 +6,9 @@ Open Cython Day at the Munich Cython Workshop 2011
 
 **Where**: LMU München (building to be determined, likely Oettingenstraße 67)
 
+What is it all about?
+^^^^^^^^^^^^^^^^^^^^^
+
 The **Python language** is a highly attractive programming language in fields as diverse as web and application development, scripting, as a first programming language as well as for high performance computing.
 
 **Cython** is an extension of this language that represents a unique blend of Python's **fast and simple software development** with **high execution performance** and **simple integration of low-level code**. This advantages have brought it an ever growing fellowship in the scientific computation community, but it has applications far beyond this area as a general purpose programming language for computation intensive applications and cross language integration at the C level.
