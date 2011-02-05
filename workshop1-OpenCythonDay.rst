@@ -2,9 +2,9 @@
 Open Cython Day at the Munich Cython Workshop 2011
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Date**: afternoon of Thursday, March 31st, 2011
+**When**: afternoon of Thursday, March 31st, 2011
 
-**Venue**: LMU München (building to be determined, likely Oettingenstraße 67)
+**Where**: LMU München (building to be determined, likely Oettingenstraße 67)
 
 The **Python language** is a highly attractive programming language in fields as diverse as web and application development, scripting, as a first programming language as well as for high performance computing.
 
