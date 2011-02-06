@@ -18,10 +18,10 @@ The **Open Cython Day** will include presentations by core developers about the 
 Target Audience
 ^^^^^^^^^^^^^^^
 
-The Open Cython Day aims to bring together core developers and (new/potential) users of the Cython language, specifically
+The Open Cython Day aims to bring together core developers with
 
  * Software-Developers
- * Students and scientists from technical fields with programming needs and experience
+ * Students, scientists and other interested people from technical fields with programming needs and experience
  * Power-Users of scientific computation tools like MATLAB
 
 who either have Python experience or who are finally looking for a highly productive programming language that does not get in their way.
