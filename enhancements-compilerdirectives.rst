@@ -64,3 +64,18 @@ Then you can use the directives either as decorators or in a with statement, lik
             ...
 
 **Note:** These two methods of setting directives are *not* affected by overriding the directive on the command-line using the -X option.
+
+In setup.py
+^^^^^^^^^^^
+
+For setup.py scripts, you can set `` pyrex_directives `` on extension modules with a dictionary of directives:
+
+::
+
+    #!python
+    
+    ext_modules = [Extension("spam", ["spam.pyx"]),
+                   Extension("ham", ["ham.pyx"])]
+    for e in ext modules:
+        e.pyrex_directives = {"boundscheck": False}
+
