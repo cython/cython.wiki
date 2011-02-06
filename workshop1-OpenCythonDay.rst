@@ -11,17 +11,18 @@ What is it all about?
 
 The **Python language** is a highly attractive programming language in fields as diverse as web and application development, scripting, as a first programming language as well as for high performance computing.
 
-**Cython** is an extension of this language that represents a unique blend of Python's **fast and simple software development** with **high execution performance** and **simple integration of low-level code**. This advantages have brought it an ever growing fellowship in the scientific computation community, but it has applications far beyond this area as a general purpose programming language for computation intensive applications and cross language integration at the C level.
+**Cython** is an extension of this language that represents a unique blend of Python's **fast and simple software development** with **high execution performance** and **simple integration of low-level code**. These advantages have brought it an ever growing fellowship in the scientific computation community, but it has applications far beyond this area as a general purpose programming language for computation intensive applications and cross language integration at the C level.
 
 The **Open Cython Day** will include presentations by core developers about the Cython programming language, in the context of scientific and high-performance computing, as well as the efficient integration of low-level code written in C, C++ or Fortran into the high-level Python programming language.
 
 Target Audience
 ^^^^^^^^^^^^^^^
 
-The Open Cython Day aims to bring together core developers with
+The Open Cython Day aims to bring together core developers of the Cython compiler with
 
  * Software-Developers
  * Students, scientists and other interested people from technical fields with programming needs and experience
+ * Researchers from the scientific computation area
  * Power-Users of scientific computation tools like MATLAB
 
 who either have Python experience or who are finally looking for a highly productive programming language that does not get in their way.
