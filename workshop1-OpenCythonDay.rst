@@ -1,6 +1,6 @@
 
-Open Cython Day at the Munich Cython Workshop 2011
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Open Cython Day at the Munich International Cython Workshop 2011
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **When**: afternoon of Thursday, March 31st, 2011
 
