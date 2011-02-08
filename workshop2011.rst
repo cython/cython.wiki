@@ -68,3 +68,10 @@ Assuming time and place is a good fit, I'll attend:
 ||Mark Florisson||Enschede, Netherlands || Feb-Apr, Mid-Apr-Jun, Oct-Dec||
 ||Vitja Makarov|| Moscow, Russia || Feb-Mar, ??need visa?? ||
 ||Pauli Virtanen||Wurzburg, Germany||||
+
+Local travel information for München
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[[main public transport lines as PDF|http://mvv-muenchen.de/web4archiv/objects/download/schnellbahn-netzplan2011.pdf|main public transport lines as PDF]]
+
+[[public transport connection planner|http://mvv-muenchen.de/en/home/timetable/journeyplanner/index.html|public transport connection planner]]
