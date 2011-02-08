@@ -2,9 +2,11 @@
 Open Cython Day at the Munich International Cython Workshop 2011
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**When**: afternoon of Thursday, March 31st, 2011
+**When**: Thursday, March 31st, 2011, starting at 14:00 (2 PM)
 
-**Where**: LMU München (building to be determined, likely Oettingenstraße 67)
+**Where**: LMU München, Oettingenstraße 67 (room to be determined)
+
+Please consider helping us spread the word by distributing the [[invitation poster|http://cython.org/OpenCythonDay-Plakat.pdf|invitation poster]] to interested parties.
 
 What is it all about?
 ^^^^^^^^^^^^^^^^^^^^^
@@ -27,7 +29,7 @@ The Open Cython Day aims to bring together core developers of the Cython compile
 
 who either have Python experience or who are finally looking for a highly productive programming language that does not get in their way.
 
-If you are interested in coming or have any questions, please contact Stefan Behnel <stefan_ml at behnel.de> to help us in getting an estimate of the number of attendees.
+If you are interested in coming or have any questions, please contact Stefan Behnel <ocd11 (at) behnel.de> to help us in getting an estimate of the number of attendees.
 
 Programme
 ^^^^^^^^^
