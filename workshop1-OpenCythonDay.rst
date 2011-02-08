@@ -7,7 +7,7 @@ Open Cython Day at the Munich International Cython Workshop 2011
 
 **Where**: LMU München, Oettingenstraße 67 (room to be determined)
 
-Please consider helping us spread the word by distributing the [[invitation poster|http://cython.org/OpenCythonDay-Plakat.pdf|invitation poster]] to interested parties.
+Please help us spread the word by distributing the [[invitation poster|http://cython.org/OpenCythonDay-Plakat.pdf|invitation poster]] to interested parties.
 
 What is it all about?
 ^^^^^^^^^^^^^^^^^^^^^
