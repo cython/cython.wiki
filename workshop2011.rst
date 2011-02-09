@@ -30,6 +30,7 @@ Core development topics
  * analyse_types() refactoring
  * dependency graph for ``NameNode``s
  * improve the with statement (module scope, performance, etc.)
+ * line tracing (enables coverage analysis)
 
 Locations
 ^^^^^^^^^
