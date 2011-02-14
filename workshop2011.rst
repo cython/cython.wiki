@@ -28,6 +28,7 @@ Core development topics
  * generators
  * ``DefNode`` vs. ``CFuncDefNode`` split
  * analyse_types() refactoring
+ * control flow analysis
  * dependency graph for ``NameNode``s
  * improve the with statement (module scope, performance, etc.)
  * line tracing (enables coverage analysis)
