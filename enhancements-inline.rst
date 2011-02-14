@@ -17,8 +17,10 @@ One very useful feature for fast prototyping of code is [[weave.inline|http://do
 
 To get a result back, the ``return`` statement is used, e.g.
 
-a = 100.
-result = cython.inline("return a + 1")
+::
+
+    a = 100.
+    result = cython.inline("return a + 1")
 
 Assuming we can get the source, we can also do
 
