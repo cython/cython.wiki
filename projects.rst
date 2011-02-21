@@ -28,5 +28,6 @@ Projects using Cython
  * [[pyOpenGL|http://pyopengl.sourceforge.net/|pyOpenGL]] Python bindings for OpenGL: The main bindings use ctypes, but the "accelerate" module uses Cython
  * [[PyTables|http://www.pytables.org|PyTables]] Hierarchical datasets in Python.  Leverages a combination of HDF5, Numexpr and Blosc.
  * [[carray|http://github.com/FrancescAlted/carray|carray]] An in-memory data container that can be compressed for both space efficiency and speed.
+ * [[pykbool|http://code.google.com/p/pykbool/|pykbool]] polygon clipper wrapper for the wxArt2D library
 
  * others...
