@@ -38,3 +38,6 @@ Observe that you **do not need Microsoft Visual C++ Express**.
 ** For C++, observe that GCC (Mingw) and MSVC use different C++ runtimes. If you use C++ in your extension, the C++ runtime must also be compatible with Python's C runtime. For this reason, **always use Microsofts compiler for C++**, even on 32-bit x86. This is very important on a platform like Windows where C++ is pervasive (cf. COM and ActiveX). If you use GCC as C++ compiler your extension will not be binary compatible with other C++ libraries or COM, not be compatible with Python's C runtime, and differences in exception handling between MinGW and MSVC can crash your application.
 
 ** If you need **Fortran** (e.g. for f2py or fwrap), Intel, Absoft and Portland have compilers compatible with Microsoft's C compiler and linker. Be very careful if you use an unofficial MinGW-w64 build of gfortran, as **libgfortran is linked against an uncompatible C runtime**. Unlike C and C++, there is no freely available Fortran compiler except MinGW-w64 gfortran on Windows 64.
+
+** If you prefer to use **Microsoft Visual C++** for editing and debugging, the SDK can be registered with the commercial version of Microsoft Visual Studio. For Python 2.6, 2.7 and 2.8, you will need Visual Studio 2008.
+
