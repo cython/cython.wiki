@@ -14,8 +14,10 @@ You want the ISO file GRMSDKX_EN_DVD.iso for AMD64. (It can build 32-bit binarie
 
 Before you run setup.py to build with distutils, do this in the SDK command window:
 
-  C:\Program Files\Microsoft SDKs\Windows\v7.0>set DISTUTILS_USE_SDK=1
-  C:\Program Files\Microsoft SDKs\Windows\v7.0>setenv /x64 /release
+::
+
+      C:\Program Files\Microsoft SDKs\Windows\v7.0>set DISTUTILS_USE_SDK=1
+      C:\Program Files\Microsoft SDKs\Windows\v7.0>setenv /x64 /release
 
 The yellow text should now turn green, and you are ready to build AMD64 Python extension modules.
 
@@ -23,4 +25,7 @@ Setting the DISTUTILS_USE_SDK environment variable to 1, tells distutils to use 
 
 If you need Fortran (e.g. for f2py or fwrap), Intel, Absoft and Portland have compilers compatible with Microsoft's C compiler and linker.
 
-Also observe that while you can get 64-bit mingw builds from e.g. TDM-GCC, mingw-w64 is still in "beta" and there is no offcial 64-bit mingw release. Unless you need the compiler's source code, this is not a problem because Microsoft will give you a C/C++ compiler for free. The C/C++ compiler in the Windows platform SDK is the same optimizing compiler shipped with Visual Studio professional and enterprise, not the crippled compiler shipped with Visual Studio standard.
+::
+
+    Also observe that while you can get 64-bit mingw builds from e.g. TDM-GCC, mingw-w64 is still in "beta" and there is no offcial 64-bit mingw release. Unless you need the compiler's source code, this is not a problem because Microsoft will give you a C/C++ compiler for free. The C/C++ compiler in the Windows platform SDK is the same optimizing compiler shipped with Visual Studio professional and enterprise, not the crippled compiler shipped with Visual Studio standard.
+
