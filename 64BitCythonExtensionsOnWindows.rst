@@ -6,9 +6,9 @@ Q: How do I build a Cython extension for 64-bit Python on Windows using freely a
 
 A: Use the free **Windows SDK C/C++ compiler** from Microsoft.
 
-This is the same optimizing C/C++ compiler used to build the 64-bit version of Python on Windows.
+This is the vendor's *platform C compiler for Windows*, and the same *optimizing C/C++ compiler used to build the 64-bit version of Python on Windows*.
 
-For Python 2.6, 2.7 and 3.1, you should use the **Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1**. Later or earlier versions of the SDK will link with the wrong C runtime. Note that later versions of Python is likely to require a more recent version of the Windows SDK. This is required to make sure the **extension is linked with the same CRT version as Python**.
+For Python 2.6, 2.7 and 3.1, you should use the **Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1**. Later or earlier versions of the SDK will link with the wrong C runtime. Note that later versions of Python is likely to require a more recent version of the Windows SDK. This is required to make sure the **extension is linked with the same C runtime version as Python**.
 
 The link for the 3.5 version of the Windows SDK is:
 
