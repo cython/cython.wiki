@@ -31,7 +31,7 @@ Observe that you **do not need Microsoft Visual C++ Express**.
 
 **Less useful information**:
 
-** **Do not use MinGW-w64**. As you will notice, the MinGW import library for Python (e.g. libpython27.a) is omitted from the AMD64 version of Python. This is deliberate. Do not try to make one using dlltool. There is no official MinGW-w64 release yet, it is still in "beta" and considered unstable, although you can get a 64-bit build from e.g. TDM-GCC. There have also been issues with the mingw runtime conflicting with the MSVC runtime. To stay on the safe side, avoid MinGW-w64 for now.
+** **Do not use MinGW-w64**. As you will notice, the MinGW import library for Python (e.g. libpython27.a) is omitted from the AMD64 version of Python. This is deliberate. Do not try to make one using dlltool. There is no official MinGW-w64 release yet, it is still in "beta" and considered unstable, although you can get a 64-bit build from e.g. TDM-GCC. There have also been issues with the mingw runtime conflicting with the MSVC runtime; this can happen from places you don't expect, such as inside runtime libraries for g++ or gfortran. To stay on the safe side, avoid MinGW-w64 for now.
 
 ** Those with experience from Linux or Apple MacOSX might pick GCC (MinGW) as their C/C++ compiler of choise on Windows. Note that **GCC is not the platform C compiler on Windows**. To be binary compatible with most libraries and applications on Windows, use Microsoft's compiler. This is no different from selecting GCC as the compiler of choise on Linux. Microsoft's platform C/C++ compiler for Windows is free or charge.
 
