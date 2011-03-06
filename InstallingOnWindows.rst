@@ -164,3 +164,8 @@ I have this in a module that I call cython.py.  Then, in other modules, I can do
     import mycythonmodule
 
 where ``mycythonmodule.pyx`` is a Cython module.
+
+Compiling 64bit extension modules on Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[[64BitCythonExtensionsOnWindows]]
