@@ -5,7 +5,8 @@ Open Cython Day at the Munich International Cython Workshop 2011
 
 **When**: Thursday, March 31st, 2011, starting at 14:00 (2 PM)
 
-**Where**: LMU München, Oettingenstraße 67 (room to be determined)
+**Where**: LMU München, likely main building, Geschwister-Scholl-Platz 1;
+             Note: exact location to be determined - we will advertise it here as soon as we know!
 
 Please help us spread the word by distributing the [[invitation poster|http://cython.org/OpenCythonDay-Plakat.pdf|invitation poster]] to interested parties.
 
