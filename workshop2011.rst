@@ -32,6 +32,7 @@ Core development topics
  * dependency graph for ``NameNode``s
  * improve the with statement (module scope, performance, etc.)
  * line tracing (enables coverage analysis)
+ * accelerating the stdlib with Cython (e.g. difflib, sre_compile, weak containers), see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
 
 Locations
 ^^^^^^^^^
