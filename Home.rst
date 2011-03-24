@@ -53,12 +53,13 @@ Quick Links
 People
 ^^^^^^
 
-[[Stefan Behnel|http://scoder.behnel.de/|Stefan Behnel]], [[Robert Bradshaw|http://www.math.washington.edu/~robertwb/|Robert Bradshaw]], [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], Lisandro Dalcin, [[William Stein|http://wstein.org|William Stein]], Gary Furnish.
+[[Stefan Behnel|http://scoder.behnel.de/|Stefan Behnel]], [[Robert Bradshaw|http://www.math.washington.edu/~robertwb/|Robert Bradshaw]], [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], Lisandro Dalcin.
 
 Mailing Lists
 ^^^^^^^^^^^^^
 
-Our primary mailing list [[cython-dev|http://codespeak.net/mailman/listinfo/cython-dev|cython-dev]] is hosted at [[codespeak.net|http://codespeak.net/|codespeak.net]]. This list is open for user questions as well as developer discussion.
+Our development mailing list is [[cython-dev|http://mail.python.org/mailman/listinfo/cython-devel|cython-dev]]
+and user mailing list at http://groups.google.com/group/cython-users.
 
 In the past we also used a [[Google group|http://groups.google.com/group/cython|Google group]] and a list at [[BerliOS Developer|https://lists.berlios.de/mailman/listinfo/cython-dev|BerliOS Developer]]. You can still read [[the archives at Gmane|http://blog.gmane.org/gmane.comp.python.cython.devel|the archives at Gmane]].
 
