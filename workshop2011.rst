@@ -43,7 +43,7 @@ München
  * Contact: Stefan Behnel, +49-172-8405156
  * Getting there: use the U3 or U6 to "Münchner Freiheit", then either take bus 144 to "Potsdamer Straße" and walk a bit back, or just walk straight on from the subway station until you hit "Sulzbacher Straße" on the left (before you reach the larger "Rheinstraße"). "Mannheimer Straße" is just a bit down that street on the left.
    * from central train station: any suburban in eastern direction ("Marienplatz"/"Ostbahnhof"), change into U3/U6 at "Marienplatz"
-   * from airport: prefer the faster S8 over the S1, change into U3/U6 at "Marienplatz"
+   * from airport: prefer the faster S8 over the S1, change into U3/U6 at "Marienplatz". Expect at least one hour of travel time from the airport.
 
 Local travel information for München
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
