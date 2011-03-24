@@ -33,6 +33,7 @@ Core development topics
  * improve the with statement (module scope, performance, etc.)
  * line tracing (enables coverage analysis)
  * accelerating the stdlib with Cython (e.g. difflib, sre_compile, weak containers), see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
+ * What to do with multithreading/concurrency
 
 Location
 ^^^^^^^^
