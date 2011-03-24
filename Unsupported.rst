@@ -19,3 +19,21 @@ Generators
 Using the ``yield`` keyword. (work in progress, scheduled for Cython 0.15)
 
 http://trac.cython.org/cython_trac/ticket/83
+
+Probably won't fix
+^^^^^^^^^^^^^^^^^^
+
+This is a list of things that fall more into the implementation details rather than semantics, and we may decide not to fix (or require a --pedantic flag to get).
+
+ * Stack frames: Currently we generate fake tracebacks as part of exception propagation, but don't fill in locals and can't fill in co_code. To be fully compatible, we would have to generate these stack frame objects at function call time (with a potential performance penalty).
+
+ * Identity vs. equality for inferred literals.
+
+   {{{
+a = 1.0        # a inferred to be double
+b = c = None   # a inferred to be type object
+if some_runtime_expression:
+    b = a
+    c = a
+print b is c   # c double -> py float happened twice
+   }}}
