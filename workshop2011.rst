@@ -34,15 +34,23 @@ Core development topics
  * line tracing (enables coverage analysis)
  * accelerating the stdlib with Cython (e.g. difflib, sre_compile, weak containers), see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
 
-Locations
-^^^^^^^^^
+Location
+^^^^^^^^
 
- * Munich works well (until end of April), proposed: March 2-6 or March 30-April 3rd.
- * Probably, Berkeley would be able to host as well (looking at William's NSF grant), as would University of Washington
- * How about in Paris, after or before EuroScipy. The EuroScipy organization can probably have rooms for free at ENS. Contact Gael Varoquaux if you are interested
-     * Dag: I positively can't make it in August (can't make EuroScipy either :-( ). But the rest of you should feel free.
-     * Gael: On a personal note: too bad, we'll miss you. With regards to the workshop, I extend my offer to help organizing it in Paris at any date if people are interested, but I can't warrant that anybody from the Paris crowd will come.
- * For a hacking-oriented workshop, one thing that's worked well for Sage Days is to rent out a small house and all work from there.
+München
+
+ * Mannheimer Straße 17, see [[the map|http://maps.google.de/maps?f=q&source=s_q&hl=de&geocode=&q=Mannheimer+Stra%C3%9Fe+17,+M%C3%BCnchen&aq=t&sll=51.151786,10.415039&sspn=17.533947,46.362305&ie=UTF8&hq=&hnear=Mannheimer+Stra%C3%9Fe+17,+M%C3%BCnchen+80803+M%C3%BCnchen,+Bayern&z=16|the map]]
+ * Contact: Stefan Behnel, +49-172-8405156
+ * Getting there: use the U3 or U6 to "Münchner Freiheit", then either take bus 144 to "Potsdamer Straße", or just walk straight on from the subway station until you hit "Sulzbacher Straße" on the left (before you reach the larger "Rheinstraße"). "Mannheimer Straße" is just a bit down that street on the left.
+   * from central train station: any suburban in eastern direction ("Marienplatz"/"Ostbahnhof"), change into U3/U6 at "Marienplatz"
+   * from airport: prefer the faster S8 over the S1, change into U3/U6 at "Marienplatz"
+
+Local travel information for München
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[[main public transport lines as PDF|http://mvv-muenchen.de/web4archiv/objects/download/schnellbahn-netzplan2011.pdf|main public transport lines as PDF]]
+
+[[public transport connection planner|http://mvv-muenchen.de/en/home/timetable/journeyplanner/index.html|public transport connection planner]]
 
 Talks
 ^^^^^
@@ -73,9 +81,12 @@ Assuming time and place is a good fit, I'll attend:
 ||Pauli Virtanen||Wurzburg, Germany||||
 ||Francesc Alted||Castelló, Spain||||
 
-Local travel information for München
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Originally proposed locations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-[[main public transport lines as PDF|http://mvv-muenchen.de/web4archiv/objects/download/schnellbahn-netzplan2011.pdf|main public transport lines as PDF]]
-
-[[public transport connection planner|http://mvv-muenchen.de/en/home/timetable/journeyplanner/index.html|public transport connection planner]]
+ * Munich works well (until end of April), proposed: March 2-6 or March 30-April 3rd.
+ * Probably, Berkeley would be able to host as well (looking at William's NSF grant), as would University of Washington
+ * How about in Paris, after or before EuroScipy. The EuroScipy organization can probably have rooms for free at ENS. Contact Gael Varoquaux if you are interested
+     * Dag: I positively can't make it in August (can't make EuroScipy either :-( ). But the rest of you should feel free.
+     * Gael: On a personal note: too bad, we'll miss you. With regards to the workshop, I extend my offer to help organizing it in Paris at any date if people are interested, but I can't warrant that anybody from the Paris crowd will come.
+ * For a hacking-oriented workshop, one thing that's worked well for Sage Days is to rent out a small house and all work from there.
