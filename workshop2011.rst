@@ -41,7 +41,7 @@ München
 
  * Mannheimer Straße 17, see [[the map|http://maps.google.de/maps?f=q&source=s_q&hl=de&geocode=&q=Mannheimer+Stra%C3%9Fe+17,+M%C3%BCnchen&aq=t&sll=51.151786,10.415039&sspn=17.533947,46.362305&ie=UTF8&hq=&hnear=Mannheimer+Stra%C3%9Fe+17,+M%C3%BCnchen+80803+M%C3%BCnchen,+Bayern&z=16|the map]]
  * Contact: Stefan Behnel, +49-172-8405156
- * Getting there: use the U3 or U6 to "Münchner Freiheit", then either take bus 144 to "Potsdamer Straße", or just walk straight on from the subway station until you hit "Sulzbacher Straße" on the left (before you reach the larger "Rheinstraße"). "Mannheimer Straße" is just a bit down that street on the left.
+ * Getting there: use the U3 or U6 to "Münchner Freiheit", then either take bus 144 to "Potsdamer Straße" and walk a bit back, or just walk straight on from the subway station until you hit "Sulzbacher Straße" on the left (before you reach the larger "Rheinstraße"). "Mannheimer Straße" is just a bit down that street on the left.
    * from central train station: any suburban in eastern direction ("Marienplatz"/"Ostbahnhof"), change into U3/U6 at "Marienplatz"
    * from airport: prefer the faster S8 over the S1, change into U3/U6 at "Marienplatz"
 
