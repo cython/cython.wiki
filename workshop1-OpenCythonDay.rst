@@ -5,8 +5,8 @@ Open Cython Day at the Munich International Cython Workshop 2011
 
 **When**: Thursday, March 31st, 2011, starting at 14:00 (2 PM)
 
-**Where**: LMU München, main building, [[Geschwister-Scholl-Platz 1|http://maps.google.de/maps?f=q&source=s_q&hl=en&geocode=&q=Geschwister-Scholl-Platz+1,+M%C3%BCnchen&aq=&sll=48.150397,11.583924&sspn=0.008733,0.022638&ie=UTF8&hq=&hnear=Geschwister-Scholl-Platz+1,+M%C3%BCnchen+80539+M%C3%BCnchen,+Bayern&ll=48.150369,11.581907&spn=0.009091,0.022638&z=16|Geschwister-Scholl-Platz 1]] (U3/U6, stop "Universität")
-             Note: exact location to be determined - we will advertise it here as soon as we know!
+**Where**: LMU München, main building at Geschwister-Scholl-Platz, [[use back entrance at Amalienstraße|http://maps.google.com/maps?f=q&source=s_q&hl=de&geocode=&q=amalienstra%C3%9Fe+56,+m%C3%BCnchen&aq=&sll=48.15034,11.578667&sspn=0.009076,0.022638&ie=UTF8&hq=&hnear=Amalienstra%C3%9Fe+56,+M%C3%BCnchen+80799+M%C3%BCnchen,+Bayern,+Deutschland&ll=48.151213,11.579461&spn=0.009076,0.022638&z=16|use back entrance at Amalienstraße]], Room **M014** (right next to entrance at Amalienstraße)
+             To get there from the city center (Marienplatz/Odeonsplatz), use U3/U6, take front exit at "Universität", turn left into "Adalbertstraße", turn left into "Amalienstraße", take the central entrance to the building
 
 Please help us spread the word by distributing the [[invitation poster|http://cython.org/OpenCythonDay-Plakat.pdf|invitation poster]] to interested parties.
 
