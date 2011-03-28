@@ -71,6 +71,7 @@ Assuming time and place is a good fit, I'll attend:
 ||Vitja Makarov|| Moscow, Russia || Feb-Mar, ??need visa?? ||
 ||Pauli Virtanen||Wurzburg, Germany||||
 ||Francesc Alted||Castelló, Spain||||
+||Haoyu Bai||Singapore||||
 
 Originally proposed locations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
