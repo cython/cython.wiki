@@ -36,14 +36,14 @@ If you are interested in coming or have any questions, please contact Stefan Beh
 Programme
 ^^^^^^^^^
 
-**to be finalised**
-
 planned topics:
 
  * introduction to Python and Cython
  * tutorial on Cython programming and using external C libraries
  * tutorial on fast computation and [[NumPy|http://numpy.scipy.org/|NumPy]] interaction
  * tutorial on debugging Cython code
+
+After the talks, there will be time to try it out and get help.
 
 What is Cython?
 ^^^^^^^^^^^^^^^
