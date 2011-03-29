@@ -36,7 +36,7 @@ If you are interested in coming or have any questions, please contact Stefan Beh
 Programme
 ^^^^^^^^^
 
-planned topics:
+Topics:
 
  * introduction to Python and Cython
  * tutorial on Cython programming and using external C libraries
