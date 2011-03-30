@@ -33,8 +33,8 @@ improve type inference based on control flow analysis
 improve the with statement
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
- * module scope, performance, etc.
+ * who: Mark
+ * module scope, performance (profiling), etc.
 
 line tracing
 ^^^^^^^^^^^^
