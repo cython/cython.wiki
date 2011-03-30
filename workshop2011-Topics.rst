@@ -30,14 +30,14 @@ improve type inference based on control flow analysis (discussion level)
  * who: Vitja
  * dependency graph for NameNodes
 
-improve the with statement
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+improve the with statement (low prio)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Mark
  * module scope, performance (profiling), etc.
 
-line tracing
-^^^^^^^^^^^^
+line tracing (low prio)
+^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Mark
  * enables coverage analysis, better pdb support
@@ -45,68 +45,73 @@ line tracing
 accelerating the stdlib with Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: -
  * e.g. difflib, sre_compile, weak containers
  * see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
-
-what to do with multithreading/concurrency
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who:
 
 get Haoyu's Py3 patches merged
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Haoyu, Stefan
 
-built-in lightweight Cython array type (+SIMD)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+what to do with multithreading/concurrency
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
-
-array syntax additions (Kurt's branch)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who:
+ * who: Dag, Friedrich, Francesc, Mark
 
 support for CPU/GPU/OpenMP/OpenCL
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Friedrich
+built-in lightweight Cython array type (+SIMD)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag, Friedrich, Francesc, Mark
+
+array syntax additions (Kurt's branch)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag
+
+simplify Cython language
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag, Robert, Haoyu
 
 simplify cdef classes
 ^^^^^^^^^^^^^^^^^^^^^
 
- * who:
  * get them closer to Python classes in semantics
 
 standard interface for "unpackable" Cython functions for C callbacks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: Dag, Pauli
 
 1.0
 ^^^
 
- * who: Stefan
+ * who: Stefan, Dag, Robert, eventually everyone
  * Python features
  * language stability
 
 documentation
 ^^^^^^^^^^^^^
 
- * who:
+ * who: Francesc, Friedrich
  * clean up
  * check release notes against feature documentation, document "new" features
  * compiler directives
 
-testsuite cleanup
-^^^^^^^^^^^^^^^^^
+testsuite systematics
+^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: ?
  * accessibility: find test for feature x
+ * tags for tests
 
 pure Python mode improvements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: Haoyu
+ * what's missing
+ * depends: "simplify Cython language"
