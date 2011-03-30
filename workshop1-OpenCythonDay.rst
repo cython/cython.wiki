@@ -31,7 +31,7 @@ The Open Cython Day aims to bring together core developers of the Cython compile
 
 who either have Python experience or who are finally looking for a highly productive programming language that does not get in their way.
 
-If you are interested in coming or have any questions, please contact Stefan Behnel <ocd11 (at) behnel.de> to help us in getting an estimate of the number of attendees.
+If you have any questions or plan to come in a larger group, please contact Stefan Behnel <ocd11 (at) behnel.de>.
 
 Programme
 ^^^^^^^^^
