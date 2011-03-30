@@ -27,6 +27,8 @@ Core development topics
 
 See [[topics page|workshop2011/Topics|topics page]].
 
+And [[schedule|workshop2011/Schedule|schedule]].
+
 Location
 ^^^^^^^^
 
