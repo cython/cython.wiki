@@ -24,10 +24,11 @@ control flow analysis
 
  * who: Vitja
 
-dependency graph for NameNodes
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+improve type inference based on control flow analysis
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: Stefan, Vitja
+ * dependency graph for NameNodes
 
 improve the with statement
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
