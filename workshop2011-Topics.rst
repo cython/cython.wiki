@@ -6,75 +6,106 @@ Workshop topics
 generators
 ^^^^^^^^^^
 
+ * who: Vitja, Stefan
+
 DefNode vs. CFuncDefNode split
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who:
 
 analyse_types() refactoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
  * refactor into transform?
 
 control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^
 
+ * who: Vitja
+
 dependency graph for NameNodes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who:
 
 improve the with statement
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-module scope, performance, etc.
+ * who:
+ * module scope, performance, etc.
 
 line tracing
 ^^^^^^^^^^^^
 
-enables coverage analysis, better pdb support
+ * who:
+ * enables coverage analysis, better pdb support
 
 accelerating the stdlib with Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
  * e.g. difflib, sre_compile, weak containers
  * see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
 
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
+
 get Haoyu's Py3 patches merged
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who:
 
 built-in lightweight Cython array type (+SIMD)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
+
 array syntax additions (Kurt's branch)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who:
 
 support for CPU/GPU/OpenMP/OpenCL
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who: Friedrich
+
 simplify cdef classes
 ^^^^^^^^^^^^^^^^^^^^^
 
-get them closer to Python classes in semantics
+ * who:
+ * get them closer to Python classes in semantics
 
 standard interface for "unpackable" Cython functions for C callbacks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
+
 1.0
 ^^^
 
+ * who: Stefan
  * Python features
  * language stability
 
 documentation
 ^^^^^^^^^^^^^
 
-clean up, document "new" features
+ * who:
+ * clean up
+ * check release notes against feature documentation, document "new" features
+ * compiler directives
 
 testsuite cleanup
 ^^^^^^^^^^^^^^^^^
 
-accessibility: find test for feature x
+ * who:
+ * accessibility: find test for feature x
 
 pure Python mode improvements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+ * who:
