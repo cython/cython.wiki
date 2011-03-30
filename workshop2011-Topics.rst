@@ -11,7 +11,7 @@ generators
 DefNode vs. CFuncDefNode split
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Dag (lowerpri), Stefan, Robert, Vitja
+ * who: Stefan, Robert, Vitja
 
 make Cython functions more Python-like
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
