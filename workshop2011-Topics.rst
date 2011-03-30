@@ -6,7 +6,7 @@ Workshop topics
 generators
 ^^^^^^^^^^
 
- * who: Vitja, Stefan
+ * who: Vitja, Stefan, Francesc (testing)
 
 DefNode vs. CFuncDefNode split
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -16,18 +16,18 @@ DefNode vs. CFuncDefNode split
 analyse_types() refactoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: Dag, Stefan, Robert
  * refactor into transform?
 
 control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^
 
+ * who: Vitja, Robert
+
+improve type inference based on control flow analysis (discussion level)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
  * who: Vitja
-
-improve type inference based on control flow analysis
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Stefan, Vitja
  * dependency graph for NameNodes
 
 improve the with statement
@@ -39,7 +39,7 @@ improve the with statement
 line tracing
 ^^^^^^^^^^^^
 
- * who:
+ * who: Mark
  * enables coverage analysis, better pdb support
 
 accelerating the stdlib with Cython
@@ -57,7 +57,7 @@ what to do with multithreading/concurrency
 get Haoyu's Py3 patches merged
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who:
+ * who: Haoyu, Stefan
 
 built-in lightweight Cython array type (+SIMD)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
