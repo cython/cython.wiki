@@ -9,8 +9,10 @@ generators
 DefNode vs. CFuncDefNode split
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-analyse_types() refactoring (refactor into transform?)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyse_types() refactoring
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * refactor into transform?
 
 control flow analysis
 ^^^^^^^^^^^^^^^^^^^^^
@@ -31,8 +33,8 @@ enables coverage analysis, better pdb support
 accelerating the stdlib with Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* e.g. difflib, sre_compile, weak containers
-* see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
+ * e.g. difflib, sre_compile, weak containers
+ * see [[recent python-dev thread|http://thread.gmane.org/gmane.comp.python.devel/122273/focus=122716|recent python-dev thread]]
 
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -60,8 +62,8 @@ standard interface for "unpackable" Cython functions for C callbacks
 1.0
 ^^^
 
-* Python features
-* language stability
+ * Python features
+ * language stability
 
 documentation
 ^^^^^^^^^^^^^
