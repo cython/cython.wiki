@@ -3,6 +3,8 @@
 Workshop topics
 ^^^^^^^^^^^^^^^
 
+[[Schedule|workshop2011/Schedule|Schedule]]
+
 generators
 ^^^^^^^^^^
 
@@ -65,7 +67,7 @@ get Haoyu's Py3 patches merged
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Dag, Friedrich, Francesc, Mark
+ * who: Dag, Friedrich, Francesc, Mark, Pauli
 
 support for CPU/GPU/OpenMP/OpenCL
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -73,7 +75,7 @@ support for CPU/GPU/OpenMP/OpenCL
 built-in lightweight Cython array type (+SIMD)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Dag, Friedrich, Francesc, Mark
+ * who: Dag, Friedrich, Francesc, Mark, Pauli
 
 array syntax additions (Kurt's branch)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
