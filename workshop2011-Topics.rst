@@ -13,6 +13,14 @@ DefNode vs. CFuncDefNode split
 
  * who: Dag (lowerpri), Stefan, Robert, Vitja
 
+make Cython functions more Python-like
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Mark, Francesc
+ * ``PyCFunction`` doesn't support Py3 function annotations
+ * cannot currently have attributes
+ * lack special Python function attributes (func_*)
+
 analyse_types() refactoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
