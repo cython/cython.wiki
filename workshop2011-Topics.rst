@@ -11,7 +11,7 @@ generators
 DefNode vs. CFuncDefNode split
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Dag
+ * who: Dag (lowerpri), Stefan, Robert, Vitja
 
 analyse_types() refactoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
