@@ -28,7 +28,7 @@ improve type inference based on control flow analysis (discussion level)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Vitja
- * dependency graph for NameNodes
+ * dependency graph for ``NameNodes``
 
 improve the with statement (low prio)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
