@@ -2,9 +2,7 @@
 Wednesday
 ^^^^^^^^^
 
- * Introductions
-
- * Organization
+ * Introductions and organization session
 
 Thursday
 ^^^^^^^^
