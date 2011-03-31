@@ -38,10 +38,10 @@ Programme
 
 Topics:
 
- * introduction to Python and Cython
+ * introduction to Python and Cython [[slides|attachment:cython-days1.pdf|slides]]
  * tutorial on Cython programming and using external C libraries
- * tutorial on fast computation and [[NumPy|http://numpy.scipy.org/|NumPy]] interaction
- * tutorial on debugging Cython code
+ * tutorial on fast computation and [[NumPy|http://numpy.scipy.org/|NumPy]] interaction [[code|https://github.com/cython/open-day-1/blob/master/cython-numerics.txt|code]]
+ * tutorial on debugging Cython code [[slides|https://github.com/cython/open-day-1/blob/master/Multi-Level%20Debugging%20for%20Cython.pdf|slides]]
 
 After the talks, there will be time to try it out and get help.
 
