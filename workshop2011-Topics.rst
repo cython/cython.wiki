@@ -61,12 +61,6 @@ documentation
  * check release notes against feature documentation, document "new" features
  * compiler directives
 
-Discussions
-^^^^^^^^^^^
-
-Why isn't Cython (yet) as good as Fortran?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -134,3 +128,25 @@ make Cython functions more Python-like
  * ``PyCFunction`` doesn't support Py3 function annotations
  * cannot currently have attributes
  * lack special Python function attributes (func_*)
+
+Discussions
+^^^^^^^^^^^
+
+ == Cython for Scientific Computing ==
+
+ * Why isn't Cython (yet) as good as Fortran? (Dag)
+ * Lightweight arrays
+ * what to do with multithreading/concurrency
+ * CPU/OpenMP/etc.
+
+ == Cython 1.0 and beyond ==
+
+ * What's missing?
+ * Language simplification
+
+ == Development practices ==
+
+ * Internal cleanup
+ * Standards
+ * Documentation
+ * Tests
