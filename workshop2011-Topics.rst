@@ -132,19 +132,22 @@ make Cython functions more Python-like
 Discussions
 ^^^^^^^^^^^
 
- == Cython for Scientific Computing ==
+Cython for Scientific Computing
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Why isn't Cython (yet) as good as Fortran? (Dag)
  * Lightweight arrays
  * what to do with multithreading/concurrency
  * CPU/OpenMP/etc.
 
- == Cython 1.0 and beyond ==
+Cython 1.0 and beyond
+^^^^^^^^^^^^^^^^^^^^^
 
  * What's missing?
  * Language simplification
 
- == Development practices ==
+Development practices
+^^^^^^^^^^^^^^^^^^^^^
 
  * Internal cleanup
  * Standards
