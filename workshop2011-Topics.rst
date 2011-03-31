@@ -53,6 +53,14 @@ array syntax additions (Kurt's branch)
 
  * who: Dag
 
+documentation
+^^^^^^^^^^^^^
+
+ * who: Francesc, Friedrich
+ * clean up
+ * check release notes against feature documentation, document "new" features
+ * compiler directives
+
 Discussions
 ^^^^^^^^^^^
 
@@ -104,14 +112,6 @@ simplify cdef classes
 ^^^^^^^^^^^^^^^^^^^^^
 
  * get them closer to Python classes in semantics
-
-documentation
-^^^^^^^^^^^^^
-
- * who: Francesc, Friedrich
- * clean up
- * check release notes against feature documentation, document "new" features
- * compiler directives
 
 testsuite systematics
 ^^^^^^^^^^^^^^^^^^^^^
