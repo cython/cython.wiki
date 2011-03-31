@@ -5,6 +5,9 @@ Workshop topics
 
 [[Schedule|workshop2011/Schedule|Schedule]]
 
+Sprints
+^^^^^^^
+
 generators
 ^^^^^^^^^^
 
@@ -15,30 +18,11 @@ DefNode vs. CFuncDefNode split
 
  * who: Stefan, Robert, Vitja
 
-make Cython functions more Python-like
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Mark, Francesc
- * ``PyCFunction`` doesn't support Py3 function annotations
- * cannot currently have attributes
- * lack special Python function attributes (func_*)
-
 analyse_types() refactoring
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Dag, Stefan, Robert
  * refactor into transform?
-
-control flow analysis
-^^^^^^^^^^^^^^^^^^^^^
-
- * who: Vitja, Robert
-
-improve type inference based on control flow analysis (discussion level)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Vitja
- * dependency graph for ``NameNodes``
 
 improve the with statement (low prio)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -64,6 +48,28 @@ get Haoyu's Py3 patches merged
 
  * who: Haoyu, Stefan
 
+array syntax additions (Kurt's branch)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag
+
+Discussions
+^^^^^^^^^^^
+
+Why isn't Cython (yet) as good as Fortran?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+control flow analysis
+^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Vitja, Robert
+
+improve type inference based on control flow analysis (discussion level)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Vitja
+ * dependency graph for ``NameNodes``
+
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -75,22 +81,7 @@ support for CPU/GPU/OpenMP/OpenCL
 built-in lightweight Cython array type (+SIMD)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * who: Dag, Friedrich, Francesc, Mark, Pauli
-
-array syntax additions (Kurt's branch)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Dag
-
-simplify Cython language
-^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Dag, Robert, Haoyu
-
-simplify cdef classes
-^^^^^^^^^^^^^^^^^^^^^
-
- * get them closer to Python classes in semantics
+ * who: Dag, Friedrich, Francesc, Mark, Pauli, Robert
 
 standard interface for "unpackable" Cython functions for C callbacks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -103,6 +94,16 @@ standard interface for "unpackable" Cython functions for C callbacks
  * who: Stefan, Dag, Robert, eventually everyone
  * Python features
  * language stability
+
+simplify Cython language
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag, Robert, Haoyu
+
+simplify cdef classes
+^^^^^^^^^^^^^^^^^^^^^
+
+ * get them closer to Python classes in semantics
 
 documentation
 ^^^^^^^^^^^^^
@@ -125,3 +126,11 @@ pure Python mode improvements
  * who: Haoyu
  * what's missing
  * depends: "simplify Cython language"
+
+make Cython functions more Python-like
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Mark, Francesc
+ * ``PyCFunction`` doesn't support Py3 function annotations
+ * cannot currently have attributes
+ * lack special Python function attributes (func_*)
