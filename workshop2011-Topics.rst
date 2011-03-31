@@ -129,6 +129,16 @@ make Cython functions more Python-like
  * cannot currently have attributes
  * lack special Python function attributes (func_*)
 
+fwrap + scipy
+^^^^^^^^^^^^^
+
+ * who: Dag, Pauli
+
+Ensure Cython works with PEP 3118-enabled NumPy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Dag, Pauli
+
 Discussions
 ^^^^^^^^^^^
 
