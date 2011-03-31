@@ -59,17 +59,6 @@ Discussions
 Why isn't Cython (yet) as good as Fortran?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-control flow analysis
-^^^^^^^^^^^^^^^^^^^^^
-
- * who: Vitja, Robert
-
-improve type inference based on control flow analysis (discussion level)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * who: Vitja
- * dependency graph for ``NameNodes``
-
 what to do with multithreading/concurrency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -87,6 +76,17 @@ standard interface for "unpackable" Cython functions for C callbacks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * who: Dag, Pauli
+
+control flow analysis
+^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Vitja, Robert
+
+improve type inference based on control flow analysis (discussion level)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * who: Vitja
+ * dependency graph for ``NameNodes``
 
 1.0
 ^^^
