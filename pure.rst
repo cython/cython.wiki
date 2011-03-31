@@ -58,6 +58,20 @@ cdef struct MyStruct:
 
 cdef MyStruct a
 
+ struct construction and assignment can write as
+
+  {{{
+a = MyStruct(x=5, y=6, data=2.5)
+  }}}
+
+ and note that one should not write
+
+  {{{
+a = MyStruct(5, 6, 2.5)
+  }}}
+
+ since the field names are stored unordered in pure Python. (Though it works in Cython.)
+
  * **union** creates union types with exactly the same syntax as ``struct``
 
  * **typedef** creates a new type
