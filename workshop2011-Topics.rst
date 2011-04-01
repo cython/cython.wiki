@@ -156,6 +156,9 @@ Cython 1.0 and beyond
  * What's missing?
  * Language simplification
     * Deprecate cpdef?
+ * Templates
+    * Standard templating preprocessor/support?
+    * cdef ``floating f(floating x, floating y): ...``
 
 Development practices
 ^^^^^^^^^^^^^^^^^^^^^
