@@ -1,6 +1,6 @@
 
-Au
-^^
+Native dispatch through Python wrappers around C functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Introduction
 ^^^^^^^^^^^^
