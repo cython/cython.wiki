@@ -84,7 +84,6 @@ Consider
 We may, e.g., have three cases:
 
  1. ``someobj`` is a Cython function (``PyType_Check``)
-     a. ...and the format string matches "di>f". Then just dispatch directly (do a C cast and call).
-     b. ...otherwise, build the stack using libffi? (Very optional, and potentially a lot faster than boxing/unboxing)
+   1. ...and the format string matches "di>f". Then just dispatch directly (do a C cast and call).
+   2. ...otherwise, build the stack using libffi? (Very optional, and potentially a lot faster than boxing/unboxing)
  2. Fall back to ``PyObject_Call``
-
