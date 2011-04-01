@@ -25,8 +25,8 @@ Steps
  1. Extend the ``def`` syntax so that it takes a return value
  2. Define a protocol for getting access to the underlying cdef function on a Cython def function.
  3. Allow using this from Cython by allowing casting of (callable) objects to C function pointers.
-    a. For objects exposing the protocol of 1., this is simple
-    b. For other objects we need to use libffi and create a thunk
+    1. For objects exposing the protocol of 1., this is simple
+    2. For other objects we need to use libffi and create a thunk
 
 After this, one can also add another optimizing branch for all ``PyObject_Call``s.
 
