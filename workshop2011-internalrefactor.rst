@@ -1,0 +1,5 @@
+
+Refactorings
+^^^^^^^^^^^^
+
+* Pipeline.py
