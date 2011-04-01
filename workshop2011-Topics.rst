@@ -155,11 +155,12 @@ Cython 1.0 and beyond
 
  * What's missing?
  * Language simplification
+    * Deprecate cpdef?
 
 Development practices
 ^^^^^^^^^^^^^^^^^^^^^
 
  * Internal cleanup
- * Standards
- * Documentation
- * Tests
+ * Standards http://www.python.org/dev/peps/pep-0008/
+ * Documentation (move to main repo, cleanup)
+ * Tests (tags)
