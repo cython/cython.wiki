@@ -53,7 +53,7 @@ One could also write
         cdef __init__(self):
             self.x = 1
 
-Again, ``A[double]`` would produce a specialization, and could be used for instantiation. The specialization could be inferred, if possible, from constructor arguments. If there are multiple fused types, we may require the declaration to be {{{cdef class A[floating, integral] to force an ordering for access purposes.
+Again, ``A[double]`` would produce a specialization, and could be used for instantiation. The specialization could be inferred, if possible, from constructor arguments. If there are multiple fused types, we may require the declaration to be ``cdef class A[floating, integral]`` to force an ordering for access purposes.
 
 Special cases
 ^^^^^^^^^^^^^
