@@ -1,5 +1,5 @@
 
-CEP 523 - Fused Types, a.k.a implicit interfaces
+CEP 522 - Fused Types, a.k.a implicit interfaces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * **Status:** None
