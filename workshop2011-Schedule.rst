@@ -27,6 +27,8 @@ Friday
 Saturday
 ^^^^^^^^
 
+ * during the morning: reviews of patches and github pull requests
+
  * 10:00 - Status reports
 
  * Rest of the day - Hacking, small group discussions
