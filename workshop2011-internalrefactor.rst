@@ -2,4 +2,5 @@
 Refactorings
 ^^^^^^^^^^^^
 
-* Pipeline.py
+ * Pipeline.py
+ * Consolidate LetNode
