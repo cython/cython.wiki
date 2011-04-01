@@ -72,6 +72,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 520 - None checks for extension type arguments|enhancements/argumentnonechecks | CEP 520 - None checks for extension type arguments]]
  * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]]
  * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]]
+ * [[ Native dispatch through Python wrappers around C functions|enhancements/nativetypes | Native dispatch through Python wrappers around C functions]]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
