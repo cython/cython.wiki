@@ -43,7 +43,7 @@ CEP 4xx - Support for wrapping existing C/C++/Fortran/... libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Improved support for features in C/C++/Fortran code that is wrapped, often through extensions in the Cython declaration language.
- * [[CEP 401 - Fortran support|enhancements/fortran|CEP 401 - Fortran support]]
+ * [[CEP 401 - Fortran support|enhancements/fortran|CEP 401 - Fortran support]] (Rejected)
  * [[CEP 402 - Passing Python buffers to external code|enhancements/buffer_external|CEP 402 - Passing Python buffers to external code]]
 
 CEP 5xx - Cython language features
