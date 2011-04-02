@@ -2,8 +2,7 @@
 CEP 506 - Parametrized types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** None
- * **Implementation status:** None
+ * **Status:** **Rejected** in favour of a host of other CEPs (specific PEP 3118 buffer support, specific C++ template support, and [[/enhancements/fusedtypes]]
 
 Description
 ^^^^^^^^^^^
