@@ -2,8 +2,7 @@
 CEP 401 - Support for Fortran
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Author: Dag Seljebotn
- * Status: 2009 Google Summer of Code project
+ * Status: **Rejected**; instead the Fwrap project got launched; http://github.com/fwrap
 
 The goal is to allow transparently call Fortran code from Cython.
 
