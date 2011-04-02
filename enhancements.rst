@@ -11,7 +11,7 @@ Improvement for specific usecases or libraries. These are bigger end-goals drivi
  * CEP 101 - Full Python 2.x syntax support (this is a 1.0 goal)
  * [[ CEP 102 - Full Python 3000 support|enhancements/3000| CEP 102 - Full Python 3000 support]]
  * [[ CEP 103 - Improved C++ support|enhancements/cpp| CEP 103 - Improved C++ support]]
- * [[ CEP 104 - Better NumPy support|enhancements/numpy| CEP 104 - Better NumPy support]]
+ * [[ CEP 104 - Better NumPy support|enhancements/numpy| CEP 104 - Better NumPy support]] (Done)
  * [[ CEP 105 - Syntax highlighting for common editors|enhancements/syntaxhighlighting| CEP 105 - Syntax highlighting for common editors]]
  * [[ CEP 106 - Package pxds for common libraries with Cython|declaration| CEP 106 - Package pxds for common libraries with Cython]]
  * [[ CEP 107 - a special compilation mode that adds safety checks at various places|enhancements/safetymode| CEP 107 - a special compilation mode that adds safety checks at various places]]
@@ -55,7 +55,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 503 - Compile-time operator overloading|enhancements/operators| CEP 503 - Compile-time operator overloading]]
  * [[ CEP 504 - Easier pickling of cdef classes|enhancements/pickling| CEP 504 - Easier pickling of cdef classes]]
  * [[ CEP 505 - Type inference|enhancements/typeinference| CEP 505 - Type inference]]
- * [[ CEP 506 - Parametrized types|enhancements/typeparameters| CEP 506 - Parametrized types]]
+ * [[ CEP 506 - Parametrized types|enhancements/typeparameters| CEP 506 - Parametrized types]] (Rejected in this form)
  * [[ CEP 507 - Typing variables as Python builtin types|enhancements/builtins| CEP 507 - Typing variables as Python builtin types]]
  * [[ CEP 508 - Compile-time computation/unrolling of functions|enhancements/inlining| CEP 508 - Compile-time computation/unrolling of functions]]
  * [[ CEP 509 - Method templates|enhancements/methodtemplates| CEP 509 - Method templates]]
@@ -71,8 +71,8 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 519 - Signal handling|enhancements/signals| CEP 519 - Signal handling]]
  * [[ CEP 520 - None checks for extension type arguments|enhancements/argumentnonechecks | CEP 520 - None checks for extension type arguments]]
  * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]]
- * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]]
- * [[ CEP 523 - Native dispatch through Python wrappers around C functions|enhancements/nativecall | CEP 523 - Native dispatch through Python wrappers around C functions]]
+ * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]] (Implementation wanted)
+ * [[ CEP 523 - Native dispatch through Python wrappers around C functions|enhancements/nativecall | CEP 523 - Native dispatch through Python wrappers around C functions]] (Implementation wanted)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
