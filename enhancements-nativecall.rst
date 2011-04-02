@@ -72,6 +72,12 @@ In the other case we need to create a thunk using libffi. Since libffi ships wit
 
 Thunking has a lot of potential for optimizing other parts of Cython, so efforts spent here could be used for more things.
 
+Thunk deallocation
+^^^^^^^^^^^^^^^^^^
+
+Like with ``bytes``->``char*``, we are going to assume it is the users responsibility to hold the Python object for the life of the pointer.
+We must use a ``WeakKeyDictionary`` in order to reuse existing thunks (think repeatedly casting a function in a loaded module), and also hold a weak reference that can destruct the thunk when, e.g., a closure object is freed.
+
 Optimizing ``PyObject_Call``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
