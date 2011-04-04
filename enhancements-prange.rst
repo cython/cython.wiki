@@ -61,7 +61,7 @@ Rather than explicit declaration of shared/private variables we rely on conventi
 
  * *Reduction*: Variables that *only* used on the LHS of an inplace operator, such as ``s`` above, are marked as targets for reduction. If the variable is also used in other ways (LHS of assignment or in an expression) it does instead turn into a thread-private variable. **Note:** This means that if one, e.g., inserts ``printf(... s)`` above, ``s`` is turned into a thread-local variable. OTOH, there is simply no way to correctly emulate the effect ``printf(... s)`` would have in a sequential loop, so such code must be discouraged anyway.
 
-How should the values of thread-private variables be handled?
+How should the values of thread-private variables at the start of and at the end of the loop be handled?
 
 Two options for initial values:
 
