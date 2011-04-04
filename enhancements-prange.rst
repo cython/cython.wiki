@@ -20,8 +20,7 @@ Threading technology
 
 The first implementation will use (a small subset of!) OpenMP, simply
 in order to get somewhere quickly.  But we do keep the door open for
-changing that (since OpenMP is only a frontend to the OS threads), or
-using other backends.
+changing that.
 
 The prange construct
 ^^^^^^^^^^^^^^^^^^^^
@@ -56,8 +55,10 @@ Variable handling
 
 Rather than explicit declaration of shared/private variables we rely on conventions:
 
- * *Thread-shared*: Variables that are only read and not written are shared across threads. Variables that are only used in the ``else`` block are considered shared as well.
- * *Thread-private*: Variables that are assigned to are thread-private. Obviously, the iteration counter is thread-private as well.
+ * *Thread-shared*: Variables that are only read and not written in the loop body are shared across threads. Variables that are only used in the ``else`` block are considered shared as well.
+
+ * *Thread-private*: Variables that are assigned to in the loop body are thread-private. Obviously, the iteration counter is thread-private as well.
+
  * *Reduction*: Variables that *only* used on the LHS of an inplace operator, such as ``s`` above, are marked as targets for reduction. If the variable (LHS of assignment or in an expression) it does instead turn into a thread-private variable. **Note:** This means that if one, e.g., inserts ``printf(... s)`` above, ``s`` is turned into a thread-local variable. OTOH, there is simply no way to correctly emulate the effect ``printf(... s)`` would have in a sequential loop, so such code must be discouraged anyway.
 
 How should the values of thread-private variables be handled?
