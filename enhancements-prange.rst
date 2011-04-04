@@ -114,7 +114,8 @@ We could implement a ``cython.parallel.numthreads()`` that have the meaning "the
 ::
 
     cdef char *buf, *threadbuf
-    buf = <char*>malloc(100 (numthreads())
+    buf = <char*>malloc(100 * numthreads())
+    # If you call external C code here that calls set_omp_num_threads then you're hosed
     for i in prange(n):
         threadbuf = buf + 100 * threadid()
         ...
