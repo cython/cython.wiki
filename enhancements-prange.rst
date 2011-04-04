@@ -77,8 +77,8 @@ Two options for post-loop values:
 
  * However, if we make the values undefined also here it would help guard against mistakes (by yielding ``NaN``s etc.) where a variable intended for reduction is accidentally made into a thread-private variable. In that case, one must explicitly copy variables to a non-thread-private variable in the ``else`` block.
 
-Per-thread setup
-^^^^^^^^^^^^^^^^
+Per-thread setup and teardown
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Perhaps some per-thread initialization is needed; such as scratch space pointers, or the problem is not trivially parallelizable but almost so. Here's a suggestion:
 
