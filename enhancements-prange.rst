@@ -150,6 +150,11 @@ A multithreading context:
 Then prange will call initialize with the number of threads
 acquired.
 
+with gil
+^^^^^^^^
+
+``with gil`` is not supported in the first iteration, but it can likely be implemented through using the master block in OpenMP. Of course, getting the GIL serializes the execution, so the likely usecase is for raising exceptions.
+
 Break/continue/raise
 ^^^^^^^^^^^^^^^^^^^^
 
