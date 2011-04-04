@@ -153,7 +153,7 @@ acquired.
 with gil
 ^^^^^^^^
 
-``with gil`` is not supported in the first iteration, but it can likely be implemented through using the master block in OpenMP. Of course, getting the GIL serializes the execution, so the likely usecase is for raising exceptions.
+``with gil`` should be supported eventually, although it can be skipped in a first release. It can be implemented through using the master block in OpenMP. Of course, getting the GIL serializes the execution, so the likely usecase is for raising exceptions.
 
 Break/continue/raise
 ^^^^^^^^^^^^^^^^^^^^
