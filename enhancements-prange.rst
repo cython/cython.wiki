@@ -87,21 +87,22 @@ Perhaps some per-thread initialization is needed; such as scratch space pointers
     cdef double alpha
     ...
     for i in prange(n):
-        if cython.parallel.firstiterationofthread(): # better name?
+        if firstthreaditer():
             alpha = compute_explicit_alpha(i)
+            buf = <char*>malloc(100)
         else:
             # Compute it iteratively from previous iteration
             alpha = 1 + alpha*alpha
         ...something more expensive...
+        if lastthreaditer():
+            del(buf)
 
 This could be used to support "firstprivate" semantics as well.
 
-Thread-local array storage
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+Thread ID and thread-local array storage
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Fortran, arrays could be made thread-private to provide scratch space (temporary array work space) for each thread (without costly allocation on each loop iteration). This maps rather badly to Python, and is not available in C OpenMP anyways.
-
-Instead we introduce ``cython.parallel.threadid()``, which can be used to get the right segment of a scratch space allocated before the loop starts.
+We introduce ``cython.parallel.threadid()``, which can, e.g., be used to get the right segment of a globally allocated scratch space allocated before the loop starts, rather than each thread doing a seperate allocation.
 
 A question is how to figure out the needed size for the global scratch space, which requires that the number of threads are known. This depends on the scheduler and is often not known up-front.
 
@@ -109,6 +110,14 @@ Option A: Implement numthreads()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 We could implement a ``cython.parallel.numthreads()`` that have the meaning "the number of threads that would have been instatiated if I used a ``prange`` right now". (*Note* that this is different from OpenMP, where it returns the number of threads currently running.). One must make sure to call this right before the ``prange``, because if one calls into external C code that calls ``omp_set_num_threads`` then the number changes.
+
+::
+
+    cdef char *buf, *threadbuf
+    buf = <char*>malloc(100 (numthreads())
+    for i in prange(n):
+        threadbuf = buf + 100 * threadid()
+        ...
 
 Implementation: In OpenMP, one could enter a parallel section, grab the number of threads, and exit again right away. According to http://www.openmp.org/mp-documents/spec30.pdf , section 2.4.1, the number of threads is given by spec and does not depend on the body of the parallel section, so this should work (the one undefined case seems to be an error condition, or we could attempt to make it so).
 
