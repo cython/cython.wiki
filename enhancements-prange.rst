@@ -77,19 +77,24 @@ Two options for post-loop values:
 
  * However, if we make the values undefined also here it would help guard against mistakes (by yielding ``NaN``s etc.) where a variable intended for reduction is accidentally made into a thread-private variable. In that case, one must explicitly copy variables to a non-thread-private variable in the ``else`` block.
 
-Break/continue/raise
-^^^^^^^^^^^^^^^^^^^^
+Per-thread setup
+^^^^^^^^^^^^^^^^
 
-In the first implementation one would perhaps not support ``break``,
-``continue`` and ``raise``. (``yield is likely never supported?``).
-But when they get implemented:
+Perhaps some per-thread initialization is needed; such as scratch space pointers, or the problem is not trivially parallelizable but almost so. Here's a suggestion:
 
- * Flags may have to be used instead of using goto statements for ``continue`` and ``break``.
- * ``raise`` can be used inside ``with gil`` blocks. When an  exception is raised by any thread, the semantics is to terminate any other thread running the same loop at a random point.
- * After entering ``with gil``, one does an OpenMP flush and check a thread termination flag (one can do one before as well to improve performance in some cases, but the one within must still be present). This ensures only one thread gets to raise an exception.
- * For more responsive threads (make sure they don't go on computing for 10 minutes before exception finally propagates), one may want to also have guards in other places. The cost of doing a flush and whether a flush is strictly needed is an open question.
+::
 
-It is likely OK to sacrifice a little bit of performance (on the order of 10-20%) in order to have threads be responsive and terminate quickly on an exception.  If one needs top performance one can always avoid raise/continue/break and use flags manually.
+    cdef double alpha
+    ...
+    for i in prange(n):
+        if cython.parallel.firstiterationofthread(): # better name?
+            alpha = compute_explicit_alpha(i)
+        else:
+            # Compute it iteratively from previous iteration
+            alpha = 1 + alpha*alpha
+        ...something more expensive...
+
+This could be used to support "firstprivate" semantics as well.
 
 Thread-local array storage
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -135,26 +140,21 @@ A multithreading context:
 Then prange will call initialize with the number of threads
 acquired.
 
-Per-thread setup
-^^^^^^^^^^^^^^^^
+Break/continue/raise
+^^^^^^^^^^^^^^^^^^^^
 
-Perhaps some per-thread initialization is needed; such as scratch space pointers, or the problem is not trivially parallelizable but almost so. Here's a suggestion:
+In the first implementation one would perhaps not support ``break``,
+``continue`` and ``raise``. (``yield is likely never supported?``).
+But when they get implemented:
 
-::
+ * Flags may have to be used instead of using goto statements for ``continue`` and ``break``.
+ * ``raise`` can be used inside ``with gil`` blocks. When an  exception is raised by any thread, the semantics is to terminate any other thread running the same loop at a random point.
+ * After entering ``with gil``, one does an OpenMP flush and check a thread termination flag (one can do one before as well to improve performance in some cases, but the one within must still be present). This ensures only one thread gets to raise an exception.
+ * For more responsive threads (make sure they don't go on computing for 10 minutes before exception finally propagates), one may want to also have guards in other places. The cost of doing a flush and whether a flush is strictly needed is an open question.
 
-    cdef double alpha
-    ...
-    for i in prange(n):
-        if cython.parallel.firstiterationofthread(): # better name?
-            alpha = compute_explicit_alpha(i)
-        else:
-            # Compute it iteratively from previous iteration
-            alpha = 1 + alpha*alpha
-        ...something more expensive...
-
-This could be used to support "firstprivate" semantics as well.
+It is likely OK to sacrifice a little bit of performance (on the order of 10-20%) in order to have threads be responsive and terminate quickly on an exception.  If one needs top performance one can always avoid raise/continue/break and use flags manually.
 
 Open issues
 ^^^^^^^^^^^
 
- * Above, ``threadbuf`` is computed multiple times. It would be nice with a per-thread initialization/finalization sections. Perhaps such things can be pulled out automatically, or perhaps we can add support for this through a cdef closure in time.
+?
