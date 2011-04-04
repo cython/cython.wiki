@@ -87,13 +87,13 @@ Perhaps some per-thread initialization is needed; such as scratch space pointers
     cdef double alpha
     ...
     for i in prange(n):
-        if firstthreaditer():
+        if firstiteration():
             buf = <char*>malloc(100) # scratch space
             alpha = compute_explicit_alpha(i) # some slower explicit formula
         else:
             alpha = 1 + alpha*alpha # faster
         ...something more expensive...
-        if lastthreaditer():
+        if lastiteration():
             free(buf)
 
 This could be used to support "firstprivate" semantics as well.
