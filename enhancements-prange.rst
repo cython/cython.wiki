@@ -7,7 +7,7 @@ Introduction
 
 This spec is the result of a number of discussions at Cython workshop 1.
 Quite a few different ways of expressing parallelism was looked
-at, at finally we decided to split the problem in two:
+at, and finally we decided to split the problem in two:
 
  * A simple and friendly solution that covers, perhaps, 80% of the cases, based on simply replacing ``range`` with ``prange``.
 
