@@ -172,3 +172,8 @@ Scheduling hints
 ^^^^^^^^^^^^^^^^
 
 ``prange`` takes a number of keyword arguments. For now these would simply be a subset of the OpenMP scheduler flags. We may have a mix of arguments that are hints (backends that don't support them ignore them) and required (backends that don't support them can't be used).
+
+Open issues
+^^^^^^^^^^^
+
+ * Nested parallel loops? Can perhaps drop this (that is, only support it if calling another function using a parallel loop). Biggest question is whether this would make ``numthreads()`` very unintuitive, as it would return the number of threads at the next level. One could introduce ``curnumthreads()`` as well, and have ``numthreads`` -> something shorter than ``num_threads_that_would_spawn``.
