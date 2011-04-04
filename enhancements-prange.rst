@@ -168,3 +168,8 @@ But when they get implemented:
  * For more responsive threads (make sure they don't go on computing for 10 minutes before exception finally propagates), one may want to also have guards in other places. The cost of doing a flush and whether a flush is strictly needed is an open question.
 
 It is likely OK to sacrifice a little bit of performance (on the order of 10-20%) in order to have threads be responsive and terminate quickly on an exception.  If one needs top performance one can always avoid raise/continue/break and use flags manually.
+
+Scheduling hints
+^^^^^^^^^^^^^^^^
+
+``prange`` takes a number of keyword arguments. For now these would simply be a subset of the OpenMP scheduler flags. We may have a mix of arguments that are hints (backends that don't support them ignore them) and required (backends that don't support them can't be used).
