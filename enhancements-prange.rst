@@ -11,7 +11,7 @@ at, and finally we decided to split the problem in two:
 
  * A simple and friendly solution that covers, perhaps, 80% of the cases, based on simply replacing ``range`` with ``prange``.
 
- * Less friendly solutions for the remaining cases. These cases may well not even require language support in Cython, or only in indirect ways (e.g., ``cdef`` closures).
+ * Less friendly solutions for the remaining cases. These cases may well not even require language support in Cython, or only in indirect ways (e.g., ``cdef`` closures if normal closures are too expensive).
 
 This document focuses exclusively on the former solution and does **not** intend to cover all use-cases for parallel programming, only the most common ones.
 
