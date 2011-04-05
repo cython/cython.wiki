@@ -98,7 +98,7 @@ Unlike the simple case above, one may need explicit thread-local variables, e.g.
                     old_ell = ell
                 out[i] = alpha * sqrt(ell + i)
 
-The idea is that ``ell_arr`` contains a range of parameters that may be changing slowly, and that ``function_of_ell`` is slow to compute, so that each thread wants to have their own cached copy of ``alpha`` between each iteration.
+The idea is that ``ell_arr`` has long stretches of constant value, and that ``function_of_ell`` is slow to compute, so that each thread wants to have their own cached copy of ``alpha`` between each iteration.
 
 Note that this is a very different use of thread-local variables. We:
 
