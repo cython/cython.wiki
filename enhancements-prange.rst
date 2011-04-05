@@ -67,7 +67,7 @@ By using ``prange``, we promise that the order of execution of each iteration is
 the loop body can not depend on values computed by another iteration of the same loop:
 
  * Variables that are only read become thread-shared
- * Variables that are modified in the loop body is considered thread-private (but see below).
+ * Variables that are modified in the loop body are considered thread-private (but see below).
  * If Cython can prove through control flow analysis that a variable is read before it is assigned, so that it is guaranteed to "spill over" from one iteration to the next, it should raise an error.
  * At any rate, at the beginning of the loop body we initialize all floats to NaN and all integers to the value furthest from 0, to increase odds of failing hard early (so NOT firstprivate).
  * If a variable is only modified by using an inplace operator (same each time), it is treated as a reduction variable. It is also thread-private and can be read without changing semantics (though the value will be somewhat meaningless).
