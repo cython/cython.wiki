@@ -9,7 +9,9 @@ This is a wiki for anything related to the [[Cython|http://www.cython.org|Cython
 
 **Cython** is based on the well-known [[Pyrex|http://www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/|Pyrex]], but supports more cutting edge functionality and optimizations.
 
-Development of Cython is mainly motivated by the needs of [[SAGE|http://www.sagemath.org|SAGE]].
+Development of Cython is partly motivated by the needs of [[SAGE|http://www.sagemath.org|SAGE]].
+
+See our proposals for the [[Google Summer of Code 2011|GSoC2011|Google Summer of Code 2011]].
 
 ----
 
