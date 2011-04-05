@@ -115,7 +115,7 @@ Some threads require setup and teardown of scratch space. For these cases there'
 
 ::
 
-    from cython.parallel cimport threadsavailable, threadid
+    from cython.parallel cimport parallel, prange, threadsavailable, threadid
     
     cdef double* buf = <double*>malloc(100 * threadsavailable(schedule='dynamic') * sizeof(double))
     cdef double* threadbuf
