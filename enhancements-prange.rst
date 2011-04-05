@@ -122,7 +122,7 @@ Some threads require setup and teardown of scratch space. For these cases there'
         # any thread teardown
     free(buf)
 
-There may be more than one ``prange`` after one another; at least for the time being they'll have a barrier after one another. Non-``prange`` loops are executed in each thread (if you use the parallel section, you're considered an expert that can deal with this subtle difference).
+There may be more than one ``prange`` after one another; at least for the time being they'll terminate with a barrier. Non-``prange`` loops are executed in each thread (if you use the parallel section, you're considered an expert that can deal with this subtle difference).
 
 The parallel block is an obvious place to support more of the OpenMP standard eventually, such as critical sections, barriers etc., if we wish to do so.
 
