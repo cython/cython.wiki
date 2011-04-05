@@ -84,9 +84,9 @@ Unlike the simple case above, one may need explicit thread-local variables, e.g.
 ::
 
     from cython.parallel import prange, threadlocal
-    def f(np.ndarray[double] ell_arr, np.ndarray[double] out):
+    def f(np.ndarray[int] ell_arr, np.ndarray[double] out):
         cdef Py_ssize_t i
-        cdef threadlocal(Py_ssize_t) old_ell = -1
+        cdef threadlocal(int) old_ell = -1
         cdef threadlocal(double) alpha = np.nan
         assert ell_arr.shape[0] == m_arr.shape[0] == out.shape[0]
         assert np.all(ell_arr > 0)
