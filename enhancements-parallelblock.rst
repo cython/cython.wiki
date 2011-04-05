@@ -35,8 +35,9 @@ Example:
 
 The ``cython.parallel`` sets up a scope/block that is run by multiple threads in parallel. Within the block:
 
- * The only looping construct allowed is a simple for-loop over a range. This will be divided amongst threads. Within the for-loop any Cython code is available.
  * One must declare thread-private variables, which have one copy per thread, within the block
+ * The main block is run by all threads, and is intended for thread initialization/cleanup
+ * The only looping construct allowed is a simple for-loop over a range. This will be divided amongst threads. Within the for-loop any Cython code is available.
  * Variables from the outer scope are in general read-only, and assignment is a syntax error. However they can be written to in two circumstances:
      * By using a single in-place operator, it is understood that a reduction should happen over the variable. It is possible to have, e.g., ``+=`` in two places, but a mix of ``+=`` and ``-=`` raises an error.
      * In the else-block of a loop, shared variables are mutable, while the thread-private variables are also available. The else-block is executed by the thread that does the last operation (``i == n - 1`` above)
