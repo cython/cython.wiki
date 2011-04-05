@@ -85,16 +85,17 @@ Unlike the simple case above, one may need explicit thread-local variables, e.g.
 
     from cython.parallel import prange, threadlocal
     def f(np.ndarray[int] ell_arr, np.ndarray[double] out):
-        cdef Py_ssize_t i
+        cdef Py_ssize_t i, ell
         cdef threadlocal(int) old_ell = -1
         cdef threadlocal(double) alpha = np.nan
         assert ell_arr.shape[0] == m_arr.shape[0] == out.shape[0]
         assert np.all(ell_arr > 0)
         with nogil:
             for i in prange(out.shape[0]):
-                if ell_arr[i] != old_ell:
-                    alpha = function_of_ell(ell_arr[i])
-                    old_ell = ell_arr[i]
+                ell = ell_arr[i]
+                if ell != old_ell:
+                    alpha = function_of_ell(ell)
+                    old_ell = ell
                 out[i] = alpha * sqrt(ell + i)
 
 The idea is that ``ell_arr`` contains a range of parameters that may be changing slowly, and that ``function_of_ell`` is slow to compute, so that each thread wants to have their own cached copy of ``alpha`` between each iteration.
