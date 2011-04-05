@@ -1,6 +1,9 @@
 
-Projects for the Google Summer of Code 2011
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Google Summer of Code 2011
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Proposed projects
+^^^^^^^^^^^^^^^^^
 
 Reimplement C modules in CPython's standard library in Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
