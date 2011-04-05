@@ -56,9 +56,11 @@ We do automatic inference of thread-private variables in the cases where it is s
         cdef double tmp
         with nogil:
             for i in prange(x.shape[0]):
+                # alpha is only read, so shared
+                # tmp assigned before being used -> safe and natural to make it implicitly thread-private
                 tmp = alpha * i
-                s += x[i] * tmp
-            s += tmp * 10
+                s += x[i] * tmp # turns into reduction + thread-private
+            s += tmp * 10 # after the loop we emulate sequential loop execution(OpenMP lastprivate)
         return s
 
 By using ``prange``, we promise that the order of execution of each iteration is arbitrary, so
