@@ -77,8 +77,3 @@ Originally proposed locations
      * Dag: I positively can't make it in August (can't make EuroScipy either :-( ). But the rest of you should feel free.
      * Gael: On a personal note: too bad, we'll miss you. With regards to the workshop, I extend my offer to help organizing it in Paris at any date if people are interested, but I can't warrant that anybody from the Paris crowd will come.
  * For a hacking-oriented workshop, one thing that's worked well for Sage Days is to rent out a small house and all work from there.
-
-Things we found
-^^^^^^^^^^^^^^^
-
- * A link on "What Every Dev Must Know About Multithreaded Apps": http://msdn.microsoft.com/en-us/magazine/cc163744.aspx
