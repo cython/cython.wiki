@@ -7,7 +7,7 @@ prange
 Introduction
 ^^^^^^^^^^^^
 
-The goal is for a non-intrusive worksharing construct that enables the use of many CPU cores, without getting in the way, and while still being as close to pure Python as we can manage. Simplicity and safety is valued above handling all cases. Assume that we can
+The goal is for a non-intrusive worksharing construct that enables the use of many CPU cores, without getting in the way, and while still being as close to pure Python as we can manage. Simplicity and safety is valued above handling all cases. We divide into:
 
  * Loops that can be trivially parallelized as they are written. These should be parallelized with a minimum of fuss.
  * Loops that require a little knowledge of threading. In these cases we require one to be a little more explicit.
