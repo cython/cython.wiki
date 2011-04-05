@@ -10,7 +10,12 @@ Proposed projects
 Reimplement C modules in CPython's standard library in Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The goal is to rewrite modules in CPython's standard library in Cython that are currently written in C. The intention is a) to simplify the implementation to make it easier for CPython core developers to maintain their code base and b) to try to make the modules even faster than they are to show off Cython's optimisation capabilities (in that order).
+The goal is to rewrite modules in CPython's standard library in Cython that are currently written in C. The intention is to
+
+ 1. simplify the implementation to make it easier for CPython core developers to maintain their code base and
+ 2. try to make the modules even faster than they are to show off Cython's optimisation capabilities
+
+in that order.
 
 A related task could be to take existing Python modules in the stdlib, to profile them, and to add external type annotations to optimise them when being compiled with Cython.
 
