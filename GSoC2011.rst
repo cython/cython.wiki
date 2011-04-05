@@ -21,4 +21,4 @@ A related task could be to take existing Python modules in the stdlib, to profil
 
 Both the task of showing Cython's ability to efficiently (and compatibly) implement or compile parts of the stdlib, and the resulting testing of Cython (and bug reporting/fixing) against real world Python code would be very valuable to our project.
 
-Suitable first candidates are all accelerator modules, e.g. "functools" or "itertools", as well as simple/low-level modules like the "math" module.
+Suitable first candidate modules are all accelerators, e.g. "functools" or "itertools", as well as simple/low-level modules like the "math" module.
