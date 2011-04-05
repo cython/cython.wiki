@@ -25,8 +25,9 @@ A very simple example is to multiply an array by a scalar:
                 x[i] = alpha * x[i]
 
 The only change required is ``range`` -> ``prange``. This simply hints to Cython that
-*the iterations of the loop body can be executed in any order*, as well as saying that all
-functions called in the body are reentrant; thus allowing the use of more than one core.
+*the iterations of the loop body can be executed in any order*. If this can be proven to not be the case, Cython is even free to raise a compile-time error.
+
+Also, the ``prange`` loop body has the restrictions that called functions must be reentrant.
 
 Python compatability, parallel_for
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
