@@ -33,6 +33,8 @@ Python compatability, parallel_for
 
 In pure Python, ``prange`` (from the shadow module) is simply implemented as ``xrange``/``range``. Using multithreading would slow down the majority of usecases anyway, because of the GIL.
 
+Other choices of syntax, such as ``parallel_for i in range(n)``, may be more rational, but are unable to execute as pure Python code, and are therefore ruled out.
+
 Threading technology
 ^^^^^^^^^^^^^^^^^^^^
 
