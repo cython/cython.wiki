@@ -11,7 +11,7 @@ The goal is for a non-intrusive worksharing construct that enables the use of ma
 
  * Loops that can be trivially parallelized as they are written. These should be parallelized with a minimum of fuss.
  * Loops that require a little knowledge of threading. In these cases we require one to be a little more explicit.
- * "Complicated" use-cases -- these fall outside of the scope of the ``prange`` facility.  These cases may well not even require language support in Cython, or only in indirect ways -- if you are expert enough to know locks, you can always write a closure to do threading.
+ * "Complicated" use-cases -- these fall outside of the scope of the ``prange`` facility.  These cases may well not even require language support in Cython, or only in indirect ways -- if you are expert enough to know about threading locks, you can always write a closure to do threading.
 
 A very simple example is to multiply an array by a scalar:
 
