@@ -107,7 +107,7 @@ Note that pure Python operation still works just fine.
 The parallel block, threadsavailable, threadid
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Some threads require setup and teardown of scratch space. For these cases there's the parallel block, as well as a couple for auxiliary functions:
+Some threads require setup and teardown of scratch space. For these cases there's the parallel block, as well as a couple of auxiliary functions:
 
 ::
 
