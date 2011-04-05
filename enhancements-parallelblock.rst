@@ -24,7 +24,7 @@ Example:
     cdef double s = 0
     try:
         with cython.nogil, cython.parallel(schedule='dynamic') as p:
-            cdef char* threadbuf = buf + p.threadid * 100
+            cdef double* threadbuf = buf + p.threadid * 100
             cdef Py_ssize_t i, j
             for i in range(n): # run in parallel
                 compute_frobnication(i, threadbuf)
