@@ -2,18 +2,34 @@
 prange
 ^^^^^^
 
+ * Major revision: 2
+
 Introduction
 ^^^^^^^^^^^^
 
-This spec is the result of a number of discussions at Cython workshop 1.
-Quite a few different ways of expressing parallelism was looked
-at, and finally we decided to split the problem in two:
+The goal is for a non-intrusive worksharing construct that enables the use of many CPU cores, without getting in the way, and while still being as close to pure Python as we can manage. Simplicity and safety is valued above handling all cases. Assume that we can
 
- * A simple and friendly solution that covers, perhaps, 80% of the cases, based on simply replacing ``range`` with ``prange``.
+ * Loops that can be trivially parallelized as they are written. These should be parallelized with a minimum of fuss.
+ * Loops that require a little knowledge of threading. In these cases we require one to be a little more explicit.
+ * "Complicated" use-cases -- these fall outside of the scope of the ``prange`` facility.  These cases may well not even require language support in Cython, or only in indirect ways (e.g., cdef closures if normal closures are too expensive).
 
- * Less friendly solutions for the remaining cases. These cases may well not even require language support in Cython, or only in indirect ways (e.g., ``cdef`` closures if normal closures are too expensive).
+A very simple example is to multiply an array by a scalar:
 
-This document focuses exclusively on the former solution and does **not** intend to cover all use-cases for parallel programming, only the most common ones.
+::
+
+    from cython.parallel import *
+    def func(np.ndarray[double] x, double alpha):
+        cdef Py_ssize_t
+        with nogil:
+            for i in prange(x.shape[0]):
+                x[i] = alpha * x[i]
+
+The only change required is ``range`` -> ``prange``. This simply hints to Cython that *the iterations of the loop body can be executed in any order*, causing it to use more than one core.
+
+Python compatability, parallel_for
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In pure Python, ``prange`` (from the shadow module) is simply implemented as ``xrange``/``range``. Using multithreading would slow down the majority of usecases anyway, because of the GIL.
 
 Threading technology
 ^^^^^^^^^^^^^^^^^^^^
@@ -22,19 +38,14 @@ The first implementation will use (a small subset of!) OpenMP, simply
 in order to get somewhere quickly.  But we do keep the door open for
 changing that.
 
-The prange construct
-^^^^^^^^^^^^^^^^^^^^
+Simple usecases
+^^^^^^^^^^^^^^^
 
-For the remainder of the document, assume
+We do automatic inference of thread-private variables in the cases where it is safe. Consider the following example:
 
 ::
 
     from cython.parallel cimport *
-
-Example:
-
-::
-
     def f(np.ndarray[double] x, double alpha):
         cdef double s = 0
         cdef double tmp
@@ -42,112 +53,84 @@ Example:
             for i in prange(x.shape[0]):
                 tmp = alpha * i
                 s += x[i] * tmp
-            else:
-                s += tmp * 10
+            s += tmp * 10
         return s
 
-Here, the body of the ``prange`` can be executed in parallel. ``prange`` can only be used in a for-loop while not holding the GIL, and takes the same arguments as ``range`` + some keyword args (more below).
+By using ``prange``, we promise that the order of execution of each iteration is arbitrary, so
+the loop body can not depend on values computed by another iteration of the same loop:
 
-The ``else`` block is executed by the thread that executes the "last" iteration, that is, the one corresponding to the final value ``i`` would take in the sequential case.
+ * Variables that are only read become thread-shared
+ * Variables that are modified in the loop body is considered thread-private (but see below).
+ * If Cython can prove through control flow analysis that a variable is read before it is assigned, so that it is guaranteed to "spill over" from one iteration to the next, it should raise an error.
+ * At any rate, we initialize all floats to NaN and all integers to the value furthest from 0, to increase odds of failing hard early (so NOT firstprivate).
+ * If a variable is only modified by using an inplace operator (same each time), it is treated as a reduction variable. It is also thread-private and can be read without changing semantics (though the value will be somewhat meaningless).
+ * After the loop as well as in any ``else``-block, the variables have the values they would have had if the loop had executed sequentially (lastprivate).
 
-Variable handling
+Advanced usecases
 ^^^^^^^^^^^^^^^^^
 
-Rather than explicit declaration of shared/private variables we rely on conventions:
+Explicit thread-local variables
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * *Thread-shared*: Variables that are only read and not written in the loop body are shared across threads. Variables that are only used in the ``else`` block are considered shared as well.
-
- * *Thread-private*: Variables that are assigned to in the loop body are thread-private. Obviously, the iteration counter is thread-private as well.
-
- * *Reduction*: Variables that *only* used on the LHS of an inplace operator, such as ``s`` above, are marked as targets for reduction. If the variable is also used in other ways (LHS of assignment or in an expression) it does instead turn into a thread-private variable. **Note:** This means that if one, e.g., inserts ``printf(... s)`` above, ``s`` is turned into a thread-local variable. OTOH, there is simply no way to correctly emulate the effect ``printf(... s)`` would have in a sequential loop, so such code must be discouraged anyway.
-
-How should the values of thread-private variables at the start of and at the end of the loop be handled?
-
-Two options for initial values:
-
- * Make them "firstprivate", that is, their value before the loop is copied to each thread, but is overwritten after the first loop iteration.
-
- * Undefined at the beginning of each thread. This seems to be more friendly, in the sense of failing hard. To really make the point, perhaps we want to assign them to ``0xFFFFFFFF`` in the integer case and ``NaN`` in the float case before the loop.
-
-Note that in the latter case the "Per-thread setup" section below can be used instead to get firstprivate variables in a more explicit way.
-
-Two options for post-loop values:
-
- * It seems OK to make all variables "lastprivate" (in OpenMP jargon), that is, after the loop they take the values of the iteration corresponding to the last one in the sequential case. This offer most compatability with a sequential ``range``.
-
- * However, if we make the values undefined also here it would help guard against mistakes (by yielding ``NaN``s etc.) where a variable intended for reduction is accidentally made into a thread-private variable. In that case, one must explicitly copy variables to a non-thread-private variable in the ``else`` block.
-
-Per-thread setup and teardown
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Perhaps some per-thread initialization is needed; such as scratch space pointers, or the problem is not trivially parallelizable but almost so. Here's a suggestion:
+Unlike the simple case above, one may need explicit thread-local variables, e.g., for caching purposes. *Because values now carry across iterations of the loop*, one needs to explicitly declare them.
 
 ::
 
-    cdef double alpha
-    ...
-    for i in prange(n):
-        if firstiteration():
-            buf = <char*>malloc(100) # scratch space
-            alpha = compute_explicit_alpha(i) # some slower explicit formula
-        else:
-            alpha = 1 + alpha*alpha # faster
-        ...something more expensive...
-        if lastiteration():
-            free(buf)
-
-This could be used to support "firstprivate" semantics as well.
-
-Thread ID and thread-local array storage
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-We introduce ``cython.parallel.threadid()``, which can, e.g., be used to get the right segment of a globally allocated scratch space allocated before the loop starts, rather than each thread doing a seperate allocation.
-
-A question is how to figure out the needed size for the global scratch space, which requires that the number of threads are known. This depends on the scheduler and is often not known up-front.
-
-Option A: Implement numthreads()
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-We could implement a ``cython.parallel.numthreads()`` that have the meaning "the number of threads that would have been instatiated if I used a ``prange`` right now". (*Note* that this is different from OpenMP, where it returns the number of threads currently running.). One must make sure to call this right before the ``prange``, because if one calls into external C code that calls ``omp_set_num_threads`` then the number changes.
-
-::
-
-    cdef char *buf, *threadbuf
-    buf = <char*>malloc(100 * numthreads())
-    # If you call external C code here that calls set_omp_num_threads then you're hosed
-    for i in prange(n):
-        threadbuf = buf + 100 * threadid()
-        ...
-
-Implementation: In OpenMP, one could enter a parallel section, grab the number of threads, and exit again right away. According to http://www.openmp.org/mp-documents/spec30.pdf , section 2.4.1, the number of threads is given by spec and does not depend on the body of the parallel section, so this should work (the one undefined case seems to be an error condition, or we could attempt to make it so).
-
- * Pros: Simple!
- * Cons: The constant overhead of an extra parallel section. Although, given these semantics, we could fuse code right before ``prange`` with the same parallel block (and a master block).
-
-Option B: Context object
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-A multithreading context:
-
-::
-
-    cdef class Context:
-        cdef char* buf
-        cdef initialize(int nthreads):
-            self.buf = <char*>malloc(100 * nthreads)
-        cdef finalize():
-            free(self.buf)
-    def f():
-        cdef Context c = Context()
-        cdef char *threadbuf
+    from cython.parallel import prange, threadlocal
+    def f(np.ndarray[double] ell_arr, np.ndarray[double] out):
+        cdef Py_ssize_t i
+        cdef threadlocal(Py_ssize_t) old_ell = -1
+        cdef threadlocal(double) alpha = np.nan
+        assert ell_arr.shape[0] == m_arr.shape[0] == out.shape[0]
+        assert np.all(ell_arr > 0)
         with nogil:
-            for i in prange(5, context=c):
-                threadbuf = c.buf + 100 * threadid()
-                get_data(i, threadbuf)
-                ...
+            for i in prange(out.shape[0]):
+                if ell_arr[i] != old_ell:
+                    alpha = function_of_ell(ell_arr[i])
+                    old_ell = ell_arr[i]
+                out[i] = alpha * sqrt(ell + i)
 
-Then prange will call initialize with the number of threads
-acquired.
+The idea is that ``ell_arr`` contains a range of parameters that may be changing slowly, and that ``function_of_ell`` is slow to compute, so that each thread wants to have their own cached copy of ``alpha`` between each iteration.
+
+Note that this is a very different use of thread-local variables. We:
+
+ * Require explicit declaration, unlike above
+ * Are firstprivate, unlike above
+ * Are lastprivate, like above
+
+Note that pure Python operation still works just fine.
+
+The parallel block, threadsavailable, threadid
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some threads require setup and teardown of scratch space. For these cases there's the parallel block, as well as a couple for auxiliary functions:
+
+::
+
+    from cython.parallel cimport threadsavailable, threadid
+    
+    cdef double* buf = <double*>malloc(100 * threadsavailable(schedule='dynamic') * sizeof(double))
+    cdef double* threadbuf
+    with nogil, parallel:
+        threadbuf = buf + threadid() * 100 # thread setup
+        for i in prange(n, schedule='dynamic'):
+            ...
+        # any thread teardown
+    free(buf)
+
+There may be more than one ``prange`` after one another; at least for the time being they'll have a barrier after one another. Non-``prange`` loops are executed in each thread (if you use the parallel section, you're considered an expert that can deal with this subtle difference).
+
+The parallel block is an obvious place to support more of the OpenMP standard eventually, such as critical sections, barriers etc., if we wish to do so.
+
+Note that ``threadsavailable`` must take the same scheduling parameters as ``prange`` in order to give an accurate answer. The implementation is based on simply entering an OpenMP parallel section, fetch number of threads, and return.
+
+Scheduling hints
+^^^^^^^^^^^^^^^^
+
+``prange`` takes a number of keyword arguments. For now these would simply be a subset of the OpenMP scheduler flags. We may have a mix of arguments that are hints (backends that don't support them ignore them) and required (backends that don't support them can't be used).
+
+Implementation notes/future
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 with gil
 ^^^^^^^^
@@ -167,13 +150,3 @@ But when they get implemented:
  * For more responsive threads (make sure they don't go on computing for 10 minutes before exception finally propagates), one may want to also have guards in other places. The cost of doing a flush and whether a flush is strictly needed is an open question.
 
 It is likely OK to sacrifice a little bit of performance (on the order of 10-20%) in order to have threads be responsive and terminate quickly on an exception.  If one needs top performance one can always avoid raise/continue/break and use flags manually.
-
-Scheduling hints
-^^^^^^^^^^^^^^^^
-
-``prange`` takes a number of keyword arguments. For now these would simply be a subset of the OpenMP scheduler flags. We may have a mix of arguments that are hints (backends that don't support them ignore them) and required (backends that don't support them can't be used).
-
-Open issues
-^^^^^^^^^^^
-
- * Nested parallel loops? Can perhaps drop this (that is, only support it if calling another function using a parallel loop). Biggest question is whether this would make ``numthreads()`` very unintuitive, as it would return the number of threads at the next level. One could introduce ``curnumthreads()`` as well, and have ``numthreads`` -> something shorter than ``num_threads_that_would_spawn``.
