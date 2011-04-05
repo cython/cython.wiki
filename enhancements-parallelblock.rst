@@ -41,7 +41,8 @@ The ``cython.parallel`` sets up a scope/block that is run by multiple threads in
  * Variables from the outer scope are in general read-only, and assignment is a syntax error. However they can be written to in two circumstances:
      * By using a single in-place operator, it is understood that a reduction should happen over the variable. It is possible to have, e.g., ``+=`` in two places, but a mix of ``+=`` and ``-=`` raises an error.
      * In the else-block of a loop, shared variables are mutable, while the thread-private variables are also available. The else-block is executed by the thread that does the last operation (``i == n - 1`` above)
- * There can be mul
+ * There can be multiple for-loops in a single parallel block.
+     * Is there is a barrier after each loop? In OpenMP this is an option, the default is to have a barrier but you can turn it off.
 
 Vs. OpenMP
 ^^^^^^^^^^
