@@ -7,7 +7,9 @@ Introduction
 
 This is a proposal for parallelism that is much more explicit than [[enhancements/prange]]. This makes it a bit more verbose, but also simplifies the rules a bit.
 
-This is starting to look like OpenMP -- which may be good, why redo a widely used standard. At the same time there is a big deal
+This is starting to look like OpenMP -- which may be good, why redo a widely used standard. At the same time there is a big deal of simplification.
+
+The intention is still to be an *almost safe* solution that covers 80% of the usecases for parallel computation.
 
 The parallel block
 ^^^^^^^^^^^^^^^^^^
