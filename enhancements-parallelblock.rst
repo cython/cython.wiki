@@ -21,6 +21,7 @@ Example:
     nthreads = cython.parallel.numavailable(schedule='dynamic')
     cdef double* buf = <double*>malloc(100 * nthreads * sizeof(double))
     cdef double alpha
+    cdef double s = 0
     try:
         with cython.nogil, cython.parallel(schedule='dynamic') as p:
             cdef char* threadbuf = buf + p.threadid * 100
