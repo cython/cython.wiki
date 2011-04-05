@@ -24,7 +24,11 @@ A very simple example is to multiply an array by a scalar:
             for i in prange(x.shape[0]):
                 x[i] = alpha * x[i]
 
-The only change required is ``range`` -> ``prange``. This simply hints to Cython that *the iterations of the loop body can be executed in any order*, causing it to use more than one core.
+The only change required is ``range`` -> ``prange``. This simply hints to Cython that
+ * a) *The iterations of the loop body can be executed in any order*,
+ * and b) all functions called in the body are reentrant
+
+thus allowing it to use more than one core.
 
 Python compatability, parallel_for
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
