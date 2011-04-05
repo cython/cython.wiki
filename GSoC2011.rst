@@ -2,6 +2,8 @@
 Google Summer of Code 2011
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Cython participates in the [[GSoC 2011|http://wiki.python.org/moin/SummerOfCode/2011|GSoC 2011]] under the umbrella of the Python Software Foundation.
+
 Proposed projects
 ^^^^^^^^^^^^^^^^^
 
