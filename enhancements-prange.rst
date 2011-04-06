@@ -75,6 +75,7 @@ the loop body can not depend on values computed by another iteration of the same
  * At any rate, at the beginning of the loop body we initialize all floats to NaN and all integers to the value furthest from 0, to increase odds of failing hard early (so NOT firstprivate).
 
  * If a variable is only modified by using an inplace operator (same each time), it is treated as a reduction variable. It is also thread-private and can be read without changing semantics (though the value will be somewhat meaningless). *Note:* This is the only kind of variable that can be modified in the loop *and* spill over to the next iteration. Using two different inplace operators, or assigning to it, would cause compiler error or NaNs.
+  * It would perhaps be more consistent to disallow reading. Reading a reduction variable would then cause compiler error when we can, and NaN when we can't.
 
  * After the loop as well as in any ``else``-block, the variables have the values they would have had if the loop had executed sequentially (lastprivate).
 
