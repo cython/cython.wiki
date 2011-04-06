@@ -7,10 +7,15 @@ Cython participates in the [[GSoC 2011|http://wiki.python.org/moin/SummerOfCode/
 Proposed projects
 ^^^^^^^^^^^^^^^^^
 
+Cython Enhancement Proposals
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Any of the ideas at http://wiki.cython.org/enhancements could make a good project, though they vary greatly in scope and completeness, so it'd be advisable to contact us first.
+
 Reimplement C modules in CPython's standard library in Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The goal is to rewrite modules in CPython's standard library in Cython that are currently written in C. The intention is to
+The goal is to rewrite modules in CPython's standard library in Cython, both those that are currently written in C and those that are written in Python. The intention is to
 
  1. simplify the implementation to make it easier for CPython core developers to maintain their code base and
  2. try to make the modules even faster than they are to show off Cython's optimisation capabilities
