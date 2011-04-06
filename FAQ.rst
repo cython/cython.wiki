@@ -87,6 +87,13 @@ Also, all of the copyright holders of Pyrex/Cython stated in mailing list that p
 
 ----------
 
+How do I cite Cython in an academic paper?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Please cite this paper: http://dx.doi.org/10.1109/MCSE.2010.118
+
+----------
+
 ''Why does ** on int literals not work (as it seems to do in Pyrex)?''
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
