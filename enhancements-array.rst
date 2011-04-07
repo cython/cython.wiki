@@ -37,7 +37,10 @@ The dimension specifiers
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 The number of dimensions are, at least for the time being, hard-coded (we could use ellipsis, ``int[...]``, to support arbitrary-dimensional arrays). Each dimension is given by a slice, which can specify data access mode.
-Assume ``from cython.memoryview import contig, indirect, strided, follow``.
+
+Assume ``from cython.view import contig, indirect, strided, follow``.
+
+Examples:
 
  * First dimension is contiguous: ``int[[:contig, ]]`` or ``int[[:1, ]]``
  * Fortran-contiguous data (that is, ``x.strides[1] == x.shape[0]``): ``int[::1, ::follow]``
