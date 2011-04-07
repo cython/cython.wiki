@@ -21,7 +21,7 @@ Abstract
 
 Cython is a language that makes writing C extensions for the Python language as easy as Python itself. The Cython language is very close to the Python language, but Cython additionally supports calling C functions and declaring C types on variables and class attributes. This allows the compiler to generate very efficient C code from Cython code. This makes Cython the ideal language for wrapping external C libraries, and for fast C modules that speed up the execution of Python code.
 
-CPython's code is actually hard to maintain and hard to read, in this context and having all the powerfull of Cython, the core idea of the project is to rewrite modules in CPython's standard library in Cython that are currently written in C, simplifying the implementation to make it easier for CPython developers to maintain their code base and to try to make the modules even faster than they are to show off Cython's optimisation capabilities.
+CPython's code is actually hard to maintain and hard to read, in this context and having all the powerfull of Cython, the core idea of the project is to rewrite modules in CPython's standard library in Cython that are currently written in C, simplifying the implementation to make it easier for CPython developers to maintain their code base and to try to make the modules even faster than they are to illustrate Cython's optimisation capabilities.
 
 Project Goals
 ^^^^^^^^^^^^^
@@ -115,7 +115,7 @@ I'm already programming in Cython, so, I won't have to spend so much time learni
 - 1st Milestone (April 26th to May 23rd)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In the first week of this milestone I want to keep in contact to my mentor to define strategies that are going to be adopted in the project. By the time I do this, I wonder to take a more deep study about CPython's API.
+In the first week of this milestone I want to stay in contact with my mentor to define strategies that are going to be adopted in the project. By the time I do this, I wonder to take a more deep study about CPython's API.
 
 After that, I don't need a big study period to get familiar with cython things, so, I want implement Python's cmathmodule creating unit tests for the code that it was rewritten.
 
@@ -134,12 +134,12 @@ In the final milestone I want to finish the rewrite process of functools module,
 Progress
 ^^^^^^^^
 
-Project's progress will be reported weekly in my blog [1]. If allowed, I may put some tips of Cython (implementation details) to users that I might be using in the GSoC project too.
+Project's progress will be reported weekly in my blog [1]. If allowed, I intend to put some tips of Cython (implementation details) to users that I might be using in the GSoC project too.
 
 Why me?
 ^^^^^^^
 
-I am a very dedicated and motivated developer and have a good knowledge of Python language, just like a good knowledge of C language too. I'm a person that really like challenges and I'm really looking forward to work hard on this project. I already started rewriting some code to understand how work is going to be done and consequently got in contact with Cython too. I'm very excited to contribute with Cython community not only in Google Summer of Code, but, after it too.
+I am a very dedicated and motivated developer and have a good knowledge of Python language, as well as a good knowledge of C language too. I'm a person that really likes challenges and I'm really looking forward to work hard on this project. I already started rewriting some code to understand how work is going to be done and consequently got in contact with Cython too. I'm very excited to contribute with Cython community not only in Google Summer of Code, but, after it too.
 
 Who am I?
 ^^^^^^^^^
