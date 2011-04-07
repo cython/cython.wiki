@@ -31,10 +31,12 @@ Under construction
 Roadmap
 ^^^^^^^
 
+I'm already programming in Cython, so, I won't have to spend so much time learning language specification. So, I hope to start the project before the start of the program.
+
 Progress
 ^^^^^^^^
 
-Project's progress will be reported weekly in my blog [1]. If allowed, I may put some tips of Cython (implementation details) to users that I might be using in the GsoC project too.
+Project's progress will be reported weekly in my blog [1]. If allowed, I may put some tips of Cython (implementation details) to users that I might be using in the GSoC project too.
 
 Who am I?
 ^^^^^^^^^
