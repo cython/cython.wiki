@@ -45,7 +45,8 @@ Implementation
 ^^^^^^^^^^^^^^
 
 Because the way numerical computations like this can vary depending on usecase and available compilers/CPU instructions/libraries we could
- 1. Implement a reference implementation creating naive C loops, not caring too much about efficiency
- 2. Make it possible to develop plugins with other backends for higher performance (e.g. use Blitz++ or eigen or BLAS calls, at least for strided or contiguous data).
 
-Likely the reference implementation would define all behaviour except that implementations could vary the returned underlying storage holding object when returning new arrays, i.e. ``(x+y).object`` would vary across implementations. Plugins would be allows custom compiler directives to tune implementations (number of threads etc.), and would also be selected through compiler directives.
+ 1. Implement a reference implementation creating naive C loops, not caring too much about efficiency
+ 2. Make it possible to develop plugins with other backends for higher performance.
+    * For instance we could generate small snippets of Fortran code and link them in.
+    * Mark Wiebe recently wrote a new and better iteration API for NumPy: https://github.com/numpy/numpy/blob/master/doc/neps/new-iterator-ufunc.rst
