@@ -33,6 +33,11 @@ Advantages:
 
 **Note:** In the whole document we will use ``int`` as a placeholder for any primitive type + structs.
 
+Under the hood
+^^^^^^^^^^^^^^
+
+T
+
 The dimension specifiers
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -68,7 +73,7 @@ The syntax is chosen partly because ``cython.int[[, ]]`` can work in pure Python
 Features
 ^^^^^^^^
 
- * Fast indexing: ``x[3, 4``
+ * Fast indexing: ``x[3, 4]``
  * Fast non-GIL slicing: ``y = x[3:10, None, :``. Passing a ``None`` slice has the same effect as in NumPy; a 1-length dimension is added.
  * Fields: ``x.ndim``, ``x.shape``, ``x.strides``, ``x.suboffsets`` export information from PEP-3118. Strides are given in number of bytes.
  * ``x.object`` returns the PEP-3118 object that holds a refcount to memory. However, ``x`` may be a sub-slice of the buffer returned; or ``None`` in the case of pointing to a C pointer or the builtin array type.
