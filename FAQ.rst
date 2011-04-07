@@ -90,7 +90,29 @@ Also, all of the copyright holders of Pyrex/Cython stated in mailing list that p
 How do I cite Cython in an academic paper?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please cite this paper: http://dx.doi.org/10.1109/MCSE.2010.118
+If you mention Cython, the best way to reference us is to add the URL to our website in a footnote. You may also choose to reference our software project
+in a more formal way, such as
+
+::
+
+    G. Ewing, R. W. Bradshaw, S. Behnel, D. S. Seljebotn, L. Dalcin, et al., The Cython compiler, http://cython.org.
+
+There is a journal paper on Cython; unfortunately it is behind the academic paywall (although there are [[preprints|http://folk.uio.no/dagss|preprints]]):
+Bibtex:
+
+::
+
+    @ARTICLE{behnel2010cython,
+    author={Behnel, S. and Bradshaw, R. and Citro, C. and Dalcin, L. and Seljebotn, D.S. and Smith, K.},
+    journal={Computing in Science Engineering}, title={Cython: The Best of Both Worlds},
+    year={2011},
+    month=march-april ,
+    volume={13},
+    number={2},
+    pages={31 -39},
+    keywords={Cython language;Fortran code;Python language extension;numerical loops;programming language;C language;numerical analysis;},
+    doi={10.1109/MCSE.2010.118},
+    ISSN={1521-9615},}
 
 ----------
 
