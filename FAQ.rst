@@ -99,7 +99,7 @@ in a more formal way, such as
 
 (the list of author names were taken from setup.py)
 
-For a more formal citation, there is a journal paper on Cython; unfortunately it is behind the academic paywall (although [[preprints|http://folk.uio.no/dagss|preprints]] are freely accessible).
+For a yet more formal citation, there is a [[journal paper|http://www.computer.org/portal/web/csdl/doi/10.1109/MCSE.2010.118|journal paper]] on Cython; unfortunately it is behind the academic paywall (although [[preprints|http://folk.uio.no/dagss|preprints]] are freely accessible).
 If you wish to cite it, here's the Bibtex:
 
 ::
