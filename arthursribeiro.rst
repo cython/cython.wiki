@@ -28,7 +28,7 @@ Project Goals
 
 The main project goals are to rewrite C modules in standard CPython's library in Cython, to fit Google Summer of Code period, I decided to rewrite three modules: cmathmodule, itertools and functools.
 
-To rewrite CPython's module, you have to see what header the C files uses and remove all the configuration code that are inside it. Cython makes things very simpler, because it is very similar to Python, creating short and powerfull libraries to be used in the code.
+To rewrite CPython's module, you have to see what header the C files use and remove all the configuration code that are inside it. Cython makes things very simpler, because it is very similar to Python, creating short and powerfull libraries to be used in the code.
 
 To implement the modules in Cython and test if they are correct, I'm intending to write the cython code, generate the .so, but not integrate to CPython in the moment, first, I'd like to test the module to see if it is implemented correctly, for example:
 
@@ -100,6 +100,12 @@ After generated the library files, I'm intending to test it in Python (as I said
     
     if __name__ == '__main__':
         unittest.main()
+
+After testing exhaustively I assume the function is reimplemented correctly and mark it as it can be published to CPython'd code.
+
+Another activity that I'm intending to do is to profile the code that I created, this is going to be very useful because we measure how efficient the code is, and whether it is meeting expectations.
+
+The process described above that I started to do with math module, I intend to do with itertools and functools too after doing this to these modules, I complete the goals of the project to GSoC 2011.
 
 Roadmap
 ^^^^^^^
