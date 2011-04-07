@@ -73,6 +73,12 @@ Blog: http://arthursribeiro.blogspot.com
 
 Freenode: arthursribeiro
 
+References
+^^^^^^^^^^
+
+[1] - http://arthursribeiro.blogspot.com/
+[2] - https://garage.maemo.org/projects/brisa/
+
 ----
 
 Email: <<MailTo(arthurdesribeiro AT SPAMFREE gmail.com DOT com)>>
