@@ -165,7 +165,7 @@ References
 
 ----
 
-Email: <<MailTo(arthurdesribeiro AT SPAMFREE gmail.com DOT com)>>
+Email: <<MailTo(arthurdesribeiro AT gmail.com DOT com)>>
 
 ----
 
