@@ -26,7 +26,80 @@ CPython's code is actually hard to maintain and hard to read, in this context an
 Project Goals
 ^^^^^^^^^^^^^
 
-Under construction
+The main project goals are to rewrite C modules in standard CPython's library in Cython, to fit Google Summer of Code period, I decided to rewrite three modules: cmathmodule, itertools and functools.
+
+To rewrite CPython's module, you have to see what header the C files uses and remove all the configuration code that are inside it. Cython makes things very simpler, because it is very similar to Python, creating short and powerfull libraries to be used in the code.
+
+To implement the modules in Cython and test if they are correct, I'm intending to write the cython code, generate the .so, but not integrate to CPython in the moment, first, I'd like to test the module to see if it is implemented correctly, for example:
+
+In Python, there is a C module called *_math.c*, one function that belongs to this module is:
+
+::
+
+    double
+    _Py_asinh(double x)
+    {
+        double w;
+        double absx = fabs(x);
+    
+        if (Py_IS_NAN(x) || Py_IS_INFINITY(x)) {
+            return x+x;
+        }
+        if (absx < two_pow_m28) {           /* |x| < 2**-28 */
+            return x;                       /* return x inexact except 0 */
+        }
+        if (absx > two_pow_p28) {           /* |x| > 2**28 */
+            w = log(absx)+ln2;
+        }
+        else if (absx > 2.0) {              /* 2 < |x| < 2**28 */
+            w = log(2.0*absx + 1.0 / (sqrt(x*x + 1.0) + absx));
+        }
+        else {                              /* 2**-28 <= |x| < 2= */
+            double t = x*x;
+            w = m_log1p(absx + t / (1.0 + sqrt(1.0 + t)));
+        }
+        return copysign(w, x);
+    
+    }
+    
+
+this Function after reimplemented in Cython is:
+
+::
+
+    cpdef double asinh(double x):
+        cdef double w, absx
+        absx = fabs(x)
+    
+        if Py_IS_NAN(x) or Py_IS_INFINITY(x):
+            return x+x
+        if absx < two_pow_m28:
+            return x
+        if absx > two_pow_p28:
+            w = log(absx)+ln2
+        elif absx > 2.0:
+            w = log(2.0*absx + 1.0 / (sqrt(x*x + 1.0) + absx))
+        else:
+            t = x*x;
+            w = log1p(absx + t / (1.0 + sqrt(1.0 + t)));
+        return copysign(w, x);
+
+After generated the library files, I'm intending to test it in Python (as I said) the process would be like this:
+
+::
+
+    import unittest
+    import cython_generated
+    import math
+    
+    class TestCythonFunctions(unittest.TestCase):
+    
+        def test_asinh(self):
+            self.assertEqual(cython_generated.asinh(10), math.asinh(10))
+    	self.assertEqual(cython_generated.asinh(0.5), math.asinh(0.5))
+    
+    if __name__ == '__main__':
+        unittest.main()
 
 Roadmap
 ^^^^^^^
