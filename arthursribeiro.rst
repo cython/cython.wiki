@@ -26,6 +26,8 @@ CPython's code is actually hard to maintain and hard to read, in this context an
 Project Goals
 ^^^^^^^^^^^^^
 
+Under construction
+
 Roadmap
 ^^^^^^^
 
@@ -40,6 +42,15 @@ Who am I?
 My name is Arthur de Souza Ribeiro and I'm a fourth-year student of Computer Science in Federal University of Campina Grande, Brazil. I'm a python programmer and have good knowledge of other languages too, like Java, C, C++, Qt, Grails and ActionScript .
 
 I've already participated of other open source projects, like BRisa UPnP framework[2], that has a version written in Python and other in Qt. Beyond this project, I've worked in projects that involves Python for S60 (Symbian OS nokia cellphones) and porting python applications to maemo devices, like Nokia N800. Also realized another activities like Web Programming, and applications that interact with Twitter Platform. I'm experienced with SVN, Mercurial and GIT, I also have good knowledge of database systems.
+
+Contact Info
+^^^^^^^^^^^^
+
+Email: <<MailTo(arthurdesribeiro AT SPAMFREE gmail.com DOT com)>>
+
+Blog: http://arthursribeiro.blogspot.com
+
+Freenode: arthursribeiro
 
 ----
 
