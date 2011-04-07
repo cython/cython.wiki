@@ -90,7 +90,7 @@ Also, all of the copyright holders of Pyrex/Cython stated in mailing list that p
 How do I cite Cython in an academic paper?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If you mention Cython, the best way to reference us is to add the URL to our website in a footnote. You may also choose to reference our software project
+If you mention Cython, the simplest way to reference us is to add the URL to our website in a footnote. You may also choose to reference our software project
 in a more formal way, such as
 
 ::
