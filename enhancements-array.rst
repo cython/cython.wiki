@@ -3,7 +3,7 @@ CEP 517: Typed memory views
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Status: Main idea accepted; details open for tuning
- * Partly implemented in Kurt Smith's Google Summer of Code: https://github.com/cython/cython/tree/gsoc-kurt-regraft
+ * Started on implemented in Kurt Smith's Google Summer of Code: https://github.com/cython/cython/tree/gsoc-kurt-regraft.
 
 Introduction
 ^^^^^^^^^^^^
