@@ -97,8 +97,8 @@ in a more formal way, such as
 
     G. Ewing, R. W. Bradshaw, S. Behnel, D. S. Seljebotn, L. Dalcin, et al., The Cython compiler, http://cython.org.
 
-There is a journal paper on Cython; unfortunately it is behind the academic paywall (although there are [[preprints|http://folk.uio.no/dagss|preprints]]):
-Bibtex:
+There is a journal paper on Cython; unfortunately it is behind the academic paywall (although there are [[preprints|http://folk.uio.no/dagss|preprints]]).
+If you wish to cite it, here's the Bibtex:
 
 ::
 
