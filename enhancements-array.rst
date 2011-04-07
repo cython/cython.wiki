@@ -44,7 +44,20 @@ Examples:
 
  * First dimension is contiguous: ``int[[:contig, ]]`` or ``int[[:1, ]]``
  * Fortran-contiguous data (that is, ``x.strides[1] == x.shape[0]``): ``int[::1, ::follow]``
- * ``int**``-style "ragged" arrays (although the shape must be rectangular, at least according to PEP-3118): ``int[[:indirect, ]]``
+ * ``int**``-style "ragged" arrays with contiguous pointer-array and contiguous data-array (although the shape must be rectangular, at least according to PEP-3118): ``int[::indirect & contig, ::1]``
+ * ``int**``-style arrays where *both* the pointer-array *and* the data-array is strided: ``int[::indirect, ::1]``
+
+There are two orthogonal specifiers:
+ * Does the array (along the dimension in question) contain the data (/the rest of the array), or a pointer to the data?
+ * Is the array strided or not?
+
+We can, e.g., have a strided array of pointers, a strided array of values, and so on.
+
+**Current state**: There's ``contig, strided, follow, direct, indirect, full``. Of these, ``full`` means to determine ``direct`` vs. ``indirect`` at runtime, while ``strided`` is a superset of ``contig``.
+
+These can then be combined using the ``&`` operator.
+
+In some ways, this is less than ideal. Perhaps we can make sane constants for every possible combination...
 
 Pure Python mode
 ^^^^^^^^^^^^^^^^
