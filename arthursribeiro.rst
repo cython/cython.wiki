@@ -33,6 +33,25 @@ Roadmap
 
 I'm already programming in Cython, so, I won't have to spend so much time learning language specification. So, I hope to start the project before the start of the program.
 
+- 1st Milestone (April 26th to May 23rd)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the first week of this milestone I want to keep in contact to my mentor to define strategies that are going to be adopted in the project. By the time I do this, I wonder to take a more deep study about CPython's API.
+
+After that, I don't need a big study period to get familiar with cython things, so, I want implement Python's cmathmodule creating unit tests for the code that it was rewritten.
+
+- 2nd Milestone (May 24th to July 15th)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In this milestone, I want to continue the work done in the first one, but, now I'm going to rewrite Python's itertools module.
+
+In the first week of the project, I want to profile the code created in the first milestone for cmathmodule to see how better the code got after it was written in Cython. In the following weeks I want to rewrite itertools module, create unit tests and profile it. In this milestone I want to start the rewrite of functools module too.
+
+- Final Milestone (May 24th to July 15th)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the final milestone I want to finish the rewrite process of functools module, create unit tests and profile it. After doing this I want to integrate the created Cython code to Python's one generating a release of Python 3.2 that have Cython modules written in it.
+
 Progress
 ^^^^^^^^
 
