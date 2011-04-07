@@ -139,7 +139,7 @@ Project's progress will be reported weekly in my blog [1]. If allowed, I may put
 Why me?
 ^^^^^^^
 
-I think I should be selected as the student to do this project, because I have a good knowledge of Python language, just like a good knowledge of C language too. I'm a person that really like challenges and I'm really looking forward to work on this project. I already started rewriting some code to understand how work is going to be done, and I'm very excited to contributed with Cython community not only in Google Summer of Code, but, after it too.
+I am a very dedicated and motivated developer and have a good knowledge of Python language, just like a good knowledge of C language too. I'm a person that really like challenges and I'm really looking forward to work hard on this project. I already started rewriting some code to understand how work is going to be done and consequently got in contact with Cython too. I'm very excited to contribute with Cython community not only in Google Summer of Code, but, after it too.
 
 Who am I?
 ^^^^^^^^^
