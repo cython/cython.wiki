@@ -23,6 +23,17 @@ Cython is a language that makes writing C extensions for the Python language as 
 
 CPython's code is actually hard to maintain and hard to read, in this context and having all the powerfull of Cython, the core idea of the project is to rewrite modules in CPython's standard library in Cython that are currently written in C, simplifying the implementation to make it easier for CPython developers to maintain their code base and to try to make the modules even faster than they are to show off Cython's optimisation capabilities.
 
+Project Goals
+^^^^^^^^^^^^^
+
+Roadmap
+^^^^^^^
+
+Progress
+^^^^^^^^
+
+Project's progress will be reported weekly in my blog [1]. If allowed, I may put some tips of Cython (implementation details) to users that I might be using in the GsoC project too.
+
 Who am I?
 ^^^^^^^^^
 
