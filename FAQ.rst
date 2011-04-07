@@ -95,7 +95,7 @@ in a more formal way, such as
 
 ::
 
-    Robert Bradshaw, Stefan Behnel, Dag Seljebotn, Greg Ewing, et al., The Cython compiler, http://cython.org.
+    R. Bradshaw, S. Behnel, D. S. Seljebotn, G. Ewing, et al., The Cython compiler, http://cython.org.
 
 There is a journal paper on Cython; unfortunately it is behind the academic paywall (although there are [[preprints|http://folk.uio.no/dagss|preprints]]).
 If you wish to cite it, here's the Bibtex:
