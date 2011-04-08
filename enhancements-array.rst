@@ -121,7 +121,7 @@ Assume ``from cython.view import contig, indirect, strided, follow``.
 Examples:
 
  * First dimension is contiguous: ``int[[:contig, ]]`` or ``int[[:1, ]]``
- * Fortran-contiguous data (that is, ``x.strides[1] == x.shape[0]``): ``int[::1, ::follow]``
+ * Fortran-contiguous data (that is, ``x.strides[1] == x.shape[0] * sizeof(int)``): ``int[::1, ::follow]``
  * ``int**``-style "ragged" arrays with contiguous pointer-array and contiguous data-array (although the shape must be rectangular, at least according to PEP-3118): ``int[::indirect & contig, ::1]``
  * ``int**``-style arrays where *both* the pointer-array *and* the data-array is strided: ``int[::indirect, ::1]``
  * A 2D strided array containing pointers to single values: ``int[:, ::indirect]``.
