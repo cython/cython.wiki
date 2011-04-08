@@ -84,11 +84,17 @@ this Function after reimplemented in Cython is:
             w = log1p(absx + t / (1.0 + sqrt(1.0 + t)));
         return copysign(w, x);
 
-I intend to generate the .so file to this function, use it inside python and run its tests. If passed, I assume the module is ok and that I can replace the older one.
+I intend to generate the .so file to this function, use it inside python and run its tests. If passed, I assume the module is ok and that I can replace the older one. For example, in Python 3.2 package, the tests are described in */Lib/tests* specially in math case, there is file called *test_math.py* where the tests for the math module are described. To run its tests I have to do:
 
-Another activity that I'm intending to do is to profile the code that I created, this is going to be very useful because we measure how efficient the code is, and whether it is meeting expectations.
+::
 
-The process described above is the one I'm going to use to reimplement all the C modules in CPython's library.
+    $ ./python -m test -v test_math
+
+After doing this to the module I create, If passed, I can assume the module was produced right.
+
+Another activity that I'm intending to do is to profile the code that I created, this is going to be very useful because we measure how efficient the code is, and whether it is meeting expectations. This activity I want to do similar to how Cython community compare the Cython code to the Python one. So, I'm going to discuss to the community how this should be done.
+
+The process described above is the one I'm going to use to reimplement all the C modules I suggested and the one community does in CPython's library.
 
 Roadmap
 ^^^^^^^
