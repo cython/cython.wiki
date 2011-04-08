@@ -3,6 +3,8 @@
 Compiler directives
 ^^^^^^^^^^^^^^^^^^^
 
+For up to date information, please see the relevant section in the cython [[documenation|http://docs.cython.org/src/reference/compilation.html|documenation]].
+
 Compiler directives are instructions which affect which kind of code Cython generates.
 
 Available directives
