@@ -26,13 +26,13 @@ CPython's code is actually hard to maintain and hard to read, in this context an
 Project Goals
 ^^^^^^^^^^^^^
 
-The main project goals are to rewrite C modules in standard CPython's library in Cython and try to make the modules even faster than they are to show off Cython's optimisation capabilities. To fit Google Summer of Code period, I decided to rewrite three modules: cmathmodule, itertools and functools.
+The main project goals are to rewrite C modules in standard CPython's library in Cython and try to make the modules even faster than they are to show off Cython's optimisation capabilities.
 
-To rewrite CPython's module, you have to see what header the C files use and remove all the configuration code that are inside it. Cython makes things very simpler, because it is very similar to Python, creating short and powerfull libraries to be used in the code.
+To rewrite CPython's modules, you have to see what header the C files use and remove all the configuration code that are inside it. Cython makes things very simpler, because it is very similar to Python, creating short and powerfull libraries to be used in the code.
 
-To implement the modules in Cython and test if they are correct, I'm intending to write the cython code, generate the .so, but not integrate to CPython in the moment, first, I'd like to test the module to see if it is implemented correctly, for example:
+To implement the modules in Cython and test if they are correct I'm intending to write the cython code, generate the .so and run the Python's regression tests.
 
-In Python, there is a C module called *_math.c*, one function that belongs to this module is:
+For example, in Python, there is a C module called *_math.c*, one function that belongs to this module is:
 
 ::
 
@@ -84,28 +84,11 @@ this Function after reimplemented in Cython is:
             w = log1p(absx + t / (1.0 + sqrt(1.0 + t)));
         return copysign(w, x);
 
-After generated the library files, I'm intending to test it in Python (as I said) the process would be like this:
-
-::
-
-    import unittest
-    import cython_generated
-    import math
-    
-    class TestCythonFunctions(unittest.TestCase):
-    
-        def test_asinh(self):
-            self.assertEqual(cython_generated.asinh(10), math.asinh(10))
-    	self.assertEqual(cython_generated.asinh(0.5), math.asinh(0.5))
-    
-    if __name__ == '__main__':
-        unittest.main()
-
-After testing exhaustively I assume the function is reimplemented correctly and mark it as it can be published to CPython's code.
+I intend to generate the .so file to this function, use it inside python and run its tests. If passed, I assume the module is ok and that I can replace the older one.
 
 Another activity that I'm intending to do is to profile the code that I created, this is going to be very useful because we measure how efficient the code is, and whether it is meeting expectations.
 
-The process described above that I started to do with math module, I intend to do with itertools and functools too. After doing this to these modules, I complete the goals of the project to Google Summer of Code 2011.
+The process described above is the one I'm going to use to reimplement all the C modules in CPython's library.
 
 Roadmap
 ^^^^^^^
