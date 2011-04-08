@@ -110,7 +110,7 @@ In this milestone, I expect to have the best possible use of my time (It is the 
 - Final Milestone (July 12th to Aug 15th)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In the final milestone I am going to implement the modules: datetime, array, heapq. After doing this I want to integrate the created Cython code to Python's one generating a release of Python 3.2 that have Cython modules written in it.
+In the final milestone I am going to implement at least three modules. These modules should be chosen by the Python community to provide maximum value. Attach all the modules to a stable Python version and generate a release to be used with Cython modules in it.
 
 Progress
 ^^^^^^^^
