@@ -63,18 +63,25 @@ A very good place to start understanding Cython is the [[test suite|https://gith
 
     python runtests.py
 
-To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions. The testrunner takes many options, see ``python runtests.py --help``. Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
+To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions or tags in the form ``tag:value``. The testrunner takes many options, see ``python runtests.py --help``. Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
+
+Tags
+^^^^
+
+Tests can be tagged for easy filtering and running. A tag is simply a comment, which must occur before any other non-whitespace non-comment lines, of the form ``#tag: value``. Some tags have special meaning, for example ``tag:cpp`` tests are only compiled in C++. Multiple values for a single tag can be separated by commas or given in repeated tag lines.
 
 Tests
 ^^^^^
 
-The test suite is split over three different directories:
+There are three different kinds of tests:
 
  * compile: tests that are only compiled, not run
  * errors:  tests that check for compile errors
  * run:     tests that are compiled and run using doctest
 
-A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Tests in the "tests/errors/" directory additionally contain an error description, as in this example:
+These are distinguished by a ``mode`` tag comment at the top of the file, which defaults to run if not given.
+
+A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Error tests additionally contain an error description, as in this example:
 
 ::
 
