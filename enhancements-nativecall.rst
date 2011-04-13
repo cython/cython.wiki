@@ -1,6 +1,6 @@
 
-Native dispatch through Python wrappers around C functions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 523: Native dispatch through Python wrappers around C functions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Introduction
 ^^^^^^^^^^^^
