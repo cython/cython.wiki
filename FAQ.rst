@@ -837,6 +837,25 @@ See, for example, http://bitbucket.org/binet/cy-cxxfwk/src and http://groups.goo
 
 ----------
 
+Is there any tool to automatically generate Cython definition files from C (.h) or C++ (.hpp) header files ?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The is a tool called *cython-codegen* or *xml2cython.py* written by David Cournapeau - download it with git (a version control tool, apt-get install git):
+
+git clone http://github.com/cournape/cython-codegen
+
+It requires gcc_xml and codegenlib from ctypeslib (apt get install python-ctypeslib)
+
+Related information:
+
+ * xml2cython - http://cournape.wordpress.com/2008/12/05/97/
+ * xml2cython - http://cournape.wordpress.com/2008/12/01/cython-codegen-cython-code-generator-from-gccxml-files/
+ * gcc_xml    - http://www.gccxml.org/HTML/Download.html
+ * ctypes     - http://docs.python.org/library/ctypes
+ * py_gcc_xml - http://sourceforge.net/projects/pygccxml/
+
+----------
+
 How do I declare an object of type bool?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
