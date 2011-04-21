@@ -866,6 +866,15 @@ Well, that depends on whether you want the C99/C++ ``bool`` or the Python ``bool
 
 ----------
 
+How to compile Cython with subpackages
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Currently, you can't. In order for imports and cimports to just work, you have to compile all your Cython modules from the top-level setup.py file.
+
+This is in part due to the fact that fully qualified names are resolved at compile time, and moving .so files around and adding __init__ files between the Cython compile and the Python runtime invocation means that cimports and imports may resolve differently. Failure to do this may result in errors like .pxd files not found or ``'module' object has no attribute '__pyx_capi__'``.
+
+----------
+
 Does anyone have a good FAQ format to suggest for this page?
 
  * http://www.scipy.org/FAQ (uses Headlines + Table-of-Contents macro)
