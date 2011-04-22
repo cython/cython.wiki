@@ -405,7 +405,7 @@ It would be possible to do
 
 i.e. use ``object`` rather than ``np.ndarray``. Under Python 3.0 this can allow your algorithm to work with any libraries supporting the buffer interface; and support for e.g. the Python Imaging Library may easily be added if someone is interested also under Python 2.x.
 
-There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided more and not in indirect mode).
+There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided mode and not in indirect mode).
 
 [[ More information|enhancements/buffer| More information]]
 
