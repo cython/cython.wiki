@@ -115,3 +115,4 @@ Exploring new concepts
  * Supporting C-level conditional compilation (e.g. emitting #ifdef)
 
  * Bound C methods and functions (e.g. supporting cdef closures). This could be done by via a struct holding "self" and the function pointer. The issues are coercion to/from unbound and raw C methods.
+ * [[ Better C++ Exception Support|enhancements/cppexceptions| Better C++ Exception Support]]
