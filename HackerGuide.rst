@@ -13,7 +13,7 @@ The Cython project is strongly driven by interest and has a rather free and open
 
 In order try to keep the intervals between releases short, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
- 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://codespeak.net/mailman/listinfo/cython-dev|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but opening a trac ticket right away helps prevent valuable fixes from getting lost in the shuffle.
+ 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://mail.python.org/mailman/listinfo/cython-devel|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but opening a trac ticket right away helps prevent valuable fixes from getting lost in the shuffle.
 
  All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest __should__ also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
 
@@ -30,16 +30,52 @@ In order try to keep the intervals between releases short, however, there are a 
 The Git Project Repositories
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The obvious place to start is the [[source repository|https://github.com/cython/cython/|source repository]] of the development branch on [[github|http://github.com/|github]]. The Cython source is kept under [[git|http://git-scm.com/|git]] control. In case you don't want to use git, you can also use [[Mercurial|http://hg-git.github.com/|Mercurial]]. If you know Subversion or CVS, the most important difference that you need to know about is that the repository does not just reside on a server with which you have to interact. Instead, you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``git commit``) as you see fit, pull updates from the main repository (``git pull/fetch``) and then collect or select your changes to send them to the mailing list for approval. You can also clone the repository on github and trigger a pull request to let us review and merge your changes.
+The obvious place to start is the [[source repository|https://github.com/cython/cython/|source repository]] of the development branch on [[github|http://github.com/|github]]. The Cython source is kept under [[git|http://git-scm.com/|git]] control. In case you don't want to use git, you can also use [[Mercurial|http://hg-git.github.com/|Mercurial]]. If you know Subversion or CVS, the most important difference that you need to know about is that the repository does not just reside on a server with which you have to interact. Instead, you get the entire repository when you do a checkout. So you can easily work on your local copy and commit changes (``git commit``) as you see fit, pull updates from the main repository (``git pull/fetch``, possibly with rebase, see below) and then collect or select your changes to send them to the mailing list for approval. You can also clone the repository on github and trigger a pull request to let us review and merge your changes.
 
-We generally use two different Git repositories for development:
+*Note*: Do not pull somebody's ``cython`` branch if the name starts with an underscore. It can be rebased. See "Feature branches" section below.
 
- * [[cython|https://github.com/cython/cython|cython]] is the main development where all the major development work happens. Changes that go into this repository should never make the branch unreleasable (even if minor breakages can happen from time to time).
- * [[cython-docs|https://github.com/cython/cython-docs|cython-docs]] is used to edit the online [[reference manual|http://docs.cython.org/|reference manual]]. The [[latest developer documentation|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/|latest developer documentation]] is available from out build server.
+[[cython|https://github.com/cython/cython|cython]] is the main development where all the major development work happens. Changes that go into this repository should never make the branch unreleasable (even if minor breakages can happen from time to time). The [[latest developer documentation|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/|latest developer documentation]] from the ``docs`` directory is available from out build server.
 
 There are other Cython repositories om github, for example we find it useful for Google Summer of Code students to have their own repositories which periodically get merged into main when they are ready. Being a distributed revision control system, anyone is free to host a personal repository elsewhere as well.
 
 A new release typically comes every third month or so.
+
+Feature branches
+^^^^^^^^^^^^^^^^
+
+For non-trivial new features that may require a long list of commits and a final review in a pull request, it may be a good idea to use a *rebasing feature branch*. It is like a normal branch, but instead of merging, you rebase:
+
+ 1. Start a feature branch: ``git checkout -b _myfeature master`` (it is a good idea to keep the name "master" for Cython's master)
+ 2. Develop and commit...
+ 3. You want to merge in upstream master. Now, do a rebase instead:
+
+::
+
+    git checkout master
+    git pull upstream master # should fast-forward if you stay off master for your own development
+    git checkout _myfeature
+    git pull --rebase master # leads you through a sequence of merging individual patches
+    git push -f dagss _myfeature # Do a force-push
+
+Finally, when merging feature branches into master, use the ``--no-ff`` flag, so that the feature branch stands out in history.
+
+The advantage of this approach is that merges happen commit by commit. This makes it appear as though you developed starting from the freshest ``upstream/master``, instead of developing
+
+It is imperative that nobody else are fetched the commits you are rebasing. A rebase recreates all the commits, and if others also have those commits there will end up being duplicate commits: Commits that are really the same, but which Git sees as distinct commits.
+
+We are using the convention that branch names should start with an underscore, like ``_mybranch``, to say "keep off this branch, I may rebase it any moment".
+
+Git tricks
+^^^^^^^^^^
+
+Put this in your .bashrc to get a blue branch name in front of your prompt:
+
+::
+
+    # make my prompt "(master) ~/code/cython $ "
+    export PS1='\[\e[0;34;49m\]$(__git_ps1 "(%s) ")\[\e[0;0m\]\w $ '
+
+``https://github.com/magit/magit|Magit`` is a nice Emacs plugin for git. The key feature is that it allows you very easily to stage and commit sets of individual hunks, so that you can leave debug code in your working tree without any hassle. Some other Git GUIs have the same feature.
 
 Getting started
 ^^^^^^^^^^^^^^^
