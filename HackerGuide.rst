@@ -43,7 +43,7 @@ A new release typically comes every third month or so.
 Feature branches
 ^^^^^^^^^^^^^^^^
 
-For non-trivial new features that may require a long list of commits and a final review in a pull request, it may be a good idea to use a *rebasing feature branch*. It is like a normal branch, but instead of merging, you rebase:
+For non-trivial new features that may require a long list of commits and a final review in a pull request, it may be a good idea to use a *rebasable feature branch* (in Mercurial this is known as a "patch queue"; in git they use the same technology and you rely on conventions to distinguish). It is like a normal branch, but instead of merging, you rebase:
 
  1. Start a feature branch: ``git checkout -b _myfeature master`` (it is a good idea to keep the name "master" for Cython's master)
  2. Develop and commit...
