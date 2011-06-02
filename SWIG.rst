@@ -1,7 +1,6 @@
+Views of the [[Sage|http://sagemath.org|Sage]] project are expressed [[here|http://sage.math.washington.edu/tmp/sage-2.8.12.alpha0/doc/prog/node35.html|here]].
 
-Views of the [http://sagemath.org Sage] project are expressed [http://www.sagemath.org/doc/prog/node35.html here].
-
-A nice comparison of [http://prabhuramachandran.blogspot.com/2008/09/python-vs-cython-vs-d-pyd-vs-c-swig.html Python Cython, Swig, and PyD] by Prabhu Ramachandran
+A nice comparison of [[Python Cython, Swig, and PyD|http://prabhuramachandran.blogspot.com/2008/09/python-vs-cython-vs-d-pyd-vs-c-swig.html|Python Cython, Swig, and PyD]] by Prabhu Ramachandran
 
 Lisandro Dalcin wrote the following in a response to a question about SWIG
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
