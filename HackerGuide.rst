@@ -244,3 +244,8 @@ Some example steps to do this:
  * By using logging, you can reuse the session iteratively and just look at the bottom of the log file for the current output.  Further, you can rerun the readbuf command quickly from the screen window history by just typing the characters (if it is the last command):
    * <ctl-a>:<up-arrow><ENTER>
    * or typing: <ctl-a>:<ctl-p><ENTER>
+
+Buildbot
+^^^^^^^^
+
+The Cython buildbot can be found at https://sage.math.washington.edu:8091/hudson/ .
