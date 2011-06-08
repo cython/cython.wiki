@@ -1,0 +1,26 @@
+
+Cython 0.15
+^^^^^^^^^^^
+
+ * Release date: Spring 2011
+ * Download:
+
+New Features
+^^^^^^^^^^^^
+
+General improvements and bug fixes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The bug tracker has a [[list of the major improvements and fixes|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.14.1&desc=1|list of the major improvements and fixes]]
+
+Incompatible changes
+^^^^^^^^^^^^^^^^^^^^
+
+ * Uninitialized variables are no longer initialized to None
+
+ * globals() now returns a read-only dict of the Cython module's globals, rather than the globals
+   of the first non-Cython module in the stack
+
+Contributors
+^^^^^^^^^^^^
+
