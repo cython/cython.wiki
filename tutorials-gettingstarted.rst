@@ -9,8 +9,8 @@ Using Cython consists of these steps:
  1. Run the Python interpreter and ask it to import the module
 
 However there are several options to automate these steps:
- 1. The [http://sagemath.org SAGE] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [http://www.sagemath.org/doc/prog/node40.html this documentation].
- 1. A version of [http://www.prescod.net/pyximport/ pyximport] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
+ 1. The [[SAGE|http://sagemath.org|SAGE]] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [[this documentation|http://sagemath.org/doc/developer/coding_in_cython.html|this documentation]].
+ 1. A version of [[pyximport|http://www.prescod.net/pyximport/|pyximport]] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
  1. Cython supports distutils so that you can very easily create build scripts which automate the process, this is the preferred method for full programs. (TODO: Write a section here.)
  1. Manual compilation (see below)
 
@@ -19,7 +19,7 @@ Note: If using another interactive command line environment than SAGE, like IPyt
 Installation of Cython
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Unless you are used to some other automatic method: [http://cython.org/#download download Cython] (0.9.8.1.1 or later), unpack it, and run the usual
+Unless you are used to some other automatic method: [[download Cython|http://cython.org/#download|download Cython]] (0.9.8.1.1 or later), unpack it, and run the usual
 ``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
 
 As of this writing SAGE comes with an older release of Cython. So if using SAGE you should download the newest Cython and then execute
