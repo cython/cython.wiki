@@ -2,15 +2,15 @@ Update: this can now be handled automatically (and more selectively) via an opti
 
 Imagine this simple file:
 
-inline:exampleIn.pyx
+[[RangeFromConverting/exampleIn.pyx]]
 
 The generated code is slow though, because range() is slow. I can either manually change all ranges to the "from 1 <= i <= dim -1" idiom, but that's annoying. I prefer Cython to do it automatically (for example by providing a switch "--convertrange" or something, it doesn't have to be default).
 
 Here is a simple script which does that:
 
-inline:convertRange.py
+``attachment:convertRange.py``
 
-It opens a file, changes all range(..) to from ..., and prints the result to stdout. You need [http://pyparsing.wikispaces.com/ pyparsing] to run it:
+It opens a file, changes all range(..) to from ..., and prints the result to stdout. You need [[pyparsing|http://pyparsing.wikispaces.com/|pyparsing]] to run it:
 
 ::
 
@@ -18,4 +18,4 @@ It opens a file, changes all range(..) to from ..., and prints the result to std
 
 produces:
 
-inline:exampleOut.pyx
+``attachment:exampleOut.pyx``
