@@ -13,12 +13,15 @@ See also the relevant tickets in the bug tracker:
 
 [[Issues with Python 3 semantics|http://trac.cython.org/cython_trac/query?status=assigned&status=new&status=reopened&component=Python3+Semantics&order=priority&col=id&col=summary&col=component&col=status&col=type&col=priority&col=milestone|Issues with Python 3 semantics]]
 
-Generators
-^^^^^^^^^^
+Nested tuple argument unpacking.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Using the ``yield`` keyword. (work in progress, scheduled for Cython 0.15)
+::
 
-http://trac.cython.org/cython_trac/ticket/83
+    def f((a,b), c):
+        pass
+
+This was removed in Python 3.
 
 Probably won't fix
 ^^^^^^^^^^^^^^^^^^
