@@ -2,7 +2,7 @@
 Cython 0.15
 ^^^^^^^^^^^
 
- * Release date: Spring 2011
+ * Release date: August 2011
  * Download:
 
 New Features
