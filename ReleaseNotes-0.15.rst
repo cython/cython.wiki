@@ -6,8 +6,16 @@ Cython 0.15
  * Release candidate: http://cython.org/release/Cython-0.15rc0.tar.gz
  * Download:
 
-New Features
-^^^^^^^^^^^^
+Major Features
+^^^^^^^^^^^^^^
+
+ * Generators (yield)
+
+ * Re-acquiring the gil: ``with gil``
+
+ * OpenMP support: [[enhancements/prange]]
+
+ * Control flow (is it always enabled?)
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
