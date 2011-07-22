@@ -20,6 +20,7 @@ Major Features
  * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables. (is it always enabled?)
 
  * The ``with`` statement has its own dedicated and faster C implementation.
+ * Debugger command ``cy set`` to assign values of expressions to Cython variables and ``cy exec`` counterpart ``$cy_eval()``.
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
