@@ -79,3 +79,6 @@ Many people contributed to this release, including:
  * Vitja Makarov
  * Corbin Simpson
  * Kurt Smith
+----
+
+CategoryReleaseNotes
