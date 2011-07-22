@@ -40,3 +40,6 @@ mailing list.
 [1] http://trac.cython.org/cython_trac/query?group=component&milestone=0.11.2&resolution=fixed
 
 -- Dag Sverre Seljebotn
+----
+
+CategoryReleaseNotes
