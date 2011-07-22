@@ -65,3 +65,6 @@ Contributors to this release
 
 Thanks also to everybody who's helping us out in our discussions on the
 mailing list.
+----
+
+CategoryReleaseNotes
