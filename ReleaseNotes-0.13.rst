@@ -82,3 +82,6 @@ Many people contributed to this release, including:
  * Kurt Smith
  * Erik Tollerud
  * Carl Witty
+----
+
+CategoryReleaseNotes
