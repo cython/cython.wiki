@@ -39,3 +39,6 @@ Contributors to this release
 Thanks also to the many who've submitted feedback and contributed to discussions on the mailing list.
 
 http://trac.cython.org/cython_trac/query?group=component&milestone=0.12.1
+----
+
+CategoryReleaseNotes
