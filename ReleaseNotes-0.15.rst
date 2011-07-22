@@ -9,13 +9,17 @@ Cython 0.15
 Major Features
 ^^^^^^^^^^^^^^
 
- * Generators (yield)
+ * Generators (yield) - Cython has full support for generators, generator expressions and [[PEP 342|http://www.python.org/dev/peps/pep-0342/|PEP 342]] coroutines.
 
- * Re-acquiring the gil: ``with gil``
+ * The ``nonlocal`` keyword is supported.
+
+ * Re-acquiring the gil: ``with gil`` - works as expected within a ``nogil`` context.
 
  * OpenMP support: [[enhancements/prange]]
 
- * Control flow (is it always enabled?)
+ * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables. (is it always enabled?)
+
+ * The ``with`` statement has its own dedicated and faster C implementation.
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
