@@ -40,3 +40,6 @@ Many people contributed to this release, including:
  * Vitja Makarov
 
 A special thanks also to the many people who did testing and contributed useful bug reports.
+----
+
+CategoryReleaseNotes
