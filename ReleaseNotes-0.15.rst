@@ -33,3 +33,6 @@ Incompatible changes
 Contributors
 ^^^^^^^^^^^^
 
+----
+
+CategoryReleaseNotes
