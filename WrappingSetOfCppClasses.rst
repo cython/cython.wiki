@@ -12,37 +12,48 @@ The C++ API we want to wrap is given below. We will assume it is kept in the hea
 ::
 
     class BaseClass{
-      public:
-        BaseClass(BaseClass *parent);
-        ~BaseClass();
+    	public:
+    		BaseClass(BaseClass *parent);
+    		~BaseClass();
     };
     
     class MainClass: public BaseClass{
-      public:
-        MainClass(BaseClass *parent);
-        ~MainClass();
+    	public:
+    		MainClass(BaseClass *parent);
+    		~MainClass();
+    		void accumulate(int new_number);
+    		int get_total();
+    	private:
+    		int total;
     };
-    
 
 Note that the constructors all take a pointer to an instance of the base class. This means an instance of *any* sub-class can be used as the parent of another, so we can chain different sub-classes together in an arbitrary fashion. If an instance is an orphan (i.e., it has no parent), the ``parent`` argument to the constructor will be a null pointer.
 
-For the purposes of the example, we will use the following dummy implementation which prints out various bits of information. This will be kept in ``classes.cpp``.
+For the purposes of the example, we will use the following implementation which prints out various bits of information. This will be kept in ``classes.cpp``.
 
 ::
 
     #include "classes.h"
     #include <iostream>
     
-    MainClass::MainClass(BaseClass *parent): BaseClass(parent)
+    MainClass::MainClass(BaseClass *parent): BaseClass(parent), total(0)
     {
-      std::cout << "   C++: creating MainClass at " << this;
-      if(parent) std::cout << " with parent at " << parent;
-      std::cout << std::endl;
+    	std::cout << "   C++: creating MainClass at " << this;
+    	if(parent) std::cout << " with parent at " << parent;
+    	std::cout << std::endl;
     }
     
     MainClass::~MainClass()
     {
-      std::cout << "   C++: destroying MainClass at " << this << std::endl;
+    	std::cout << "   C++: destroying MainClass at " << this << std::endl;
+    }
+    
+    void MainClass::accumulate(int new_number){
+    	this->total += new_number;
+    }
+    
+    int MainClass::get_total(){
+    	return this->total;
     }
     
     BaseClass::BaseClass(BaseClass *parent)
@@ -70,6 +81,8 @@ The first step is to create a Cython definitions file, ``classes.pxd``, to tell 
     
         cdef cppclass MainClass:
             MainClass(BaseClass *parent)
+            void accumulate(int new_number)
+            int get_total()
 
 Wrapping the base class
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -168,6 +181,13 @@ Our first attempt at the wrapper ends up as follows:
             if self.wrapped is not NULL:
                 temp = <classes.MainClass *>self.wrapped
                 del temp
+    
+        def accumulate(self, new_number):
+            (<classes.MainClass *>self.wrapped).accumulate(new_number)
+    
+        property total:
+            def __get__(self):
+                return (<classes.MainClass *>self.wrapped).get_total()
 
 However, if we compile it and test in a Python terminal, we find a couple of problems:
 
@@ -271,6 +291,13 @@ The overall wrapper code now looks as follows:
                 temp = <classes.MainClass *>self.wrapped
                 del temp
                 self.wrapped = NULL
+    
+        def accumulate(self, new_number):
+            (<classes.MainClass *>self.wrapped).accumulate(new_number)
+    
+        property total:
+            def __get__(self):
+                return (<classes.MainClass *>self.wrapped).get_total()
 
 Running this in a Python terminal then exhibits the correct behaviour:
 
@@ -282,11 +309,18 @@ Running this in a Python terminal then exhibits the correct behaviour:
     Cython: running MainClass.__cinit__ with parent = None
        C++: creating BaseClass at 0x9a0c648
        C++: creating MainClass at 0x9a0c648
+    >>> mc.accumulate(10)
+    >>> mc.accumulate(-3.1)
+    >>> mc.accumulate(27)
+    >>> mc.total
+    34
     >>> quit()
     Cython: running MainClass.__dealloc__ on <wrapper.MainClass object at 0xb78ba090>
        C++: destroying MainClass at 0x9a0c648
        C++: destroying BaseClass at 0x9a0c648
     Cython: running BaseClass.__dealloc__ on <wrapper.MainClass object at 0xb78ba090>
+
+(Note that the floating point number given to the second call of ``accumulate`` has been converted to an integer before being passed to the C++ call.)
 
 Parent testing
 ^^^^^^^^^^^^^^
@@ -316,19 +350,23 @@ At this stage, we should check we can pass parent objects in correctly:
 Allowing Python sub-classes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-At the moment, we have a one-to-one correspondence between our C++ classes and Python classes. But lets say our users want to create a Python sub-class of ``MainClass`` to add some helper methods which call the built-in ``MainClass`` methods. Our current code won't allow this as the type checking will prevent a C++ instance being created:
+At the moment, we have a one-to-one correspondence between our C++ classes and Python classes. But lets say a user wants to create a Python sub-class of ``MainClass`` in order to add a method to make it simpler to accumulate sequences:
 
 ::
 
     >>> import wrapper
     >>> class PythonClass(wrapper.MainClass):
-    ...     pass
+    ...     def accumulate_sequence(self, sequence):
+    ...         for value in sequence:
+    ...             self.accumulate(value)
     ...
     >>> pc = PythonClass()
     Cython: running BaseClass.__cinit__ with parent = None
     Cython: running MainClass.__cinit__ with parent = None
+    >>> pc.accumulate_sequence([10, -3.1, 27])
+    Segmentation fault
 
-If we want to enable this behaviour, we have to remove the type checking in the constructors, and instead safely delete any existing C++ instance. In both of our wrapper classes, we replace the type checking code with the following:
+Due to our type checking, no C++ instance has been created and so a segmentation fault occurs when the ``accumulate()`` method tries to access one. If we want to allow Python sub-classing we need to remove the type checking. Instead, at the top of each constructor, we check if a C++ instance has already been created, and if so, destroy it:
 
 ::
 
@@ -336,26 +374,31 @@ If we want to enable this behaviour, we have to remove the type checking in the 
     if self.wrapped is not NULL:
         del self.wrapped
 
-Trying to create a Python sub-class now works:
+We can then create a Python sub-class:
 
 ::
 
     >>> import wrapper
     >>> class PythonClass(wrapper.MainClass):
-    ...     pass
+    ...     def accumulate_sequence(self, sequence):
+    ...         for value in sequence:
+    ...             self.accumulate(value)
     ...
     >>> pc = PythonClass()
     Cython: running BaseClass.__cinit__ with parent = None
-       C++: creating BaseClass at 0x8964648
+       C++: creating BaseClass at 0x892b648
     Cython: running MainClass.__cinit__ with parent = None
-       C++: destroying BaseClass at 0x8964648
-       C++: creating BaseClass at 0x8964648
-       C++: creating MainClass at 0x8964648
+       C++: destroying BaseClass at 0x892b648
+       C++: creating BaseClass at 0x892b648
+       C++: creating MainClass at 0x892b648
+    >>> pc.accumulate_sequence([10, -3.1, 27])
+    >>> pc.total
+    34
     >>> quit()
-    Cython: running MainClass.__dealloc__ on <__main__.PythonClass object at 0xb76fab8c>
-       C++: destroying MainClass at 0x8964648
-       C++: destroying BaseClass at 0x8964648
-    Cython: running BaseClass.__dealloc__ on <__main__.PythonClass object at 0xb76fab8c>
+    Cython: running MainClass.__dealloc__ on <__main__.PythonClass object at 0xb77cfc0c>
+       C++: destroying MainClass at 0x892b648
+       C++: destroying BaseClass at 0x892b648
+    Cython: running BaseClass.__dealloc__ on <__main__.PythonClass object at 0xb77cfc0c>
 
 Of course, this is more inefficient than the type checking due to the need to create and destroy various C++ instances. At the end of the day, it is up to you whether the trade-off is worth it.
 
