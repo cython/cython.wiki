@@ -288,6 +288,31 @@ Running this in a Python terminal then exhibits the correct behaviour:
        C++: destroying BaseClass at 0x9a0c648
     Cython: running BaseClass.__dealloc__ on <wrapper.MainClass object at 0xb78ba090>
 
+Parent testing
+^^^^^^^^^^^^^^
+
+At this stage, we should check we can pass parent objects in correctly:
+
+::
+
+    >>> import wrapper
+    >>> bc1 = wrapper.BaseClass()
+    Cython: running BaseClass.__cinit__ with parent = None
+       C++: creating BaseClass at 0x968a648
+    >>> mc1 = wrapper.MainClass(bc1)
+    Cython: running BaseClass.__cinit__ with parent = <wrapper.BaseClass object at 0xb77b5090>
+    Cython: running MainClass.__cinit__ with parent = <wrapper.BaseClass object at 0xb77b5090>
+       C++: creating BaseClass at 0x968a860 with parent at 0x968a648
+       C++: creating MainClass at 0x968a860 with parent at 0x968a648
+    >>> mc2 = wrapper.MainClass(mc1)
+    Cython: running BaseClass.__cinit__ with parent = <wrapper.MainClass object at 0xb77b5080>
+    Cython: running MainClass.__cinit__ with parent = <wrapper.MainClass object at 0xb77b5080>
+       C++: creating BaseClass at 0x9685988 with parent at 0x968a860
+       C++: creating MainClass at 0x9685988 with parent at 0x968a860
+    >>> bc2 = wrapper.BaseClass(mc2)
+    Cython: running BaseClass.__cinit__ with parent = <wrapper.MainClass object at 0xb77b50a0>
+       C++: creating BaseClass at 0x9685a10 with parent at 0x9685988
+
 ----
 
 CategoryCythonDoc
