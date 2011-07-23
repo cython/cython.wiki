@@ -4,10 +4,17 @@ Wrapping a set of C++ classes
 
 ----
 
+Overview
+^^^^^^^^
+
+This page demonstrates how to wrap a more complicated pair of C++ classes than the basic example. We have two classes, one of which inherits from the other, and both constructors can take a pointer to an instance of the base class to act as a parent to the new instance.
+
+As with any C++ wrapping, Cython 0.13 (when C++ support was added) or later is required.
+
 The C++ code
 ^^^^^^^^^^^^
 
-The C++ API we want to wrap is given below. We will assume it is kept in the header file ``classes.h``.
+The basic C++ API we want to wrap is given below. We will assume it is kept in the header file ``classes.h``.
 
 ::
 
