@@ -313,6 +313,52 @@ At this stage, we should check we can pass parent objects in correctly:
     Cython: running BaseClass.__cinit__ with parent = <wrapper.MainClass object at 0xb77b50a0>
        C++: creating BaseClass at 0x9685a10 with parent at 0x9685988
 
+Allowing Python sub-classes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+At the moment, we have a one-to-one correspondence between our C++ classes and Python classes. But lets say our users want to create a Python sub-class of ``MainClass`` to add some helper methods which call the built-in ``MainClass`` methods. Our current code won't allow this as the type checking will prevent a C++ instance being created:
+
+::
+
+    >>> import wrapper
+    >>> class PythonClass(wrapper.MainClass):
+    ...     pass
+    ...
+    >>> pc = PythonClass()
+    Cython: running BaseClass.__cinit__ with parent = None
+    Cython: running MainClass.__cinit__ with parent = None
+
+If we want to enable this behaviour, we have to remove the type checking in the constructors, and instead safely delete any existing C++ instance. In both of our wrapper classes, we replace the type checking code with the following:
+
+::
+
+    # If we already have a C++ instance (i.e., this is a sub-class), delete it.
+    if self.wrapped is not NULL:
+        del self.wrapped
+
+Trying to create a Python sub-class now works:
+
+::
+
+    >>> import wrapper
+    >>> class PythonClass(wrapper.MainClass):
+    ...     pass
+    ...
+    >>> pc = PythonClass()
+    Cython: running BaseClass.__cinit__ with parent = None
+       C++: creating BaseClass at 0x8964648
+    Cython: running MainClass.__cinit__ with parent = None
+       C++: destroying BaseClass at 0x8964648
+       C++: creating BaseClass at 0x8964648
+       C++: creating MainClass at 0x8964648
+    >>> quit()
+    Cython: running MainClass.__dealloc__ on <__main__.PythonClass object at 0xb76fab8c>
+       C++: destroying MainClass at 0x8964648
+       C++: destroying BaseClass at 0x8964648
+    Cython: running BaseClass.__dealloc__ on <__main__.PythonClass object at 0xb76fab8c>
+
+Of course, this is more inefficient than the type checking due to the need to create and destroy various C++ instances. At the end of the day, it is up to you whether the trade-off is worth it.
+
 ----
 
 CategoryCythonDoc
