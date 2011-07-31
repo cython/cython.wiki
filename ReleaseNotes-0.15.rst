@@ -3,7 +3,7 @@ Cython 0.15
 ^^^^^^^^^^^
 
  * Release date: August 2011
- * Release candidate: http://cython.org/release/Cython-0.15rc0.tar.gz
+ * Release candidate: http://cython.org/release/Cython-0.15rc1.tar.gz
  * Download:
 
 Major Features
