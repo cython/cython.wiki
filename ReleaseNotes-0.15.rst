@@ -35,6 +35,11 @@ Incompatible changes
  * globals() now returns a read-only dict of the Cython module's globals, rather than the globals
    of the first non-Cython module in the stack
 
+Known regressions
+^^^^^^^^^^^^^^^^^
+
+ * The inlined generator expressions (introduced in Cython 0.13) were disabled in favour of full generator expression support. This induces a performance regression for cases that were previously inlined.
+
 Contributors
 ^^^^^^^^^^^^
 
