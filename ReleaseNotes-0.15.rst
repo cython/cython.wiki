@@ -4,7 +4,6 @@ Cython 0.15
 
  * Release date: August 2011
  * Release candidate: http://cython.org/release/Cython-0.15rc2.tar.gz
- * Download:
 
 Major Features
 ^^^^^^^^^^^^^^
@@ -15,12 +14,21 @@ Major Features
 
  * Re-acquiring the gil: ``with gil`` - works as expected within a ``nogil`` context.
 
- * OpenMP support: [[enhancements/prange]]
+ * OpenMP support: [[prange|http://docs.cython.org/0.15/src/userguide/parallelism.html|prange]].
 
  * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables. (is it always enabled?)
 
  * The ``with`` statement has its own dedicated and faster C implementation.
+
  * Debugger command ``cy set`` to assign values of expressions to Cython variables and ``cy exec`` counterpart ``$cy_eval()``.
+
+ * Exception chaining [[PEP 3134|http://www.python.org/dev/peps/pep-3134/|PEP 3134]].
+
+ * Relative imports [[PEP 328|http://www.python.org/dev/peps/pep-0328/|PEP 328]].
+
+ * Improved [[pure syntax|http://docs.cython.org/0.15/src/tutorial/pure.html|pure syntax]] including ``cython.cclass``, ``cython.cfunc``, and ``cython.ccall``.
+
+ * Support for ``del``.
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -30,7 +38,7 @@ The bug tracker has not been as heavily used this release cycle, but is still a 
 Incompatible changes
 ^^^^^^^^^^^^^^^^^^^^
 
- * Uninitialized variables are no longer initialized to None
+ * Uninitialized variables are no longer initialized to None and accessing them has the same semantics as standard Python.
 
  * globals() now returns a read-only dict of the Cython module's globals, rather than the globals
    of the first non-Cython module in the stack
