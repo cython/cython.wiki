@@ -5,6 +5,8 @@ Cython 0.15
  * Release date: August 2011
  * Release candidate: http://cython.org/release/Cython-0.15rc2.tar.gz
 
+Note: this will be the last release to support Python 2.3; Python 2.4 will be supported for at least one more release.
+
 Major Features
 ^^^^^^^^^^^^^^
 
@@ -30,6 +32,12 @@ Major Features
 
  * Support for ``del``.
 
+ * Boundschecking directives implemented for builtin Python sequence types.
+
+ * Several updates and additions to the shipped [[standard library .pxd files|https://github.com/cython/cython/tree/master/Cython/Includes|standard library .pxd files]].
+
+ * Forward declaration of types is no longer required for circular references.
+
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -42,6 +50,8 @@ Incompatible changes
 
  * globals() now returns a read-only dict of the Cython module's globals, rather than the globals
    of the first non-Cython module in the stack
+
+ * Many C++ exceptions are now special cases to give closer Python counterparts.  This means that except+ functions that formally raised generic ``RuntimeError``s may raise something else such as ``ArithmaticError``.
 
 Known regressions
 ^^^^^^^^^^^^^^^^^
