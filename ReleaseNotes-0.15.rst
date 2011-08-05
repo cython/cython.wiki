@@ -2,10 +2,8 @@
 Cython 0.15
 ^^^^^^^^^^^
 
- * Release date: August 2011
- * Release candidate: http://cython.org/release/Cython-0.15rc2.tar.gz
-
-Note: this will be the last release to support Python 2.3; Python 2.4 will be supported for at least one more release.
+ * Release date: August 5, 2011
+ * Download: http://cython.org/release/Cython-0.15.tar.gz
 
 Major Features
 ^^^^^^^^^^^^^^
@@ -37,6 +35,8 @@ Major Features
  * Several updates and additions to the shipped [[standard library .pxd files|https://github.com/cython/cython/tree/master/Cython/Includes|standard library .pxd files]].
 
  * Forward declaration of types is no longer required for circular references.
+
+Note: this will be the last release to support Python 2.3; Python 2.4 will be supported for at least one more release.
 
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
