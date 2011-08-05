@@ -18,8 +18,6 @@ Major Features
 
  * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables.
 
- * The ``with`` statement has its own dedicated and faster C implementation.
-
  * Debugger command ``cy set`` to assign values of expressions to Cython variables and ``cy exec`` counterpart ``$cy_eval()``.
 
  * Exception chaining [[PEP 3134|http://www.python.org/dev/peps/pep-3134/|PEP 3134]].
@@ -27,6 +25,8 @@ Major Features
  * Relative imports [[PEP 328|http://www.python.org/dev/peps/pep-0328/|PEP 328]].
 
  * Improved [[pure syntax|http://docs.cython.org/0.15/src/tutorial/pure.html|pure syntax]] including ``cython.cclass``, ``cython.cfunc``, and ``cython.ccall``.
+
+ * The ``with`` statement has its own dedicated and faster C implementation.
 
  * Support for ``del``.
 
@@ -41,7 +41,7 @@ Note: this will be the last release to support Python 2.3; Python 2.4 will be su
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This release contains over a thousand commits including hundreds of bugfixes and optimizations.  The bug tracker has not been as heavily used this release cycle, but is still a useful  [[list of improvements and fixes|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=owner&col=component&milestone=0.15&desc=1|list of improvements and fixes]]
+This release contains over a thousand commits including hundreds of bugfixes and optimizations.  The bug tracker has not been as heavily used this release cycle, but is still an interesting [[subset of improvements and fixes|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=owner&col=component&milestone=0.15&desc=1|subset of improvements and fixes]]
 
 Incompatible changes
 ^^^^^^^^^^^^^^^^^^^^
