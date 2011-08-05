@@ -18,7 +18,7 @@ Major Features
 
  * OpenMP support: [[prange|http://docs.cython.org/0.15/src/userguide/parallelism.html|prange]].
 
- * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables. (is it always enabled?)
+ * Control flow analysis prunes dead code and emits warnings and errors about uninitialised variables.
 
  * The ``with`` statement has its own dedicated and faster C implementation.
 
@@ -41,7 +41,7 @@ Major Features
 General improvements and bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The bug tracker has not been as heavily used this release cycle, but is still a useful  [[list of improvements and fixes|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=owner&col=component&milestone=0.15&desc=1|list of improvements and fixes]]
+This release contains over a thousand commits including hundreds of bugfixes and optimizations.  The bug tracker has not been as heavily used this release cycle, but is still a useful  [[list of improvements and fixes|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=owner&col=component&milestone=0.15&desc=1|list of improvements and fixes]]
 
 Incompatible changes
 ^^^^^^^^^^^^^^^^^^^^
@@ -60,6 +60,25 @@ Known regressions
 
 Contributors
 ^^^^^^^^^^^^
+
+Many thanks to:
+
+Francesc Alted,
+Haoyu Bai,
+Stefan Behnel,
+Robert Bradshaw,
+Lars Buitinck,
+Lisandro Dalcin,
+John Ehresman,
+Mark Florisson,
+Christoph Gohlke,
+Jason Grout,
+Chris Lasher,
+Vitja Makarov,
+Brent Pedersen,
+Dag Sverre Seljebotn,
+Nathaniel Smith,
+and Pauli Virtanen
 
 ----
 
