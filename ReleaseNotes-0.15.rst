@@ -51,7 +51,7 @@ Incompatible changes
  * globals() now returns a read-only dict of the Cython module's globals, rather than the globals
    of the first non-Cython module in the stack
 
- * Many C++ exceptions are now special cases to give closer Python counterparts.  This means that except+ functions that formerly raised generic ``RuntimeError``s may raise something else such as ``ArithmaticError``.
+ * Many C++ exceptions are now special cases to give closer Python counterparts.  This means that except+ functions that formerly raised generic ``RuntimeError``s may raise something else such as ``ArithmeticError``.
 
 Known regressions
 ^^^^^^^^^^^^^^^^^
