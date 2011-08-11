@@ -37,7 +37,7 @@ Supporting more features for pure Python code (without Cython syntax extensions)
  * [[ CEP 304 - decorators|enhancements/decorators| CEP 304 - decorators]] (Done)
  * [[ CEP 305 - semantically correct scope|enhancements/scope| CEP 305 - semantically correct scope]]
  * [[ CEP 306 - better local variable handling|enhancements/locals| CEP 306 - better local variable handling]]
- * [[ CEP 307 - native support for generators and PEP 342 coroutines (yield)|enhancements/generators| CEP 307 - native support for generators and PEP 342 coroutines (yield)]]
+ * [[ CEP 307 - native support for generators and PEP 342 coroutines (yield)|enhancements/generators| CEP 307 - native support for generators and PEP 342 coroutines (yield)]] (Done: 0.15)
 
 CEP 4xx - Support for wrapping existing C/C++/Fortran/... libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
