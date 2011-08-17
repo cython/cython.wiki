@@ -73,7 +73,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]]
  * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]] (Implementation wanted)
  * [[ CEP 523 - Native dispatch through Python wrappers around C functions|enhancements/nativecall | CEP 523 - Native dispatch through Python wrappers around C functions]] (Implementation wanted)
- * [[ CEP 524 - prange: Parallel loops|enhancements/prange | CEP 524 - prange: Parallel loops]] (Implementation wanted)
+ * [[ CEP 524 - prange: Parallel loops|enhancements/prange | CEP 524 - prange: Parallel loops]] (mostly done)
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
