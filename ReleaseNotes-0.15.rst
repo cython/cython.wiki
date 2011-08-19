@@ -56,7 +56,7 @@ Incompatible changes
 Known regressions
 ^^^^^^^^^^^^^^^^^
 
- * The inlined generator expressions (introduced in Cython 0.13) were disabled in favour of full generator expression support. This induces a performance regression for cases that were previously inlined.
+ * The inlined generator expressions (introduced in Cython 0.13) were disabled in favour of full generator expression support. This breaks code that previously used them inside of cdef functions (usage in def functions continues to work) and induces a performance regression for cases that continue to work but that were previously inlined. We hope to reinstate this feature in the near future.
 
 Contributors
 ^^^^^^^^^^^^
