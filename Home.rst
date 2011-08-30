@@ -51,6 +51,7 @@ Quick Links
   * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
  * [[ Projects using Cython|projects| Projects using Cython]]
  * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
+ * [[Automatic .pxd/.pyx generation|AutoPxd|Automatic .pxd/.pyx generation]] from C or C++ header files.
 
 People
 ^^^^^^
