@@ -52,6 +52,8 @@ We now create our own new type, and plan to make this as similar to "normal" Pyt
 
     >>> type(inline("return lambda: None"))
     <type 'cython_function_or_method'>
+    >>> sorted(set(dir(lambda: None)) - set(dir(inline("return lambda: None"))))
+    ['__closure__', '__code__', '__defaults__', '__globals__', 'func_closure', 'func_code', 'func_defaults', 'func_globals']
 
 Probably won't fix
 ^^^^^^^^^^^^^^^^^^
