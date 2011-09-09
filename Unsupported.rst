@@ -23,6 +23,36 @@ Nested tuple argument unpacking.
 
 This was removed in Python 3.
 
+Function attributes
+^^^^^^^^^^^^^^^^^^^
+
+Though it's generally transparent to a Python user, Python has several different kinds of function objects; in particular one for C-defined functions (a.k.a. function pointer wrappers) and one for Python-defined functions (a.k.a. bundles of bytecodes):
+
+::
+
+    >>> type(lambda: None)
+    <type 'function'>
+    >>> type(len)
+    <type 'builtin_function_or_method'>
+    >>> type(list.append)
+    <type 'method_descriptor'>
+    >>> type([].append)
+    <type 'builtin_function_or_method'>
+
+Historically, Cython's functions have been of the former type, which unfortunately are missing some attributes:
+
+::
+
+    >>> sorted(set(dir(lambda: None)) - set(dir(len)))
+    ['__closure__', '__code__', '__defaults__', '__dict__', '__get__', '__globals__', 'func_closure', 'func_code', 'func_defaults', 'func_dict', 'func_doc', 'func_globals', 'func_name']
+
+We now create our own new type, and plan to make this as similar to "normal" Python functions as possible (clearly ``func_code.co_code`` won't contain bytecodes, but most can be emulated pretty well).
+
+::
+
+    >>> type(inline("return lambda: None"))
+    <type 'cython_function_or_method'>
+
 Probably won't fix
 ^^^^^^^^^^^^^^^^^^
 
