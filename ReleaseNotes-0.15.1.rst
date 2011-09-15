@@ -17,14 +17,15 @@ https://github.com/cython/cython/compare/0.15...release
 Contributors
 ^^^^^^^^^^^^
 
-Stefan Behnel
-Robert Bradshaw
-Armon Dadgar
-Mark Florisson
-Gordin
-Angus McMorland
-Vitja Makarov
-Ralf Schmitt
+Stefan Behnel,
+Robert Bradshaw,
+Armon Dadgar,
+Mark Florisson,
+Gordin,
+Angus McMorland,
+Vitja Makarov,
+Ralf Schmitt,
+and
 Yury V. Zaytsev
 
 ----
