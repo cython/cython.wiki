@@ -45,6 +45,8 @@ copying build\scripts-2.5\cython.py -> C:\python251\Scripts
 running install_egg_info
 Writing C:\python251\Lib\site-packages\Cython-0.9.6.12-py2.5.egg-info
 
+6a) On "error: unrecognized command line option '-mno-cygwin'" read here: http://bugs.python.org/issue12641
+
 Checking the installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
