@@ -69,9 +69,9 @@ In the past we also used a [[Google group|http://groups.google.com/group/cython|
 Project Goals
 ^^^^^^^^^^^^^
 
- * Fully supported easy-to-use test suite: (see [[this post|http://www.cython.org/auttest.html|this post]]).
- * EasyInstall support
- * Put all the official Pyrex documentation into a latex document, clean it up, and augment it with discussion of all Cython-specific extensions.  Make sure the examples are plenty and can be automatically tested.
+ * Fully supported easy-to-use test suite (see [[this post|http://www.cython.org/auttest.html|this post]]), including the normal CPython test suite.
+ * Easy installation and usage.
+ * Rich, accessible documentation.  Make sure the examples are plenty and can be automatically tested.
  * Make Cython part of the standard distribution of Python (like ctypes).
  * Compile all Python code except for possibly some obvious exclusions, which will be worked out by developers.
  * Very fast when the user explicitly declares types (but we're not going to make promises with type inference).  Precise benchmarks.
