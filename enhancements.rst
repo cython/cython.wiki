@@ -84,6 +84,13 @@ Generating smarter output C code.
  * [[ CEP 601 - Generate C switch statements|enhancements/switch| CEP 601 - Generate C switch statements]] (Done)
  * [[ CEP 602 - Optimizing various for..in-constructs|enhancements/forin| CEP 602 - Optimizing various for..in-constructs]]
 
+CEP 8xx - Backends
+^^^^^^^^^^^^^^^^^^
+
+Different backends: C, C++ and others
+
+ * [[ CEP 801|enhancements/pypy| CEP 801]] - a backend for [[PyPy|http://pypy.org|PyPy]]
+
 CEP 9xx - Cython internals
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
