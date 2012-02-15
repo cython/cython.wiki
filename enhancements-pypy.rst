@@ -1,8 +1,8 @@
 
-PyPy support
-^^^^^^^^^^^^
+PyPy backend support
+^^^^^^^^^^^^^^^^^^^^
 
-The goal of this CEP is to find ways to interface Cython code with [[PyPy|http://pypy.org|PyPy]].
+The goal of this CEP is to find ways to make Cython code run in the [[PyPy|http://pypy.org|PyPy]] Python runtime environment.
 
 Relevant discussions on the ``PyPy`` mailing list:
 
