@@ -83,6 +83,7 @@ Generating smarter output C code.
 
  * [[ CEP 601 - Generate C switch statements|enhancements/switch| CEP 601 - Generate C switch statements]] (Done)
  * [[ CEP 602 - Optimizing various for..in-constructs|enhancements/forin| CEP 602 - Optimizing various for..in-constructs]]
+ * [[ CEP 603 - Cython Library|enhancements/libcython| CEP 603 - Cython Library]]
 
 CEP 8xx - Backends
 ^^^^^^^^^^^^^^^^^^
