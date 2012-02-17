@@ -31,6 +31,8 @@ Update (arigo): I don't really understand the points made above, but the main is
 
 Update (sbehnel): My point is that it is a difference for statically compiled code if you let it work against a given C-API and then replace that by a slower indirection layer that it needs to call through, or if you replace higher-level parts of the code itself by better targeted code right at compile time. Cython generated code can go much further here than what you could get by applying C macros only, and it would be an incremental optimisation process to improve the C interaction between the two, as opposed to a completely new way of interfacing. Basically, try the quickest changes to get it to work at all, then optimise it to make it fast.
 
+One obvious optimisation could be to make both sides understand each other's internal function implementations and drop function calls into native code, instead of going through tuple packing and unpacking. Basically, ``PyPy`` could learn to introspect Cython's ``CyFunction`` type and generate a corresponding native call for a given instance, and for the other direction, Cython could use a more low-level calling convention, e.g. using a struct rather than a tuple object when certain argument types are known.
+
 Interfacing at the assembly level
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
