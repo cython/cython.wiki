@@ -14,6 +14,7 @@ Features
   * Fused Types - Template-like support for functions and methods [[CEP 522|http://wiki.cython.org/enhancements/fusedtypes|CEP 522]] ([[ docs|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/src/userguide/fusedtypes.html | docs]])
   * Typed views on memory - Support for efficient direct and indirect buffers (indexing, slicing, transposing, ...) [[ CEP 517|http://wiki.cython.org/enhancements/array | CEP 517]] ([[ docs|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/src/userguide/memoryviews.html | docs]])
   * Faster traceback building
+  * Final cdef methods
 
 General Improvements and Bug Fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -24,7 +25,7 @@ General Improvements and Bug Fixes
   * support inplace operators on indexed buffers
   * fix alignment handling for record types in buffer support
   * allow nested prange sections
-  * Py3k no-args super() support
+  * Py3K no-args super() support
 
 Contributors
 ^^^^^^^^^^^^
