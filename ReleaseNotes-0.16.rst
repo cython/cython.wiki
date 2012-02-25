@@ -2,7 +2,7 @@
 Cython 0.16 β
 ^^^^^^^^^^^^^^
 
- * Release date: April XXX, 2012
+ * Release date: March XX, 2012
  * Download: ...
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.16&desc=1|list of the major improvements]]
