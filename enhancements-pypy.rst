@@ -45,6 +45,14 @@ But that's only that direction. Calling from Cython code back into ``PyPy`` comp
 
 And given that the constant signature string would be interned by the C compiler, a simple pointer comparison should suffice for branching inside of ``PyPy``. That would in many cases drop the need to convert all parameters to objects and to pack them into an argument tuple. Even keyword arguments could often be folded into positional varargs, as I indicated above.
 
+Other things that need different handling in CPython's C-API than in ``PyPy``:
+
+ * ``PyDict_Next()`` is horribly slow in cpyext. It's best replaced with normal iterator usage.
+
+ * Simple macros like ``PyTuple_GET_ITEM()`` are much more involved in cpyext than in CPython. A generic function for sequence unpacking could help, e.g. {{{
+   int PySequence_Unpack(PyObject* iterable, Py_ssize_t min_unpack, Py_ssize_t max_unpack, ...)
+   }}} The ``max_unpack`` argument gives the number of varargs, which are all of type ``PyObject**`` or ``NULL``. Each non-NULL pointer will be set to a new reference of the item at the corresponding index. If the sequence is shorter than ``min_unpack``, raise an error and return -1. Assignments may or may not have taken place at this point, but no owned references are passed back in this case.
+
 Interfacing at the assembly level
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
