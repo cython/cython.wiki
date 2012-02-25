@@ -24,6 +24,7 @@ General Improvements and Bug Fixes
   * support inplace operators on indexed buffers
   * fix alignment handling for record types in buffer support
   * allow nested prange sections
+  * Py3k no-args super() support
 
 Contributors
 ^^^^^^^^^^^^
