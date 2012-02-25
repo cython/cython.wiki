@@ -18,6 +18,7 @@ General Improvements and Bug Fixes
   * support C++ template casting
   * support inplace operators on indexed buffers
   * fix alignment handling for record types in buffer support
+  * allow nested prange sections
 
 Contributors
 ^^^^^^^^^^^^
