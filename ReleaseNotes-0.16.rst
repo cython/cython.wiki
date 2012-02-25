@@ -1,0 +1,46 @@
+
+Features
+^^^^^^^^
+
+  * Enhancements to Cython's function type (support for weak references, defaults, code objects, dynamic attributes, classmethods, staticmethods, and more)
+  * Fused Types - Template-like support for functions and methods [[CEP 522|http://wiki.cython.org/enhancements/fusedtypes|CEP 522]] ([[ docs|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/src/userguide/fusedtypes.html | docs]])
+  * Typed views on memory - Support for efficient direct and indirect buffers (indexing, slicing, transposing, ...) [[ CEP 517|http://wiki.cython.org/enhancements/array | CEP 517]] ([[ docs|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/src/userguide/memoryviews.html | docs]])
+  * Faster traceback building
+
+General Improvements and Bug Fixes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  * support default arguments for closures
+  * search sys.path for pxd files
+  * support C++ template casting
+  * support inplace operators on indexed buffers
+  * fix alignment handling for record types in buffer support
+
+Contributors
+^^^^^^^^^^^^
+
+Many thanks to all people who contributed to this release:
+
+  * Angus McMorland
+  * Armon Dadgar
+  * Bradley M. Froehle
+  * Charles Grunwald (Juntalis)
+  * Dag Sverre Seljebotn
+  * David Cournapeau
+  * Dimitri Tcaciuc
+  * Gordin
+  * Gregor Thalhammer
+  * Jeff Ramnani
+  * Kurt Smith
+  * Lars Buitinck
+  * Lisandro Dalcin
+  * Mansour Moufid
+  * Mark Florisson
+  * Mark Peek
+  * Ralf Schmitt
+  * Robert Bradshaw
+  * Stefan Behnel
+  * Thomas Lotze
+  * Vitja Makarov
+  * Vladimir Cerny
+  * Yury V. Zaytsev
