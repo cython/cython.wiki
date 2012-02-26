@@ -3,7 +3,10 @@ Cython 0.16 β
 ^^^^^^^^^^^^^^
 
  * Release date: March XX, 2012
- * Download: ...
+ * Downloads:
+   * http://cython.org/release/Cython-0.16.beta0.tar.gz
+   * http://cython.org/release/Cython-0.16.beta0.zip
+   * http://cython.org/release/Cython-0.16.beta0.md5
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.16&desc=1|list of the major improvements]]
 
