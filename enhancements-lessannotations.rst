@@ -68,3 +68,13 @@ Skipping the wrapper
 ^^^^^^^^^^^^^^^^^^^^
 
 It is possible to skip the except-catching and/or GIL-acquiring wrapper by calling a new builtin ``cython.address_cython_abi``. The type of the returned pointer will then include the success out-argument, unless there is an "except" clause.
+
+cdef class methods
+^^^^^^^^^^^^^^^^^^
+
+There should be no need for a wrapper for cdef class methods (in a sense they already has a Cython-specific ABI).
+
+Binary compatability between Cython versions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Cython modules get an attribute with the ABI revision, so that we can fail if one tries to early-bind with a Cython module compiled with another Cython version.
