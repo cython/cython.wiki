@@ -75,6 +75,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 523 - Native dispatch through Python wrappers around C functions|enhancements/nativecall | CEP 523 - Native dispatch through Python wrappers around C functions]] (Implementation wanted)
  * [[ CEP 524 - prange: Parallel loops|enhancements/prange | CEP 524 - prange: Parallel loops]] (mostly done)
  * [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]]
+ * [[ CEP 526 - Less annotations/Cython ABI|enhancements/lessannotations | CEP 526 - Less annotations/Cython ABI]]
 
 CEP 6xx - Optimizations
 ^^^^^^^^^^^^^^^^^^^^^^^
