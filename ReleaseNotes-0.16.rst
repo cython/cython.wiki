@@ -55,12 +55,14 @@ Many thanks to all people who contributed to this release:
   * Gregor Thalhammer
   * Inada Naoki
   * Jeff Ramnani
+  * Jerome Kieffer
   * Kurt Smith
   * Lars Buitinck
   * Lisandro Dalcin
   * Mansour Moufid
   * Mark Florisson
   * Mark Peek
+  * Matthew Brett
   * Ralf Schmitt
   * Robert Bradshaw
   * Stefan Behnel
