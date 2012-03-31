@@ -1,8 +1,17 @@
 
+Cython 0.16 Release Candidate 0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: March 31, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16rc0.tar.gz
+   * http://cython.org/release/Cython-0.16rc0.zip
+   * http://cython.org/release/Cython-0.16rc0.md5
+
 Cython 0.16 β
 ^^^^^^^^^^^^^^
 
- * Release date: March XX, 2012
+ * Release date: Februari 26, 2012
  * Downloads:
    * http://cython.org/release/Cython-0.16.beta0.tar.gz
    * http://cython.org/release/Cython-0.16.beta0.zip
