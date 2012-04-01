@@ -34,7 +34,7 @@ General Improvements and Bug Fixes
   * support default arguments for closures
   * search sys.path for pxd files
   * support C++ template casting
-  * faster traceback building
+  * faster traceback building and faster generator termination
   * support inplace operators on indexed buffers
   * fix alignment handling for record types in buffer support
   * allow nested prange sections
