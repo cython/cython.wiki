@@ -24,9 +24,9 @@ Callable objects supporting this CEP should provide the ``__nativecall__``
 attribute, containing a ``bytes`` object (TBD: should this be an object
 supporting the buffer protocol instead?)
 
-The binary contents is a list mix of function pointers and ABI
-specification strings (in order to get good spatial locality for
-the data). Spec:
+The binary contents is mix of function pointers and ABI
+specification strings, in order to get good spatial locality for
+the data. Spec:
 
  * 1 byte: Version. 0 is reserved for debugging; 1 should be the first
    finished version of this CEP.
