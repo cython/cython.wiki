@@ -105,6 +105,11 @@ Changes in the internal Cython implementation.
  * [[ CEP 905 - Separate phases|enhancements/phaseseperation| CEP 905 - Separate phases]]
  * [[ CEP 906 - Refnanny|enhancements/refnanny| CEP 906 - Refnanny]]
 
+CEP 10xx - Cross-project specifications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * [[ CEP 1000 - Convention for native dispatches through Python callables|enhancements/cep1000| CEP 1000 - Convention for native dispatches through Python callables]]
+
 <<Anchor(explore)>>
 
 Exploring new concepts
