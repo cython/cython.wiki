@@ -1,0 +1,109 @@
+
+CEP 1000: Convention for native dispatches through Python callables
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Many callable objects are simply wrappers around native code.  This
+holds for any Cython function, f2py functions, manually
+written CPython extensions, Numba, etc.
+
+Obviously, when native code calls other native code, it would be
+nice to skip . Early binding at compile-time is only possible
+between different Cython modules, not between all the tools
+listed above.
+
+[[CEP 523|enhancements/nativecall|CEP 523]] deals with Cython-specific
+aspects; this CEP is intended to be about a cross-project convention
+only. If a success, this CEP may be proposesd as a PEP in a
+modified form.
+
+Slow access: The __nativecall__ attribute
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Callable objects supporting this CEP should provide the ``__nativecall__``
+attribute, containing a ``bytes`` object (TBD: should this be an object
+supporting the buffer protocol instead?)
+
+The binary contents is a list mix of function pointers and ABI
+specification strings (in order to get good spatial locality for
+the data). Spec:
+
+ * 1 byte: Version. 0 is reserved for debugging; 1 should be the first
+   finished version of this CEP.
+
+ * 1 byte: Number of function overloads
+
+ * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment
+   (is this possible with ``bytes``?)
+
+ * A sequential list of the function overloads, each containing:
+
+    * A function pointer
+    * A null-terminated format string (as described below)
+    * Zero-padding to ``sizeof(void*)``-alignment
+
+Faster access
+^^^^^^^^^^^^^
+
+The above mechanism is fast enough if getting the pointer can be
+done outside of a loop, but not otherwise (quoting robertwb:
+"We're trying to get a 300ns dispatch down to 10ns; you do not want
+a 50ns dict lookup").
+
+So callable objects supporting this CEP *may* register themselves
+using a type-based approach. To access the ABI, one checks if the
+object type pointer matches exactly (by pointer equality) a registered
+type.
+
+To register, first ensure the presence of
+``sys.modules['_nativecall']``, using code equivalent to:
+
+::
+
+    default = dict(types=[], on_add_type=[])
+    sys.modules.setdefault('_nativecall, default}
+
+The ``types`` list will be a list of tuples
+``(typecapsule, version, offset, should_dererefence``, where:
+
+ * The type capsule is a capsule around the pointer of the type
+   object
+
+ * The version is the same as in the slow mechanism
+
+ * Offset is the offset from the ``PyObject*`` that contains the
+   ABI information.
+
+ * ``should_dereference``: If True, the ABI information is a
+   ``char*``; if False, the ABI information is stored verbatim
+   in the object (which is then probably a variable-size object).
+
+To register a new type, first append a new tuple to the ``types`` list,
+and then call all the notification event handlers in ``on_add_type``
+passing the tuple.
+
+Listeners should first register in ``on_add_type``, and then scan
+``types``. (TBD: Verify that this approach is thread-safe.)
+
+Format strings
+^^^^^^^^^^^^^^
+
+Example: The function
+
+::
+
+    int f(double x, float y);
+
+would have the signature string ``"df)i"``.
+
+Fields would follow the PEP3118 extensions of the struct-module format
+string, but with some modifications:
+
+ * The format should be canonical and fit for ``strcmp``-like
+   comparison: No whitespace, no field names (TBD: what else?)
+
+ * TBD: Information about GIL requirements (nogil, with gil?), how
+   exceptions are reported
+
+ * TBD: Support for Cython-specific constructs like memoryview slices
+   (so that arrays with strides and shape can be passed faster than
+   passing an ``"O"``).
