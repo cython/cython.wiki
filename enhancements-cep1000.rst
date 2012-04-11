@@ -7,7 +7,8 @@ holds for any Cython function, f2py functions, manually
 written CPython extensions, Numba, etc.
 
 Obviously, when native code calls other native code, it would be
-nice to skip . Early binding at compile-time is only possible
+nice to skip the significant cost of boxing and unboxing all the arguments.
+Early binding at compile-time is only possible
 between different Cython modules, not between all the tools
 listed above.
 
