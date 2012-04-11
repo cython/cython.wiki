@@ -93,12 +93,8 @@ would have the signature string ``"df)i"``.
 Fields would follow the PEP3118 extensions of the struct-module format
 string, but with some modifications:
 
- * The format should be canonical and fit for ``strcmp``-like
-   comparison: No whitespace, no field names (TBD: what else?)
+ * The format should be canonical and fit for ``strcmp``-like comparison: No whitespace, no field names (TBD: what else?)
 
- * TBD: Information about GIL requirements (nogil, with gil?), how
-   exceptions are reported
+ * TBD: Information about GIL requirements (nogil, with gil?), how exceptions are reported
 
- * TBD: Support for Cython-specific constructs like memoryview slices
-   (so that arrays with strides and shape can be passed faster than
-   passing an ``"O"``).
+ * TBD: Support for Cython-specific constructs like memoryview slices (so that arrays with strides and shape can be passed faster than passing an ``"O"``).
