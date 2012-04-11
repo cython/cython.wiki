@@ -51,15 +51,14 @@ a 50ns dict lookup").
 So callable objects supporting this CEP *may* register themselves
 using a type-based approach. To access the ABI, one checks if the
 object type pointer matches exactly (by pointer equality) a registered
-type.
+type. If so, the binary specification can be accessed directly.
 
 To register, first ensure the presence of
 ``sys.modules['_nativecall']``, using code equivalent to:
 
 ::
 
-    default = dict(types=[], on_add_type=[])
-    sys.modules.setdefault('_nativecall, default}
+    sys.modules.setdefault('_nativecall', {'types' : [], 'on_add_type' : []})
 
 The ``types`` list will be a list of tuples
 ``(typecapsule, version, offset, should_dererefence``, where:
@@ -69,12 +68,9 @@ The ``types`` list will be a list of tuples
 
  * The version is the same as in the slow mechanism
 
- * Offset is the offset from the ``PyObject*`` that contains the
-   ABI information.
+ * Offset is the offset from the ``PyObject*`` that contains the ABI information.
 
- * ``should_dereference``: If True, the ABI information is a
-   ``char*``; if False, the ABI information is stored verbatim
-   in the object (which is then probably a variable-size object).
+ * ``should_dereference``: If True, the ABI information is a ``char*``; if False, the ABI information is stored verbatim in the object (which is then probably a variable-size object).
 
 To register a new type, first append a new tuple to the ``types`` list,
 and then call all the notification event handlers in ``on_add_type``
