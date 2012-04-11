@@ -28,19 +28,17 @@ The binary contents is mix of function pointers and ABI
 specification strings, in order to get good spatial locality for
 the data. Spec:
 
- * 1 byte: Version. 0 is reserved for debugging; 1 should be the first
-   finished version of this CEP.
+ * 1 byte: Version. 0 is reserved for debugging; 1 should be the first finished version of this CEP.
 
- * 1 byte: Number of function overloads
+ * 1 byte: Number of function overloads. Each of these should correspond to calling ``__call___`` through Python, but one may, e.g., have one ``float`` and one ``double`` version
 
- * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment
-   (is this possible with ``bytes``?)
+ * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment (is this possible with ``bytes``?)
 
  * A sequential list of the function overloads, each containing:
 
     * A function pointer
     * A null-terminated format string (as described below)
-    * Zero-padding to ``sizeof(void*)``-alignment
+    * Zero-padding to ``sizeof(void*)``-alignment, so that string comparison can happen in ``sizeof(void*)`` chunks
 
 Faster access
 ^^^^^^^^^^^^^
