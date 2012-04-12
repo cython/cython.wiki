@@ -51,7 +51,7 @@ the data. Spec:
 
  * 1 byte: Number of function overloads. Each of these should correspond to calling ``__call___`` through Python, but one may, e.g., have one ``float`` and one ``double`` version
 
- * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment; assuming a ``char *desc``, one moves it over the header with ``desc = (desc & 0xfffffffffffffff7) + 8`` on 64-bit platforms. (TBD: Is caring about alignment really necesarry? Is it even counter-productive? Can we align in some other way, like just dropping the version and NULL-terminating the list?)
+ * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment. This probably means ``sizeof(void*) - 2`` bytes of padding (if we demand the descriptor is aligned). (TBD: Is caring about alignment really necesarry? Is it even counter-productive? Can we align in some other way, like just dropping the version and NULL-terminating the list?)
 
  * A sequential list of the function overloads, each containing:
 
