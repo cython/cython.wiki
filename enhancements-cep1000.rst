@@ -17,6 +17,24 @@ aspects; this CEP is intended to be about a cross-project convention
 only. If a success, this CEP may be proposesd as a PEP in a
 modified form.
 
+Motivating example:
+
+::
+
+    @numba
+    def f(x): return 2 * x
+    
+    @cython.inline
+    def g(x : cython.double): return 3 * x
+    
+    print f(3)
+    print g(3)
+    print scipy.integrate.quad(f, 0.2, 3) # fast!
+    print scipy.integrate.quad(g, 0.2, 3) # fast!
+    
+    # If you really want a capsule:
+    print f.__nativecall__
+
 Slow access: The __nativecall__ attribute
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
