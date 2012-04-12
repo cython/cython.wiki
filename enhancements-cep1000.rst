@@ -48,7 +48,7 @@ done outside of a loop, but not otherwise (quoting robertwb:
 a 50ns dict lookup").
 
 The following additional mechanism can be used in speed critical cases; but needs additional support in both the callable object and the caller.
-When supported, doing a dispatch can only involve the ``PyObject`` itself, and should so have very good cache behaviour.
+When supported, doing a dispatch can only looking at the memory of the ``PyObject`` itself, and should so have very good cache behaviour.
 
 Callable objects supporting this CEP *may* register themselves
 using a type-based approach. To access the ABI, one checks if the
