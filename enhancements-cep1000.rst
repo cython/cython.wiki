@@ -13,7 +13,7 @@ between different Cython modules, not between all the tools
 listed above.
 
 [[CEP 523|enhancements/nativecall|CEP 523]] deals with Cython-specific
-aspects; this CEP is intended to be about a cross-project convention
+aspects (and is out-of-date w.r.t. this CEP); this CEP is intended to be about a cross-project convention
 only. If a success, this CEP may be proposesd as a PEP in a
 modified form.
 
@@ -51,7 +51,7 @@ the data. Spec:
 
  * 1 byte: Number of function overloads. Each of these should correspond to calling ``__call___`` through Python, but one may, e.g., have one ``float`` and one ``double`` version
 
- * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment (is this possible with ``bytes``?)
+ * Zero-padding/reserved bytes to ``sizeof(void*)``-alignment
 
  * A sequential list of the function overloads, each containing:
 
