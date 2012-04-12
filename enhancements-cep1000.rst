@@ -85,8 +85,7 @@ To register, first ensure the presence of
 The ``types`` list will be a list of tuples
 ``(typecapsule, version, offset, should_dererefence``, where:
 
- * The type capsule is a capsule around the pointer of the type
-   object
+ * The type capsule is a capsule around the pointer of the type object
 
  * The version is the same as in the slow mechanism
 
