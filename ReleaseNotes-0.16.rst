@@ -1,5 +1,5 @@
 
-Cython 0.16 Release Candidate 0
+Cython 0.16 Release Candidate 1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Release date: April 12, 2012
