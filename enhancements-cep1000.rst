@@ -89,7 +89,7 @@ The ``types`` list will be a list of tuples
 
  * The version is the same as in the slow mechanism
 
- * Offset is the offset from the ``PyObject*`` that contains the ABI information. By adding this to ``(char*)PyObject*``, one gets the descriptor.
+ * Offset is the offset from the ``PyObject*`` that contains the ABI information. By adding this to ``(char*)the_py_object``, one gets the descriptor.
 
  * ``should_dereference``: If True, the ABI information is a ``char*``; if False, the ABI information is stored verbatim in the object (which is then probably a variable-size object).
 
