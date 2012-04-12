@@ -83,7 +83,7 @@ To register, first ensure the presence of
     sys.modules.setdefault('_nativecall', {'types' : [], 'on_add_type' : []})
 
 The ``types`` list will be a list of tuples
-``(type, version, offset, should_dererefence``, where:
+``(type, version, offset, should_dererefence``), where:
 
  * The type will be compared as a ``PyTypeObject*`` to the ``ob_type`` of the callable
 
@@ -100,8 +100,8 @@ passing the tuple.
 Listeners should first register in ``on_add_type``, and then scan
 ``types``. (TBD: Verify that this approach is thread-safe.)
 
-Format strings
-^^^^^^^^^^^^^^
+Signature strings
+^^^^^^^^^^^^^^^^^
 
 Example: The function
 
