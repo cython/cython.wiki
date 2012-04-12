@@ -21,8 +21,7 @@ Slow access: The __nativecall__ attribute
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Callable objects supporting this CEP should provide the ``__nativecall__``
-attribute, containing a ``bytes`` object (TBD: should this be an object
-supporting the buffer protocol instead?)
+attribute, containing a capsule pointing to a binary descriptor.
 
 The binary contents is mix of function pointers and ABI
 specification strings, in order to get good spatial locality for
