@@ -47,7 +47,10 @@ done outside of a loop, but not otherwise (quoting robertwb:
 "We're trying to get a 300ns dispatch down to 10ns; you do not want
 a 50ns dict lookup").
 
-So callable objects supporting this CEP *may* register themselves
+The following additional mechanism can be used in speed critical cases; but needs additional support in both the callable object and the caller.
+When supported, doing a dispatch can only involve the ``PyObject`` itself, and should so have very good cache behaviour.
+
+Callable objects supporting this CEP *may* register themselves
 using a type-based approach. To access the ABI, one checks if the
 object type pointer matches exactly (by pointer equality) a registered
 type. If so, the binary specification can be accessed directly.
