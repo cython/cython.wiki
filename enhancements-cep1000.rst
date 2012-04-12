@@ -27,13 +27,15 @@ Motivating example (looking a year or two into the future):
     @cython.inline
     def g(x : cython.double): return 3 * x
     
+    from fortranmod import h
+    
     print f(3)
     print g(3)
-    print scipy.integrate.quad(f, 0.2, 3) # fast!
-    print scipy.integrate.quad(g, 0.2, 3) # fast!
+    print h(3)
+    print scipy.integrate.quad(f, 0.2, 3) # fast callback!
+    print scipy.integrate.quad(g, 0.2, 3) # fast callback!
+    print scipy.integrate.quad(h, 0.2, 3) # fast callback!
     
-    # If you really want a capsule:
-    print f.__nativecall__
 
 Slow access: The __nativecall__ attribute
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
