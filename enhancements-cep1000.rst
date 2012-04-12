@@ -17,7 +17,7 @@ aspects; this CEP is intended to be about a cross-project convention
 only. If a success, this CEP may be proposesd as a PEP in a
 modified form.
 
-Motivating example:
+Motivating example (looking a year or two into the future):
 
 ::
 
