@@ -105,9 +105,11 @@ A very good place to start understanding Cython is the [[test suite|https://gith
 
 ::
 
-    python runtests.py
+    python runtests.py -vv
 
-To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions or tags in the form ``tag:value``. The testrunner takes many options, see ``python runtests.py --help``. Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
+To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions or tags in the form ``tag:value``. The testrunner takes many options, see ``python runtests.py --help``.
+
+Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
 
 Tags
 ^^^^
