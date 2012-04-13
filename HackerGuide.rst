@@ -132,6 +132,8 @@ A test consists of a .pyx file that Cython compiles, possibly accompanied by a c
 ::
 
     #!python
+    # mode: error
+    
     cdef extern from *:
         void foo(void)
     
@@ -145,6 +147,8 @@ Runnable tests in the "tests/run/" directory use doctests, as in the following e
 
 ::
 
+    # mode: run
+    
     def f():
         """
         This doctest runs in plain Python:
@@ -177,6 +181,7 @@ You can express assertions using a simple ``XPath``-like language called ``TreeP
 ::
 
     #!python
+    # mode: run
     
     cimport cython
     
@@ -204,6 +209,7 @@ To test for more than one path, you can pass multiple path strings to each decor
 ::
 
     #!python
+    #mode: run
     
     cimport cython
     
