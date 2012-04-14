@@ -37,11 +37,14 @@ Motivating example (looking a year or two into the future):
     print scipy.integrate.quad(h, 0.2, 3) # fast callback!
     
 
-Slow access: The __nativecall__ attribute
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Binary descriptor
+^^^^^^^^^^^^^^^^^
 
-Callable objects supporting this CEP should provide the ``__nativecall__``
-attribute, containing a capsule pointing to a binary descriptor.
+The core is a binary descriptor which contains a list of function specializations/overloads; function pointers and signatures. Callers can scan the list for a signature they support and then dispatch directly to that function pointer.
+
+The descriptor is accessed through two different mechanisms, described in later sections. Here we discuss the binary format itself.
+
+(TBD: Update with results from mailing list discussiong ...gtg)
 
 The binary contents is mix of function pointers and ABI
 specification strings, in order to get good spatial locality for
@@ -58,6 +61,12 @@ the data. Spec:
     * A function pointer
     * A null-terminated format string (as described below)
     * Zero-padding to ``sizeof(void*)``-alignment, so that string comparison can happen in ``sizeof(void*)`` chunks
+
+Slow access: The __nativecall__ attribute
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Callable objects supporting this CEP should provide the ``__nativecall__``
+attribute, containing a capsule pointing to a binary descriptor.
 
 Faster access
 ^^^^^^^^^^^^^
