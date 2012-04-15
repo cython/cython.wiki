@@ -1,4 +1,13 @@
 
+Cython 0.16 Release Candidate 2
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: April 15, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16rc2.tar.gz
+   * http://cython.org/release/Cython-0.16rc2.zip
+   * http://cython.org/release/Cython-0.16rc2.md5
+
 Cython 0.16 Release Candidate 1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
