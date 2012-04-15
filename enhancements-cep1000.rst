@@ -142,12 +142,14 @@ registry.
        void *func_ptr;
     };
 
-However this is **not* trivial, since signature strings can
+However this is **not** trivial, since signature strings can
 be allocated on the heap (e.g., a JIT would do this), so interned strings
-must be memory managed and reference counted. This could be done by
+must be memory managed and reference counted.  This could be done by
 each object passing in the signature **both** when incref-ing and
 decref-ing the signature string in the interning machinery.
 Using Python ``bytes`` objects is another option.
+Another option would to re-use and never reclaim them, as they are likely to be
+small and limited in (distinct) number over even a long-running session.
 
 Discussion
 ^^^^^^^^^^
