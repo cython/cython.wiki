@@ -1,4 +1,13 @@
 
+Cython 0.16
+^^^^^^^^^^^
+
+ * Release date: April 21, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16.tar.gz
+   * http://cython.org/release/Cython-0.16.zip
+   * http://cython.org/release/Cython-0.16.md5
+
 Cython 0.16 Release Candidate 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
