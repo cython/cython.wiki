@@ -7,6 +7,8 @@ Cython 0.16
    * http://cython.org/release/Cython-0.16.tar.gz
    * http://cython.org/release/Cython-0.16.zip
    * http://cython.org/release/Cython-0.16.md5
+ * Git:
+   * https://github.com/cython/cython/commit/966ecfbb81a7ffedf6a716cc6c3eaa2068c23987
 
 Cython 0.16 Release Candidate 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
