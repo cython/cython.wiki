@@ -10,42 +10,6 @@ Cython 0.16
  * Git:
    * https://github.com/cython/cython/commit/966ecfbb81a7ffedf6a716cc6c3eaa2068c23987
 
-Cython 0.16 Release Candidate 2
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * Release date: April 15, 2012
- * Downloads:
-   * http://cython.org/release/Cython-0.16rc2.tar.gz
-   * http://cython.org/release/Cython-0.16rc2.zip
-   * http://cython.org/release/Cython-0.16rc2.md5
-
-Cython 0.16 Release Candidate 1
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * Release date: April 12, 2012
- * Downloads:
-   * http://cython.org/release/Cython-0.16rc1.tar.gz
-   * http://cython.org/release/Cython-0.16rc1.zip
-   * http://cython.org/release/Cython-0.16rc1.md5
-
-Cython 0.16 Release Candidate 0
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- * Release date: March 31, 2012
- * Downloads:
-   * http://cython.org/release/Cython-0.16rc0.tar.gz
-   * http://cython.org/release/Cython-0.16rc0.zip
-   * http://cython.org/release/Cython-0.16rc0.md5
-
-Cython 0.16 β
-^^^^^^^^^^^^^^
-
- * Release date: Februari 26, 2012
- * Downloads:
-   * http://cython.org/release/Cython-0.16.beta0.tar.gz
-   * http://cython.org/release/Cython-0.16.beta0.zip
-   * http://cython.org/release/Cython-0.16.beta0.md5
-
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.16&desc=1|list of the major improvements]]
 
 Features
@@ -99,3 +63,42 @@ Many thanks to all people who contributed to this release:
   * Vitja Makarov
   * Vladimir Cerny
   * Yury V. Zaytsev
+
+Release Candidates
+^^^^^^^^^^^^^^^^^^
+
+Cython 0.16 Release Candidate 2
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: April 15, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16rc2.tar.gz
+   * http://cython.org/release/Cython-0.16rc2.zip
+   * http://cython.org/release/Cython-0.16rc2.md5
+
+Cython 0.16 Release Candidate 1
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: April 12, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16rc1.tar.gz
+   * http://cython.org/release/Cython-0.16rc1.zip
+   * http://cython.org/release/Cython-0.16rc1.md5
+
+Cython 0.16 Release Candidate 0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: March 31, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16rc0.tar.gz
+   * http://cython.org/release/Cython-0.16rc0.zip
+   * http://cython.org/release/Cython-0.16rc0.md5
+
+Cython 0.16 β
+^^^^^^^^^^^^^^
+
+ * Release date: Februari 26, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.16.beta0.tar.gz
+   * http://cython.org/release/Cython-0.16.beta0.zip
+   * http://cython.org/release/Cython-0.16.beta0.md5
