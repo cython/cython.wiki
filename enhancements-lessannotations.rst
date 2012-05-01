@@ -9,7 +9,7 @@ Making except function annotations optional
 
 We change the **internal** Cython ABI so that exception propagation information is always passed. If an ``except`` annotation is used, propagation happens the same way as today. However, if ``except`` is not specified, then an extra ``int*`` out-argument is appended at the end of the argument list which is set to -1 on error and set to 0 on success.
 
-To maintain compatability with C, whenever you take the address of the function you actually get the address of a wrapper which traps the exception and calls ``__Pyx_RaiseUnraisable``. Functions with an ``except`` clause works as today, without a wrapper.
+To maintain compatability with C, whenever you take the address of the function you actually get the address of a wrapper which traps the exception and calls ``__Pyx_WriteUnraisable()``. Functions with an ``except`` clause works as today, without a wrapper.
 
 In the module function table, one pointer is exported both for the Cython ABI and for the C ABI, so that other Cython modules can also call the function through the Cython ABI or get its C ABI pointer.
 
