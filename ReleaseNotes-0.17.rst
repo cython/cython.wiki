@@ -15,7 +15,7 @@ Features
  * "yield from" is supported (PEP 380) and a couple of minor problems with generators were fixed.
  * Fast dict iteration is now enabled optimistically also for untyped variables when the common iteration methods are used.
  * The unicode string processing code was adapted for the upcoming CPython 3.3 (PEP 393, new Unicode buffer layout).
- * Buffer arguments in functions can be declared "not None" to raise a ``TypeError`` on None input.
+ * Buffer arguments in Python functions can be declared "not None" to raise a ``TypeError`` on None input.
  * c(p)def functions in pure mode can specify their return type with "@cython.returns()".
 
 General Improvements and Bug Fixes
