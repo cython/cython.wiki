@@ -49,6 +49,7 @@ Quick Links
   * [[Profiling]]
   * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
   * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
+  * [[List Subclass Example|ListExample|List Subclass Example]] Adding mathematical operations to subclassed built-in list.
  * [[ Projects using Cython|projects| Projects using Cython]]
  * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
  * [[Automatic .pxd/.pyx generation|AutoPxd|Automatic .pxd/.pyx generation]] from C or C++ header files.
