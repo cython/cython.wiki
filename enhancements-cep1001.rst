@@ -4,7 +4,7 @@ CEP 1001 (pre-PEP) - Custom PyTypeObject extensions
 
 Often Python extensions needs to communicate things on the ABI level about ``PyObject``s. In essence, one would like more slots in ``PyTypeObject`` for a custom purpose.
 
-The solution today is often to rely on ``PyObject_TypeCheck``. However, this works against standardizing things across libraries, and creates one-to-many situations (only one implementor of an API, but many consumers), rather than many-to-many where there can be multiple implementors and multiple consumors of a mutually agreed-upon standard. Think "domain-specific PEP 3118s".
+The solution today is often to rely on ``PyObject_TypeCheck``. However, this works against standardizing things across libraries, and creates one-to-many situations (only one implementor of an API, but many consumers), rather than many-to-many where there can be multiple implementors and multiple consumors of a mutually agreed-upon standard (think "domain-specific PEP 3118s").
 
 To overcome this problem, the usual approach is to propose a PEP. However, that process is a) slow, b) not suitable for very domain-specific tasks, and c) the result is not backwards-compatible with earlier versions of Python.
 
