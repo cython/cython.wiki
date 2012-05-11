@@ -49,9 +49,9 @@ The most significant 8 bits (of a 32 bit uint) denote a "registrar". Each regist
 
 Registrar IDs:
 
- * 0-30: Other languages or Python implementations that want to interoperate with CPython
- ** 0: Cython
-
+ * 0-10: Reserved for code that is not released into the wild
+ * 11: Cython
+ * 12-30: Other languages/Python implementations that interoperate with CPython in some way
  * 31-40: Scientific Python
  * ...
  * 128-255: Reserved for PSF use
