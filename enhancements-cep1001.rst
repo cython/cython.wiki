@@ -8,8 +8,6 @@ The solution today is often to rely on ``PyObject_TypeCheck``. However, this wor
 
 To overcome this problem, the usual approach is to propose a PEP. However, that process is a) slow, b) not suitable for very domain-specific tasks, and c) the result is not backwards-compatible with earlier versions of Python.
 
-As one example, PEP 3118 is a PEP that could probably have benefited from wide use before going through the Python standardization process, which was long-drawn and essentially left the PEP abandoned without implementation for some time. If the numerical libraries within the scientific Python ecosystem could have prototyped something similar outside of the Python standardization process, the outcome might have been better.
-
 The **long term** plan is to make this a PEP. In the **short term**, the hack below is used to make this supported in currently released versions of Python.
 
 Current implementation
