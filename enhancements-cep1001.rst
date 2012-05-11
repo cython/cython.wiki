@@ -13,7 +13,7 @@ The **long term** plan is to make this a PEP. In the **short term**, the hack be
 Current implementation
 ^^^^^^^^^^^^^^^^^^^^^^
 
-We hack type more information existing and future CPython
+We hack more type information into existing and future CPython
 implementations in the following way: This CEP provides a C header
 that for all Python versions define a macro
 ``Py_TPFLAGS_HAS_EXTENSIONS`` for a free bit in
