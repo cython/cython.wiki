@@ -36,7 +36,7 @@ If present, then we extend ``PyTypeObject`` as follows:
 
 Consumers scan the ``tp_extensions`` list for IDs they recognize. If an entry is found, ``tpe_data`` contains custom information about the type, and is project-specific, although it is expected to be similar to other type pointers such as ``tp_as_buffer``.
 
-Although binary search is not expected to be efficient, we require extensions to be ordered by ID (to help optimize access for common combinations of extensions in some domains).
+Extensions are not required to have any order; types are expected to know which extension is most performance critical and put that first in the list.
 
 Partition of ID space
 ^^^^^^^^^^^^^^^^^^^^^
