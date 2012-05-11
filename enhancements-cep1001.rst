@@ -30,7 +30,7 @@ If present, then we extend ``PyTypeObject`` as follows:
     
     typedef struct {
        PyTypeObject tp_main;
-       int tp_extension_count; /* length of tp_extension_count array */
+       int tp_extension_count; /* length of tp_extensions array */
        PyTypeExtensionEntry tp_extensions[0]; /* variable size array */
     } PyExtendedTypeObject;
 
