@@ -2,13 +2,11 @@
 CEP 1001 (pre-PEP) - Custom PyTypeObject extensions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Often Python extensions needs to communicate things between themselves about PyObject's they have, but in a flexible polymorphic way. In essence, one would like more slots in ``PyTypeObject`` for a custom purpose.
+Often Python extensions needs to communicate things on the ABI level about ``PyObject``s. In essence, one would like more slots in ``PyTypeObject`` for a custom purpose.
 
-Advantages:
+The solution today is often to rely on ``PyObject_TypeCheck``. However, this works against standardizing things across libraries, and creates one-to-many situations (only one implementor of an API, but many consumers), rather than many-to-many where there can be multiple implementors and multiple consumors.
 
- * The solution today is often to rely on ``PyObject_TypeCheck``. However, this works against standardizing things across libraries, and creates one-to-many situations (only one implementor of an API, but many consumers), rather than many-to-many where there can be multiple implementors and multiple consumors.
-
- * To overcome this, the next step is usually to propose a PEP. However, that process is a) slow, b) not suitable for very domain-specific tasks, and c) the result is not backwards-compatible with earlier versions of Python.
+To overcome this problem, the usual approach is to propose a PEP. However, that process is a) slow, b) not suitable for very domain-specific tasks, and c) the result is not backwards-compatible with earlier versions of Python.
 
 As one example, PEP 3118 is a PEP that could probably have benefited from wide use before going through the Python standardization process, which was long-drawn and essentially left the PEP abandoned without implementation for some time. If the numerical libraries within the scientific Python ecosystem could have prototyped something similar outside of the Python standardization process, the outcome might have been better.
 
@@ -54,6 +52,6 @@ Registrar IDs:
  * 0-30: Other languages or Python implementations that want to interoperate with CPython
  ** 0: Cython
 
- * 31: Scientific Python
+ * 31-40: Scientific Python
  * ...
  * 128-255: Reserved for PSF use
