@@ -6,13 +6,15 @@ The use of numpy arrays, or CPython lists for doing element-wise operations (add
 
 in the folder that the files are in.
 
-Then the file listmath.py can be run which should provide the output something like
+Then the file listmath.py can be run which times an element-wise operation should provide the output something like
 
 ::
 
-        Using listm, time is 3.35039 us/call
+        Using listm [the pure-Python subclassed list], time is 3.35039 us/call
         Using numpy, time is 1.97892 us/call
         Using Cython extension type, time is 0.947084 us/call
+
+So the Cython version is 2 times faster than even the numpy solution, and has simple syntax that parallels that of the numpy code.
 
 Essentially the Cython solution overloads the +,*,/,- operators and uses the Cython [[special methods|http://docs.cython.org/src/userguide/special_methods.html|special methods]].  So you could create a ``listm`` instance from a "normal" list by doing
 
