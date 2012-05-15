@@ -1,6 +1,6 @@
 
-CEP 1001 (pre-PEP) - Custom PyTypeObject extensions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CEP 1001 - Custom PyTypeObject extensions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Often Python extensions needs to communicate things on the ABI level about ``PyObject``s. In essence, one would like more slots in ``PyTypeObject`` for a custom purpose (dictionary lookups would be too slow).
 
