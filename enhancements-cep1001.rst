@@ -19,24 +19,33 @@ that for all Python versions define a macro
 ``Py_TPFLAGS_HAS_EXTENSIONS`` for a free bit in
 ``tp_flags`` in the ``PyTypeObject``.
 
-If present, then we extend ``PyTypeObject`` as follows:
+If present, then we assume that the ``PyTypeObject`` struct is followed by a pointer to extension information, as follows:
 
 ::
 
     typedef struct {
         unsigned long tpe_extension_id;
         void *tpe_data;
-    } PyTypeExtensionEntry;
+    } PyTypeObjectExtensionEntry;
+    
+    typedef struct {
+        Py_ssize_t tpe_count; /* length of tpe_entries array */
+        PyTypeExtensionEntry tpe_entries[0]; /* variable size array */
+    } PyTypeObjectExtensionList;
     
     typedef struct {
        PyTypeObject tp_main;
-       int tp_extension_count; /* length of tp_extensions array */
-       PyTypeExtensionEntry tp_extensions[0]; /* variable size array */
+       PyTypeObjectExtensionList *tp_extensions;
     } PyExtendedTypeObject;
 
 Consumers scan the ``tp_extensions`` list for IDs they recognize. If an entry is found, ``tpe_data`` contains custom information about the type, and is project-specific, although it is expected to be similar to other type pointers such as ``tp_as_buffer``.
 
 Extensions are not required to have any order; types are expected to know which extension is most performance critical and put that first in the list.
+
+Problems
+^^^^^^^^
+
+ * The above doesn't work if you subclass a subclass of the default type (subclass a metaclass).
 
 Partition of ID space
 ^^^^^^^^^^^^^^^^^^^^^
