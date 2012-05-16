@@ -8,7 +8,7 @@ The solution today is often to rely on ``PyObject_TypeCheck``. However, this wor
 
 To overcome this problem, the usual approach is to propose a PEP. However, that process is a) slow, b) not suitable for very domain-specific tasks, and c) the result is not backwards-compatible with earlier versions of Python.
 
-``python-dev`` will be consulted about what our long term goal should be. In the **short term**, the hack below is used to make this supported in currently released versions of Python (and in the event it is not accepted as a PEP).
+``python-dev`` will be consulted about what our long term goal should be. In the **short term**, the hack below is used to make this supported in currently released versions of Python.
 
 Current implementation
 ^^^^^^^^^^^^^^^^^^^^^^
