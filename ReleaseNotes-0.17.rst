@@ -11,7 +11,7 @@ The bug tracker has a [[list of the major improvements|http://trac.cython.org/cy
 Features
 ^^^^^^^^
 
- * Alpha quality support for compiling Cython generated extension modules ``PyPy`` (through cpyext). Note that this requires a recent developer build of ``PyPy`` > 1.8 and in many cases also adaptations in user code, especially to avoid borrowed references when no owned reference is being held directly in C space (a reference in a Python list or dict is not enough, for example).
+ * Alpha quality support for compiling Cython generated extension modules ``PyPy`` (through cpyext). Note that this requires a recent developer build of ``PyPy`` > 1.8 and in many cases also adaptations in user code, especially to avoid borrowed references when no owned reference is being held directly in C space (a reference in a Python list or dict is not enough, for example). See the documentation on [[porting Cython code to PyPy|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/src/tutorial/pypy.html|porting Cython code to PyPy]].
  * "yield from" is supported (PEP 380) and a couple of minor problems with generators were fixed.
  * Fast dict iteration is now enabled optimistically also for untyped variables when the common iteration methods are used.
  * The unicode string processing code was adapted for the upcoming CPython 3.3 (PEP 393, new Unicode buffer layout).
