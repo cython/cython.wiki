@@ -1,4 +1,18 @@
 
+Using python(x,y)
+^^^^^^^^^^^^^^^^^
+
+[[Python(x,y)|http://code.google.com/p/pythonxy/|Python(x,y)]] is a user-friendly one-step way to install Python and essential packages in Windows. When you install, make sure to check the boxes for the Cython package (obviously) as well as the MinGW compiler. (If you didn't include them when you first installed, you can still download them afterwards at [[the Python(x,y) Standard Plugin download page|http://code.google.com/p/pythonxy/wiki/StandardPlugins|the Python(x,y) Standard Plugin download page]].)
+
+Cython does not know to use MinGW by default. (It tries to use Visual C.) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the pyximport method, you would add the following lines to the start of your Python script:
+
+::
+
+    import pyximport
+    pyximport.install(setup_args={"script_args":["--compiler=mingw32"]}, reload_support=True)
+
+and from that point on you can use Python's normal "import" and "reload" commands with your Cython .pyx packages.
+
 Precompiled binaries
 ^^^^^^^^^^^^^^^^^^^^
 
