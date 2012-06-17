@@ -13,6 +13,16 @@ Cython does not know to use MinGW by default. (It tries to use Visual C.) There 
 
 and from that point on you can use Python's normal "import" and "reload" commands with your Cython .pyx packages.
 
+If you are using NumPy, the installation default seems to put some necessary header files in a place where the compiler can't find it. (You can get an error like "numpy/arrayobject.h: No such file or directory".) With pyximport, you can fix as follows:
+
+::
+
+    import numpy
+    import pyximport
+    pyximport.install(setup_args={"script_args":["--compiler=mingw32"],
+                                  "include_dirs":numpy.get_include()},
+                       reload_support=True)}
+
 Precompiled binaries
 ^^^^^^^^^^^^^^^^^^^^
 
