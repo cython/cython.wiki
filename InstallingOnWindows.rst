@@ -4,7 +4,7 @@ Using python(x,y)
 
 [[Python(x,y)|http://code.google.com/p/pythonxy/|Python(x,y)]] is a user-friendly one-step way to install Python and essential packages in Windows. When you install, make sure to check the boxes for the Cython package (obviously) as well as the MinGW compiler. (If you didn't include them when you first installed, you can still download them afterwards at [[the Python(x,y) Standard Plugin download page|http://code.google.com/p/pythonxy/wiki/StandardPlugins|the Python(x,y) Standard Plugin download page]].)
 
-Cython does not know to use MinGW by default. (It tries to use Visual C.) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the pyximport method, you would add the following lines to the start of your Python script:
+Cython does not know to use MinGW by default. (It tries to use Visual C, even if it's not installed. You can get the error message "Unable to find vcvarsall.bat".) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the pyximport method, you would add the following lines to the start of your Python script:
 
 ::
 
@@ -13,7 +13,7 @@ Cython does not know to use MinGW by default. (It tries to use Visual C.) There 
 
 and from that point on you can use Python's normal "import" and "reload" commands with your Cython .pyx packages.
 
-If you are using NumPy, the installation default seems to put some necessary header files in a place where the compiler can't find it. (You can get an error like "numpy/arrayobject.h: No such file or directory".) With pyximport, you can fix as follows:
+If you are using NumPy, the installation default seems to put some necessary header files in a place where the compiler can't find it. (You can get an error like "numpy/arrayobject.h: No such file or directory".) To fix this within python, you can modify the pyximport commands above to:
 
 ::
 
@@ -21,7 +21,7 @@ If you are using NumPy, the installation default seems to put some necessary hea
     import pyximport
     pyximport.install(setup_args={"script_args":["--compiler=mingw32"],
                                   "include_dirs":numpy.get_include()},
-                       reload_support=True)}
+                      reload_support=True)
 
 Precompiled binaries
 ^^^^^^^^^^^^^^^^^^^^
