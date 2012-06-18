@@ -4,7 +4,7 @@ Using python(x,y)
 
 [[Python(x,y)|http://code.google.com/p/pythonxy/|Python(x,y)]] is a user-friendly one-step way to install Python and essential packages in Windows. When you install, make sure to check the boxes for the Cython package (obviously) as well as the MinGW compiler. (If you didn't include them when you first installed, you can still download them afterwards at [[the Python(x,y) Standard Plugin download page|http://code.google.com/p/pythonxy/wiki/StandardPlugins|the Python(x,y) Standard Plugin download page]].)
 
-Cython does not know to use MinGW by default. (It tries to use Visual C, even if it's not installed. You can get the error message "Unable to find vcvarsall.bat".) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the pyximport method, you would add the following lines to the start of your Python script:
+Cython does not know to use MinGW by default. (It tries to use Visual C, even if it's not installed. You can get the error message "Unable to find vcvarsall.bat".) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the [[pyximport method|http://docs.cython.org/src/reference/compilation.html#compiling-with-pyximport|pyximport method]], you would add the following lines to the start of your Python script:
 
 ::
 
