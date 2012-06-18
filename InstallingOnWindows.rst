@@ -4,14 +4,14 @@ Using python(x,y)
 
 [[Python(x,y)|http://code.google.com/p/pythonxy/|Python(x,y)]] is a user-friendly one-step way to install Python and essential packages in Windows. When you install, make sure to check the boxes for the Cython package (obviously) as well as the MinGW compiler. (If you didn't include them when you first installed, you can still download them afterwards at [[the Python(x,y) Standard Plugin download page|http://code.google.com/p/pythonxy/wiki/StandardPlugins|the Python(x,y) Standard Plugin download page]].)
 
-Cython does not know to use MinGW by default. (It tries to use Visual C, even if it's not installed. You can get the error message "Unable to find vcvarsall.bat".) There are ways to change the default: See the sections below. But if you are in a hurry to get started, you can just tell Cython manually to use MinGW when you call it. For example, if you're using the [[pyximport method|http://docs.cython.org/src/reference/compilation.html#compiling-with-pyximport|pyximport method]], you would add the following lines to the start of your Python script:
+When you run Cython, it tries to use the compiler from Microsoft Visual Studio 2008 (usually) by default, even if it's not installed.<<FootNote(Python (more specifically, the distutils package) remembers how it was built when it was built from its source code, and takes that to be the default compiler settings. When you download Python as a Windows binary (.exe), it was built from the source code on someone else's computer, not yours! That explains why it can default to a compiler that you have not installed. As of this writing (2012), the files downloadable from Python.org are compiled in: MSVS 2003 for Python 2.5; MSVS 2008 for Python 2.6 and 2.7 and (maybe) 3.*. Warning: Different versions of Microsoft Visual Studio are not compatible. The Express version of MSVS is compatible with the full version for MSVS 2008 but not 2003. The latest Python(x,y) is (maybe) compiled in MSVS 2008.)>> You can get the error message "Unable to find vcvarsall.bat". One option is to find this default compiler and install it: Usually the [[Microsoft Visual Studio 2008 Express edition|http://www.microsoft.com/visualstudio/en-us/products/2008-editions/express|Microsoft Visual Studio 2008 Express edition]] is what you want. Alternatively, you can manually change the Cython compiler to MinGW. You can do this by changing the compiler defaults, as described in the sections below. But if you are in a hurry to get started, you can just tell Cython to use MinGW when you call it. For example, if you're using the [[pyximport method|http://docs.cython.org/src/reference/compilation.html#compiling-with-pyximport|pyximport method]], you would add the following lines to the start of your Python script:
 
 ::
 
     import pyximport
     pyximport.install(setup_args={"script_args":["--compiler=mingw32"]}, reload_support=True)
 
-and from that point on you can use Python's normal "import" and "reload" commands with your Cython .pyx packages.
+As soon as these commands are executed, you will be able to use Python's normal "import" and "reload" commands with your Cython .pyx packages.
 
 If you are using NumPy, the installation default seems to put some necessary header files in a place where the compiler can't find it. (You can get an error like "numpy/arrayobject.h: No such file or directory".) To fix this within python, you can modify the pyximport commands above to:
 
@@ -195,3 +195,7 @@ Compiling 64bit extension modules on Windows
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [[64BitCythonExtensionsOnWindows]]
+
+Footnotes
+^^^^^^^^^
+
