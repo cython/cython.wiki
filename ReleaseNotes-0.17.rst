@@ -40,6 +40,7 @@ Many thanks to all people who contributed to this release:
 
  * Stefan Behnel
  * Robert Bradshaw
+ * Andreas van Cranenburgh
  * Mark Florisson
  * Bradley M. Froehle
  * Vitja Makarov
