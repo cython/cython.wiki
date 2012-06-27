@@ -32,7 +32,7 @@ General Improvements and Bug Fixes
  * ``callable()`` and ``next()`` compile to more efficient C code.
  * ``list.append()`` is faster on average.
  * Several C compiler warnings were fixed.
- * T766, T767?
+ * T767?
 
 Contributors
 ^^^^^^^^^^^^
