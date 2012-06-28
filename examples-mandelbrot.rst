@@ -141,7 +141,7 @@ oops, I forgot to tell cython that ``colour`` is an int, so it had to convert it
                 colour = mandel(real, imag, nb_iterations)
                 image[x, y, :] = colours[ colour%nb_colours]
 
-That helped a bit: from 2.04 to 19.6 seconds.
+That helped a bit: from 2.04 to 1.96 seconds.
 
 Cython can index numpy arrays with simple pointer math, If you use only simple indexing to do it, so I change:
 
