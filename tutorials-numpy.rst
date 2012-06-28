@@ -9,6 +9,8 @@ Cython for NumPy users
 
 This tutorial is aimed at NumPy users who have no experience with Cython at all. If you have some knowledge of Cython you may want to skip to the *Efficient indexing* section which explains the new improvements made in summer 2008.
 
+For passing (the data in) a numpy array to C or C++ code, see: [[tutorials/NumpyPointerToC]]
+
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
 The style of this tutorial will not fit everybody, so you can also consider:
