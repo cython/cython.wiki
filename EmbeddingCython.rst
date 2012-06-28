@@ -16,4 +16,4 @@ Status
 
 This has been implemented--simply run cython with the --embed option and a .c file with a main method is created and the module's name will be set to ``__main__``. Compile the .c file linking with the Python library. Running the resulting executable execute the module.
 
-A demo is up at [[http://hg.cython.org/cython/file/tip/Demos/embed]].
+A demo is up at [[https://github.com/cython/cython/tree/master/Demos/embed]].
