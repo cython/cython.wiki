@@ -2,9 +2,9 @@
 CEP 502 - Function overloading
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * **Status:** ...not sure...
+ * **Status:** Open - partially superceeded by [[CEP 522 - Fused Types|enhancements/fusedtypes|CEP 522 - Fused Types]]
  * **Implementation status:** Not started
- * **Comments:** This is part of [:DagSverreSeljebotn]'s GSoC 2008 project proposal
+ * **Comments:** This is part of [[DagSverreSeljebotn]]'s GSoC 2008 project proposal
 
 Function/method overloading is about calling different functions depending on the types of the arguments:
 
@@ -20,7 +20,7 @@ Why?
 
 As C++ developers know, it is almost a necessity when working with typed code if one is working with multiple data types. These kind of functions often also can replace macros.
 
-Also, when combined with [:enhancements/methodtemplates: templates] it makes it possible to write Python-like generic "duck-typed" code that still is efficient.
+Also, when combined with [[ templates|enhancements/methodtemplates| templates]] it makes it possible to write Python-like generic "duck-typed" code that still is efficient.
 
 Which functions?
 ^^^^^^^^^^^^^^^^
