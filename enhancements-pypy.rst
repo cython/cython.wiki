@@ -1,8 +1,11 @@
 
-PyPy backend support
-^^^^^^^^^^^^^^^^^^^^
+CEP 801: PyPy backend support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The goal of this CEP is to find ways to make Cython code run in the [[PyPy|http://pypy.org|PyPy]] Python runtime environment.
+
+ * **Status:** Open
+ * **Implementation status:** Interfacing at the C level is mostly implemented.
 
 Relevant discussions on the ``PyPy`` mailing list:
 
