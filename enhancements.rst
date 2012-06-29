@@ -56,10 +56,10 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 504 - Easier pickling of cdef classes|enhancements/pickling| CEP 504 - Easier pickling of cdef classes]]
  * [[ CEP 505 - Type inference|enhancements/typeinference| CEP 505 - Type inference]]
  * [[ CEP 506 - Parametrized types|enhancements/typeparameters| CEP 506 - Parametrized types]] (Rejected in this form)
- * [[ CEP 507 - Typing variables as Python builtin types|enhancements/builtins| CEP 507 - Typing variables as Python builtin types]]
+ * [[ CEP 507 - Typing variables as Python builtin types|enhancements/builtins| CEP 507 - Typing variables as Python builtin types]] (Done)
  * [[ CEP 508 - Compile-time computation/unrolling of functions|enhancements/inlining| CEP 508 - Compile-time computation/unrolling of functions]]
  * [[ CEP 509 - Method templates|enhancements/methodtemplates| CEP 509 - Method templates]]
- * [[ CEP 510 - Inlineable code in .pxd-files|enhancements/inlineable| CEP 510 - Inlineable code in .pxd-files]]
+ * [[ CEP 510 - Inlineable code in .pxd-files|enhancements/inlineable| CEP 510 - Inlineable code in .pxd-files]] (Done)
  * [[ CEP 511 - Metaprogramming support|enhancements/metaprogramming| CEP 511 - Metaprogramming support]]
  * [[ CEP 512 - C arrays as first class types|enhancements/arraytypes| CEP 512 - C arrays as first class types]]
  * [[ CEP 513 - pxd overlays on Python modules|enhancements/overlaypythonmodules| CEP 513 - pxd overlays on Python modules]]
