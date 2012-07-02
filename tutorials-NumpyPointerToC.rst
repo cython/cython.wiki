@@ -66,6 +66,8 @@ This code takes a numpy array, and passes its data pointer to the C function to 
     # declare the interface to the C code
     cdef extern void c_multiply (double* array, double value, int m, int n)
     
+    @cython.boundscheck(False)
+    @cython.wraparound(False)
     def multiply(np.ndarray[double, ndim=2, mode="c"] input not None, double value):
         """
         multiply (arr, value)
@@ -89,7 +91,16 @@ The ``np.ndarray[double, ndim=2, mode="c"]`` assures that you get a C-contiguous
 
 The ``&input[0,0]`` passed in the address of the beginning of the data array.
 
-Note that if you wanted to, for example, iterate through the rows in Cython, but process wach row a a 1-d C array, you could pass in the address of a row with: ``&input[i,0]``, and similarly for other sub-parts of the array.
+Note that if you wanted to, for example, iterate through the rows in Cython, but process each row as a 1-d C array, you could pass in the address of a row with: ``&input[i,0]``, and similarly for other sub-parts of the array.
+
+the :
+  ``@cython.boundscheck(False)``
+
+  ``@cython.wraparound(False)``
+
+Tells Cython not to put in code to check if the indexes are out of the bounds of the array, and that you won't be using negative indexes (the Python syntax fo indexing from the end). This will prevent a bunch of error checking code from being added -- not a huge deal if there a fair bit of work being done in the function you're passing the pointer to, but still a lot more than a simple pointer pass.
+
+This is totally safe if you are hard-coding the indexes to zero, like in this case -- you may want to be a bit more careful if you are using variables for the indexes.
 
 Other options
 ^^^^^^^^^^^^^
