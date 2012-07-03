@@ -16,7 +16,7 @@ The usage is expected (but not required) to be in ``.pxd`` files to make them av
 
 The main proposal is to allow the implementation of methods in these blocks.
 These methods will be compiled into the C/C++ sources of the module that declared or cimports the types.
-Calls to these methods will always use a direct function call (similar to ``final`` methods, but allowing for inheritance and overriding in C++ classes).
+Calls to these methods will always use a direct function call (as with ``final`` methods).
 
 Syntax examples
 ^^^^^^^^^^^^^^^
