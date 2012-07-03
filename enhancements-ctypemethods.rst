@@ -69,6 +69,8 @@ Coercion between Python types and C/C++ types
 
 As proposed in previous discussions, the reverse way could use a special method like ``__object__()`` or ``__coerce__()``.
 
+Support for signature overloading and fused types makes this a very natural way of writing constructors and coercions.
+
 Making C types more Python-like
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
