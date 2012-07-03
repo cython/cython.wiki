@@ -39,12 +39,11 @@ Syntax examples
             return self.x + self.y
     
     cdef union myunion:
-        bint whatisit
         int a
         double b
     
         cdef int cython_method_here(self):
-            return self.a if self.whatisit else <int>self.b
+            return self.a if ImSureImAnInt else <int>self.b
 
 Note that ``self`` is of type ``MyClass``, ``mydouble``, etc. in the examples above.
 
