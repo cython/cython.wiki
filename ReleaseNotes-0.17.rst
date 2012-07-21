@@ -22,7 +22,7 @@ Features
  * The unicode string processing code was adapted for the upcoming CPython 3.3 ([[PEP 393|http://www.python.org/dev/peps/pep-0393/|PEP 393]], new Unicode buffer layout).
  * Buffer arguments in Python functions can be declared "not None" to raise a ``TypeError`` on None input.
  * c(p)def functions in pure mode can specify their return type with "@cython.returns()".
- * Automatic dispatch for buffers for memoryviews
+ * Automatic dispatch for fused functions with memoryview arguments
  * Support newaxis indexing for memoryviews
  * Support decorators for fused functions
 
