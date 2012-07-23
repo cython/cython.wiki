@@ -48,6 +48,7 @@ General Improvements and Bug Fixes
  * ``list.append()`` is faster on average.
  * Several C compiler warnings were fixed.
  * Several bugs related to memoryviews and fused types were fixed.
+ * Several bugs fixes an improvements related to {{cythonize}}, including ccache-style caching.
 
 Contributors
 ^^^^^^^^^^^^
