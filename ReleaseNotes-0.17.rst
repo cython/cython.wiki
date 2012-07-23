@@ -6,6 +6,15 @@ Cython 0.17
  * Downloads: -
  * Git: -
 
+Cython 0.17 beta 1
+^^^^^^^^^^^^^^^^^^
+
+ * Release date: July 23, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.17.beta1.tar.gz
+   * http://cython.org/release/Cython-0.17.beta1.tar.gz.md5
+ * Git: https://github.com/cython/cython/commit/9fbfeebf6c8ea939df3b96299e698f556d0db058
+
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17&desc=1|list of the major improvements]].
 
 Features
