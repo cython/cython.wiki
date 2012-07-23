@@ -8,8 +8,6 @@ Cython 0.17
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17&desc=1|list of the major improvements]].
 
-Note that some aspects of the memory views feature may not currently work in Python 2.4.x. This is a known bug.
-
 Features
 ^^^^^^^^
 
