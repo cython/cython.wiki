@@ -46,8 +46,14 @@ Many thanks to all people who contributed to this release:
 
  * Stefan Behnel
  * Robert Bradshaw
+ * Matthew Brett
  * Andreas van Cranenburgh
  * Mark Florisson
  * Bradley M. Froehle
  * Vitja Makarov
  * Peinthor Rene
+ * Benjamin RK
+ * Dag Sverre Seljebotn
+ * Gregor Thalhammer
+ * Peter Todd
+
