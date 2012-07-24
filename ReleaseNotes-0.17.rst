@@ -38,6 +38,8 @@ General Improvements and Bug Fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Old-style Py2 imports did not work reliably in Python 3.x and were broken in Python 3.3. Regardless of this fix, it's generally best to be explicit about relative and global imports in Cython code because old-style imports have a higher overhead.
+ * Stricter constraints on the ``inline`` and ``final`` modifiers.  If your code does not compile due to this change, chances are
+   these modifiers were previously being ignored previously and can be removed without any performance regression.
  * ``locals()`` properly ignores names that do not have Python compatible types (including automatically inferred types).
  * Some garbage collection issues of memory views were fixed.
  * User declared ``char*`` types are now recognised as such and auto-coerce to and from Python bytes strings.
