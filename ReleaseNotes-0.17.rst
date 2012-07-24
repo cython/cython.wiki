@@ -28,7 +28,7 @@ Features
  * A new ``cpython.array`` standard cimport file allows to efficiently talk to the stdlib ``array.array`` data type in Python 2. Since CPython does not export an official C-API for this module, it receives special casing by the compiler in order to avoid setup overhead on user side. In Python 3, both buffers and memory views on the array type already worked out of the box with earlier versions of Cython due to the native support for the buffer interface in the Py3 array module.
  * Fast dict iteration is now enabled optimistically also for untyped variables when the common iteration methods are used.
  * The unicode string processing code was adapted for the upcoming CPython 3.3 ([[PEP 393|http://www.python.org/dev/peps/pep-0393/|PEP 393]], new Unicode buffer layout).
- * Buffer arguments in Python functions can be declared "not None" to raise a ``TypeError`` on None input.
+ * Buffer arguments and memory view arguments in Python functions can be declared "not None" to raise a ``TypeError`` on None input.
  * c(p)def functions in pure mode can specify their return type with "@cython.returns()".
  * Automatic dispatch for fused functions with memoryview arguments
  * Support newaxis indexing for memoryviews
