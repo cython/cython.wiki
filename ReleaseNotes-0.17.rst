@@ -6,6 +6,17 @@ Cython 0.17
  * Downloads: -
  * Git: -
 
+Cython 0.17 beta 2
+^^^^^^^^^^^^^^^^^^
+
+ * Release date: August 8, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.17b2.tar.gz
+   * http://cython.org/release/Cython-0.17b2.tar.gz.md5
+   * http://cython.org/release/Cython-0.17b2.zip
+   * http://cython.org/release/Cython-0.17b2.zip.md5
+ * Git: https://github.com/cython/cython/commit/77f167a05db6108c3e2982e4e376719621140668
+
 Cython 0.17 beta 1
 ^^^^^^^^^^^^^^^^^^
 
@@ -59,9 +70,11 @@ Many thanks to all people who contributed to this release:
  * Stefan Behnel
  * Robert Bradshaw
  * Matthew Brett
+ * Eric Chlebek
  * Andreas van Cranenburgh
  * Mark Florisson
  * Bradley M. Froehle
+ * Yaroslav O. Halchenko
  * Vitja Makarov
  * Peinthor Rene
  * Benjamin RK
