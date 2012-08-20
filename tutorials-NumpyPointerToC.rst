@@ -59,6 +59,8 @@ This code takes a numpy array, and passes its data pointer to the C function to 
     
     """
     
+    import cython
+    
     # import both numpy and the Cython declarations for numpy
     import numpy as np
     cimport numpy as np
@@ -86,6 +88,17 @@ This code takes a numpy array, and passes its data pointer to the C function to 
     
         return None
     
+    def multiply2(np.ndarray[double, ndim=2, mode="c"] input not None, double value):
+        """
+        this method works fine, but is not as future-proof the nupy API might change, etc.
+        """
+        cdef int m, n
+    
+        m, n = input.shape[0], input.shape[1]
+    
+        c_multiply (<double*> input.data, value, m, n)
+    
+        return None
 
 The ``np.ndarray[double, ndim=2, mode="c"]`` assures that you get a C-contiguous numpy array of doubles -- this is key, as it's important that the data pointer points to a standard C array of floats.
 
@@ -164,3 +177,51 @@ some trivial test code (not a real unit test)
     print a
     
 
+Unit Test Code
+^^^^^^^^^^^^^^
+
+A py.test compliant unit test (might work with nose, with minor modification, too)
+
+::
+
+    #!/usr/bin/env python
+    
+    """
+    multiply.pyx and c_multiply.c test code
+    
+    designed to be run-able with py.test
+    """
+    import pytest
+    import numpy as np
+    import multiply
+    
+    def test_basic():
+        a = np.arange(12, dtype=np.float64).reshape((3,4))
+        b = a * 3
+        multiply.multiply(a, 3)
+        assert np.array_equal(a, b)
+    
+    def test_wrong_dims():
+        a = np.arange(12, dtype=np.float64).reshape((3,2,2))
+        with pytest.raises(ValueError):
+            multiply.multiply(a, 3)
+    
+    def test_wrong_type():
+        a = np.arange(12, dtype=np.float32).reshape((3,4))
+        b = a * 3
+        with pytest.raises(ValueError):
+            multiply.multiply(a, 3)
+    
+    def test_zero_dims():
+        """
+        this shoudln't crash!
+        """
+        a = np.ones( (3, 0), dtype=np.float64)
+        b = a.copy()
+        multiply.multiply(a, 3) # zero size, shouldn't do anything
+        assert np.array_equal(a, b)
+    
+
+----
+
+CategoryCythonDoc
