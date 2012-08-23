@@ -81,6 +81,7 @@ Many thanks to all people who contributed to this release:
  * Stefan Behnel
  * Robert Bradshaw
  * Matthew Brett
+ * Steven Byrnes
  * Eric Chlebek
  * Andreas van Cranenburgh
  * Mark Florisson
@@ -93,3 +94,4 @@ Many thanks to all people who contributed to this release:
  * Dimitri Tcaciuc
  * Gregor Thalhammer
  * Peter Todd
+ * Mathieu Virbel
