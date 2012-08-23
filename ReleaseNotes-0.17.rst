@@ -6,6 +6,17 @@ Cython 0.17
  * Downloads: -
  * Git: -
 
+Cython 0.17 beta 3 - release candidate
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * Release date: August 23, 2012
+ * Downloads:
+   * http://cython.org/release/Cython-0.17b3.tar.gz
+   * http://cython.org/release/Cython-0.17b3.tar.gz.md5
+   * http://cython.org/release/Cython-0.17b3.zip
+   * http://cython.org/release/Cython-0.17b3.zip.md5
+ * Git: https://github.com/cython/cython/commit/5b0e8f8b96e353ac6d12d54f86babee9ff6f1bf8
+
 Cython 0.17 beta 2
 ^^^^^^^^^^^^^^^^^^
 
