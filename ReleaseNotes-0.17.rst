@@ -90,6 +90,6 @@ Many thanks to all people who contributed to this release:
  * Peinthor Rene
  * Benjamin RK
  * Dag Sverre Seljebotn
+ * Dimitri Tcaciuc
  * Gregor Thalhammer
  * Peter Todd
-
