@@ -7,16 +7,6 @@ One can get a feeling for this need by studying the example contained in primes.
 
 To gain access to these function is very easy: just use "cimport libc.stdlib" (see the ``Cython/Includes/`` directory).
 
-This ``.pxd`` file defines them similar to the following lines:
-
-::
-
-    # standard cimport file libc/stdlib.pxd
-    
-    from libc.stdlib cimport free, malloc, realloc
-
-This declares the required functions as provided by the C standard library.
-
 A very simple example of malloc usage is the following:
 
 ::
@@ -43,3 +33,18 @@ A very simple example of malloc usage is the following:
         return L
 
 One important thing to remember is that blocks of memory obtained with malloc **must** be manually released with free when one is done with them or it won't be reclaimed until the python process exits. This is called a memory leak.
+
+The ``.pxd`` file actually defines the relevant functions like so:
+
+::
+
+    # standard cimport file libc/stdlib.pxd
+    
+    cdef extern from "stdlib.h":
+        void free(void* ptr)
+        void* malloc(size_t size)
+        void* realloc(void* ptr, size_t size)
+        # ...
+    
+
+This declares the required functions as provided by the C standard library.
