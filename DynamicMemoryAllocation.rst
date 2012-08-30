@@ -13,11 +13,7 @@ This ``.pxd`` file defines them similar to the following lines:
 
     # standard cimport file libc/stdlib.pxd
     
-    cdef extern from "stdlib.h":
-        void free(void* ptr)
-        void* malloc(size_t size)
-        void* realloc(void* ptr, size_t size)
-        # ...
+    from libc.stdlib cimport free, malloc, realloc
 
 This declares the required functions as provided by the C standard library.
 
