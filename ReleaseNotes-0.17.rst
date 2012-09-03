@@ -4,10 +4,8 @@ Cython 0.17
 
  * Release date: September 1, 2012
  * Downloads:
-   * http://cython.org/release/Cython-0.17.tar.gz
-   * http://cython.org/release/Cython-0.17.tar.gz.md5
-   * http://cython.org/release/Cython-0.17.zip
-   * http://cython.org/release/Cython-0.17.zip.md5
+   * http://cython.org/release/Cython-0.17.tar.gz [[MD5|http://cython.org/release/Cython-0.17.tar.gz.md5|MD5]]
+   * http://cython.org/release/Cython-0.17.zip [[MD5|http://cython.org/release/Cython-0.17.zip.md5|MD5]]
  * Git: https://github.com/cython/cython/commit/284a24237a6c05f6b0ddf774a529a3d3829bd1a0
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17&desc=1|list of the major improvements]].
@@ -78,10 +76,8 @@ Cython 0.17 beta 4 - final release candidate
 
  * Release date: August 30, 2012
  * Downloads:
-   * http://cython.org/release/Cython-0.17b4.tar.gz
-   * http://cython.org/release/Cython-0.17b4.tar.gz.md5
-   * http://cython.org/release/Cython-0.17b4.zip
-   * http://cython.org/release/Cython-0.17b4.zip.md5
+   * http://cython.org/release/Cython-0.17b4.tar.gz [[MD5|http://cython.org/release/Cython-0.17b4.tar.gz.md5|MD5]]
+   * http://cython.org/release/Cython-0.17b4.zip [[MD5|http://cython.org/release/Cython-0.17b4.zip.md5|MD5]]
  * Git: https://github.com/cython/cython/commit/b52445085ae108411936ab8f820e2a792b1eac3a
 
 Cython 0.17 beta 3 - release candidate
@@ -89,10 +85,8 @@ Cython 0.17 beta 3 - release candidate
 
  * Release date: August 23, 2012
  * Downloads:
-   * http://cython.org/release/Cython-0.17b3.tar.gz
-   * http://cython.org/release/Cython-0.17b3.tar.gz.md5
-   * http://cython.org/release/Cython-0.17b3.zip
-   * http://cython.org/release/Cython-0.17b3.zip.md5
+   * http://cython.org/release/Cython-0.17b3.tar.gz [[MD5|http://cython.org/release/Cython-0.17b3.tar.gz.md5|MD5]]
+   * http://cython.org/release/Cython-0.17b3.zip [[MD5|http://cython.org/release/Cython-0.17b3.zip.md5|MD5]]
  * Git: https://github.com/cython/cython/commit/5b0e8f8b96e353ac6d12d54f86babee9ff6f1bf8
 
 Cython 0.17 beta 2
@@ -100,10 +94,8 @@ Cython 0.17 beta 2
 
  * Release date: August 8, 2012
  * Downloads:
-   * http://cython.org/release/Cython-0.17b2.tar.gz
-   * http://cython.org/release/Cython-0.17b2.tar.gz.md5
-   * http://cython.org/release/Cython-0.17b2.zip
-   * http://cython.org/release/Cython-0.17b2.zip.md5
+   * http://cython.org/release/Cython-0.17b2.tar.gz [[MD5|http://cython.org/release/Cython-0.17b2.tar.gz.md5|MD5]]
+   * http://cython.org/release/Cython-0.17b2.zip [[MD5|http://cython.org/release/Cython-0.17b2.zip.md5|MD5]]
  * Git: https://github.com/cython/cython/commit/77f167a05db6108c3e2982e4e376719621140668
 
 Cython 0.17 beta 1
@@ -111,6 +103,5 @@ Cython 0.17 beta 1
 
  * Release date: July 23, 2012
  * Downloads:
-   * http://cython.org/release/Cython-0.17.beta1.tar.gz
-   * http://cython.org/release/Cython-0.17.beta1.tar.gz.md5
+   * http://cython.org/release/Cython-0.17.beta1.tar.gz [[MD5|http://cython.org/release/Cython-0.17.beta1.tar.gz.md5|MD5]]
  * Git: https://github.com/cython/cython/commit/9fbfeebf6c8ea939df3b96299e698f556d0db058
