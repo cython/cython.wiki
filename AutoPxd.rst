@@ -31,3 +31,12 @@ h2pxd
 ^^^^^
 
 Script by Evan Buswell http://groups.google.com/group/cython-users/browse_thread/thread/67c3c4443a9c98ca
+
+pxd-gcc-generation
+^^^^^^^^^^^^^^^^^^
+
+Philip Herron's 2012 GSoC project, using GCC plugins to generate pxd files.  Code at
+
+https://github.com/robertwb/cython/tree/pxd-gcc-generation
+
+Requires a recent version of gcc and gcc-python-plugin.
