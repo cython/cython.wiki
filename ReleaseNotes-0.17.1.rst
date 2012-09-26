@@ -24,3 +24,7 @@ Many thanks to all people who contributed to this release:
  * Stefan Behnel
  * Mark Florisson
  * Christoph Groth
+
+----
+
+CategoryReleaseNotes
