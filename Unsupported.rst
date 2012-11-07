@@ -55,6 +55,11 @@ We now create our own new type, and plan to make this as similar to "normal" Pyt
     >>> sorted(set(dir(lambda: None)) - set(dir(inline("return lambda: None"))))
     ['__closure__', '__code__', '__defaults__', '__globals__', 'func_closure', 'func_code', 'func_defaults', 'func_globals']
 
+inspect support
+^^^^^^^^^^^^^^^
+
+While it is quite possible to emulate the interface of functions in Cython's own function type, and recent Cython releases have seen several improvements here, the "inspect" module does not consider a Cython implemented function a "function", because it tests the object type explicitly instead of comparing an abstract interface or an abstract base class. This has a negative impact on code that uses inspect to inspect function objects.
+
 Probably won't fix
 ^^^^^^^^^^^^^^^^^^
 
