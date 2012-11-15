@@ -1,5 +1,7 @@
 There seems to be no list of releases available on the web. These are collected from the mailing list. It is not complete, but is probably already useful so that people can see if it worth upgrading to the latest version. The current release is always linked to from the main site, old releases can be found at http://cython.org/release/.
 
+The latest changelog is available in the source tree: for the [[latest development version|https://github.com/cython/cython/blob/master/CHANGES.rst|latest development version]] and for [[0.17.x|https://github.com/cython/cython/blob/0.17/CHANGES.rst|0.17.x]].
+
  * [[ReleaseNotes-0.17.1]]
 
  * [[ReleaseNotes-0.17]]
