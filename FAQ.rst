@@ -360,6 +360,29 @@ How can I interface numpy arrays using Cython?
 
 ----------
 
+How can I help cython find numpy header files?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**: If you are seeing errors like these:
+
+::
+
+     error: numpy/arrayobject.h: No such file or directory
+     error: numpy/ufuncobject.h: No such file or directory
+
+You should modify your setup.py file to grab the numpy include directory as follows:
+
+::
+
+    import numpy
+    ...
+    setup(
+        ...
+        ext_modules = [Extension(..., include_dirs=[numpy.get_include()])]
+    )
+
+----------
+
 Is it possible to call my Python code from C?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
