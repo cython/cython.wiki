@@ -63,8 +63,8 @@
     
       python setup.py bdist_wininst
     
-    This will only work if you have a setup.py file, similar to the one in
-    `http://dip.sun.ac.za/~stefan/code/cython_demo.git <http://dip.sun.ac.za/~stefan/code/cython_demo.git>`_.  Select the latest snapshot tar.gz to download.
+    This will only work if you have a setup.py file, similar to the one at
+    `https://github.com/stefanv/cython_demo.git <https://github.com/stefanv/cython_demo.git>`_.
     
     This step should then generate a ``.exe`` in the ``dist/`` directory.
     
