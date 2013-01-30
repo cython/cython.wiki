@@ -485,7 +485,9 @@ See http://docs.python.org/tutorial/classes.html#python-scopes-and-name-spaces f
 How do I use 'const'?
 ^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: Cython doesn't support const directly but you can get it to compile it into the C source code:
+**Answer**: Since Cython 0.18, you can just use it in your code and in your declarations.
+
+Earlier versions of Cython did not support const directly and required the following hack to compile it into the C source code:
 
 ::
 
@@ -494,11 +496,13 @@ How do I use 'const'?
     cdef public void foo_c(const_char_ptr s):
         print s
 
-Will textually replace the type ``const_char_ptr`` by ``const char*`` and generate this C code:
+This textually replaces the type ``const_char_ptr`` by ``const char*`` and generates this C code:
 
 ::
 
     __PYX_EXTERN_C  DL_EXPORT(void) foo_c(const char* __pyx_v_s);
+
+Note that the above declarations for the different ``const char*`` types are still provided by the ``libc.string`` standard declarations for backwards compatibility reasons. A ``cimport`` from there will do the right thing in Cython 0.18 and later.
 
 ----------
 
