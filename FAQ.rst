@@ -390,6 +390,52 @@ Is it possible to call my Python code from C?
 
 ----------
 
+What is the difference between PyObject* and object?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Answer**:  A variable of type ``PyObject*`` is a simple C pointer, just like ``void*``. It is not reference counted, which is sometimes referred to as a borrowed reference. An ``object`` variable is an owned reference to a Python object. You can convert one into the other by casting:
+
+::
+
+    from cpython.ref cimport PyObject
+    
+    py_object = [1,2,3]
+    
+    cdef PyObject* ptr = <PyObject*>py_object
+    
+    cdef object l = <object>ptr    # this increases the reference count to the list
+
+Note that the lifetime of the object is only bound to its owned references, not to any C pointers that happen to point to it. This means that ``ptr`` in the example above becomes invalid as soon as the last reference to the object dies:
+
+::
+
+    py_object = [1,2,3]
+    cdef PyObject* ptr = <PyObject*>py_object
+    py_object = None   # last reference to list dies here
+    
+    # ptr now points to a dead object
+    print(<object>ptr)   # expect a crash here!
+
+Pointers are commonly used when passing objects through C callbacks, e.g.
+
+::
+
+    cdef int call_it_from_c(void* py_function, void* args):
+        py_args = <tuple>args if args is not NULL else ()
+        return (<object>py_function)(*py_args)
+    
+    def py_func(a,b,c):
+        print(a,b,c)
+        return -1
+    
+    args = [1,2,3]
+    
+    call_it_from_c(<PyObject*>py_func, <PyObject*>args)
+
+Once again, care must be taken to keep the objects alive as long as any pointers to them are still in use.
+
+----------
+
 What is the difference between a .pxd and .pxi file? When should either be used?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
