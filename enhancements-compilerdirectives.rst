@@ -70,7 +70,7 @@ Then you can use the directives either as decorators or in a with statement, lik
 In setup.py
 ^^^^^^^^^^^
 
-For setup.py scripts, you can set `` pyrex_directives `` on extension modules with a dictionary of directives:
+For setup.py scripts, you can set `` cython_directives `` on extension modules with a dictionary of directives:
 
 ::
 
@@ -79,5 +79,5 @@ For setup.py scripts, you can set `` pyrex_directives `` on extension modules wi
     ext_modules = [Extension("spam", ["spam.pyx"]),
                    Extension("ham", ["ham.pyx"])]
     for e in ext modules:
-        e.pyrex_directives = {"boundscheck": False}
+        e.cython_directives = {"boundscheck": False}
 
