@@ -948,6 +948,22 @@ Well, that depends on whether you want the C99/C++ ``bool`` or the Python ``bool
 
 ----------
 
+How can I make a standalone binary from a Python program using cython?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You probably want a recipe something like this:
+
+::
+
+    PYVERSION=2.7
+    foobar: foobar.py
+    	cython --embed foobar.py -o foobar.c
+    	$(CC) -I /usr/include/python$(PYVERSION) foobar.c -lpython$(PYVERSION) -o foobar
+
+The magic is the --embed option, which embeds a copy of the Python interpreter main in the generated C.  You'll want to change 'foobar' to reflect the name of your script, of course, and PYVERSION as appropriate.
+
+----------
+
 How to compile Cython with subpackages
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
