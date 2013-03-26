@@ -8,7 +8,7 @@ Projects using Cython
  * [[yacairo|http://htom.de/gitweb?p=tom/python-yacairo;a=summary|yacairo]] yet another cairo binding (alpha)
  * [[FEMhub|http://femhub.org/|FEMhub]] Finite Element package
  * [[CDS Invenio|http://cdsware.cern.ch/invenio/index.html|CDS Invenio]] CERN Document Server Invenio
- * [[Python-EFL|http://staff.get-e.org/|Python-EFL]] Python-EFL (under e17/proto/python-efl)
+ * [[Python-EFL|http://git.enlightenment.org/bindings/python/python-efl.git/|Python-EFL]] Python-EFL
  * [[Plasticity|http://plasticity.googlecode.com|Plasticity]] Synaptic Modification in Rate-Based Neurons (simulation package)
  * [[GIPSY|http://www.astro.rug.nl/~gipsy|GIPSY]] Interactive package for the processing and display of astronomical data
  * [[Tuke|http://github.com/retep/tuke/tree/master|Tuke]] an electrical design automation library
