@@ -946,6 +946,8 @@ Well, that depends on whether you want the C99/C++ ``bool`` or the Python ``bool
  * For the Python type, do ``from cpython cimport bool``.
  * For the C++ type, do ``from libcpp cimport bool``.
 
+Note that there is also a type called ``bint``, which is essentially a C ``int`` but automatically coerces from and to a Python bool value, i.e. ``cdef object x = <bint>some_c_integer_value`` gives either ``True`` or ``False``.
+
 ----------
 
 How can I make a standalone binary from a Python program using cython?
