@@ -30,7 +30,7 @@ In early versions, Cython used to follow a 4-digit versioning scheme that kept t
 Is Cython a Python implementation?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Not officially, no. However, it compiles quite a lot of normal Python code, which gets it pretty close to a real Python implementation. In any case, it is an official goal for Cython 1.0 to compile regular Python code and run (most of) the normal Python test suite - obviously faster than CPython. ;-)
+Not officially, no. However, it compiles almost all existing Python code, which gets it pretty close to a real Python implementation. In any case, it is an official goal for Cython 1.0 to compile regular Python code and run (most of) the normal Python test suite - obviously faster than CPython. ;-)
 
 ----------
 
@@ -46,9 +46,9 @@ However the main advantage of Cython is that it scales very well to even greater
 What Python versions does Cython support?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-As of 0.14, the Cython compiler runs in all Python versions from 2.3 to 3.2 inclusive.
+As of 0.19, the Cython compiler runs in all Python versions from 2.4 to 3.3 inclusive.
 
-The generated C code is portable and builds in all CPython versions from 2.3 to 3.2 inclusive. Note that Python 3.0 is untested as it is no longer considered relevant. Python 2.x, 3.1 and later are tested regularly.
+The generated C code is portable and builds in all CPython versions from 2.4 to 3.3 inclusive. Note that Python 3.0 is untested as it is no longer considered relevant. Python 2.x, 3.1 and later are tested regularly.
 
 The source code that Cython compiles can use both Python 2 and Python 3 syntax. When compiling Cython modules (.pyx files), most Python 3 syntax features are available by default if they do not interfere with Python 2 syntax (as in Python 2.7), but the general language semantics are defined as in Python 2. When compiling Python modules (.py files), the language level is Python 2 by default and the special Cython syntax (such as the ``cdef`` keyword) is not available. For both input types, the language level can be set to Python 3 by either passing the "-3" option to the compiler, or by putting
 
