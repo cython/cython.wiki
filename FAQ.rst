@@ -17,7 +17,7 @@ Today, Cython is an advanced version of Pyrex that has several additions already
  1. Conditional expressions (``a if blah else b``)
  1. List/set/dict comprehensions
  1. Optimized looping (``for x in blah:`` is much faster in Cython)
- 1. Compatibility with Python 3 (as well as Python 2.3 or later) without regenerating the C code
+ 1. Compatibility with Python 3 (as well as Python 2.4 or later) without regenerating the C code
  1. Support for the new buffer protocol ([[PEP 3118|http://www.python.org/dev/peps/pep-3118/|PEP 3118]]), featuring efficient access to data structures in [[NumPy|http://numpy.scipy.org/|NumPy]] or [[PIL|http://www.pythonware.com/products/pil/|PIL]]
 The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made. The immediate speed-up is generally worth the switch.
 
