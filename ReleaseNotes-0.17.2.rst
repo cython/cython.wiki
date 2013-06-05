@@ -10,13 +10,13 @@ Cython 0.17.2
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17.2&desc=1|list of the major improvements]].
 
-New Features
-^^^^^^^^^^^^
+Features
+^^^^^^^^
 
  * ``cythonize()`` gained a best effort compile mode that can be used to simply ignore ``.py`` files that fail to compile.
 
-Bug Fixes
-^^^^^^^^^
+General Improvements and Bug Fixes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Replacing an object reference with the value of one of its cdef attributes could generate incorrect C code that accessed the object after deleting its last reference.
 
