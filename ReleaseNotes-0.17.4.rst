@@ -10,8 +10,8 @@ Cython 0.17.4
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17.4&desc=1|list of the major improvements]].
 
-Bug Fixes
-^^^^^^^^^
+General Improvements and Bug Fixes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Garbage collection triggered during deallocation of container classes could lead to a double-deallocation.
 ----
