@@ -6,6 +6,7 @@ Cython 0.17.2
  * Downloads:
    * http://cython.org/release/Cython-0.17.2.tar.gz [[MD5|http://cython.org/release/Cython-0.17.2.tar.gz.md5|MD5]]
    * http://cython.org/release/Cython-0.17.2.zip [[MD5|http://cython.org/release/Cython-0.17.2.zip.md5|MD5]]
+ * Git: https://github.com/cython/cython/commit/e5688a61fb9636bd24d075e3f122fd8ba4163a35
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17.2&desc=1|list of the major improvements]].
 
