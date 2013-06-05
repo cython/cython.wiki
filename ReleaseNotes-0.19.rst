@@ -71,3 +71,6 @@ General Improvements and Bug Fixes
  * Exiting from an ``except-as`` clause now deletes the exception in Python 3 mode.
 
  * The declarations of ``frexp()`` and ``ldexp()`` in ``math.pxd`` were incorrect.
+----
+
+CategoryReleaseNotes
