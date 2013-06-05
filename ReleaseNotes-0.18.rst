@@ -15,11 +15,9 @@ Features
 
  * Named Unicode escapes (``"\N{...}"``) are supported.
 
- * Python functions/classes provide the special attribute "``__qualname__``"
-  as defined by PEP 3155.
+ * Python functions/classes provide the special attribute "``__qualname__``"   as defined by PEP 3155.
 
- * Added a directive ``overflowcheck`` which raises an ``OverflowException`` when
-  arithmetic with C ints overflow.  This has a modest performance penalty, but
+ * Added a directive ``overflowcheck`` which raises an ``OverflowException`` when arithmetic with C ints overflow.  This has a modest performance penalty, but
   is much faster than using Python ints.
 
  * Calls to nested Python functions are resolved at compile time.
@@ -33,8 +31,7 @@ Features
 General Improvements and Bug Fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * Automatic C++ exception mapping didn't work in nogil functions (only in
-  "``with nogil``" blocks).
+ * Automatic C++ exception mapping didn't work in nogil functions (only in "``with nogil``" blocks).
 ----
 
 CategoryReleaseNotes
