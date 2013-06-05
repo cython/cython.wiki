@@ -23,4 +23,4 @@ Bug Fixes
 
 ----
 
-CategoryReleaseNotes CategoryReleaseNotes
+CategoryReleaseNotes
