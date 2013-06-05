@@ -10,8 +10,8 @@ Cython 0.17.3
 
 The bug tracker has a [[list of the major improvements|http://trac.cython.org/cython_trac/query?status=closed&group=component&order=id&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=0.17.3&desc=1|list of the major improvements]].
 
-Bug Fixes
-^^^^^^^^^
+General Improvements and Bug Fixes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * During final interpreter cleanup (with types cleanup enabled at compile time), extension types that inherit from base types over more than one level that were cimported from other modules could lead to a crash.
 
