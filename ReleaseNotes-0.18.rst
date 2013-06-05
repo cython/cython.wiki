@@ -13,27 +13,27 @@ The bug tracker has a [[list of the major improvements|http://trac.cython.org/cy
 Features
 ^^^^^^^^
 
-* Named Unicode escapes (``"\N{...}"``) are supported.
+ * Named Unicode escapes (``"\N{...}"``) are supported.
 
-* Python functions/classes provide the special attribute "``__qualname__``"
+ * Python functions/classes provide the special attribute "``__qualname__``"
   as defined by PEP 3155.
 
-* Added a directive ``overflowcheck`` which raises an ``OverflowException`` when
+ * Added a directive ``overflowcheck`` which raises an ``OverflowException`` when
   arithmetic with C ints overflow.  This has a modest performance penalty, but
   is much faster than using Python ints.
 
-* Calls to nested Python functions are resolved at compile time.
+ * Calls to nested Python functions are resolved at compile time.
 
-* Type inference works across nested functions.
+ * Type inference works across nested functions.
 
-* ``py_bytes_string.decode(...)`` is optimised.
+ * ``py_bytes_string.decode(...)`` is optimised.
 
-* C ``const`` declarations are supported in the language.
+ * C ``const`` declarations are supported in the language.
 
 General Improvements and Bug Fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Automatic C++ exception mapping didn't work in nogil functions (only in
+ * Automatic C++ exception mapping didn't work in nogil functions (only in
   "``with nogil``" blocks).
 ----
 
