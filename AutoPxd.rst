@@ -32,7 +32,9 @@ Automatically generate bindings for fortran files: http://fwrap.sourceforge.net/
 cwrap
 ^^^^^
 
-https://github.com/enthought/cwrap
+https://github.com/enthought/cwrap (original version; requires gcc_xml)
+
+https://github.com/geggo/cwrap (fork which includes tests, documentation and requires libclang)
 
 h2pxd
 ^^^^^
