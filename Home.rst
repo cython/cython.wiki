@@ -30,12 +30,12 @@ Quick Links
    * [[Debian package|http://packages.debian.org/sid/cython|Debian package]] (not always up to date)
    * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
  * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
- * [[ Unsupported Python features|Unsupported| Unsupported Python features]] (aka TODO list)
+ * [[Unsupported Python features|https://github.com/cython/cython/blob/master/docs/src/userguide/limitations.rst|Unsupported Python features]] (aka TODO list)
  * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
  * [[ Enhancement proposals|enhancements| Enhancement proposals]] (CEPs)
  * Tips and Tricks
-  * [[ Getting started|quickstart| Getting started]]
-  * [[ Tutorial for NumPy users|tutorials/numpy| Tutorial for NumPy users]]
+  * [[Getting started|http://docs.cython.org/src/quickstart/index.html|Getting started]]
+  * [[Tutorial for NumPy users|http://docs.cython.org/src/tutorial/numpy.html|Tutorial for NumPy users]]
   * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
   * [[ Writing Cython programs in pure Python|pure| Writing Cython programs in pure Python]]
   * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
