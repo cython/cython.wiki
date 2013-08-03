@@ -9,7 +9,8 @@
     --------
 
     
-    Support for Python's cProfile was recently added to Cython http://hg.cython.org/cython-devel/rev/181618626844. This lets one profile code across the Python/C boundary.  See the [[tutorial|http://docs.cython.org/src/tutorial/profiling_tutorial.html|tutorial]].
+    Support for Python's cProfile was recently added to Cython http://hg.cython.org/cython-devel/rev/181618626844. This lets one profile code across the Python/C boundary.
+    See the http://docs.cython.org/src/tutorial/profiling_tutorial.html.
     
     
     The overhead is quite small, e.g. on a 2.33GHz Intel Core 2 Duo
