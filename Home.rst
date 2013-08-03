@@ -37,7 +37,7 @@ Quick Links
   * [[Getting started|http://docs.cython.org/src/quickstart/index.html|Getting started]]
   * [[Tutorial for NumPy users|http://docs.cython.org/src/tutorial/numpy.html|Tutorial for NumPy users]]
   * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
-  * [[ Writing Cython programs in pure Python|pure| Writing Cython programs in pure Python]]
+  * [[ Writing Cython programs in pure Python|http://docs.cython.org/src/tutorial/pure.html| Writing Cython programs in pure Python]]
   * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
   * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
   * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
