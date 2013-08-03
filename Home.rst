@@ -41,7 +41,6 @@ Quick Links
   * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
   * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
   * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
-  * [[ Automatically convert range(...) to from .. <= .. < ..|RangeFromConverting| Automatically convert range(...) to from .. <= .. < ..]]
   * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
   * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
   * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
