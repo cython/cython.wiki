@@ -44,7 +44,7 @@ Quick Links
   * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
   * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
   * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
-  * [[ Dynamic Memory Allocation (malloc, realloc, free)|DynamicMemoryAllocation| Dynamic Memory Allocation (malloc, realloc, free)]]
+  * [[ Dynamic Memory Allocation (malloc, realloc, free)|https://github.com/cython/cython/blob/master/docs/src/tutorial/memory_allocation.rst| Dynamic Memory Allocation (malloc, realloc, free)]]
   * [[Profiling]]
   * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
   * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
