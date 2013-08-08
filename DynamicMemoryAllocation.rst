@@ -7,13 +7,18 @@ One can get a feeling for this need by studying the example contained in primes.
 
 To gain access to these function is very easy: just use "cimport libc.stdlib" (see the ``Cython/Includes/`` directory).
 
-This ``.pxd`` file defines them similar to the following lines:
+The ``.pxd`` file actually defines the relevant functions like so:
 
 ::
 
     # standard cimport file libc/stdlib.pxd
     
-    from libc.stdlib cimport free, malloc, realloc
+    cdef extern from "stdlib.h":
+        void free(void* ptr)
+        void* malloc(size_t size)
+        void* realloc(void* ptr, size_t size)
+        # ...
+    
 
 This declares the required functions as provided by the C standard library.
 
