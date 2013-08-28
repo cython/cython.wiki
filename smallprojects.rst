@@ -13,7 +13,7 @@ All tasks will provide experience with Python, test-driven development, and work
  * Type of task: Utility scripting, testing
  * Skills required: Basic Python, carefulness
 
-Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to [http://en.wikipedia.org/wiki/Regression_test regression test] things like:
+Cython has lots of tests, but they focus on the Cython language and compiler themselves. Additions to the test framework must be made to [[regression test|http://en.wikipedia.org/wiki/Regression_test|regression test]] things like:
  * Cython being able to find include files in their proper location (with directories searched in the appropriate order according to different sets of include paths).
  * That different compilation methods (single file vs. multiple file) all give correct results.
  * That one module written in Cython is callable from another one.
@@ -33,7 +33,7 @@ Suggested plan:
  * Type of task: Integrating a new feature in an existing program (50 000 lines)
  * Skills required: Good Python and C knowledge, ability to understand a large program structure without taking in all the details
 
-Cython recently got [:tutorials/numpy: more features for numerical computations]. Unfortunately, there's a big hole in Cython's abilities: There's no convenient builtin support for complex datatypes (as in [http://en.wikipedia.org/wiki/Complex_number complex numbers]). One can use the Python complex objects, but they are way too slow for numerical purposes.
+Cython recently got [[ more features for numerical computations|tutorials/numpy| more features for numerical computations]]. Unfortunately, there's a big hole in Cython's abilities: There's no convenient builtin support for complex datatypes (as in [[complex numbers|http://en.wikipedia.org/wiki/Complex_number|complex numbers]]). One can use the Python complex objects, but they are way too slow for numerical purposes.
 
 The end-goal is that code like this:
 
