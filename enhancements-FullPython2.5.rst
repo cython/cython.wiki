@@ -9,7 +9,7 @@ This document describes the tasks of the project, the work and the expected esti
   * Create a comprehensive testsuite for the actual behavior of the current project
     A comprehensive set of valid cython files must be created to cover all the current
     supported features of the tool, will help a lot during the transition process to
-    the new parser [:enhancements/AutoGenParser Parser]
+    the new parser [[enhancements/AutoGenParser Parser]]
 
   * AST Example, how to transform it
 
