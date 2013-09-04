@@ -8,13 +8,19 @@ A: Use the free **Windows SDK C/C++ compiler** from Microsoft.
 
 This is the vendor's platform C compiler for Windows, and the **optimizing C/C++ compiler used to build the 64-bit version of Python on Windows**. If you stay with this compiler, your extension will always be binary compatible with Python and installed system components and libraries.
 
-For **Python 2.6, 2.7 and 3.1**, you should use the **Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1**. Later or earlier versions of the SDK will link with the wrong C runtime. Note that later versions of Python is likely to require a more recent version of the Windows SDK. This is required to make sure the **extension is linked with the same C runtime version as Python**. Using the correct version of the SDK is the only way to control this with Microsoft's build tools.
+For **Python 2.6, 2.7 and 3.1**, you should use the **Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1**. Later or earlier versions of the SDK will link with the wrong C runtime. This is required to make sure the **extension is linked with the same C runtime version as Python**. Using the correct version of the SDK is the only way to control this with Microsoft's build tools.
 
 The link for the 3.5 version of the Windows SDK is:
 
 [[http://www.microsoft.com/downloads/en/details.aspx?familyid=71DEB800-C591-4F97-A900-BEA146E4FAE1&displaylang=en]]
 
-You want the ISO file GRMSDKX_EN_DVD.iso for AMD64 (also known as x64 or x86-64). It can build 32-bit binaries for x86 as well. Windows 7 can burn ISO images to DVD, otherwise you will e.g. need Nero.
+You want the ISO file GRMSDKX_EN_DVD.iso for AMD64 (also known as x64 or x86-64). It can build 32-bit binaries for x86 as well. Windows 7 can burn ISO images to DVD, otherwise you will e.g. need Nero.  Alternatively, the ISO can be mounted using Virtual Clone Drive or a similar program.
+
+For **Python 3.3**, use the **Microsoft Windows SDK for Windows 7 and .NET Framework 4**.  Note that there is an incompatibility between the SDK and the Visual C++ 2010 Redistributables.  They must be uninstalled before the SDK can be installed.
+
+The link for version 4 of the Windows SDK is:
+
+[[https://www.microsoft.com/en-us/download/details.aspx?id=8442]]
 
 Before you run setup.py to build with distutils, do this in the SDK command window:
 
