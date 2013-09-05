@@ -555,7 +555,7 @@ Note that the above declarations for the different ``const char*`` types are sti
 How do I implement a single class method in a Cython module ?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: Cython-defined methods [[are always unbound|http://docs.cython.org/docs/limitations.html#behaviour-of-class-scopes|are always unbound]], regardless from where they are referenced. Because of this the following does not work:
+**Answer**: Cython-defined methods don't bind by default, regardless from where they are referenced. Because of this the following does not work:
 
 ::
 
@@ -574,7 +574,7 @@ How do I implement a single class method in a Cython module ?
     >>> a.method()
     exceptions.TypeError: optimized_method() takes exactly one argument (0 given)
 
-You have to explicitly create a bound method:
+You have can explicitly create a bound method, either in Python:
 
 ::
 
@@ -586,6 +586,15 @@ You have to explicitly create a bound method:
         pass
     
     A.method = types.MethodType(cython_module.optimized_method, None, A)
+
+or by using the ``cython.binding`` directive to make the method bind automatically, e.g.
+
+::
+
+    cimport cython
+    @cython.binding(True)
+    def optimized_method(self, ...):
+        ...
 
 ----------
 
