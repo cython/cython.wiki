@@ -88,6 +88,8 @@ This works similar to SWIG.  It created dynamic link libraries that can be used 
 Robin
 ^^^^^
 
-http://code.google.com/p/robin (development), http://sourceforge.net/projects/robin-py/ (installers)
+http://robin.python-hosting.com/
 
 From the home page: "Robin is a framework that automatically generates Python bindings to C++ libraries. In addition to what other wrapping programs (like "Swig" or "SIP") can do, Robin puts stress on maximal useability and the tightest binding possible."
+
+Seems abandoned; no updates since 2006.
