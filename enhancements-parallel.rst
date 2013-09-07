@@ -1,4 +1,4 @@
-This page describes potential support for parallel execution of code blocks in Cython and [http://code.google.com/p/unpython unPython] based on OpenMP.
+This page describes potential support for parallel execution of code blocks in Cython and [[unPython|http://code.google.com/p/unpython|unPython]] based on OpenMP.
 
 Note that this is different from parallel execution of Python code in threads or using the multiprocessing module, which can be easily achieved in both Python and Cython using decorated functions.
 
