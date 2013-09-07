@@ -4,7 +4,7 @@ Project for improved NumPy integration
 
  * **Status:** **Implemented**.
 
-**This document is out of date,** as the feature has progressed since then. See Cython documentation for current status.
+**This document is out of date,** as the feature has progressed since then. See the [[Cython documentation|http://docs.cython.org/src/tutorial/numpy.html|Cython documentation]] for current status.
 
 Introduction
 ^^^^^^^^^^^^
