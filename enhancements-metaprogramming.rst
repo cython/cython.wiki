@@ -11,7 +11,7 @@ Enhancement proposal: Metaprogramming support
 Description
 ^^^^^^^^^^^
 
-The rise of [http://en.wikipedia.org/wiki/Template_metaprogramming C++ template metaprogramming] has brought widespread acceptance of something Lisp programmers have known for a long time: the usefulness of arbitrary computation at compile time that generates code. However, C++ template metaprogramming is a [http://en.wikipedia.org/wiki/Purely_functional pure functional programming language] with syntax and semantics vastly different from C++ itself.  In contrast, this proposal allows arbitrary Python code to be run at compile time that produces Cython code.
+The rise of [[C++ template metaprogramming|http://en.wikipedia.org/wiki/Template_metaprogramming|C++ template metaprogramming]] has brought widespread acceptance of something Lisp programmers have known for a long time: the usefulness of arbitrary computation at compile time that generates code. However, C++ template metaprogramming is a [[pure functional programming language|http://en.wikipedia.org/wiki/Purely_functional|pure functional programming language]] with syntax and semantics vastly different from C++ itself.  In contrast, this proposal allows arbitrary Python code to be run at compile time that produces Cython code.
 
 Basics
 ^^^^^^
@@ -76,7 +76,7 @@ it is translated at compile time to:
 
 Generating nodes by explicitly calling the constructor of Node subclasses is verbose and tedious, and therefore error prone.  All existing metaprogramming facilities that I'm aware of (C++, Common Lisp, Scheme, Dylan, R, Boo) allow the programmer to write a template where expressions can be substituted.
 
-The proof-of-concept implementation has a simple template mechanism: each node is represented as a list, where the first element represents the node type, and the remaining ones the children.  A better idea is [http://jira.codehaus.org/browse/BOO-95 the one proposed by Boo,] but the one here is easier to implement, so its used in the proof-of-concept implementation.  Using this mechanism, the above transform can be written:
+The proof-of-concept implementation has a simple template mechanism: each node is represented as a list, where the first element represents the node type, and the remaining ones the children.  A better idea is [[the one proposed by Boo,|http://jira.codehaus.org/browse/BOO-95|the one proposed by Boo,]] but the one here is easier to implement, so its used in the proof-of-concept implementation.  Using this mechanism, the above transform can be written:
 
 ::
 
@@ -101,7 +101,7 @@ The proof-of-concept implementation has a simple template mechanism: each node i
 3. Newton's Method
 ^^^^^^^^^^^^^^^^^^
 
-Given a way to compute a function and its derivative, [http://en.wikipedia.org/wiki/Newton's_method Newton's method] is a way to numerically approximate a root.  We can use the above symbolic differentiator to help us.
+Given a way to compute a function and its derivative, [[Newton's method|http://en.wikipedia.org/wiki/Newton's_method|Newton's method]] is a way to numerically approximate a root.  We can use the above symbolic differentiator to help us.
 
 First, we define the core Newton's Method function.  This is a standard Cython function that doesn't use any metaprogramming.  It takes a function and an initial estimate of the root.  The function that's passed in must return a tuple of length 2: the value of the function, and the value of its derivative.
 
@@ -160,7 +160,7 @@ If we Cython this and load it into a Python interpreter, we get:
 4. Indexing an arbitrary-dimension array
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Metaprogramming has many applications to speeding execution, by doing computation at compile time that would normally be done at run time.  This example performs [:enhancements/inlining:compile time loop unrolling] for a hypothetical arbitrary-dimension array:
+Metaprogramming has many applications to speeding execution, by doing computation at compile time that would normally be done at run time.  This example performs [[compile time loop unrolling|enhancements/inlining|compile time loop unrolling]] for a hypothetical arbitrary-dimension array:
 
 ::
 
@@ -189,7 +189,7 @@ Use Cases
 
  . *Complex programs may be written as a series of layers, each one acting as a programming language for the one above.*
   . — Paul Graham, *On Lisp*
-The various Lisp communities have developed a number of use cases.  No doubt, if this proposal is accepted, many more will develop that we can't currently forsee.  What follows is a list of existing use cases drawn from the Paul Graham book *[http://www.paulgraham.com/onlisp.html On Lisp],* the standard libraries of the programming language [http://www.r-project.org R.,] as well as from the 400,000 line Lisp program [http://www.itasoftware.com/solutions/qpx.html QPX] by [http://www.itasoftware.com ITA Software.]
+The various Lisp communities have developed a number of use cases.  No doubt, if this proposal is accepted, many more will develop that we can't currently forsee.  What follows is a list of existing use cases drawn from the Paul Graham book *[[On Lisp|http://www.paulgraham.com/onlisp.html|On Lisp]],* the standard libraries of the programming language [[R.,|http://www.r-project.org|R.,]] as well as from the 400,000 line Lisp program [[QPX|http://www.itasoftware.com/solutions/qpx.html|QPX]] by [[ITA Software.|http://www.itasoftware.com|ITA Software.]]
 
 1. Parsing expressions
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -273,7 +273,7 @@ Design Issues
 1. Template format
 ^^^^^^^^^^^^^^^^^^
 
-I think the best way to go is the way proposed by [http://jira.codehaus.org/browse/BOO-95 Boo.]
+I think the best way to go is the way proposed by [[Boo.|http://jira.codehaus.org/browse/BOO-95|Boo.]]
 
 2. How to make this as natural as possible by avoiding explicit trees as much as possible
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
