@@ -10,7 +10,7 @@ Overview
 
 This is a feature which allows convenient use of the buffer API found in Python 3. This will make it possible to easily write very fast code towards popular Python libraries such as NumPy and PIL (the Python Imaging Libary). For Python 2, the same end-result is faked through a Cython-specific mechanism.
 
-See also the [http://www.python.org/dev/peps/pep-3118/ PEP-3118 (Python buffers)].
+See also the [[PEP-3118 (Python buffers)|http://www.python.org/dev/peps/pep-3118/|PEP-3118 (Python buffers)]].
 
 The "prototype" for the syntax for declaring that a variable *buf* supports efficient buffer access is
 
@@ -66,7 +66,7 @@ The buffer is always acquired within local function scope (upon entering and whe
 Bounds checking
 ^^^^^^^^^^^^^^^
 
-Bounds checking happen by default and raises an IndexError like usual. This can be controlled using the ``boundscheck`` [:doc/compilerdirective: compiler directive].
+Bounds checking happen by default and raises an IndexError like usual. This can be controlled using the ``boundscheck`` [[ compiler directive|doc/compilerdirective| compiler directive]].
 
 Negative indices
 ^^^^^^^^^^^^^^^^
@@ -110,7 +110,7 @@ Note that if the object has the right flag set, the emulation is never used (in 
 Python 3
 ^^^^^^^^
 
-[http://www.python.org/dev/peps/pep-3118/ PEP-3118] is used directly, i.e.
+[[PEP-3118|http://www.python.org/dev/peps/pep-3118/|PEP-3118]] is used directly, i.e.
 the bf_getbuffer and bf_releasebuffer slots are called and that is the only mechanism used. Objects assigned to buffer variables must have bf_getbuffer filled in or otherwise a run-time exception is raised.
 
 Example of difference in behaviour
