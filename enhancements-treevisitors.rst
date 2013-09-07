@@ -167,7 +167,7 @@ while a more decent implementation would be something like (note that the = oper
 
 Pros:
  * Convenient for more complex matches
- * The W3C DOM can also be used to for instance use [http://www.logilab.org/859 : xmldiff] in order to compare two parse trees, making writing tests easy (for testing purposes, so speed doesn't matter)
+ * The W3C DOM can also be used to for instance use [[: xmldiff|http://www.logilab.org/859|: xmldiff]] in order to compare two parse trees, making writing tests easy (for testing purposes, so speed doesn't matter)
  * XML serialization comes automatically (useful for debugging, won't be used for production purposes!)
  * One can optimize compiler performance by using a good XPath engine, which is a well studied problem, so we don't have to reinvent the wheel for some of the most complex queries (where we'd probably implement a suboptimal algorithm)
 
