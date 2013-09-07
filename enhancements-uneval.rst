@@ -2,7 +2,7 @@
 Uneval psuedo-function
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Background: This is the result of a discussion between DagSverreSeljebotn and MartinCMartin; [:enhancements/uneval/emails: see here]. Long-term it would be an approach to unify [:enhancements/metaprogramming: CEP 511 (macro meta-programming)] with [:enhancements/inlining: CEP 508 (compile-time unrolling meta-programming)]. (The latter is a bit poorly explained in the wiki, however if you are really interested read the emails linked to for a better explanation.)
+Background: This is the result of a discussion between DagSverreSeljebotn and MartinCMartin; [[ see here|enhancements/uneval/emails| see here]]. Long-term it would be an approach to unify [[ CEP 511 (macro meta-programming)|enhancements/metaprogramming| CEP 511 (macro meta-programming)]] with [[ CEP 508 (compile-time unrolling meta-programming)|enhancements/inlining| CEP 508 (compile-time unrolling meta-programming)]]. (The latter is a bit poorly explained in the wiki, however if you are really interested read the emails linked to for a better explanation.)
 
 The word macro everywhere refers to the LISP meaning (not the much less ambitious C meaning, which is basically covered by inline functions).
 
@@ -138,6 +138,6 @@ Note that the above would remove any side-effects coming from expressions that a
 
 Here, sin is never even called. In order to always have side-effects run, one can insert an extra node.eval() before modifying the tree (in the case above, one would insert "node.eval()" lines before returning 1 and 0, in order to fire off side-effects but discard the results, since that is when nodes are dropped).
 
-This gets much more complicated as one starts adding expressions that can only be known run-time into the macros. For the full version, please read the mentioned [:enhancements/uneval/emails: emails] first for much more discusssion about this.
+This gets much more complicated as one starts adding expressions that can only be known run-time into the macros. For the full version, please read the mentioned [[ emails|enhancements/uneval/emails| emails]] first for much more discusssion about this.
 
 At least it is clear that if, for instance, instead of "x" above a string that is only known run-time is passed, a compile-time error must be raised.
