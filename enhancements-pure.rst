@@ -1,8 +1,8 @@
 **Status**: Partially implemented. See [[pure]].
 
-It would be nice to be able to express Cython semantics (i.e. everything the cdef keyword is used for) in such a way that the resulting code is valid Python. The most obvious way of doing this is with decorators (I would like to avoid hiding stuff in comments and/or strings). [:enhancements/typeinference: Type inference] should make this easier.
+It would be nice to be able to express Cython semantics (i.e. everything the cdef keyword is used for) in such a way that the resulting code is valid Python. The most obvious way of doing this is with decorators (I would like to avoid hiding stuff in comments and/or strings). [[ Type inference|enhancements/typeinference| Type inference]] should make this easier.
 
-StefanBehnel: Part of this can be achieved with [http://www.python.org/dev/peps/pep-3107/ PEP 3107]. The exceptions I see are: "cdef class" and "cdef type variable". Class decorators would work (and could even express better semantics than the current "C, but Python visible"). Variable decorators do not exist anyway.
+StefanBehnel: Part of this can be achieved with [[PEP 3107|http://www.python.org/dev/peps/pep-3107/|PEP 3107]]. The exceptions I see are: "cdef class" and "cdef type variable". Class decorators would work (and could even express better semantics than the current "C, but Python visible"). Variable decorators do not exist anyway.
 
 There are three increasingly attractive levels of doing this.
  1. It is syntactically valid but won't run.
