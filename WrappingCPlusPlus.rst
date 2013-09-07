@@ -288,4 +288,4 @@ A great many existing C++ classes can be wrapped using these techniques, in a wa
 
 If you do have any problems, I'd be happy to hear from you: rebirth_REMOVETHISPART@orcon.net.nz
 
-The full examples used on this page [[attachment:cythoncpp.tgz]].
+The full examples used on this page are [[attachment:Setup.py]], [[attachment:cpp_rect.cpp]], [[attachment:cpp_rect.h]], and [[attachment:rectangle.pyx]].
