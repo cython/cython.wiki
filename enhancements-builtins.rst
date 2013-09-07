@@ -23,4 +23,4 @@ One proposal:
 Extension to all Python types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A proposal for extending this to all Python types can be found [:enhancements/builtins/pythontypestoo: here]. It didn't get support due to the fact that it requires syntax that completely contradicts all common OO principles which will be very confusing. It can be altered to support OO principles, however it then doesn't bring any performance benefits and seems to be too much trouble only for the sake of some consistency in the language that nobody will use.
+A proposal for extending this to all Python types can be found [[ here|enhancements/builtins/pythontypestoo| here]]. It didn't get support due to the fact that it requires syntax that completely contradicts all common OO principles which will be very confusing. It can be altered to support OO principles, however it then doesn't bring any performance benefits and seems to be too much trouble only for the sake of some consistency in the language that nobody will use.
