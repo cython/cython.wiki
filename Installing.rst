@@ -1,4 +1,3 @@
-
 Installing Cython
 ^^^^^^^^^^^^^^^^^
 
@@ -24,4 +23,4 @@ Manual installation
 In addition, a C compiler and the necesarry Python development environment are needed:
  * **Ubuntu/Debian**: ``sudo apt-get install python-dev build-essential`` (untested, please report back if more packages are needed here)
  * **Mac OS X**: Install XCode (usually bundled with the Mac OS X installation disks)
- * **Windows**: See InstallingOnWindows.
+ * **Windows**: See [[InstallingOnWindows]].
