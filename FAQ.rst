@@ -1,4 +1,4 @@
-<<TableOfContents(2)>>
+.. contents::
 
 Cython FAQ
 ^^^^^^^^^^
