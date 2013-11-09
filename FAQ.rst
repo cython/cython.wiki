@@ -10,10 +10,11 @@ Cython can afford to be more agile and advanced even though doing so means that 
 Today, Cython is an advanced version of Pyrex that has several additions already integrated that never made it into mainline Pyrex, including:
 
 1. Conditional expressions (``a if blah else b``)
-1. List/set/dict comprehensions
-1. Optimized looping (``for x in blah:`` is much faster in Cython)
-1. Compatibility with Python 3 (as well as Python 2.4 or later) without regenerating the C code
-1. Support for the new buffer protocol ([[PEP 3118|http://www.python.org/dev/peps/pep-3118/|PEP 3118]]), featuring efficient access to data structures in [[NumPy|http://numpy.scipy.org/|NumPy]] or [[PIL|http://www.pythonware.com/products/pil/|PIL]]
+2. List/set/dict comprehensions
+3. Optimized looping (``for x in blah:`` is much faster in Cython)
+4. Compatibility with Python 3 (as well as Python 2.4 or later) without regenerating the C code
+5. Support for the new buffer protocol ([[PEP 3118|http://www.python.org/dev/peps/pep-3118/|PEP 3118]]), featuring efficient access to data structures in [[NumPy|http://numpy.scipy.org/|NumPy]] or [[PIL|http://www.pythonware.com/products/pil/|PIL]]
+
 The intention is to make it for the most part a drop-in replacement for existing Pyrex code, though some changes to that existing code may have to be made. The immediate speed-up is generally worth the switch.
 
 To you as a user this means that if you use Cython today, you can write your code a lot cleaner and simpler now as you can rely on Cython to optimise it for you in a lot of ways that you do not have to care about. But if you use Cython specific syntax features (i.e. syntax elements that are not described in the documentation of Pyrex or Python), you may have to do minor syntactic code changes in the near or far future if you want to go back to a future Pyrex version. In general, however, both Pyrex and Cython try to adhere to the existing Python syntax as close as possible, so these cases should be rare.
@@ -142,7 +143,7 @@ You need to use either a Python byte string object or a char*/length pair of var
 
 The normal way to convert a char* to a Python byte string is as follows:
 
-::
+.. code:: python
 
     #!python
     cdef char* s = "a normal C byte string"
@@ -150,9 +151,8 @@ The normal way to convert a char* to a Python byte string is as follows:
 
 However, this will not work for C strings that contain 0 bytes, as a 0 byte is the normal C way of terminating a string. So the above method will cut the string at the first 0 byte. To handle this case correctly, you have to specify the total length of the string that you want to convert:
 
-::
+.. code:: python
 
-    #!python
     cdef char* s = "an unusual \0 containing C byte string"
     a_python_byte_string = s[:21]    #  take the first 21 bytes of the string, including the \0 byte
 
@@ -160,9 +160,8 @@ Note that this will not handle the case that the specified slice length is longe
 
 Since Cython 0.12, there is also support for decoding a C string slice efficiently into a Python unicode string. Just do this:
 
-::
+.. code:: python
 
-    #!python
     # -*- coding: ISO8859-15
     cdef char* s = "a UTF-8 encoded C string with fünny chäräctörs"
     cdef Py_ssize_t byte_length = 46
@@ -178,9 +177,8 @@ For methods like ``__init__`` and ``__getitem__`` the Python calling convention 
 
 To instantiate an extension type in Cython 0.12, however, the fastest way is to actually use the normal Python idiom of calling the ``__new__()`` method of a type:
 
-::
+.. code:: python
 
-    #!python
     cdef class ExampleClass:
         cdef int _value
         def __init__(self):
@@ -196,7 +194,7 @@ Note that this has similar restrictions as the normal Python code: it will not c
 
 In Cython 0.11 and older versions, you had to use the following C-ish hack in an external header file:
 
-::
+.. code:: C
 
     /* in FILE "theheader.h" */
     #define PY_NEW(T) \
@@ -205,9 +203,8 @@ In Cython 0.11 and older versions, you had to use the following C-ish hack in an
 
 and then define it as a Cython function as follows:
 
-::
+.. code:: python
 
-    #!python
     cdef extern from "theheader.h":
         # macro call to 't->tp_new()' for fast instantiation
         cdef ExampleClass NEW_EXAMPLE_CLASS "PY_NEW" (object t)
@@ -226,9 +223,8 @@ Why does Cython not always give errors for uninitialized variables?
 
 Consider the following
 
-::
+.. code:: python
 
-    #!python
     def testUnboundedLocal1():
        if False:
           c = 1
