@@ -49,3 +49,14 @@ Philip Herron's 2012 GSoC project, using GCC plugins to generate pxd files.  Cod
 https://github.com/robertwb/cython/tree/pxd-gcc-generation
 
 Requires a recent version of gcc and gcc-python-plugin.
+
+autowrap
+^^^^^^^^
+
+autowrap (https://github.com/uweschmitt/autowrap) parses pxd files an creates the
+dumb and repetitive parts of the wrapper code. Special type converters can be implemented
+in Cython and manually wrapped methods can be attached to the classes of the created extension
+module.
+
+autowrap was developed for wrapping pyOpenMS (http://ftp.mi.fu-berlin.de/OpenMS/release-documentation/html/pyOpenMS.html), the Python wrapper of the C++ library OpenMS (http://open-ms.sourceforge.net/)
+http://ftp.mi.fu-berlin.de/OpenMS/release-documentation/html/pyOpenMS.html
