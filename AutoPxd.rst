@@ -49,4 +49,3 @@ Philip Herron's 2012 GSoC project, using GCC plugins to generate pxd files.  Cod
 https://github.com/robertwb/cython/tree/pxd-gcc-generation
 
 Requires a recent version of gcc and gcc-python-plugin.
-
