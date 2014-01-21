@@ -36,29 +36,34 @@ Your Cython environment
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 Using Cython consists of these steps:
- 1. Write a ``.pyx`` source file
- 1. Run the Cython compiler to generate a C file
- 1. Run a C compiler to generate a compiled library
- 1. Run the Python interpreter and ask it to import the module
+
+1. Write a ``.pyx`` source file
+2. Run the Cython compiler to generate a C file
+3. Run a C compiler to generate a compiled library
+4. Run the Python interpreter and ask it to import the module
 
 However there are several options to automate these steps:
- 1. The [[SAGE|http://sagemath.org|SAGE]] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [[this documentation|http://www.sagemath.org/doc/prog/node40.html|this documentation]].
- 1. A version of [[pyximport|http://www.prescod.net/pyximport/|pyximport]] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
- 1. Cython supports distutils so that you can very easily create build scripts which automate the process, this is the preferred method for full programs.
- 1. Use [[CMake|http://cmake.org|CMake]] to build the code, as described in [[this repository|https://github.com/thewtex/cython-cmake-example|this repository]].
- 1. Manual compilation (see below)
+
+1. The [[SAGE|http://sagemath.org|SAGE]] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [[this documentation|http://www.sagemath.org/doc/prog/node40.html|this documentation]].
+
+2. A version of [[pyximport|http://www.prescod.net/pyximport/|pyximport]] is shipped with Cython, so that you can import pyx-files dynamically into Python and have them compiled automatically.
+
+3. Cython supports distutils so that you can very easily create build scripts which automate the process, this is the preferred method for full programs.
+
+4. Use [[CMake|http://cmake.org|CMake]] to build the code, as described in [[this repository|https://github.com/thewtex/cython-cmake-example|this repository]].
+
+5. Manual compilation (see below)
 
 Note: If using another interactive command line environment than SAGE, like IPython or Python itself, it is important that you restart the process when you recompile the module. It is not enough to issue an "import" statement again.
 
 Installation
 ^^^^^^^^^^^^
 
-Unless you are used to some other automatic method: [[download Cython|http://cython.org/#download|download Cython]] (0.9.8.1.1 or later), unpack it, and run the usual
-``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
+Unless you are used to some other automatic method: [[download Cython|http://cython.org/#download|download Cython]] (0.9.8.1.1 or later), unpack it, and run the usual ``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
 
 As of this writing SAGE comes with an older release of Cython than required for this tutorial. So if using SAGE you should download the newest Cython and then execute
 
-::
+.. code-block:: bash
 
     $ cd path/to/cython-distro
     $ path-to-sage/sage -python setup.py install
@@ -70,7 +75,7 @@ Manual compilation
 
 As it is always important to know what is going on, I'll describe the manual method here. First Cython is run:
 
-::
+.. code-block:: bash
 
     $ cython yourmod.pyx
 
@@ -78,7 +83,7 @@ This creates ``yourmod.c`` which is the C source for a Python extension module. 
 
 Then we compile the C file. This may vary according to your system, but the C file should be built like Python was built. Python documentation for writing extensions should have some details. On Linux this often means something like
 
-::
+.. code-block:: bash
 
     $ gcc -shared -pthread -fPIC -fwrapv -O2 -Wall -fno-strict-aliasing -I/usr/include/python2.5 -o yourmod.so yourmod.c
 
@@ -91,7 +96,7 @@ The first Cython program
 
 The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code. I'll refer to it as both ``convolve_py.py`` for the Python version and ``convolve1.pyx`` for the Cython version -- Cython uses ".pyx" as its file suffix.
 
-::
+.. code-block:: python
 
     #!python
     from __future__ import division
@@ -139,7 +144,7 @@ The code below does 2D discrete convolution of an image with a filter (and I'm s
 
 This should be compiled to produce ``yourmod.so`` (for Linux systems). We run a Python session to test both the Python version (imported from ``.py``-file) and the compiled Cython module.
 
-::
+.. code-block:: python
 
     #!python
     In[1]: import numpy as np
@@ -172,7 +177,7 @@ Adding types
 
 To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx. **Read the comments!**
 
-::
+.. code-block:: python
 
     #!python
     from __future__ import division
@@ -259,13 +264,15 @@ To add types we use custom Cython syntax, so we are now breaking Python source c
         return h
 
 At this point, have a look at the generated C code for convolve1.pyx and convolve2.pyx. Click on the lines to expand them and see corresponding C. (Note that this code annotation is currently experimental and especially "trailing" cleanup code for a block may stick to the last expression in the block and make it look worse than it is -- use some common sense).
+
+(*Todo: fix this from previous documentation, these files are not on ghpages.*)
  * [[attachment:convolve1.html]]
  * [[attachment:convolve2.html]]
 Especially have a look at the for loops: In convolve1.c, these are ~20 lines of C code to set up while in convolve2.c a normal C for loop is used.
 
 After building this and continuing my (very informal) benchmarks, I get
 
-::
+.. code-block:: python
 
     #!python
     In [21]: import convolve2
@@ -288,7 +295,7 @@ More information on this syntax [[ can be found here|enhancements/buffer| can be
 
 Showing the changes needed to produce convolve3.pyx only:
 
-::
+.. code-block:: python
 
     #!python
     ...
@@ -299,7 +306,7 @@ Showing the changes needed to produce convolve3.pyx only:
 
 Usage:
 
-::
+.. code-block:: python
 
     #!python
     In [18]: import convolve3
@@ -315,11 +322,12 @@ Tuning indexing further
 
 The array lookups are still slowed down by two factors:
 
- 1. Bounds checking is performed.
- 1. Negative indices are checked for and handled correctly.
+1. Bounds checking is performed.
+
+2. Negative indices are checked for and handled correctly.
 The code above is explicitly coded so that it doesn't use negative indices, and it (hopefully) always access within bounds. We can add a decorator to disable bounds checking:
 
-::
+.. code-block:: python
 
     #!python
     ...
@@ -333,7 +341,7 @@ Now bounds checking is not performed (and, as a side-effect, if you *do* happen 
 
 Negative indices are dealt with by ensuring Cython that the indices will be positive, by casting the variables to unsigned integer types (if you do have negative values, then this casting will create a very large positive value instead and you will attempt to access out-of-bounds values). Casting is done with a special ``<>``-syntax. The code below is changed to use either unsigned ints or casting as appropriate:
 
-::
+.. code-block:: python
 
     #!python
         ...
@@ -360,7 +368,7 @@ Negative indices are dealt with by ensuring Cython that the indices will be posi
 
 The function call overhead now starts to play a role, so we compare the latter two examples with larger N:
 
-::
+.. code-block:: python
 
     #!python
     In [11]: %timeit -n3 -r100 convolve4.naive_convolve(f, g)
@@ -387,7 +395,7 @@ Passing None (or not) into a function
 
 By default, when you declare type in the function signature, Cython will raise an exception if the function is called with another type passed in. However, It will also except None, so that there is a way to signify "no value". However, if that None is not handled properly and used in an indexing operation, you can get a segfault or bus error or other hard crash. If you want your function not to be able to accept None, you can use the "not None" declaration, as so:
 
-::
+.. code-block:: python
 
     #!python
     ...
@@ -403,7 +411,7 @@ More generic code
 
 It would be possible to do
 
-::
+.. code-block:: python
 
     def naive_convolve(object[DTYPE_t, ndim=2] f, ...):
 
@@ -423,7 +431,7 @@ C-API initalization
 
 To access the C-API you must cimport numpy and call import_array. If you also wish to use Python numpy functions, you must import that separately.
 
-::
+.. code-block:: python
 
     #!python
     import numpy as np
@@ -438,7 +446,7 @@ If your function is dimensionally simple (no dimension is special), then it is e
 
 The following example demonstrates how to do this.
 
-::
+.. code-block:: python
 
     #!python
     import numpy as np
@@ -478,7 +486,7 @@ One way to implement a dimensionally complex function is to use [[PyArray_IterAl
 
 The following example demonstrates how to do this.
 
-::
+.. code-block:: python
 
     #!python
     def ewma( a, double weight, int axis):
@@ -528,7 +536,7 @@ For the time being, it is not possible to use array broadcasting using this meth
 
 Keep in mind that the Numpy C API has a strange convention where most entry points which take a "dtype" reference "steal" a reference to the dtype (they Py_DECREF the dtype), so if you wish to use one of those entry points you will need to do a Py_INCREF of the dtype before passing it into the entry point:
 
-::
+.. code-block:: python
 
     #!python
     from python_ref cimport Py_INCREF, Py_DECREF
