@@ -1,9 +1,8 @@
-
 Cython for NumPy users
 ^^^^^^^^^^^^^^^^^^^^^^
 
- * Authors: [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], [[John Salvatier|http://sites.google.com/site/johnsalvatier/|John Salvatier]] (C-API section) (any contributions or cleanups of this tutorial welcome, just add your name)
- * Thanks to [[Enthought Inc.|http://www.enthought.com/|Enthought Inc.]] and the [[Google Summer of Code program|http://code.google.com/soc|Google Summer of Code program]] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
+* Authors: [[Dag Seljebotn|http://heim.ifi.uio.no/dagss/|Dag Seljebotn]], [[John Salvatier|http://sites.google.com/site/johnsalvatier/|John Salvatier]] (C-API section) (any contributions or cleanups of this tutorial welcome, just add your name)
+* Thanks to [[Enthought Inc.|http://www.enthought.com/|Enthought Inc.]] and the [[Google Summer of Code program|http://code.google.com/soc|Google Summer of Code program]] for financing Dag Seljebotn's work on Cython for numerical programming purposes (summer 2008).
 
 <<TableOfContents>>
 
@@ -14,9 +13,10 @@ For passing (the data in) a numpy array to C or C++ code, see: [[tutorials/Numpy
 The main scenario considered is NumPy end-use rather than NumPy/SciPy development. The reason is that Cython is not (yet) able to support functions that are generic with respect to datatype and the number of dimensions in a high-level fashion. This restriction is much more severe for SciPy development than more specific, "end-user" functions. See the last section for more information on this.
 
 The style of this tutorial will not fit everybody, so you can also consider:
- * Robert Bradshaw's [[slides on Cython for SciPy2008|http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz|slides on Cython for SciPy2008]] (a higher-level and quicker introduction)
- * Basic Cython documentation (see [[Cython front page|http://cython.org|Cython front page]]).
- * [[ Spec for the efficient indexing|enhancements/buffer| Spec for the efficient indexing]]
+
+* Robert Bradshaw's [[slides on Cython for SciPy2008|http://wiki.sagemath.org/scipy08?action=AttachFile&do=get&target=scipy-cython.tgz|slides on Cython for SciPy2008]] (a higher-level and quicker introduction)
+* Basic Cython documentation (see [[Cython front page|http://cython.org|Cython front page]]).
+* [[ Spec for the efficient indexing|enhancements/buffer| Spec for the efficient indexing]]
 
 **Note:** The fast array access documented below is a completely new feature, and there may be bugs waiting to be discovered. It might be a good idea to do a manual sanity check on the C code Cython generates before using this for serious purposes, at least until some months have passed.
 
@@ -27,8 +27,9 @@ Cython is a compiler which compiles Python-like code files to C code. Still, *Cy
 
 This has two important consequences:
 
- * Speed. How much depends very much on the program involved though. Typical Python numerical programs would tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude, when typing information is added (and is so made possible as a realistic alternative).
- * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
+* Speed. How much depends very much on the program involved though. Typical Python numerical programs would tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude, when typing information is added (and is so made possible as a realistic alternative).
+
+* Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
 
 Your Cython environment
@@ -545,8 +546,8 @@ The future
 
 These are some points to consider for further development. All points listed here has gone through a lot of thinking and planning already; still they may or may not happen depending on available developer time and resources for Cython.
 
- 1. Support for efficient access to structs/records stored in arrays; currently only primitive types are allowed (but see http://trac.cython.org/cython_trac/ticket/56).
- 1. Support for efficient access to complex floating point types in arrays. The main obstacle here is getting support for efficient complex datatypes in Cython.
- 1. Calling NumPy/SciPy functions currently has a Python call overhead; it would be possible to take a short-cut from Cython directly to C. (This does however require some isolated and incremental changes to those libraries; mail the Cython mailing list for details).
- 1. Efficient code that is generic with respect to the number of dimensions. This can probably be done today by calling the NumPy C multi-dimensional iterator API directly; however it would be nice to have for-loops over ``enumerate`` and ``ndenumerate`` on NumPy arrays create efficient code.
- 1. A high-level construct for writing type-generic code, so that one can write functions that work simultaneously with many datatypes. Note however that a macro preprocessor language can help with doing this for now.
+1. Support for efficient access to structs/records stored in arrays; currently only primitive types are allowed (but see http://trac.cython.org/cython_trac/ticket/56).
+2. Support for efficient access to complex floating point types in arrays. The main obstacle here is getting support for efficient complex datatypes in Cython.
+3. Calling NumPy/SciPy functions currently has a Python call overhead; it would be possible to take a short-cut from Cython directly to C. (This does however require some isolated and incremental changes to those libraries; mail the Cython mailing list for details).
+4. Efficient code that is generic with respect to the number of dimensions. This can probably be done today by calling the NumPy C multi-dimensional iterator API directly; however it would be nice to have for-loops over ``enumerate`` and ``ndenumerate`` on NumPy arrays create efficient code.
+5. A high-level construct for writing type-generic code, so that one can write functions that work simultaneously with many datatypes. Note however that a macro preprocessor language can help with doing this for now.
