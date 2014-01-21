@@ -796,22 +796,24 @@ How do I work around the "unable to find vcvarsall.bat" error when using MinGW a
 
 **Answer**: This may be fixed in the latest version of Cython, therefore download and install the latest version.
 
-If this is unsucessful, try the following workarounds:
+If this is unsucessful, try the following workarounds.
 
 If no python libraries are imported, define the compiler by adding the following statement:
-{{{{
+```
 --compiler=mingw32
-}}}}
-Therefore, the line should read:
-{{{{
-python pyprog.py build_ext --compiler=mingw32 --inplace
-}}}}
-This, however, does not solve the issue when using the pyximport method (see the tutorial).
+```
 
-Alternatively, the following patch can be applied. NOTE: This is untested.
+Therefore, the line should read:
+```
+python pyprog.py build_ext --compiler=mingw32 --inplace
+```
+This, however, does not solve the issue when using the pyximport method (see the tutorial).
+Alternatively, the following patch can be applied. 
+
+**NOTE: This is untested.**
 
 Open the file pyximport/pyxbuild.py and add the four lines marked with "+" at the appropriate place.
-{{{{
+```diff
 diff -r 7fbe931e5ab7 pyximport/pyxbuild.py
 --- a/pyximport/pyxbuild.py Wed Sep 16 15:50:00 2009 +0200
 +++ b/pyximport/pyxbuild.py Fri Sep 18 12:39:51 2009 -0300
@@ -827,20 +829,20 @@ build.build_base = pyxbuild_dir
 try:
 ok = dist.parse_command_line()
 except DistutilsArgError:
-}}}}
+```
 
 Finally, if this does not work, create a file called "pydistutils.cfg" in notepad and give it
 the contents:
-{{{{
+```ini
 [build_ext]
 compiler=mingw32
-}}}}
+```
 Save this to the home directory, which can be found by typing at the command
 prompt:
-{{{{
+```python
 import os
 os.path.expanduser('~')
-}}}}
+```
 
 ----------
 
