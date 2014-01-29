@@ -1,5 +1,11 @@
 Several people have created scripts to parse header files and automatically produce Cython bindings.
 
+autowrap
+^^^^^^
+autowrap automatically generates python extension modules for wrapping C++ libraries based on annotated (commented) cython pxd files. Current features include wrapping of template classes, enums, free functions and static methods as well as converters from Python data types to (many) STL containers and back. Finally, also manually written Cython code can be incorporated for wrapping code.
+
+https://github.com/uweschmitt/autowrap
+
 xdress
 ^^^^^^
 
