@@ -49,3 +49,7 @@ Philip Herron's 2012 GSoC project, using GCC plugins to generate pxd files.  Cod
 https://github.com/robertwb/cython/tree/pxd-gcc-generation
 
 Requires a recent version of gcc and gcc-python-plugin.
+
+autowrap
+^^^^^^
+autowrap automatically generates python extension modules for wrapping C++ libraries based on annotated (commented) cython pxd files. Current features include wrapping of template classes, enums, free functions and static methods as well as converters from Python data types to (many) STL containers and back. Finally, also manually written Cython code can be incorporated for wrapping code.
