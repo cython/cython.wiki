@@ -1,14 +1,12 @@
 Several people have created scripts to parse header files and automatically produce Cython bindings.
 
-xdress
-^^^^^^
+### xdress
 
 XDress is an automatic wrapper generator for C/C++ written in pure Python. Currently, xdress may generate Python bindings (via Cython) for C++ classes & functions and in-memory wrappers for C++ standard library containers (sets, vectors, maps). In the future, other tools and bindings will be supported.
 
 http://xdress.org/
 
-cython-codegen
-^^^^^^^^^^^^^^
+### cython-codegen
 
 The is a tool called *cython-codegen* or *xml2cython.py* written by David Cournapeau - download it with git (a version control tool, apt-get install git):
 
@@ -24,25 +22,21 @@ Related information:
  * ctypes     - http://docs.python.org/library/ctypes
  * py_gcc_xml - http://sourceforge.net/projects/pygccxml/
 
-fwrap
-^^^^^
+### fwrap
 
 Automatically generate bindings for fortran files: http://fwrap.sourceforge.net/
 
-cwrap
-^^^^^
+### cwrap
 
 https://github.com/enthought/cwrap (original version; requires gcc_xml)
 
 https://github.com/geggo/cwrap (fork which includes tests, documentation and requires libclang)
 
-h2pxd
-^^^^^
+### h2pxd
 
 Script by Evan Buswell http://groups.google.com/group/cython-users/browse_thread/thread/67c3c4443a9c98ca
 
-pxd-gcc-generation
-^^^^^^^^^^^^^^^^^^
+### pxd-gcc-generation
 
 Philip Herron's 2012 GSoC project, using GCC plugins to generate pxd files.  Code at
 
@@ -50,8 +44,8 @@ https://github.com/robertwb/cython/tree/pxd-gcc-generation
 
 Requires a recent version of gcc and gcc-python-plugin.
 
-autowrap
-^^^^^^
+### autowrap
+
 autowrap automatically generates python extension modules for wrapping C++ libraries based on annotated (commented) cython pxd files. Current features include wrapping of template classes, enums, free functions and static methods as well as converters from Python data types to (many) STL containers and back. Finally, also manually written Cython code can be incorporated for wrapping code.
 
 http://github.com/uweschmitt/autowrap 
