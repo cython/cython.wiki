@@ -1,5 +1,4 @@
 
-
 Cython: C-Extensions for Python, Wiki
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -24,34 +23,45 @@ Quick Links
  * [[Example|examples/mandelbrot|Example]] (Mandelbrot fractal)
  * [[Bug and Feature Tracker|http://trac.cython.org/cython_trac/|Bug and Feature Tracker]]
  * [[Mercurial Repository|http://hg.cython.org/|Mercurial Repository]] (and [[Change Log|http://hg.cython.org/cython|Change Log]])
- * **Cython Installers**
-   * [[PyPi|http://pypi.python.org/pypi/Cython/|PyPi]] via ``easy_install`` or pip
-   * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]] (very old)
-   * [[Debian package|http://packages.debian.org/sid/cython|Debian package]] (not always up to date)
-   * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
  * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
  * [[Unsupported Python features|https://github.com/cython/cython/blob/master/docs/src/userguide/limitations.rst|Unsupported Python features]] (aka TODO list)
  * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
  * [[ Enhancement proposals|enhancements| Enhancement proposals]] (CEPs)
- * Tips and Tricks
-  * [[Getting started|http://docs.cython.org/src/quickstart/index.html|Getting started]]
-  * [[Tutorial for NumPy users|http://docs.cython.org/src/tutorial/numpy.html|Tutorial for NumPy users]]
-  * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
-  * [[ Writing Cython programs in pure Python|http://docs.cython.org/src/tutorial/pure.html| Writing Cython programs in pure Python]]
-  * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
-  * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
-  * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
-  * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
-  * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
-  * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
-  * [[ Dynamic Memory Allocation (malloc, realloc, free)|https://github.com/cython/cython/blob/master/docs/src/tutorial/memory_allocation.rst| Dynamic Memory Allocation (malloc, realloc, free)]]
-  * [[Profiling]]
-  * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
-  * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
-  * [[List Subclass Example|ListExample|List Subclass Example]] Adding mathematical operations to subclassed built-in list.
  * [[ Projects using Cython|projects| Projects using Cython]]
  * [[ Comparison with SWIG|SWIG| Comparison with SWIG]]
  * [[Automatic .pxd/.pyx generation|AutoPxd|Automatic .pxd/.pyx generation]] from C or C++ header files.
+
+Cython Installers
+-----------------
+
+ * [[PyPi|http://pypi.python.org/pypi/Cython/|PyPi]] via ``easy_install`` or pip
+ * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]] (very old)
+ * [[Debian package|http://packages.debian.org/sid/cython|Debian package]] (not always up to date)
+ * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
+
+
+
+Tips and Tricks
+---------------
+
+ * [[Getting started|http://docs.cython.org/src/quickstart/index.html|Getting started]]
+ * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
+ * [[ Writing Cython programs in pure Python|http://docs.cython.org/src/tutorial/pure.html| Writing Cython programs in pure Python]]
+ * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
+ * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
+ * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
+ * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
+ * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
+ * [[ Dynamic Memory Allocation (malloc, realloc, free)| https://github.com/cython/cython/blob/master/docs/src/tutorial/memory_allocation.rst| Dynamic Memory Allocation (malloc, realloc, free)]]
+ * [[Profiling]]
+ * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
+ * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
+ * [[List Subclass Example|ListExample|List Subclass Example]] Adding mathematical operations to subclassed built-in list.
+ * Working with Numpy
+
+    * [[Tutorial for NumPy users|http://docs.cython.org/src/tutorial/numpy.html|Tutorial for NumPy users]]
+    * [[Accessing a Numpy pointer for passing to C|tutorials-NumpyPointerToC]]
+    * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
 
 People
 ^^^^^^
