@@ -1,4 +1,3 @@
-
 Projects using Cython
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -31,4 +30,5 @@ Projects using Cython
  * [[pykbool|http://code.google.com/p/pykbool/|pykbool]] polygon clipper wrapper for the wxArt2D library
  * [[pycpx|http://www.stat.washington.edu/~hoytak/code/pycpx/index.html|pycpx]] wrapper for IBM's CPlex Optimizer Suite
  * [[ODE|http://sourceforge.net/projects/opende/|ODE]] Python bindings for Open Dynamics Engine
+ * [[pytaglib|https://pypi.python.org/pypi/pytaglib|pytaglib]] Python bindings for taglib (audio metadata library)
  * others...
