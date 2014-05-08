@@ -48,7 +48,7 @@ Assuming you haven't changed the Windows SDK installation path, this looks somet
 
 As you might have guessed, you can swap out ``x64`` for ``x86`` or ``/release`` for ``/debug`` and vice versa.
 
-
+Then, switch to your project directory and try to ``python setup.py command_name`` or ``pip install package_name``. This should work now. 
 
 Additional information
 """"""""""""""""""""""
