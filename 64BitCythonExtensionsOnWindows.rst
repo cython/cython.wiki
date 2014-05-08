@@ -1,6 +1,6 @@
 Compiling extension modules on Windows
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**Question:** How do I build a Cython (works for CPython also) extension on Windows **without Visual Studio**?
+So you want to compile a Cython extension (works for CPython extensions also) for Windows **without Visual Studio**?
 
 In order to do this, you need the **Windows SDK C/C++ compiler**. Depending on which Python version you want to compile your extension for, you need a different version of the SDK as shown below.
 
@@ -48,7 +48,9 @@ Assuming you haven't changed the Windows SDK installation path, this looks somet
 
 As you might have guessed, you can swap out ``x64`` for ``x86`` or ``/release`` for ``/debug`` and vice versa.
 
-Then, switch to your project directory and try to ``python setup.py command_name`` or ``pip install package_name``. This should work now. 
+Then, switch to your project directory and try to ``python setup.py command_name`` or ``pip install package_name``. This should work now.
+
+Finally, you should `distribute your binary package as a .whl file to PyPi <http://pythonwheels.com/>`_.
 
 Additional information
 """"""""""""""""""""""
