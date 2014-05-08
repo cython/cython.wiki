@@ -1,41 +1,63 @@
+Compiling extension modules on Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Question:** How do I build a Cython (works for CPython also) extension on Windows **without Visual Studio**?
 
-Compiling 64-bit extension modules on Windows
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In order to do this, you need the **Windows SDK C/C++ compiler**. Depending on which Python version you want to compile your extension for, you need a different version of the SDK as shown below.
 
-Q: How do I build a Cython extension for 64-bit Python on Windows using freely available tools?
++----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+| Python   | Windows SDK / .NET                                      | Download the GRMSDKX_EN_DVD.iso                                                                  |
++==========+=========================================================+==================================================================================================+
+| | 2.6    | MS Windows SDK for Windows 7 and .NET Framework 3.5 SP1 | `Windows SDK (.NET 3.5 SP1) <http://www.microsoft.com/en-us/download/details.aspx?id=18950>`_    | 
+| | 2.7    |                                                         |                                                                                                  |
+| | 3.1    |                                                         |                                                                                                  |
++----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+| 3.3      | MS Windows SDK for Windows 7 and .NET Framework 4       | `Windows SDK (.NET 4) <https://www.microsoft.com/en-us/download/details.aspx?id=8442>`_          |
++----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
 
-A: Use the free **Windows SDK C/C++ compiler** from Microsoft.
+    *At this point it does not matter if you want to compile for 64 or 32 bit. The version you downloaded can do both.*
 
-This is the vendor's platform C compiler for Windows, and the **optimizing C/C++ compiler used to build the 64-bit version of Python on Windows**. If you stay with this compiler, your extension will always be binary compatible with Python and installed system components and libraries.
+Before you run something along the lines of
+::
 
-For **Python 2.6, 2.7 and 3.1**, you should use the **Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1**. Later or earlier versions of the SDK will link with the wrong C runtime. This is required to make sure the **extension is linked with the same C runtime version as Python**. Using the correct version of the SDK is the only way to control this with Microsoft's build tools.
+    pip install package_name
 
-The link for the 3.5 version of the Windows SDK is:
-
-[[http://www.microsoft.com/downloads/en/details.aspx?familyid=71DEB800-C591-4F97-A900-BEA146E4FAE1&displaylang=en]]
-
-You want the ISO file GRMSDKX_EN_DVD.iso for AMD64 (also known as x64 or x86-64). It can build 32-bit binaries for x86 as well. Windows 7 can burn ISO images to DVD, otherwise you will e.g. need Nero.  Alternatively, the ISO can be mounted using Virtual Clone Drive or a similar program.
-
-For **Python 3.3**, use the **Microsoft Windows SDK for Windows 7 and .NET Framework 4**.  Note that there is an incompatibility between the SDK and the Visual C++ 2010 Redistributables.  They must be uninstalled before the SDK can be installed.
-
-The link for version 4 of the Windows SDK is:
-
-[[https://www.microsoft.com/en-us/download/details.aspx?id=8442]]
-
-Before you run setup.py to build with distutils, do this in the SDK command window:
+or
 
 ::
 
-      C:\Program Files\Microsoft SDKs\Windows\v7.0>set DISTUTILS_USE_SDK=1
-      C:\Program Files\Microsoft SDKs\Windows\v7.0>setenv /x64 /release
+    python setup.py command_name 
 
-The yellow text should now turn green, and you are ready to build AMD64 Python extension modules.
+to install or build a package, you do have to start a **SDK Command Prompt** or **CMD Shell** and set some environment variables.
 
-Setting the **DISTUTILS_USE_SDK environment variable** tells distutils to use the platform C/C++ compiler. Otherwise it will try to use the compiler shipped with Microsoft Visual C++.
+By default the shell starts in at the installation path of the Windows SDK (``C:\Program Files\Microsoft SDKs\Windows\v7.0``. There, we have to to two things:
 
-Observe that you **do not need Microsoft Visual C++ Express**.
+1. Tell distutils / setuptools to use the Microsoft SDK compiler
+2. Tell the compiler to compile a 32 or 64 bit release and weather it should be a debug or a release build
 
-**Less useful information**:
+Thus, we have to enter two commands
+::
+
+    set DISTUTILS_USE_SDK=1
+    setenv /x64 /release
+
+Assuming you haven't changed the Windows SDK installation path, this looks something like this
+::
+
+    C:\Program Files\Microsoft SDKs\Windows\v7.0>set DISTUTILS_USE_SDK=1
+    C:\Program Files\Microsoft SDKs\Windows\v7.0>setenv /x64 /release
+
+As you might have guessed, you can swap out ``x64`` for ``x86`` or ``/release`` for ``/debug`` and vice versa.
+
+
+
+Additional information
+""""""""""""""""""""""
+The C/C++ compiler and linker that comes with the Windows SDK should be used because Python itself is compiled with it. That way your extensions will always be binary compatible with Python and other installed system components and libraries.
+
+You should find the SDK Command Prompt or the CMD Shell it in the start menu. In case you don't find it, check your Windows SDK installation path (default: ``C:\Program Files\Microsoft SDKs\Windows\v7.0\``)
+
+Less useful information
+"""""""""""""""""""""""
 
 ** **Do not use MinGW-w64**. As you will notice, the MinGW import library for Python (e.g. libpython27.a) is omitted from the AMD64 version of Python. This is deliberate. Do not try to make one using dlltool. There is no official MinGW-w64 release yet, it is still in "beta" and considered unstable, although you can get a 64-bit build from e.g. TDM-GCC. There have also been issues with the mingw runtime conflicting with the MSVC runtime; this can happen from places you don't expect, such as inside runtime libraries for g++ or gfortran. To stay on the safe side, avoid MinGW-w64 for now.
 
