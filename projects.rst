@@ -2,7 +2,7 @@ Projects using Cython
 ^^^^^^^^^^^^^^^^^^^^^
 
  * [[Sage|http://sagemath.org|Sage]] math software
- * [[lxml|http://codespeak.net/lxml/|lxml]] XML processing library
+ * [[lxml|http://lxml.de/]] XML processing library
  * [[SciPy|http://scipy.org|SciPy]] Scientific Tools for Python
  * [[yacairo|http://htom.de/gitweb?p=tom/python-yacairo;a=summary|yacairo]] yet another cairo binding (alpha)
  * [[FEMhub|http://femhub.org/|FEMhub]] Finite Element package
