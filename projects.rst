@@ -10,7 +10,7 @@ Projects using Cython
  * [[Python-EFL|http://git.enlightenment.org/bindings/python/python-efl.git/|Python-EFL]] Python-EFL
  * [[Plasticity|http://plasticity.googlecode.com|Plasticity]] Synaptic Modification in Rate-Based Neurons (simulation package)
  * [[GIPSY|http://www.astro.rug.nl/~gipsy|GIPSY]] Interactive package for the processing and display of astronomical data
- * [[Tuke|http://github.com/retep/tuke/tree/master|Tuke]] an electrical design automation library
+ * [[Tuke|https://github.com/petertodd/tuke] an electrical design automation library
  * [[WorldMill|http://trac.gispython.org/lab/wiki/WorldMill|WorldMill]] GIS geospatial feature interface
  * [[mpi4py|http://mpi4py.googlecode.com/|mpi4py]] MPI for Python
  * [[petsc4py|http://petsc4py.googlecode.com/|petsc4py]] PETSc for Python
