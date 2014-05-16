@@ -11,7 +11,7 @@ Projects using Cython
  * [[Plasticity|http://plasticity.googlecode.com|Plasticity]] Synaptic Modification in Rate-Based Neurons (simulation package)
  * [[GIPSY|http://www.astro.rug.nl/~gipsy|GIPSY]] Interactive package for the processing and display of astronomical data
  * [[Tuke|https://github.com/petertodd/tuke]] an electrical design automation library
- * [[WorldMill|http://trac.gispython.org/lab/wiki/WorldMill|WorldMill]] GIS geospatial feature interface
+ * [[WorldMill -> Fiona|https://github.com/Toblerity/Fiona|WorldMill->Fiona]] GIS geospatial feature interface
  * [[mpi4py|http://mpi4py.googlecode.com/|mpi4py]] MPI for Python
  * [[petsc4py|http://petsc4py.googlecode.com/|petsc4py]] PETSc for Python
  * [[slepc4py|http://slepc4py.googlecode.com/|slepc4py]] SLEPc for Python
