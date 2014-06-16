@@ -26,14 +26,14 @@ In early versions, Cython used to follow a 4-digit versioning scheme that kept t
 Is Cython a Python implementation?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Not officially, no. However, it compiles almost all existing Python code, which gets it pretty close to a real Python implementation. In any case, it is an official goal for Cython 1.0 to compile regular Python code and run (most of) the normal Python test suite - obviously faster than CPython. ;-)
+Not officially, no. However, it compiles almost all existing Python code, which gets it pretty close to a real Python implementation. The result depends on the CPython runtime, though, which we consider a major compatibility advantage. In any case, it is an official goal for Cython 1.0 to compile regular Python code and run (most of) the normal Python test suite - obviously faster than CPython. ;-)
 
 ----------
 
 Is Cython faster than CPython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-For most things, yes. For example, Cython can compile most of [[pybench|http://svn.python.org/projects/python/trunk/Tools/pybench/|pybench]] by now, and runs it [[more than 30% faster|http://codespeak.net/pipermail/cython-dev/attachments/20091001/444742ad/attachment-0001.txt|more than 30% faster]] in total, while being 60-90% faster on control structures like ``if-elif-else`` and ``for``-loops. We regularly run the tests from the [[CPython benchmark suite|http://hg.python.org/benchmarks/|CPython benchmark suite]] and many of them work out-of-the-box without modifications. See [[the latest results|https://sage.math.washington.edu:8091/hudson/view/bench/|the latest results]].
+For most things, yes. For example, a Cython compiled [[pybench|http://hg.python.org/cpython/file/tip/Tools/pybench|pybench]] runs [[more than 30% faster|http://article.gmane.org/gmane.comp.python.cython.devel/7637/match=pybench|more than 30% faster]] in total, while being 60-90% faster on control structures like ``if-elif-else`` and ``for``-loops. We regularly run the tests from the [[CPython benchmark suite|http://hg.python.org/benchmarks/|CPython benchmark suite]] and many of them work out-of-the-box without modifications. See [[the latest results|https://sage.math.washington.edu:8091/hudson/view/bench/|the latest results]].
 
 However the main advantage of Cython is that it scales very well to even greater performance requirements. For numerical code, speed-ups of [[100-1000 times|http://thread.gmane.org/gmane.comp.python.cython.devel/4602/focus=4619|100-1000 times]] compared to CPython are not unusual, and are achieved by simply adding static type declarations to performance critical parts of the code, thus trading Python's dynamic typing for speed. As this can be done at any granularity in the code, Cython makes it easy to write simple Python code that is fast enough, and just tune the critical 5% of your code into maximum performance by using static C types in just the right places.
 
