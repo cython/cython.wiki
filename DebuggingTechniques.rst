@@ -1,4 +1,3 @@
-
 Cygdb
 ^^^^^
 
@@ -136,8 +135,22 @@ With many of the C-level variables, you should be able to hover your mouse above
 For Windows Users
 ^^^^^^^^^^^^^^^^^
 
-For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is a popular (but proprietary) choice for visual C-level debugging. You should be able to translate the steps in this page to those needed for the MS IDEs.
+Microsoft Tools
+---------------
+For debugging on Windows, the Microsoft Visual C++ or Visual Studio software is a popular (but proprietary) choice for visual C-level debugging. Doing a debug build using the -g flag to setup.py won't work unless you have a debug build of python (and numpy, and any other c extension you need to load). To do a debug build of your code only modify the following to setup.py:
+::
+    Extension(
+        ...
+        extra_compile_args=["-Zi", "/Od"],
+        extra_link_args=["-debug"],
+        ...
+        )
+This will allow you to do c-source debugging of your code, but not any python internals.
 
+Open a normal python terminal (this also works with ipython or IDEs that embed python) and import your cython module. Open Visual Studio, select 'Tools->Attach To Process' and select the python process you've just opened. You can now use the debugging controls in Visual Studio (pause, continue, step, view variables etc). If you want to add a breakpoint, open one of your .c files in Visual Studio and right click->Breakpoint->Insert Breakpoint on the appropriate line.
+
+MinGW32
+-------
 (Can anyone offer some wisdom here for debugging Cython/Pyrex with the MinGW Dev-C++ IDE?)
 
 Distutils will make your build_ext with symbols if you use the -g switch:
