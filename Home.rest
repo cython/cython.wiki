@@ -34,7 +34,7 @@ Cython Installers
 -----------------
 
  * [[PyPi|http://pypi.python.org/pypi/Cython/|PyPi]] via ``easy_install`` or pip
- * [[Gentoo Ebuild|http://bugs.gentoo.org/show_bug.cgi?id=191407|Gentoo Ebuild]] (very old)
+ * [[Gentoo Ebuild|http://packages.gentoo.org/package/dev-python/cython|Gentoo Ebuild]]
  * [[Debian package|http://packages.debian.org/sid/cython|Debian package]] (not always up to date)
  * [[ Installing Cython on Windows|InstallingOnWindows| Installing Cython on Windows]]
 
