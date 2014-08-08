@@ -1,5 +1,5 @@
 Hacker-Guide
-^^^^^^^^^^^^
+============
 
 How to work on the Cython compiler.
 
@@ -42,7 +42,7 @@ There are other Cython repositories om github, for example we find it useful for
 A new release typically comes every third month or so.
 
 Feature branches
-^^^^^^^^^^^^^^^^
+----------------
 
 For non-trivial new features that may require a long list of commits and a final review in a pull request, it may be a good idea to use a *rebasable feature branch* (in Mercurial this is known as a "patch queue"). It is like a normal branch, but instead of merging, you rebase:
 
@@ -73,7 +73,7 @@ It is imperative that nobody else are fetched the commits you are rebasing. A re
 We are using the convention that branch names should start with an underscore, like ``_mybranch``, to say "keep off this branch, I may rebase it any moment".
 
 Git tricks
-^^^^^^^^^^
+----------
 
 Put this in your .bashrc to get a blue branch name in front of your prompt:
 
@@ -111,12 +111,12 @@ To select a specific test (or a set of tests), just pass the name(s) as paramete
 Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
 
 Tags
-^^^^
+----
 
 Tests can be tagged for easy filtering and running. A tag is simply a comment, which must occur before any other non-whitespace non-comment lines, of the form ``#tag: value``. Some tags have special meaning, for example ``tag:cpp`` tests are only compiled in C++. Multiple values for a single tag can be separated by commas or given in repeated tag lines.
 
 Tests
-^^^^^
+-----
 
 There are three different kinds of tests:
 
@@ -171,7 +171,7 @@ Runnable tests in the "tests/run/" directory use doctests, as in the following e
 The important thing to know here is that the doctest will be executed by Python, while the rest of the file will be compiled to C code by Cython and only called by the doctest when run by the test runner. So you can directly compare results that Python delivers with results that you get from Cython.
 
 Parse tree assertions
-^^^^^^^^^^^^^^^^^^^^^
+---------------------
 
 Since Cython 0.12, you can add assertions for the parse tree. This is required when testing for optimisations that only impact the performance and do not change the behaviour. Otherwise, it would be impossible to tell if an optimisation strikes or not, thus rendering the test useless if the optimisation ever fails to apply for some reason.
 
@@ -223,14 +223,14 @@ These assertions can only be applied to functions, as it is good practice to spl
 Note that the ``TreePath`` language is not a complete XPath implementation, so conditions are restricted to node/attribute tests and simple string comparisons for attribute values.
 
 Running the CPython test suite
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+------------------------------
 
 To test the compatibility with CPython (the standard Python distribution), you can copy the directory ``Lib/test`` in the Python source distribution over to the directory ``tests/pyregr`` (not *into* this directory, *as* this directory!) in the Cython source tree. The test runner will then compile all unit test modules with Cython and run them.
 
 To avoid doing this over and over for different CPython versions, there is an option ``--sys-pyregr`` that you can pass to the test runner. If the installation of the running Python version contains the regression test package (simply called 'test'), the test runner will pick it up from the standard library automatically. However, note that many Python distributions do not include this package.
 
 Tip to create doctest scripts
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-----------------------------
 
 The doctest scripts have executable statements and output interleaved.  It is possible to type the test program directly into python and copy/paste the output but when the sequence of statements is more than a few lines, it can be convenient to use a text editor to prepare them.
 
