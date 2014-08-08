@@ -1,4 +1,3 @@
-
 Hacker-Guide
 ^^^^^^^^^^^^
 
@@ -6,7 +5,7 @@ How to work on the Cython compiler.
 
 See also DevDocs
 
-<<TableOfContents()>>
+.. contents::
 
 Bug/Feature Tracking and Project Culture
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -15,19 +14,19 @@ The Cython project is strongly driven by interest and has a rather free and open
 
 In order try to keep the intervals between releases short, however, there are a couple of restrictions that we impose on ourselves, especially when working on bug-fix (third digit) releases.
 
- 1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://mail.python.org/mailman/listinfo/cython-devel|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but opening a trac ticket right away helps prevent valuable fixes from getting lost in the shuffle.
+1. Every patch that goes into a bug-fix release of Cython __must__ be backed by a [[trac ticket|http://trac.cython.org/cython_trac/report/1|trac ticket]]. To get a trac account, please send a ``htpasswd`` entry to Robert Bradshaw (you are reading the [[mailing list|http://mail.python.org/mailman/listinfo/cython-devel|mailing list]], aren't you?). Changes sent to the mailing list are welcome as well, but opening a trac ticket right away helps prevent valuable fixes from getting lost in the shuffle.
 
- All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest __should__ also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
+    All changes and bug fixes that go into the development branch of Cython and that have a certain level of interest __should__ also be backed by a ticket. This makes it easier to keep track of features and bug fixes that become part of the next release.
 
- 2. Every trac ticket must have a bug test case associated with it. Fairly often, users who report a problem add an example to the ticket description anyway, but it definitely makes the life of the developers easier when they do so in form of a readily usable test case. Otherwise, the developers have to write it up themselves, in addition to fixing the bug. Please see the section about the test suite below to find out how to write a good test.
+2. Every trac ticket must have a bug test case associated with it. Fairly often, users who report a problem add an example to the ticket description anyway, but it definitely makes the life of the developers easier when they do so in form of a readily usable test case. Otherwise, the developers have to write it up themselves, in addition to fixing the bug. Please see the section about the test suite below to find out how to write a good test.
 
- Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the appropriate ``tests/`` directory (preferably ``tests/run``) that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical for knowing when it's fixed and for not breaking it in the future. Broken examples are listed in the ``tests/bugs.txt`` file, and are skipped during normal testing (this makes it easier to detect regressions when doing other work).
+    Either way, before a ticket gets fixed or assigned a milestone, there must be a failing test case in the appropriate ``tests/`` directory (preferably ``tests/run``) that is named "``nicely_descriptive_name_here_Txyz.pyx``" (where ``'xyz'`` is the ticket number). Please try to do this even for the tricky cases that feel like there isn't a good test case. Reproducing a bug is critical for fixing it, and having a test case is critical for knowing when it's fixed and for not breaking it in the future. Broken examples are listed in the ``tests/bugs.txt`` file, and are skipped during normal testing (this makes it easier to detect regressions when doing other work).
 
- 3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please export the patch from a local commit in this case to make sure you attach name, date and commit comment. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost. The source distribution does not contain the entire repository for size reasons, but running ``make repo`` will download the revision history and allow you to commit and export any changes inplace.
+3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please export the patch from a local commit in this case to make sure you attach name, date and commit comment. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost. The source distribution does not contain the entire repository for size reasons, but running ``make repo`` will download the revision history and allow you to commit and export any changes inplace.
 
- 4. Feel free assign priorities and milestones to trac tickets, though they may be revised. Tickets with working patches will usually be handled with priority and should at least receive a timely review. It's often useful to make a note of the patch on the  [[developer mailing list|http://codespeak.net/mailman/listinfo/cython-dev|developer mailing list]] as well.
+4. Feel free assign priorities and milestones to trac tickets, though they may be revised. Tickets with working patches will usually be handled with priority and should at least receive a timely review. It's often useful to make a note of the patch on the  [[developer mailing list|http://codespeak.net/mailman/listinfo/cython-dev|developer mailing list]] as well.
 
- 5. When a bug is fixed, the test case will be removed from the ``tests/bugs.txt`` list.
+5. When a bug is fixed, the test case will be removed from the ``tests/bugs.txt`` list.
 
 The Git Project Repositories
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -47,23 +46,23 @@ Feature branches
 
 For non-trivial new features that may require a long list of commits and a final review in a pull request, it may be a good idea to use a *rebasable feature branch* (in Mercurial this is known as a "patch queue"). It is like a normal branch, but instead of merging, you rebase:
 
- * Start a feature branch. It is a good idea to keep the name "master" for Cython's master and not make your own changes there.
+* Start a feature branch. It is a good idea to keep the name "master" for Cython's master and not make your own changes there.
 
-::
+  ::
 
-    git checkout -b _myfeature
+      git checkout -b _myfeature
 
- * Develop and commit...
+* Develop and commit...
 
- * You want to merge in upstream master. Now, do a rebase instead:
+* You want to merge in upstream master. Now, do a rebase instead:
 
-::
+  ::
 
-    git checkout master
-    git pull upstream master # should fast-forward if you stay off master for your own development
-    git checkout _myfeature
-    git pull --rebase master # leads you through a sequence of merging individual patches
-    git push -f dagss _myfeature # Do a force-push
+     git checkout master
+     git pull upstream master # should fast-forward if you stay off master for your own development
+     git checkout _myfeature
+     git pull --rebase master # leads you through a sequence of merging individual patches
+     git push -f dagss _myfeature # Do a force-push
 
 Finally, when merging feature branches into master, use the ``--no-ff`` flag, so that the feature branch stands out in history.
 
@@ -107,7 +106,7 @@ A very good place to start understanding Cython is the [[test suite|https://gith
 
     python runtests.py -vv
 
-To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions or tags in the form ``tag:value``. The testrunner takes many options, see ``python runtests.py --help``.
+To select a specific test (or a set of tests), just pass the name(s) as parameters. You can also pass regular expressions or tags in the form ``tag:value``. The testrunner takes many options, see ``python runtests.py --help``.  To enable only C++ tests (and C tests in C++ mode), for example, pass ``--backends=cpp``.
 
 Another useful thing to know is that setting ``CFLAGS`` to ``-O0`` can nearly half the runtime of the tests, as it disables all costly optimisations done by the C compiler.
 
