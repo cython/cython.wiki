@@ -3,7 +3,7 @@ Hacker-Guide
 
 How to work on the Cython compiler.
 
-See also DevDocs
+See also [[DevDocs|DevDocs]]
 
 .. contents::
 
@@ -24,7 +24,7 @@ In order try to keep the intervals between releases short, however, there are a 
 
 3. A working patch attached to the ticket will definitely accelerate the mainline bug fixing. Please export the patch from a local commit in this case to make sure you attach name, date and commit comment. If you are unsure where to get started, it's usually best to ask on the mailing list before getting lost. The source distribution does not contain the entire repository for size reasons, but running ``make repo`` will download the revision history and allow you to commit and export any changes inplace.
 
-4. Feel free assign priorities and milestones to trac tickets, though they may be revised. Tickets with working patches will usually be handled with priority and should at least receive a timely review. It's often useful to make a note of the patch on the  [[developer mailing list|http://codespeak.net/mailman/listinfo/cython-dev|developer mailing list]] as well.
+4. Feel free assign priorities and milestones to trac tickets, though they may be revised. Tickets with working patches will usually be handled with priority and should at least receive a timely review. It's often useful to make a note of the patch on the  [[developer mailing list|https://mail.python.org/mailman/listinfo/cython-devel|developer mailing list]] as well.
 
 5. When a bug is fixed, the test case will be removed from the ``tests/bugs.txt`` list.
 
