@@ -3,6 +3,8 @@ This is a list of some of the stuff that we'd may like to see in Cython, and man
 CEPs are isolated ideas and concepts. They do not need to be full specifications; once it is believed that a concept is understood in enough detail that it won't be refactored into other pieces it is a good candidate for a CEP. However as CEPs are implemented they should develop towards a higher level of specificity (and eventually serve as documentation of the feature).
 Collections of more general enhancement ideas, especially if they are not specific enough to determine what "done" means, should usually be linked under [[Exploring new concepts|#explore|Exploring new concepts]].
 
+.. contents::
+
 CEP 1xx - User experience
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
