@@ -33,7 +33,7 @@ A more complete and powerful type inference engine should be developed, but woul
 Implementation
 ^^^^^^^^^^^^^^
 
-The current implementation can be enabled with the infer_types directive. Circular inference is only supported for a single variable.
+The current implementation is enabled for safe types by default and can be extended to unsafe (potentially overflowing etc.) types with the infer_types=True directive. Circular inference is only supported for a single variable.
 
 Comments
 ^^^^^^^^
