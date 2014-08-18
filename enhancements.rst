@@ -35,7 +35,7 @@ Supporting more features for pure Python code (without Cython syntax extensions)
  * [[ CEP 302 - with statements|enhancements/with| CEP 302 - with statements]] (Done)
  * [[ CEP 303 - closures|enhancements/closures| CEP 303 - closures]] (Done)
  * [[ CEP 304 - decorators|enhancements/decorators| CEP 304 - decorators]] (Done)
- * [[ CEP 305 - semantically correct scope|enhancements/scope| CEP 305 - semantically correct scope]]
+ * [[ CEP 305 - semantically correct scope|enhancements/scope| CEP 305 - semantically correct scope]] (Done)
  * [[ CEP 306 - better local variable handling|enhancements/locals| CEP 306 - better local variable handling]]
  * [[ CEP 307 - native support for generators and PEP 342 coroutines (yield)|enhancements/generators| CEP 307 - native support for generators and PEP 342 coroutines (yield)]] (Done: 0.15)
 
