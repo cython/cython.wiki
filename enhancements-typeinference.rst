@@ -1,10 +1,9 @@
-
 Enhancement proposal: Basic Type Inference
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Author: Robert Bradshaw
+Author: Robert Bradshaw, Vitja Makarov
 
-Status: First pass implemented, not on by default.
+Status: Mostly implemented with some room for improvements.
 
 Justification
 ^^^^^^^^^^^^^
