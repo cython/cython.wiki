@@ -56,7 +56,7 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 502 - Function overloading|enhancements/overloading| CEP 502 - Function overloading]]
  * [[ CEP 503 - Compile-time operator overloading|enhancements/operators| CEP 503 - Compile-time operator overloading]]
  * [[ CEP 504 - Easier pickling of cdef classes|enhancements/pickling| CEP 504 - Easier pickling of cdef classes]]
- * [[ CEP 505 - Type inference|enhancements/typeinference| CEP 505 - Type inference]]
+ * [[ CEP 505 - Type inference|enhancements/typeinference| CEP 505 - Type inference]] (Done)
  * [[ CEP 506 - Parametrized types|enhancements/typeparameters| CEP 506 - Parametrized types]] (Rejected in this form)
  * [[ CEP 507 - Typing variables as Python builtin types|enhancements/builtins| CEP 507 - Typing variables as Python builtin types]] (Done)
  * [[ CEP 508 - Compile-time computation/unrolling of functions|enhancements/inlining| CEP 508 - Compile-time computation/unrolling of functions]]
@@ -72,8 +72,8 @@ Development of Cython as a language that is not covered by the 3xx or 4xx series
  * [[ CEP 518 - SIMD operations on Cython arrays|enhancements/simd| CEP 518 - SIMD operations on Cython arrays]] (Not voted for yet)
  * [[ CEP 519 - Signal handling|enhancements/signals| CEP 519 - Signal handling]]
  * [[ CEP 520 - None checks for extension type arguments|enhancements/argumentnonechecks | CEP 520 - None checks for extension type arguments]]
- * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]]
- * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]] (Implementation wanted)
+ * [[ CEP 521 - Const support|enhancements/const | CEP 521 - Const support]] (Done)
+ * [[ CEP 522 - Fused types|enhancements/fusedtypes | CEP 522 - Fused types]] (Done)
  * [[ CEP 523 - Native dispatch through Python wrappers around C functions|enhancements/nativecall | CEP 523 - Native dispatch through Python wrappers around C functions]] (Implementation wanted)
  * [[ CEP 524 - prange: Parallel loops|enhancements/prange | CEP 524 - prange: Parallel loops]] (mostly done)
  * [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]]
