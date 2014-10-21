@@ -32,7 +32,7 @@ to install or build a package, you do have to start a **SDK Command Prompt** or 
 By default the shell starts in at the installation path of the Windows SDK (``C:\Program Files\Microsoft SDKs\Windows\v7.0``. There, we have to to two things:
 
 1. Tell distutils / setuptools to use the Microsoft SDK compiler
-2. Tell the compiler to compile a 32 or 64 bit release and weather it should be a debug or a release build
+2. Tell the compiler to compile a 32 or 64 bit release and whether it should be a debug or a release build
 
 Thus, we have to enter two commands
 ::
