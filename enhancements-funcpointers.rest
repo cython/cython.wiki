@@ -25,6 +25,7 @@ Cons
 Haskell-style arrows
 ====================
 ::
+
     cdef float -> float f
     cdef (float -> float, float, float) -> float integrate
     cdef (char*) -> (float -> float, float, float) -> float get_integrator
@@ -40,6 +41,7 @@ Cons
 lambda types
 ============
 ::
+
     cdef lambda float: float f
     cdef lambda (lambda float: float), float, float: float integrate
     cdef lambda (char*): lambda: (lambda float: float), float, float: float get_integrator
@@ -56,6 +58,7 @@ Cons
 numba-style
 ===========
 ::
+
     cdef float(float) f
     cdef float(float(float), float, float) integrate
     cdef float(float(float), float, float)(char*) get_integrator
@@ -67,6 +70,7 @@ Cons
 mypy-style
 ==========
 ::
+
     Function[[float], float] f
     Function[[Function[float, float], float, float], float] integrate
     Function[[char*],  Function[[Function[float, float], float, float], float] get_integrator
