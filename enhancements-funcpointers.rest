@@ -1,0 +1,8 @@
+CEP 528 - Function pointer syntax
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ * **Status:** Under discussion
+ * **Implementation status:** Mostly trivial
+
+Cython uses C-style declarators to declare function pointers, which is counter-intuitive to those not coming from a C background and breaks the `cdef [type] [var]` pattern.  In order to make it easier for cdef functions to be stored and passed around as first-class objects, and to simplify the grammar, it is worth exploring alternative syntaxes that could be used.
+
