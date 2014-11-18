@@ -32,17 +32,14 @@ C Utility Codes
 
 When exporting symbols via ``libcython``, the prototype (``MyUtility.proto``) of the utility will be included in both
 libcython and any user-compiled module. This means the compiler will generate the prototype for any exporting symbols
-using the Entry object, and hence no prototype for the exporting symbol must be declared by the utility:
+using the Entry object, and hence no prototype for the exporting symbol must be declared by the utility::
 
-    {{{#!highlight c}
     static int (*myfunc)(float myarg); /* libcython prototype */
     static int myfunc(float myarg); /* module prototype */
-    }}}
 
 Creating Entry objects and associated types for C symbols is rather tedious, especially for complex types such as
-extension types. Hence entry creation would be best handled through a Cython utility. Let us consider CythonFunction, we can define this in Cython space as follows:
+extension types. Hence entry creation would be best handled through a Cython utility. Let us consider CythonFunction, we can define this in Cython space as follows::
 
-    {{{#!highlight cython
     cdef extern from *:
         ctypedef class __builtin__.pycfunction [object PyCFunctionObject ]:
             pass
@@ -53,7 +50,6 @@ extension types. Hence entry creation would be best handled through a Cython uti
         cdef object func_dict
         cdef object func_weakreflist
         ...
-    }}}
 
 The Entry for the ``CythonFunction`` class can readibly be retrieved, however a convenience function to automate the process would
 be preferred. This
