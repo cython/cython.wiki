@@ -13,6 +13,10 @@ In the past, Pyrex (and later, Cython) only supported wrapping of C APIs, and no
 
 Since then, a lot of work went into improving Cython and starting with version 0.13, it offers heavily extended support for C++ code in 'real' language syntax. The approach described in this document will help you wrap a lot of C++ code with only little effort. Due to the vast landscape that C++ considers valid syntax, there are still some limitations, which we will discuss at the end of the document.
 
+NOTE: see another example here: 
+
+https://github.com/sturlamolden/cython-cpp-test
+
 ----
 
 Procedure Overview
