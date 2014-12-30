@@ -2,6 +2,19 @@ Compiling extension modules on Windows
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 So you want to compile a Cython extension (works for CPython extensions also) for Windows **without Visual Studio**?
 
+**NOTE:** 
+
+MS fairly recently released a freely distributed version of their compiler specifically for building Python extensions for the python.org 2.7 series:
+
+http://www.microsoft.com/en-us/download/details.aspx?id=44266
+
+This version does not have a couple of bugs that made it hard to get set up properly for 64 bit extensions. Give that one a try, then try ``pip install``, ``python setup.py build``, etc. You may not need the extra info given below.
+
+Note: if this works fine for a few folks, we should update the page:
+
+Older info / details
+""""""""""""""""""""""
+
 In order to do this, you need the **Windows SDK C/C++ compiler**. Depending on which Python version you want to compile your extension for, you need a different version of the SDK as shown below.
 
 +----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
