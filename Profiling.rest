@@ -50,6 +50,15 @@
 
 In each case, with profiling support compiled, but not used, the overhead was on the order of several nanoseconds, or a dozen clock cycles. If the function bodies were at all non-trivial, one probably wouldn't notice at all.
 
+
+Line profiling
+--------------
+
+There is limited support for `Robert Kern's line profiler <https://pypi.python.org/pypi/line_profiler/>`_ , see https://github.com/cython/cython/blob/master/tests/run/line_profile_test.srctree
+
+Only def functions are supported at the moment.
+
+
 Linux
 -----
 
@@ -61,7 +70,7 @@ Linux
 OSX
 ---
 
-OSX itself provides very good profiling tool called ````Instruments.app````.  Valgrind now also runs under OSX, and kcachegrind can be installed via ``macports <http://macports.org>``_.
+OSX itself provides very good profiling tool called ````Instruments.app````.  Valgrind now also runs under OSX, and kcachegrind can be installed via `macports <http://macports.org>`_.
 
 A quick way to get profiling info is to
 
