@@ -53,7 +53,7 @@ PyCXX
 
 http://cxx.sourceforge.net
 
-PyCXX is a C++ wrapper for the Python C API. It is an easy way to write extension modules for Python in C++. All details about the Python C API, including reference counting, is taken care of by the library. The user just has to know Python and C++, and the library exports C++ objects which mirror their Python cpunterparts. Unlike Boost.Python is not merely a wrapping tool but a tool for writing extensions in C++, and as such has the same use cases as Cython. It has soon been around for 20 years and is still actively maintained (version 6.2.6 released Jan 4, 2015), and can be considered very stabile and bug free. A drawback is that PyCXX have different versions for Python 2 and Python 3, which might require you to maintain two versions of your Python code.
+PyCXX is a C++ wrapper for the Python C API. It is an easy way to write extension modules for Python in C++. All details about the Python C API, including reference counting, is taken care of by the library. The user just has to know Python and C++, and the library exports C++ objects which mirror their Python cpunterparts. Unlike Boost.Python is not merely a wrapping tool but a tool for writing extensions in C++, and as such has the same use cases as Cython. It has soon been around for 20 years and is still actively maintained (version 6.2.6 released Jan 4, 2015), and can be considered very stabile and bug free. A drawback is that PyCXX has different versions for Python 2 and Python 3, which might require you to maintain two versions of your Python code.
 
 Ctypes
 ^^^^^^
