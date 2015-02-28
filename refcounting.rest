@@ -6,7 +6,7 @@ This is a quick guide to the rules for reference counting that I wrote for mysel
 
 Of course, we only refcount Python objects. In all of the text below, everything is assumed to be a ``PyObject *``.
 
-One should also read about the refnanny  [[here|http://wiki.cython.org/enhancements/refnanny|here]], and the relevant Python docs are [[here|http://docs.python.org/c-api/refcounting.html|here]].
+One should also read about the refnanny  [[here|http://github.com/cython/cython/wiki/enhancements-refnanny|here]], and the relevant Python docs are [[here|http://docs.python.org/c-api/refcounting.html|here]].
 
 Where's the Code?
 ^^^^^^^^^^^^^^^^^
