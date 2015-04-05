@@ -59,7 +59,12 @@ Then, create a file distutils.cfg in the same folder, and put this inside:
 compiler=msvc
 ```
 
-Now you can compile C extensions without any prior manipulations.
+Now you can compile C extensions without any prior manipulations. Thus you can now call Cython magic inside IPython/Jupyter, by placing this inside a cell:
+
+```
+%load_ext Cython
+%%cython
+```
 
 For more information about this detection issue, see the bug report and workaround by Gregory Szorc:
 http://bugs.python.org/issue23246
