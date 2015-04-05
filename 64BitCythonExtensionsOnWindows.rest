@@ -13,16 +13,15 @@ This version does not have a couple of bugs that made it hard to get set up prop
 
 Here is how to compile C extensions using Microsoft Visual C++ Compiler for Python:
 
-1) Install Microsoft Visual C++ Compiler for Python from
-    http://www.microsoft.com/en-us/download/details.aspx?id=44266
+1) Install Microsoft Visual C++ Compiler for Python from http://www.microsoft.com/en-us/download/details.aspx?id=44266
 
 2) Launch MSVC for Python command prompt (Go to start menu > Microsoft Visual C++ Compiler Package for Python 2.7 > Visual C++ 2008 32-bit Command Prompt).
 
-3) enter the following commands:
+3) Enter the following commands:
 SET DISTUTILS_USE_SDK=1
 SET MSSdk=1
 
-4) you can cd to navigate to your Python app and then build your C extensions:
+4) You can then "cd X:\your\path" to navigate to your Python app and then build your C extensions by entering:
 python.exe setup.py build_ext --inplace --compiler=msvc
 
 Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will get fixed in setuptools in Python 2.7.10.
