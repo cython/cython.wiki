@@ -33,7 +33,7 @@ Here is how to compile C extensions using Microsoft Visual C++ Compiler for Pyth
 
 Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will get fixed in setuptools in Python 2.7.10.
 
-However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). Another way to workaround this issue is to patch the file C:\yourpythoninstall\Lib\distutils\msvc9compiler.py by adding the following code at the top of the find_vcvarsall() function:
+However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). Another way to workaround this issue is to patch the file `C:\yourpythoninstall\Lib\distutils\msvc9compiler.py` by adding the following code at the top of the find_vcvarsall() function:
 
 ```
 def find_vcvarsall(version):
