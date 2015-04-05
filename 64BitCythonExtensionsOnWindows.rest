@@ -9,13 +9,13 @@ The easiest way to compile correctly working C and Cython extensions for Python 
 
 Microsoft fairly recently released a freely distributed version of their compiler specifically for building Python extensions for the python.org 2.7 series, called Microsoft Visual C++ Compiler for Python, which is only ~85MB and should work for most Python compiling purposes.
 
-This version does not have a couple of bugs that made it hard to get set up properly for 64 bit extensions. Give that one a try after updating ``setuptools`` to at least 6.0, then try ``pip install``, ``python setup.py build``, etc. You may not need the extra info given below.
+This version does not have a couple of bugs that made it hard to get set up properly for 64 bit extensions. Before proceeding to the instructions below, you should update ``setuptools`` to at least 6.0.
 
 Here is how to compile C extensions using Microsoft Visual C++ Compiler for Python:
 
 1) Install Microsoft Visual C++ Compiler for Python from http://www.microsoft.com/en-us/download/details.aspx?id=44266
 
-2) Launch MSVC for Python command prompt (Go to start menu > Microsoft Visual C++ Compiler Package for Python 2.7 > Visual C++ 2008 32-bit Command Prompt).
+2) Launch MSVC for Python command prompt (Go to start menu > Microsoft Visual C++ Compiler Package for Python 2.7 > Visual C++ 2008 32-bit Command Prompt)
 
 3) Enter the following commands:
 SET DISTUTILS_USE_SDK=1
