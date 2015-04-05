@@ -33,6 +33,34 @@ Here is how to compile C extensions using Microsoft Visual C++ Compiler for Pyth
 
 Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will get fixed in setuptools in Python 2.7.10.
 
+However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). Another way to workaround this issue is to patch the file C:\yourpythoninstall\Lib\distutils\msvc9compiler.py by adding the following code at the top of the find_vcvarsall() function:
+
+```
+def find_vcvarsall(version):
+    """Find the vcvarsall.bat file
+
+    At first it tries to find the productdir of VS 2008 in the registry. If
+    that fails it falls back to the VS90COMNTOOLS env var.
+    """
+    vsbase = VS_BASE % version
+    vcpath = os.environ['ProgramFiles']
+    vcpath = os.path.join(vcpath, 'Common Files', 'Microsoft',
+        'Visual C++ for Python', '9.0', 'vcvarsall.bat')
+    if os.path.isfile(vcpath): return vcpath
+    vcpath = os.path.join(os.environ['LOCALAPPDATA'], 'Programs', 'Common', 'Microsoft', 'Visual C++ for Python', '9.0', 'vcvarsall.bat')
+    if os.path.isfile(vcpath): return vcpath
+    ...
+```
+
+Then, create a file distutils.cfg in the same folder, and put this inside:
+
+```
+[build]
+compiler=msvc
+```
+
+Now you can compile C extensions without any prior manipulations.
+
 For more information about this detection issue, see the bug report and workaround by Gregory Szorc:
 http://bugs.python.org/issue23246
 
@@ -42,6 +70,9 @@ http://bugs.python.org/issue2943
 
 
 Note: Enthought Canopy users, see `here <http://stackoverflow.com/questions/28959378/whats-the-official-way-to-get-cython-working-with-enthought-canopy-on-64-bit-wi>`_
+
+Note2: don't try the GccWithBinaries project, even through it will install with a 32-bit Python (whatever the bits of the installed Windows), Cython extension won't compile. Same with standard MinGW, and same with GCC.
+https://github.com/develersrl/gccwinbinaries
 
 Note: if this works fine for a few folks, we should update the page.
 
