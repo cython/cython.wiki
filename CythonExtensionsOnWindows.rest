@@ -97,7 +97,7 @@ https://github.com/develersrl/gccwinbinaries
 
 Note: if this works fine for a few folks, we should update the page.
 
-Using Windows SDK C/C++ compiler (older info)
+Using Windows SDK C/C++ compiler (older method)
 """"""""""""""""""""""
 
 In order to do this, you need the **Windows SDK C/C++ compiler**. Depending on which Python version you want to compile your extension for, you need a different version of the SDK as shown below.
