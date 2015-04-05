@@ -22,6 +22,7 @@ Here is how to compile C extensions using Microsoft Visual C++ Compiler for Pyth
 3) Enter the following commands:
 
     SET DISTUTILS_USE_SDK=1
+    
     SET MSSdk=1
 
 4) You can then "cd X:\your\path" to navigate to your Python app and then build your C extensions by entering:
