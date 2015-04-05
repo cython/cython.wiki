@@ -5,6 +5,8 @@ So you want to compile a Cython extension (works for CPython extensions also) fo
 Using Microsoft Visual C++ Compiler for Python
 """"""""""""""""""""""
 
+NOTE: the following works only for Python 2.7, for Python 3.x you should try the older method with the SDK.
+
 The easiest way to compile correctly working C and Cython extensions for Python on Windows is to use Visual Studio SDK, because incompatibilities may arise when using other compilers. However, the process (outlined below) can be quite daunting and will consume several GB of install, only to get a working compiler.
 
 Microsoft fairly recently released a freely distributed version of their compiler specifically for building Python extensions for the python.org 2.7 series, called Microsoft Visual C++ Compiler for Python, which is only ~85MB and should work for most Python compiling purposes.
