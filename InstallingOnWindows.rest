@@ -25,7 +25,9 @@ Now that Cython is installed, you can jump to the following wiki entry to instal
 
 [[CythonExtensionsOnWindows]]
 
-And then you can try that everything works OK following the helloworld tutorial:
+Note that Anaconda installs libpython by default, which will automatically link setuptools to mingw or cygwin gcc compiler if you have one of them installed, but they won't allow you to compile .c files correctly on Windows. You should follow the wiki to install the Visual C++ for Python, which will solve the issues.
+
+And then you can try that everything works OK by following the helloworld tutorial:
 
 http://docs.cython.org/src/tutorial/cython_tutorial.html#cython-hello-world
 
