@@ -1,3 +1,34 @@
+Cython works in a two-step process: the first is to convert a .pyx (Cython) file into a .c file, and then the second step is to compile this .c file into a .pyd file (equivalent of a .so on Linux).
+
+So to get a fully working Cython install, you first need to install Cython so that .pyx files can be converted to .c files, and then you need to install a C compiler to be able to compile the .c files into .pyd.
+
+The first step, installing Cython, is described here. For the second step, please see the following wiki entry:
+
+[[CythonExtensionsOnWindows]]
+
+Using Anaconda
+^^^^^^^^^^^^^^^^^
+
+Similarly to python(x,y), [[Anaconda|http://continuum.io/downloads|Anaconda]] is a Python distribution: this means that it's a package including the Python interpreter, along with other commonly used libraries for scientific processing such as Numpy, IPython/Jupyter and Cython. The thing that makes Anaconda special compared to other distributions is that it also offers a new package manager, called conda.
+
+To use Cython via Anaconda, you should first install a 32-bit Anaconda. 64-bit Anaconda will also work, but you may encounter issues when you will try to compile your Cython extensions.
+
+Then, when your Anaconda is installed, open an "Anaconda Command Prompt" (see in the Start Menu), and type:
+
+```
+conda install cython
+```
+
+This will install the Cython extension. By default, IPython/Jupyter should already be installed with Anaconda, so that you can use the ```%%cython --annotate``` magic to optimize your scripts.
+
+Now that Cython is installed, you can jump to the following wiki entry to install a C compiler:
+
+[[CythonExtensionsOnWindows]]
+
+And then you can try that everything works OK following the helloworld tutorial:
+
+http://docs.cython.org/src/tutorial/cython_tutorial.html#cython-hello-world
+
 
 Using python(x,y)
 ^^^^^^^^^^^^^^^^^
@@ -191,11 +222,5 @@ I have this in a module that I call cython.py.  Then, in other modules, I can do
 
 where ``mycythonmodule.pyx`` is a Cython module.
 
-Compiling 64bit extension modules on Windows
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-[[64BitCythonExtensionsOnWindows]]
-
 Footnotes
 ^^^^^^^^^
-
