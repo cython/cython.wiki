@@ -9,7 +9,7 @@ The first step, installing Cython, is described here. For the second step, pleas
 Using Anaconda
 ^^^^^^^^^^^^^^^^^
 
-Similarly to python(x,y), [[Anaconda|http://continuum.io/downloads|Anaconda]] is a Python distribution: this means that it's a package including the Python interpreter, along with other commonly used libraries for scientific processing such as Numpy, IPython/Jupyter and Cython. The thing that makes Anaconda special compared to other distributions is that it also offers a new package manager, called conda.
+Similarly to python(x,y), [[Anaconda|http://continuum.io/downloads|Anaconda]] is a Python distribution: this means that it's a package including the Python interpreter, along with commonly used libraries for scientific processing such as Numpy, IPython/Jupyter and Cython. The thing that makes Anaconda special compared to other distributions is that it also offers a new package manager, called conda.
 
 To use Cython via Anaconda, you should first install a 32-bit Anaconda. 64-bit Anaconda will also work, but you may encounter issues when you will try to compile your Cython extensions.
 
