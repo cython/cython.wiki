@@ -95,7 +95,7 @@ However, I couldn't get it to build under distutils. It took a bit of time sifti
     # change this as needed
     libdvIncludeDir = "/usr/include/libdv"
     
-    import sys, os, stat, commands
+    import sys, os
     from distutils.core import setup
     from distutils.extension import Extension
     
@@ -103,8 +103,8 @@ However, I couldn't get it to build under distutils. It took a bit of time sifti
     try:
         from Cython.Distutils import build_ext
     except:
-        print "You don't seem to have Cython installed. Please get a"
-        print "copy from www.cython.org and install it"
+        print("You don't seem to have Cython installed. Please get a")
+        print("copy from www.cython.org and install it")
         sys.exit(1)
     
     
