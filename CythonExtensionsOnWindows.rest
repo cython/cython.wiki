@@ -95,7 +95,11 @@ Note: Enthought Canopy users, see `here <http://stackoverflow.com/questions/2895
 Note2: don't try the GccWithBinaries project, even through it will install with a 32-bit Python (whatever the bits of the installed Windows), Cython extension won't compile. Same with standard MinGW, and same with GCC.
 https://github.com/develersrl/gccwinbinaries
 
-Note: if this works fine for a few folks, we should update the page.
+Note3: to compile your Cython scripts, you need to either use pyximport, or make a setup.py as described at <http://docs.cython.org/src/tutorial/cython_tutorial.html> and <http://docs.cython.org/src/reference/compilation.html>.
+
+You can also try distcontrib <http://distcontrib.readthedocs.org/en/latest/> which seems to generate setup.py compatible with Cython.
+
+Note4: if this works fine for a few folks, we should update the page.
 
 Using Windows SDK C/C++ compiler (older method)
 """"""""""""""""""""""
