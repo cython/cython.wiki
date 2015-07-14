@@ -18,7 +18,7 @@ Then you are at the right place! These errors simply mean that you lack a C comp
 
 Below we describe the two currently available ways to install the platform compiler on Windows and set it up so that you can compile C extension for Python on Windows.
 
-Using Microsoft Visual C++ Compiler for Python
+Using Microsoft Visual C++ Compiler for Python (only for Python 2.7.x)
 """"""""""""""""""""""
 
 NOTE: the following works only for Python 2.7, for Python 3.x you should try the older method with the SDK.
@@ -32,6 +32,46 @@ This version does not have a couple of bugs that made it hard to get set up prop
 Here is how to compile C extensions using Microsoft Visual C++ Compiler for Python:
 
 1) Install Microsoft Visual C++ Compiler for Python from http://www.microsoft.com/en-us/download/details.aspx?id=44266
+
+2) Create a setup.py loading setuptools instead of distutils. Setuptools will monkey-patch distutils and find vcvarsall.bat. For example, this won't work:
+
+```
+from setuptools import setup
+from setuptools import Extension
+```
+
+But the following will:
+
+```
+try:
+    from setuptools import setup
+    from setuptools import Extension
+except ImportError:
+    from distutils.core import setup
+    from distutils.extension import Extension
+```
+
+For the rest of setup.py, read the tutorial at <http://docs.cython.org/src/reference/compilation.html>.
+
+When using a IPython Notebook, you can apply the same trick:
+
+```
+#First cell:
+    import setuptools
+    %load_ext Cython
+
+#Second cell:
+    %%cython -a
+    import cython
+    cimport cython
+
+    cdef int alpha = 255
+    print alpha
+```
+
+Now, you should be able to compile your C extensions, and even Cython extensions if you have Cython installed. If you still get an error about not finding vcvarsall.bat, you may try the following workarounds:
+
+1) Install Microsoft Visual C++ Compiler for Python just like before.
 
 2) Launch MSVC for Python command prompt
 
@@ -47,9 +87,11 @@ Here is how to compile C extensions using Microsoft Visual C++ Compiler for Pyth
 
     python.exe setup.py build_ext --inplace --compiler=msvc
 
-Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will get fixed in setuptools in Python 2.7.10.
+Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will maybe get fixed in distutils in Python 2.7.11.
 
-However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). Another way to workaround this issue is to patch the file ```C:\yourpythoninstall\Lib\distutils\msvc9compiler.py``` by adding the following code at the top of the find_vcvarsall() function:
+However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). 
+
+Another way to workaround this issue, without needing to set variables everytime, is to patch the file ```C:\yourpythoninstall\Lib\distutils\msvc9compiler.py``` by adding the following code at the top of the find_vcvarsall() function:
 
 ```
 def find_vcvarsall(version):
@@ -99,12 +141,20 @@ Note3: to compile your Cython scripts, you need to either use pyximport, or make
 
 You can also try distcontrib <http://distcontrib.readthedocs.org/en/latest/> which seems to generate setup.py compatible with Cython.
 
-Note4: if this works fine for a few folks, we should update the page.
-
-Using Windows SDK C/C++ compiler (older method)
+Using Windows SDK C/C++ compiler (works for all Python versions)
 """"""""""""""""""""""
 
-In order to do this, you need the **Windows SDK C/C++ compiler**. Depending on which Python version you want to compile your extension for, you need a different version of the SDK as shown below.
+The standard way to compile C extensions for CPython (including Cython extensions) is to install the compiler that was used to compile the CPython interpreter. CPython is always compiled using Visual Studio.
+
+In order to do this, you either need the Visual Studio that compiled CPython or a **Windows SDK C/C++ compiler**. Now the problem is that depending on which Python version you want to compile your extension for, you need a different version of the SDK, because they are not cross-compatible.
+
+Luckily, people have compiled the list of CPython versions with their corresponding SDK, and in fact, you can use the free Visual Studio Express v9.0 package to compile Python between versions 2.6.9 - 3.3.4, and VSE v10.0 to compile Python 3.3.5 - 3.4.x. Note that this only works for compiling 32-bits extensions, for 64-bits extensions you will need the Windows SDK below.
+
+Here is a good listing where you will find all the necessary infos to install the correct Visual Studio for your Python:
+
+<https://matthew-brett.github.io/pydagogue/python_msvc.html>
+
+If you don't want to install Visual Studio, you can choose to install the Windows SDK C/C++ compiler, as indicated in the table below:
 
 +----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
 | Python   | Windows SDK / .NET                                      | Download the GRMSDKX_EN_DVD.iso                                                                  |
