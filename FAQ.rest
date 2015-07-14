@@ -794,9 +794,43 @@ will slow things down, as it is adding a check on every access, rather that once
 How do I work around the "unable to find vcvarsall.bat" error when using MinGW as the compiler (on Windows)?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: This may be fixed in the latest version of Cython, therefore download and install the latest version.
+**Answer**: This error means that Python cannot find the C++ compiler on your system. Normally, this is managed by distutils, but it may happen that it's not yet up-to-date.
 
-If this is unsucessful, try the following workarounds.
+For example, you may be using this in setup.py:
+
+```
+from distutils.core import setup
+from distutils.extension import Extension
+```
+
+Instead, you can try to load setuptools, which will monkey-patch distutils to find vcvarsall.bat:
+
+```
+try:
+    from setuptools import setup
+    from setuptools import Extension
+except ImportError:
+    from distutils.core import setup
+    from distutils.extension import Extension
+```
+
+In IPython, you can just import setuptools, like this:
+
+```
+# First cell:
+    import setuptools
+    %load_ext Cython
+
+# Second cell:
+    %%cython -a
+    import cython
+    cimport cython
+
+    cdef int alpha = 255
+    print alpha
+```
+
+If this is unsuccessful, try the following workarounds.
 
 If no python libraries are imported, define the compiler by adding the following statement:
 ```
