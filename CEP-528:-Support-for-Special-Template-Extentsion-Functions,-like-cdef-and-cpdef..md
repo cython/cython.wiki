@@ -1,0 +1,1 @@
+Would provide support directly for OpenCl, CUDA, and any other such constructs.
