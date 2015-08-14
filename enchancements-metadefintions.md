@@ -22,7 +22,7 @@ The First Form creates a python wrapper function to call it with suitable python
 
 The Second Form, is an internal only function, could still be called using pyopencl or pycuda in theory, however may be hard to find the functions.
 
-#### Syntax Options 1:
+#### Option 1:
 ````
 mpdef(type) function(arglist):
 
@@ -31,7 +31,7 @@ mdef(type) function(arglist):
 
 Use mpdef similar to a python function
 
-#### Syntax Options 2:
+#### Option 2:
 ````
 mpdef<type> function(arglist):
 
@@ -40,14 +40,13 @@ mdef<type> function(arglist):
 
 Use mpdef similar to a C++ template construct, clear then Options 1, but less pythonic, as python dosen't use such syntax.
 
-#### Syntax Options 1:
+#### Option 1:
 ````
 @metalanguage(type)
 cpdef function(arglist):
-
 
 @metalanguage(type)
 cdef function(arglist):
 ````
 
-More Pythonic, uses existing constructs, however less ovbious that this isn't a standard C-style function and it will be executed in a special manner.
+More Pythonic, uses existing constructs, however less obvious that this isn't a standard C-style function and it will be executed in a special manner.
