@@ -18,7 +18,7 @@ The Final Task of the Extensions, would be to create simple python function wrap
 
 i.e.
 
-````
+````{.py}
 def create_meta_wrapper(code):
     def wrapper(*args, **kwargs):
         safe_args = parse_args(code, args, kwargs)
@@ -68,7 +68,7 @@ __kernel void gpu_do(__global const float *a_g, __global const float *b_g, __glo
 ````
 
 wrapper (part of meta python module)
-````
+````{.py}
 def gpu_do(a,b):
     if not cl.same_size(a,b):
         raise error('a, b Size Mismatch')
