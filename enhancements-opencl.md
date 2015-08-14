@@ -3,6 +3,8 @@
 
 See [Wikipedia Overview](http://en.wikipedia.org/wiki/OpenCL)
 
+Alternate Suggestion for Implantation See [[ CEP 528- Support for Metadefintions (mpdef), like cdef and cpdef|enchancements/metadefintions | CEP 528- Support for Metadefintions (mpdef), like cdef and cpdef]] 
+
 ## Motivation
 
 OpenCL can be used to execute code in parallel on GPUs, CPUs and other accelerator devices. We can use OpenCL in two different contexts:
