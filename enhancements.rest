@@ -129,7 +129,7 @@ Exploring new concepts
  * [[ - build system|enhancements/build| - build system]]
 
  * [[ Parallel execution support|enhancements/parallel| Parallel execution support]]
- * OpenCL support (since cython compiles into c and OpenCL is a subset of c99)
+ * OpenCL support (since cython compiles into c and OpenCL is a subset of c99) (See [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]] and [[ CEP 528- Support for Metadefintions (mpdef), like cdef and cpdef|enchancements/metadefintions | CEP 528- Support for Metadefintions (mpdef), like cdef and cpdef]])
 
  * Supporting C-level conditional compilation (e.g. emitting #ifdef)
 
