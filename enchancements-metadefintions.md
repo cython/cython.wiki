@@ -35,6 +35,46 @@ def create_meta_wrapper(code):
  * Call function on remote device
  * Retrieve and Return Result
 
+### How Code Generation Would Work
+
+Cython all read generates a file filename.cpp, using this system it will also generate filename.opencl, filename.cuda, etc. for any meta languages used the basic python module should contain code to compile and load the kernel on to the appropiate device. i.e.
+
+using pyopencl, and
+
+meta.pyx
+````{.pyx}
+import numpy as np
+cimport numpy as np
+import pyopencl as cl
+cimport pyopencl as cl
+
+@metalanguage("opencl")
+cpdef function(np.ndarray a, np.ndarray b):
+    int i = cl.get_global_id(0)
+    return a[i]*b[i] - a[i] + b[i]
+````
+
+program.py
+````{.py}
+import pyximport;  pyximport.install()
+import pyopencl as cl
+import numpy as np
+import meta
+
+# Full Form Not required, setup_opencl, should call pyopencl.create_some_context(), to get ctx, if not supplied
+ctx = cl.create_some_context()
+meta.setup_opencl(ctx)
+
+a = np.linspace(0,100,10**8)
+b = np.linspace(5,8,10**8)
+
+# If opencl not setup should call, meta.setup_opencl, i.e. ctx, not passed, hence should run with out doing any setup
+c = meta.gpu_do(a,b)
+print c
+````
+
+````
+
 ### Syntax Options:
 
 Here type is a name identifying, what to use i.e. OpenCL, CUDA, OpenACC or OpenHMPP that I know of, there are likely others as well. In theory this could be a python variable supporting runtime code generation.
@@ -42,24 +82,6 @@ Here type is a name identifying, what to use i.e. OpenCL, CUDA, OpenACC or OpenH
 The First Form creates a python wrapper function to call it with suitable python value
 
 The Second Form, is an internal only function, could still be called using pyopencl or pycuda in theory, however may be hard to find the functions.
-
-#### Option 1:
-````
-mpdef(type) function(arglist):
-
-mdef(type) function(arglist):
-````
-
-Use mpdef similar to a python function
-
-#### Option 2:
-````
-mpdef<type> function(arglist):
-
-mdef<type> function(arglist):
-````
-
-Use mpdef similar to a C++ template construct, clear then Options 1, but less pythonic, as python dosen't use such syntax.
 
 #### Option 1:
 ````
@@ -71,3 +93,21 @@ cdef function(arglist):
 ````
 
 More Pythonic, uses existing constructs, however less obvious that this isn't a standard C-style function and it will be executed in a special manner.
+
+#### Option 2:
+````
+mpdef(type) function(arglist):
+
+mdef(type) function(arglist):
+````
+
+Use mpdef similar to a python function
+
+#### Option 3:
+````
+mpdef<type> function(arglist):
+
+mdef<type> function(arglist):
+````
+
+Use mpdef similar to a C++ template construct, clear then Options 1, but less pythonic, as python dosen't use such syntax.
