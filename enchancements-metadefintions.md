@@ -49,7 +49,7 @@ import pyopencl as cl
 cimport pyopencl as cl
 
 @metalanguage("opencl")
-cpdef function(np.ndarray a, np.ndarray b):
+cpdef gpu_do(np.ndarray a, np.ndarray b):
     int i = cl.get_global_id(0)
     return a[i]*b[i] - a[i] + b[i]
 ````
@@ -71,8 +71,6 @@ b = np.linspace(5,8,10**8)
 # If opencl not setup should call, meta.setup_opencl, i.e. ctx, not passed, hence should run with out doing any setup
 c = meta.gpu_do(a,b)
 print c
-````
-
 ````
 
 ### Syntax Options:
