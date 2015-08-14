@@ -2,7 +2,7 @@
 
 ## Motivation
 
-Support for generating OpenCL code has previously been suggested [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]]. This Concept would provide this feature, while making it possible to implement other similar such as CUDA features in a suitable way.
+Support for generating [OpenCl](http://en.wikipedia.org/wiki/OpenCL) code has previously been suggested [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]]. This Concept would provide this feature, while making it possible to implement other similar such as [CUDA](http://en.wikipedia.org/wiki/CUDA) features in a suitable way.
 
 ## Requirements
 
