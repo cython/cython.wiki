@@ -77,9 +77,9 @@ def gpu_do(a,b):
     mf = cl.mem_flags
     a_g = cl.Buffer(ctx, mf.READ_ONLY | mf.COPY_HOST_PTR, hostbuf=a)
     b_g = cl.Buffer(ctx, mf.READ_ONLY | mf.COPY_HOST_PTR, hostbuf=b)
-    c_g = cl.Buffer(ctx, mf.WRITE_ONLY, a.nbytes)
-    opencl_prg.gpu_do(opencl_state.queue,a.shape,None,a_g,b_g,c_g)
     c = np.empty_like(a)
+    c_g = cl.Buffer(ctx, mf.WRITE_ONLY, c.nbytes)
+    opencl_prg.gpu_do(opencl_state.queue,a.shape,None,a_g,b_g,c_g)
     cl.enqueue_copy(queue, c, c_g)
     return c
 ````
