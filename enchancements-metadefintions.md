@@ -37,7 +37,7 @@ def create_meta_wrapper(code):
 
 ### Syntax Options:
 
-Here type is a name identifying, what to use i.e. OpenCL or CUDA that I know of, there are likely others as well. In theory this could be a python variable supporting runtime code generation.
+Here type is a name identifying, what to use i.e. OpenCL, CUDA, OpenACC or OpenHMPP that I know of, there are likely others as well. In theory this could be a python variable supporting runtime code generation.
 
 The First Form creates a python wrapper function to call it with suitable python value
 
