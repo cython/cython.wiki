@@ -89,7 +89,9 @@ program.py
 import pyximport;  pyximport.install()
 import pyopencl as cl
 import numpy as np
+import matplotlib as plt
 import meta
+
 
 # Full Form Not required, setup_opencl, should call pyopencl.create_some_context(), to get ctx, if not supplied
 ctx = cl.create_some_context()
@@ -100,7 +102,8 @@ b = np.linspace(5,8,10**8)
 
 # If opencl not setup should call, meta.setup_opencl, i.e. ctx, not passed, hence should run with out doing any setup
 c = meta.gpu_do(a,b)
-print c
+plt.plot(c)
+plt.show()
 ````
 An Extension, could also impose requirements such as pure c, i.e. basic like GIL off, this would obviously be important for most metalanguages, as the code will run on a remote device, hence you only have raw data that's passed in and functions defined in the kernel.
 
