@@ -49,11 +49,39 @@ import pyopencl as cl
 cimport pyopencl as cl
 
 @metalanguage("opencl")
-@cl.arraysizegroups(['a','b','c'])
-@cl.output('c')
-cpdef gpu_do(np.ndarray a, np.ndarray b, np.ndarray c):
+@cl.shape(a.shape)
+cpdef gpu_do(np.ndarray a, np.ndarray b):
+    cl.sizecheck(a,b,'same')
+    np.ndarray c = cl.like_array(a) 
     int i = cl.get_global_id(0)
     c[i] = a[i]*b[i] - a[i] + b[i]
+    return c
+````
+the cl function, pass special information to pyopencl, so it can construct the following:
+
+kernel
+````{.c}
+__kernel void gpu_do(__global const float *a_g, __global const float *b_g, __global float *c_g) {
+  int gid = get_global_id(0);
+  c_g[gid] = a_g[gid] + b_g[gid];
+}
+````
+
+wrapper (part of meta python module)
+````
+def gpu_do(a,b):
+    if not cl.same_size(a,b):
+        raise error('a, b Size Mismatch')
+    if not opencl_kernel_exist:
+        setup_opencl()
+    mf = cl.mem_flags
+    a_g = cl.Buffer(ctx, mf.READ_ONLY | mf.COPY_HOST_PTR, hostbuf=a)
+    b_g = cl.Buffer(ctx, mf.READ_ONLY | mf.COPY_HOST_PTR, hostbuf=b)
+    c_g = cl.Buffer(ctx, mf.WRITE_ONLY, a.nbytes)
+    opencl_prg.gpu_do(opencl_state.queue,a.shape,None,a_g,b_g,c_g)
+    c = np.empty_like(a)
+    cl.enqueue_copy(queue, c, c_g)
+    return c
 ````
 
 program.py
