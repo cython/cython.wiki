@@ -1,3 +1,53 @@
 ## CEP 528: Support for Metadefintions (mpdef), like cdef and cpdef.
 
-Would provide support directly for OpenCl, CUDA, and any other such constructs.
+## Motivation
+
+Support for generating OpenCL code has previously been suggested [[ CEP 525 - OpenCL Support|enhancements/opencl | CEP 525 - OpenCL Support]]. This Concept would provide this feature, while making it possible to implement other similar such as CUDA features in a suitable way.
+
+The Main idea is that these tools involve creating a kernel with is compiled and load on to another device, then data can be copied and a function evaluated on the dataset, these kernel are build from c-style code, and function based. 
+
+cython could add the new function definition type like the existing cdef and cpdef or mpdef, for defining metafunctions.
+
+These metafunction will be compile to different languages, in theroy this isn't limited to c-style languages but this would take more work.
+
+These language would be defined by extensions, i.e. pyOpenCl could defined a cython extension implementing OpenCl, while pyCuda a cython extension implementing Cuda. All cython provides is the cython language construct and an interface for defining the code generations, possibly using codepy, for easy of extension creation.
+
+The Extensions would also define a cython import module, defining any special functions required for the language likes OpenCls ```get_global_id()```
+
+### Syntax Options:
+
+Here type is a name identifying, what to use i.e. OpenCL or CUDA that I know of, there are likely others as well. In theory this could be a python variable supporting runtime code generation.
+
+The First Form creates a python wrapper function to call it with suitable python value
+
+The Second Form, is an internal only function, could still be called using pyopencl or pycuda in theory, however may be hard to find the functions.
+
+#### Syntax Options 1:
+````
+mpdef(type) function(arglist):
+
+mdef(type) function(arglist):
+````
+
+Use mpdef similar to a python function
+
+#### Syntax Options 2:
+````
+mpdef<type> function(arglist):
+
+mdef<type> function(arglist):
+````
+
+Use mpdef similar to a C++ template construct, clear then Options 1, but less pythonic, as python dosen't use such syntax.
+
+#### Syntax Options 1:
+````
+@metalanguage(type)
+cpdef function(arglist):
+
+
+@metalanguage(type)
+cdef function(arglist):
+````
+
+More Pythonic, uses existing constructs, however less ovbious that this isn't a standard C-style function and it will be executed in a special manner.
