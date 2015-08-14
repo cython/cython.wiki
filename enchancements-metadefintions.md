@@ -62,8 +62,8 @@ the cl function, pass special information to pyopencl, so it can construct the f
 kernel
 ````{.c}
 __kernel void gpu_do(__global const float *a_g, __global const float *b_g, __global float *c_g) {
-  int gid = get_global_id(0);
-  c_g[gid] = a_g[gid] + b_g[gid];
+  int i = get_global_id(0);
+  c_g[i] = a_g[i] * b_g[i] - a_g[i] + b_g[i];
 }
 ````
 
