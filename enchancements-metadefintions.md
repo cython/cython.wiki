@@ -49,9 +49,11 @@ import pyopencl as cl
 cimport pyopencl as cl
 
 @metalanguage("opencl")
-cpdef gpu_do(np.ndarray a, np.ndarray b):
+@cl.arraysizegroups(['a','b','c'])
+@cl.output('c')
+cpdef gpu_do(np.ndarray a, np.ndarray b, np.ndarray c):
     int i = cl.get_global_id(0)
-    return a[i]*b[i] - a[i] + b[i]
+    c[i] = a[i]*b[i] - a[i] + b[i]
 ````
 
 program.py
@@ -72,6 +74,8 @@ b = np.linspace(5,8,10**8)
 c = meta.gpu_do(a,b)
 print c
 ````
+An Extension, could also impose requirements such as pure c, i.e. basic like GIL off, this would obviously be important for most metalanguages, as the code will run on a remote device, hence you only have raw data that's passed in and functions defined in the kernel.
+
 
 ### Syntax Options:
 
