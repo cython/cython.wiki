@@ -21,7 +21,7 @@ Below we describe the two currently available ways to install the platform compi
 Using Microsoft Visual C++ Compiler for Python (only for Python 2.7.x)
 """"""""""""""""""""""
 
-NOTE: the following works only for Python 2.7, for Python 3.x you should try the older method with the SDK.
+NOTE: the following works only for Python 2.7 and 3.2, for Python 3.3 and 3.4 you should try the older method with the SDK.
 
 The easiest way to compile correctly working C and Cython extensions for Python on Windows is to use Visual Studio SDK, because incompatibilities may arise when using other compilers. However, the process (outlined below) can be quite daunting and will consume several GB of install, only to get a working compiler.
 
