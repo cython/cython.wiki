@@ -144,3 +144,13 @@ mdef<type> function(arglist):
 ````
 
 Use mpdef similar to a C++ template construct, clear then Options 1, but less pythonic, as python dosen't use such syntax.
+
+
+#### Option 4:
+````
+mpdef[type] function(arglist):
+
+mdef[type] function(arglist):
+````
+
+Use mpdef similar to a cython template construct
