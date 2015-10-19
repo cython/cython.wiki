@@ -105,7 +105,8 @@ Seems abandoned; no updates since 2006.
 pybind11
 ^^^^^^^^
 
-https://github.com/wjakob/pybind11
+Github: https://github.com/wjakob/pybind11
+
 Documentation: http://pybind11.readthedocs.org/en/latest/?badge=latest
 
 Boost.Python alternative that makes more effective use of recent C++11-capable compilers. The overall syntax and ideology are very similar to Boost.Python, but the implementation only requires a few header files with a a vastly smaller amount of code thanks to C++11 lambda functions, tuples and variadic templates. There is also dedicated support for Python’s buffer protocol and NumPy arrays, which is useful for scientific computing applications.
