@@ -4,7 +4,7 @@ Several people have created scripts to parse header files and automatically prod
 
 XDress is an automatic wrapper generator for C/C++ written in pure Python. Currently, xdress may generate Python bindings (via Cython) for C++ classes & functions and in-memory wrappers for C++ standard library containers (sets, vectors, maps). In the future, other tools and bindings will be supported.
 
-http://xdress.org/
+https://github.com/xdress/xdress
 
 ### cython-codegen
 
