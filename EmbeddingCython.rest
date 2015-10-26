@@ -14,6 +14,6 @@ Background
 Status
 ^^^^^^
 
-This has been implemented--simply run cython with the --embed option and a .c file with a main method is created which sets its module name to ``__main__`` (just as for normal executable Python scripts).  Compile the .c file and link it against the Python library.  Starting the resulting binary will then execute the module code.
+This has been implemented--simply run cython with the ``--embed`` option and a .c file with a main method is created which sets its module name to ``__main__`` (just as for normal executable Python scripts).  Compile the .c file and link it against the Python library.  Starting the resulting binary will then execute the module code.
 
 A complete demo can be found at at [[https://github.com/cython/cython/tree/master/Demos/embed]].
