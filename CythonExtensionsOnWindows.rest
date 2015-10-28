@@ -36,8 +36,8 @@ Here is how to compile C extensions using Microsoft Visual C++ Compiler for Pyth
 2) Create a setup.py loading setuptools instead of distutils. Setuptools will monkey-patch distutils and find vcvarsall.bat. For example, this won't work:
 
 ```
-from setuptools import setup
-from setuptools import Extension
+from distutils.core import setup
+from distutils.extension import Extension
 ```
 
 But the following will:
