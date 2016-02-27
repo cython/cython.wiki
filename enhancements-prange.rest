@@ -29,7 +29,7 @@ The only change required is ``range`` -> ``prange``. This simply hints to Cython
 
 Also, the ``prange`` loop body has the restriction that any functions called must be reentrant.
 
-Python compatability, parallel_for
+Python compatibility, parallel_for
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In pure Python, ``prange`` (from the shadow module) is simply implemented as ``xrange``/``range``. Using multithreading would slow down the majority of usecases anyway, because of the GIL.
