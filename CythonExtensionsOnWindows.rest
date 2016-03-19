@@ -148,7 +148,7 @@ The standard way to compile C extensions for CPython (including Cython extension
 
 In order to do this, you either need the Visual Studio that compiled CPython or a **Windows SDK C/C++ compiler**. Now the problem is that depending on which Python version you want to compile your extension for, you need a different version of the SDK, because they are not cross-compatible.
 
-Luckily, people have compiled the list of CPython versions with their corresponding SDK, and in fact, you can use the free Visual Studio Express v9.0 package to compile Python between versions 2.6.9 - 3.3.4,  VSE v10.0 (2010) to compile Python 3.3.5 - 3.4.x, and Visual Studio 2015 Community Edition for Python 3.5. Note that this only works for compiling 32-bits extensions, for 64-bits extensions you will need to install in addition the corresponding Windows SDK below. Note also that you need to check the "Common tools for Visual C++" option during the Visual Studio install in order to avoid the dreaded `vcvarsall.bat error`.
+Luckily, people have compiled the list of CPython versions with their corresponding SDK, and in fact, you can use the free Visual Studio Express v9.0 package to compile Python between versions 2.6.9 - 3.3.4,  VSE v10.0 (2010) to compile Python 3.3.5 - 3.4.x, and Visual Studio 2015 Community Edition for Python 3.5. Make sure that you check the "Common tools for Visual C++" option during the Visual Studio install (in order to avoid the dreaded `vcvarsall.bat error`). Note that this only works for compiling 32-bits extensions, for 64-bits extensions you will need to install in addition the corresponding Windows SDK below.
 
 Here are two good listings where you will find all the necessary infos to install the correct Visual Studio for your Python:
 
