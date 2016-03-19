@@ -71,7 +71,7 @@ When using a IPython Notebook, you can apply the same trick:
 
 Now, you should be able to compile your C extensions, and even Cython extensions if you have Cython installed. If you still get an error about not finding vcvarsall.bat, you may try the following workarounds:
 
-1) Install Microsoft Visual C++ Compiler for Python just like before.
+1) Install Microsoft Visual C++ Compiler for Python (as described above).
 
 2) Launch MSVC for Python command prompt
 
@@ -87,11 +87,11 @@ Now, you should be able to compile your C extensions, and even Cython extensions
 
     python.exe setup.py build_ext --inplace --compiler=msvc
 
-Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which install the header files and vcvarsall.bat in folders of a different layout than the VS2008 SDK and thus confuse the compiler detection of distutils. This will maybe get fixed in distutils in Python 2.7.11.
+Steps 2 and 3 must be reproduced everytime before building your C extensions. This is because of an issue with the VCForPython27.msi which installs the header files and vcvarsall.bat in folders with a different path layout than the VS2008 SDK and thus confuses the compiler detection of distutils. This will maybe get fixed in distutils for Python 2.7.11.
 
-However, if you want to use IPython/Jupyter and the %%cython magic, you cannot specify the --compiler nor enter the required variables to workaround the detection issue (thus %%cython will always try to compile using mingw). 
+However, if you want to use IPython/Jupyter and the `%%cython` magic, you cannot specify the `--compiler` nor enter the required variables to workaround the detection issue (thus `%%cython` will always try to compile using mingw). 
 
-Another way to workaround this issue, without needing to set variables everytime, is to patch the file ```C:\yourpythoninstall\Lib\distutils\msvc9compiler.py``` by adding the following code at the top of the find_vcvarsall() function:
+Another way to workaround this issue, without needing to set variables everytime, is to patch the file ```C:\yourpythoninstall\Lib\distutils\msvc9compiler.py``` by adding the following code at the top of the `find_vcvarsall()` function:
 
 ```
 def find_vcvarsall(version):
@@ -110,14 +110,14 @@ def find_vcvarsall(version):
     ...
 ```
 
-Then, create a file distutils.cfg in the same folder, and put this inside:
+Then, create a file `distutils.cfg` in the same folder, and put this inside:
 
 ```
 [build]
 compiler=msvc
 ```
 
-Now you can compile C extensions without any prior manipulations. Thus you can now call Cython magic inside IPython/Jupyter, by placing this inside a cell:
+Now you can compile C extensions without any prior manipulations. Thus you can now call the `%%cython` magic inside IPython/Jupyter, by placing this inside a cell:
 
 ```
 %load_ext Cython
