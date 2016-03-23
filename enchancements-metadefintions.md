@@ -1,6 +1,7 @@
 ## CEP 528: Support for Metadefintions (mpdef), like cdef and cpdef.
- * **Status:** Open
- * **Implementation status:** Not started
+
+>  * **Status:** Open
+>  * **Implementation status:** Not started
 
 ## Motivation
 
