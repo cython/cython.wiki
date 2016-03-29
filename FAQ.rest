@@ -351,7 +351,7 @@ How can I interface numpy arrays using Cython?
 
 ----------
 
-How can I help cython find numpy header files?
+How can I help Cython find numpy header files?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Answer**: If you are seeing errors like these:
