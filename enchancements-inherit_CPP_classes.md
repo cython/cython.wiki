@@ -36,39 +36,51 @@ cdef extern from ...:
 we could declare a Extension type as
 
 ```.pyx
-cdef PyBase(Base):
+cdef class PyBase(Base):
     pass
 ```
 
 Code would be generate along the lines of cpdef functions as follows:
+
+C++ Python aware wrapper class
 ```.cpp
 class pyxBase: Base {
-    PyObject *py_this
+    PyObject *py_obj
     public:
-        pyxBase(PyObject *obj): py_this(obj);
+        pyxBase(PyObject *obj): py_obj(obj);
         ~pyxBase(PyObject *obj);
-        virtual int pvmethod(int a) { return pyxBase_pvmethod(this, a); }
-        virtual int vmethod(int a) { return pyxBase_vmethod(this, a); }
+        virtual int pvmethod(int a) { return PyBase_pvmethod(py_obj, a); }
+        virtual int vmethod(int a) { return PyBase_vmethod(py_obj, a); }
 }
 ```
 
-and a effective Cython along the lines of 
+and a effective Cython Extenstion type of 
 
 ```.pyx
-cdef int pyxBase_pvmethod(pyxBase *self, int a):
-     if (hasattr(self.py_this,'pvmethod')):
-          if self.py_this.pvmethod is not pyxBase_pvmethod_wrapper:
-               return self.py_this.pvmethod(a)
-      raise Error("Can't Call Pure Virtual Method 'pvmethod' of C++ class 'Base'") 
-cdef int pyxBase_vmethod(pyxBase *self, int a):
-     if (hasattr(self.py_this,'vmethod')):
-          if self.py_this.vmethod is not pyxBase_vmethod_wrapper:
-               return self.py_this.vmethod(a)
-     return ((Base *)self).vmethod(a)
+cdef class PyBase:
+     cdef pyxBase* c_ptr
+     def __cinit__(self):
+         self.c_ptr = new pyxBase(self)
+     def __dealloc__(self):
+         if self.c_ptr:
+             del self.c_ptr
+     cpdef int pvmethod(PyBase self, int a): # Exposed to c as int PyBase_pvmethod(PyBase *, int)
+         raise Error("Can't Call Pure Virtual Method 'pvmethod' of C++ class 'Base'")
+     cpdef int vmethod(PyBase self, int a): # Exposed to c as int PyBase_vmethod(PyBase *, int)
+         return self.c_ptr.Base.vmethod(a)
+     cpdef int method(PyBase self, int a): # Exposed to c as int PyBase_method(PyBase *, int)
+         return self.c_ptr.method(a)
 ```
 
-As for pyxBase_method_wrapper, it would work just call Base.method, of course it can be overridden in python from python, but this wouldn't affect C++ code.
+since cpdef, functions already check if their redefined by python, at c level, this will either call the python redefinition, or attempt to call the method on the base class
 
-Then if PyBase is passed to a C++ function expecting Base *, Cyhton would actually pass PyBase.thisptr, which would be a pointer to a pyxBase Object.
+self.c_ptr.Base.vmethod(a) is consider to be represented by the following C code
+
+```.cpp
+_p_self.c_ptr.Base::vmethod(a) // _p_self is the point to PyBase, with is the extension type strut
+```
+This explicitly calls the Base method not the overload
+
+Then if PyBase is passed to a C++ function expecting Base *, Cyhton would actually pass PyBase.c_ptr, which would be a pointer to a pyxBase Object.
 
 This can be auto-generated as the only dependency is the virtualness of the functions on the base C++ class.
