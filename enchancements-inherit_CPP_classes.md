@@ -74,7 +74,10 @@ cdef class PyBase:
 
 since cpdef, functions already check if their redefined by python, at c level, this will either call the python redefinition, or attempt to call the method on the base class
 
-self.c_ptr.Base.vmethod(a) is consider to be represented by the following C code
+```.pyx
+self.c_ptr.Base.vmethod(a)
+```
+is consider to be represented by the following C code
 
 ```.cpp
 _p_self.c_ptr.Base::vmethod(a) // _p_self is the point to PyBase, with is the extension type strut
