@@ -35,9 +35,9 @@ The obvious place to start is the [[source repository|https://github.com/cython/
 
 *Note*: Do not pull somebody's branch if the name starts with an underscore. See "Feature branches" section below. In general, only pull somebody's "private" branch if you really have to, always try to develop off the upstream master.
 
-[[cython|https://github.com/cython/cython|cython]] is the main development where all the major development work happens. Changes that go into this repository should never make the branch unreleasable (even if minor breakages can happen from time to time). The [[latest developer documentation|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/|latest developer documentation]] from the ``docs`` directory is available from out build server.
+[[cython|https://github.com/cython/cython|cython]] is the main development where all the major development work happens. Changes that go into this repository should never make the branch unreleasable (even if minor breakages can happen from time to time). The [[latest developer documentation|https://sage.math.washington.edu:8091/hudson/job/cython-docs/doclinks/1/|latest developer documentation]] from the ``docs`` directory is available from our build server.
 
-There are other Cython repositories om github, for example we find it useful for Google Summer of Code students to have their own repositories which periodically get merged into main when they are ready. Being a distributed revision control system, anyone is free to host a personal repository elsewhere as well.
+There are other Cython repositories on github, for example we find it useful for Google Summer of Code students to have their own repositories which periodically get merged into main when they are ready. Being a distributed revision control system, anyone is free to host a personal repository elsewhere as well.
 
 A new release typically comes every third month or so.
 
