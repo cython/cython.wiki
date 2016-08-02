@@ -35,11 +35,11 @@ Projects: [[pysvn|http://pysvn.tigris.org/|pysvn]], [[wxPython|http://www.wxpyth
 SIP
 ^^^
 
-http://www.riverbankcomputing.co.uk/sip/
+https://www.riverbankcomputing.com/software/sip/intro
 
 Similar to SWIG, but only aimed at wrapping C and C++ to Python. Unlike SWIG there is no Python wrapper. Projects moving from SWIG to SIP have shown a 40% increase in speed.
 
-Projects: [[PyQT|http://www.riverbankcomputing.co.uk/pyqt/|PyQT]], [[PyKDE|http://www.riverbankcomputing.co.uk/pykde/|PyKDE]]
+Projects: [[PyQT|https://www.riverbankcomputing.com/software/pyqt/intro|PyQT]], [[PyKDE|http://www.riverbankcomputing.co.uk/pykde/|PyKDE]]
 
 Boost.Python
 ^^^^^^^^^^^^
