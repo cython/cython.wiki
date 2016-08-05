@@ -48,6 +48,8 @@ http://www.boost.org/libs/python/doc/
 
 The bindings are fast, but the C++ files compile very slowly and it's very difficult to debug (several pages of C++ errors in templates if you make a mistake in your code).
 
+Projects: [[graph-tool|https://graph-tool.skewed.de/|graph-tool]].
+
 PyCXX
 ^^^^^
 
