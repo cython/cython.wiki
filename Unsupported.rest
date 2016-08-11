@@ -33,7 +33,7 @@ By default, Cython throws a compiler error if you use an undefined symbol, e.g.:
 
 This is because the vast majority of the time it indicates an actual error.  If you need this behavior (e.g. to get the following to work)::
 
-    globals()['variable_not_defined_anywhere] = 100
+    globals()['variable_not_defined_anywhere'] = 100
     print variable_not_defined_anywhere
 
 set the compiler option ``Cython.Compiler.Options.error_on_unknown_names`` to ``False`` when compiling your ``.pyx`` file.
