@@ -5,7 +5,7 @@ A list of the rationale for choosing Cython for SAGE is given here: http://www.s
 By hand using Python C API
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This is the straightforward way, it is well documented here: http://docs.python.org/api/api.html
+This is the straightforward way, it is well documented here: Python2: https://docs.python.org/2/c-api/ or Python3 https://docs.python.org/3/c-api/
 
 Pyrex
 ^^^^^
