@@ -68,5 +68,5 @@ It may make sense to provide some special types.
 Open issues
 ^^^^^^^^^^^
 
- * What do do with external types? Switch statement to the right dispatch based on their size (the way python object conversion is done)?
+ * What to do with external types? Switch statement to the right dispatch based on their size (the way python object conversion is done)?
  * signed/unsigned integral types?
