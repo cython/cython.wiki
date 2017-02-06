@@ -27,12 +27,12 @@ Cython is a compiler which compiles Python-like code files to C code. Still, *Cy
 
 This has two important consequences:
 
-* Speed. How much depends very much on the program involved though. Typical Python numerical programs would tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude, when typing information is added (and is so made possible as a realistic alternative).
+* Speed. How much depends very much on the program involved, though. Typical Python numerical programs would tend to gain very little as most time is spent in lower-level C that is used in a high-level fashion. However for-loop-style programs can gain many orders of magnitude when typing information is added (and is so made possible as a realistic alternative).
 
 * Easy calling into C code. One of Cython's purposes is to allow easy wrapping of C libraries. When writing code in Cython you can call into C code as easily as into Python code.
 Some Python constructs are not yet supported, though making Cython compile all Python code is a stated goal (among the more important omissions are inner functions and generator functions).
 
-Your Cython environment
+Your Cython Environment
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 Using Cython consists of these steps:
@@ -42,7 +42,7 @@ Using Cython consists of these steps:
 3. Run a C compiler to generate a compiled library
 4. Run the Python interpreter and ask it to import the module
 
-However there are several options to automate these steps:
+However, there are several options to automate these steps:
 
 1. The [[SAGE|http://sagemath.org|SAGE]] mathematics software system provides excellent support for using Cython and NumPy from an interactive command line (like IPython) or through a notebook interface (like Maple/Mathematica). See [[this documentation|http://www.sagemath.org/doc/prog/node40.html|this documentation]].
 
@@ -61,7 +61,7 @@ Installation
 
 Unless you are used to some other automatic method: [[download Cython|http://cython.org/#download|download Cython]] (0.9.8.1.1 or later), unpack it, and run the usual ``python setup.py install``. This will install a ``cython`` executable on your system. It is also possible to use Cython from the source directory without installing (simply launch ``cython.py`` in the root directory).
 
-As of this writing SAGE comes with an older release of Cython than required for this tutorial. So if using SAGE you should download the newest Cython and then execute
+As of this writing, SAGE comes with an older release of Cython than required for this tutorial. So if using SAGE you should download the newest Cython and then execute
 
 .. code-block:: bash
 
@@ -81,7 +81,7 @@ As it is always important to know what is going on, I'll describe the manual met
 
 This creates ``yourmod.c`` which is the C source for a Python extension module. A useful additional switch is ``-a`` which will generate a document (``yourmod.html``) that shows which Cython code translates to which C code line by line.
 
-Then we compile the C file. This may vary according to your system, but the C file should be built like Python was built. Python documentation for writing extensions should have some details. On Linux this often means something like
+Then we compile the C file. This may vary according to your system, but the C file should be built like Python was built. Python documentation for writing extensions should have some details. On Linux, this often means something like
 
 .. code-block:: bash
 
@@ -91,10 +91,10 @@ Then we compile the C file. This may vary according to your system, but the C fi
 
 This creates ``yourmod.so`` in the same directory, which is importable by Python by using a normal ``import yourmod`` statement.
 
-The first Cython program
+The First Cython Program
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better!, let it serve for demonstration purposes). It is both valid Python and valid Cython code. I'll refer to it as both ``convolve_py.py`` for the Python version and ``convolve1.pyx`` for the Cython version -- Cython uses ".pyx" as its file suffix.
+The code below does 2D discrete convolution of an image with a filter (and I'm sure you can do better! let it serve for demonstration purposes). It is both valid Python and valid Cython code. I'll refer to it as both ``convolve_py.py`` for the Python version and ``convolve1.pyx`` for the Cython version -- Cython uses ".pyx" as its file suffix.
 
 .. code-block:: python
 
@@ -175,7 +175,7 @@ There's not such a huge difference yet; because the C code still does exactly wh
 Adding types
 ^^^^^^^^^^^^
 
-To add types we use custom Cython syntax, so we are now breaking Python source compatability. Here's convolve2.pyx. **Read the comments!**
+To add types we use custom Cython syntax, so we are now breaking Python source compatibility. Here's convolve2.pyx. **Read the comments!**
 
 .. code-block:: python
 
@@ -315,7 +315,7 @@ Usage:
 
 Note the importance of this change.
 
-**Gotcha:** This efficient indexing only affects certain index operations, namely those with exactly ``ndim`` number of typed integer indices. So if ``v`` for instance isn't typed, then the lookup ``f[v, w]`` isn't optimized. On the other hand this means that you can continue using Python objects for sophisticated dynamic slicing etc. just as when the array is not typed.
+**Gotcha:** This efficient indexing only affects certain index operations, namely those with exactly ``ndim`` number of typed integer indices. So if ``v`` for instance isn't typed, then the lookup ``f[v, w]`` isn't optimized. On the other hand, this means that you can continue using Python objects for sophisticated dynamic slicing etc. just as when the array is not typed.
 
 Tuning indexing further
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -364,7 +364,7 @@ Negative indices are dealt with by ensuring Cython that the indices will be posi
                 h[x, y] = value
         ...
 
-(In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necesarry; feedback on this is welcome.)
+(In the next Cython release we will likely add a compiler directive or argument to the ``np.ndarray[]``-type specifier to disable negative indexing so that casting so much isn't necessary; feedback on this is welcome.)
 
 The function call overhead now starts to play a role, so we compare the latter two examples with larger N:
 
@@ -393,7 +393,7 @@ The actual rules are a bit more complicated but the main message is clear: Do no
 Passing None (or not) into a function
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-By default, when you declare type in the function signature, Cython will raise an exception if the function is called with another type passed in. However, It will also except None, so that there is a way to signify "no value". However, if that None is not handled properly and used in an indexing operation, you can get a segfault or bus error or other hard crash. If you want your function not to be able to accept None, you can use the "not None" declaration, as so:
+By default, when you declare a type in the function signature, Cython will raise an exception if the function is called with another type passed in. However, It will also except None, so that there is a way to signify "no value". However, if that None is not handled properly and used in an indexing operation, you can get a segfault or bus error or other hard crash. If you want your function not to be able to accept None, you can use the "not None" declaration, as so:
 
 .. code-block:: python
 
@@ -403,7 +403,7 @@ By default, when you declare type in the function signature, Cython will raise a
                        np.ndarray[DTYPE_t, ndim=2] g not None):
     ...
 
-In this case the function will raise an exception immediately if the argument is None.
+In this case, the function will raise an exception immediately if the argument is None.
 It's probably a good practice to always use "not None" unless you write code that explicitly checks for None.
 
 More generic code
@@ -417,16 +417,16 @@ It would be possible to do
 
 i.e. use ``object`` rather than ``np.ndarray``. Under Python 3.0 this can allow your algorithm to work with any libraries supporting the buffer interface; and support for e.g. the Python Imaging Library may easily be added if someone is interested also under Python 2.x.
 
-There is some speed penalty to this though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided mode and not in indirect mode).
+There is some speed penalty to this, though (as one makes more assumptions compile-time if the type is set to ``np.ndarray``, specifically it is assumed that the data is stored in pure strided mode and not in indirect mode).
 
 [[ More information|enhancements/buffer| More information]]
 
 Using the Numpy C API
 ^^^^^^^^^^^^^^^^^^^^^
 
-If you're not writing a highly specialized function, you may want to write very general functions that work a lot like UFuncs. There are at least three generality features that numpy provides: handling of arbitrary dimensional arrays, array broadcasting and array type casting. The simplest way to take advantage of these features is to use the [[Numpy C-API|http://docs.scipy.org/doc/numpy/reference/c-api.html|Numpy C-API]].
+If you're not writing a highly specialized function, you may want to write very general functions that work a lot like UFuncs. There are at least three generality features that numpy provides: handling of arbitrary dimensional arrays, array broadcasting, and array type casting. The simplest way to take advantage of these features is to use the [[Numpy C-API|http://docs.scipy.org/doc/numpy/reference/c-api.html|Numpy C-API]].
 
-C-API initalization
+C-API Initialization
 ^^^^^^^^^^^^^^^^^^^
 
 To access the C-API you must cimport numpy and call import_array. If you also wish to use Python numpy functions, you must import that separately.
@@ -552,7 +552,7 @@ Keep in mind that the Numpy C API has a strange convention where most entry poin
 The future
 ^^^^^^^^^^
 
-These are some points to consider for further development. All points listed here has gone through a lot of thinking and planning already; still they may or may not happen depending on available developer time and resources for Cython.
+These are some points to consider for further development. All points listed here has gone through a lot of thinking and planning already; still, they may or may not happen depending on available developer time and resources for Cython.
 
 1. Support for efficient access to structs/records stored in arrays; currently only primitive types are allowed (but see http://trac.cython.org/cython_trac/ticket/56).
 2. Support for efficient access to complex floating point types in arrays. The main obstacle here is getting support for efficient complex datatypes in Cython.
