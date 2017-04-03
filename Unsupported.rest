@@ -76,6 +76,15 @@ inspect support
 
 While it is quite possible to emulate the interface of functions in Cython's own function type, and recent Cython releases have seen several improvements here, the "inspect" module does not consider a Cython implemented function a "function", because it tests the object type explicitly instead of comparing an abstract interface or an abstract base class. This has a negative impact on code that uses inspect to inspect function objects.
 
+__doc__ attribute
+^^^^^^^^^^^^^^^
+
+Accessing or changing the ``__doc__`` attribute in a class does not work. For example, in plain Python, the following would set ``C.d`` to the string ``docstring``. Cython on the other hand does not recognize ``__doc__`` as being special::
+
+    class C(object):
+        """docstring"""
+        d = __doc__
+
 Probably won't fix
 ^^^^^^^^^^^^^^^^^^
 
