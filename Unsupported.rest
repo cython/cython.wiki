@@ -79,7 +79,7 @@ While it is quite possible to emulate the interface of functions in Cython's own
 __doc__ attribute
 ^^^^^^^^^^^^^^^
 
-Accessing or changing the ``__doc__`` attribute in a class does not work. For example, in plain Python, the following would set ``C.d`` to the string ``docstring``. Cython on the other hand does not recognize ``__doc__`` as being special::
+Accessing the ``__doc__`` attribute in a class does not work. For example, in plain Python, the following would set ``C.d`` to the string ``docstring``. Cython on the other hand does not recognize ``__doc__`` as being special::
 
     class C(object):
         """docstring"""
