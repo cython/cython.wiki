@@ -50,14 +50,14 @@ This alternative proposes replacing cdef typing with the builtin Python type syn
 This is the preferred alternative.
 
 ```python
-from ctypes import c_char
+from ctypes import c_char, POINTER
 
 # Before
 def feeder(c_string):
     cdef char* c_string = NULL
 
 # After
-def feeder(c_string: c_char) -> None:
+def feeder(c_string: POINTER(c_char)) -> None:
     pass
 ```
 
