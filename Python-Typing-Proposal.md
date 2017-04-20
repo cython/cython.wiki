@@ -69,6 +69,28 @@ def feeder(c_string: POINTER(c_char)) -> None:
 
 This should have complete coverage of C types and is available at runtime on every system, but quite verbose and different than C.
 
+# Runtime implication
+
+While the use of annotations has been scoped to typing hints, PEP 3107 states that type annotations have no effect beyond being evaluated and available for inspection (except for local variable annotations which must be syntactically correct but are not evaluated).  As a matter of policy, running an unmodified `.py` file should behave exactly the same whether or not it is compiled with Cython (with the exception of imports from the special `cython` module).  However, if we interpret the code
+
+```
+def feeder(arg : MyCdefType):
+   return arg
+```
+
+the same as 
+
+```
+def feeder(MyCdefType arg):
+   return arg
+```
+
+then a `TypeError` will be raised iff it is run in compiled mode. 
+
+Furthermore, there is a question of what to do if the annotation cannot be interpreted by Cython as a type.  Letting that be an error means not all valid Python files are valid Cython; on the other hand silently ignoring it would likely be unexpected (or incorrect) behavior. Some types like `List[str]` can only be partially enforced at the Cython layer as well (for now?). This also illustrates that for complex, nested types it may be hard to figure out where enforcement is happening.
+
+One option is to control/allow these discrepancies with directives.
+
 # Static vs Runtime-dependent declarations
 
 The typing annotation syntax allows arbitrary valid Python expressions to occur on the right hand side. This can be quite powerful, but may require executing arbitrary code to interpret the types.  For example, it'd be good to support
