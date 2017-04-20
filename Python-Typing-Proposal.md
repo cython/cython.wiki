@@ -65,6 +65,6 @@ def feeder(c_string: POINTER(c_char)) -> None:
 
 All `cdef` and `cpdef` functions would be replaced with a `@cdef` and `@cpdef` decorator, respectively. This
 comes from Python's use of the `@staticmethod` decorator, which actually modifies the variables that methods 
-receive.
+receive.  See http://cython.readthedocs.io/en/latest/src/tutorial/pure.html#extension-types-and-cdef-functions
 
 
