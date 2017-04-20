@@ -1,14 +1,14 @@
 # Introduction
 
-Cython is a powerful addon to Python. However, one major disadvantage of Cython is that it duplicates the functions 
-of existing Python syntax, rendering some Cython modules less reusable than they otherwise could be. This proposal
-aims to enable use of existing Python syntax to write Cython modules, enabling greater re-usability and simplicity
+Cython is a powerful addon to Python. However, one major disadvantage of Cython is that it is a superset of existing Python syntax, rendering some Cython modules less reusable than they otherwise could be.  A first attempt to address this was done with Cython's [Pure Mode](http://cython.readthedocs.io/en/latest/src/tutorial/pure.html).  Since then, Python has gained syntax and conventions for type annotations ([PEP 484](https://www.python.org/dev/peps/pep-0484/), [PEP 526](https://www.python.org/dev/peps/pep-0526/)).
+This proposal
+aims to enable use of this Python syntax to write Cython modules, enabling greater re-usability and simplicity
 of code.
 
 # Background
 
 Python contains the builtin types module, which allows typing variables. In addition, Python contains the ctypes
-module which already defines all C types.
+module which already defines many C types.
 
 # Variable declarations
 
