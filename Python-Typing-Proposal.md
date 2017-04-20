@@ -68,3 +68,18 @@ def feeder(c_string: POINTER(c_char)) -> None:
 ```
 
 This should have complete coverage of C types and is available at runtime on every system, but quite verbose and different than C.
+
+# Static vs Runtime-dependent declarations
+
+The typing annotation syntax allows arbitrary valid Python expressions to occur on the right hand side. This can be quite powerful, but may require executing arbitrary code to interpret the types.  For example, it'd be good to support
+
+```
+from ctypes import c_char, POINTER
+char_ptr = POINTER(c_char)
+
+def feeder(c_string: char_ptr) -> None:
+    pass
+```
+
+but clearly there's a limit to how much we can do here (especially as the compile time environment might not be the same as the runtime environment).  Note that any tool seeking to use these annotations for static type analysis suffers from these same issues.
+
