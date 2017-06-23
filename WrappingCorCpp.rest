@@ -19,7 +19,7 @@ Cython
 
 http://cython.org/
 
-The same as Pyrex, but some new nice features added, see DifferencesFromPyrex for details.
+The same as Pyrex, but some new nice features added, see [[DifferencesFromPyrex]] for details here, and [[WrappingCPlusPlus]] for worked examples.
 
 Projects: [[SAGE|http://www.sagemath.org/|SAGE]]
 
