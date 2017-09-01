@@ -191,15 +191,15 @@ You can express assertions using a simple ``XPath``-like language called ``TreeP
 
 As known from ``XPath``, you can use
 
-||!NodeName||for a Node of type '!NodeName'||
-||*||for a Node of any type||
-||@name||for an attribute value||
-||//||to descend into a subtree||
-||/||to access a direct child||
-||.||to refer to the current node||
-||[ ... ]||to evaluate a predicate (which itself is a ``TreePath`` expression) at the current node||
-||[@name = value]||to compare an attribute value (integer values, "string", 'string' and boolean True/False are supported)||
-||[... and ...]||to connect two predicates with a boolean 'and'||
+- ``NodeName`` for a Node of type ``NodeName``
+- ``*`` for a Node of any type
+- ``@name`` for an attribute value
+- ``//`` to descend into a subtree
+- ``/`` to access a direct child
+- ``.`` to refer to the current node
+- ``[ ... ]`` to evaluate a predicate (which itself is a ``TreePath`` expression) at the current node
+- ``[@name = value]`` to compare an attribute value (integer values, "string", 'string' and boolean True/False are supported)
+- ``[... and ...]`` to connect two predicates with a boolean 'and'
 
 The [[test suite|https://github.com/cython/cython/blob/master/Cython/Compiler/Tests/TestTreePath.py|test suite]] contains some examples of accepted path expressions.
 
