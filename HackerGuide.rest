@@ -254,7 +254,7 @@ Some example steps to do this:
    * <ctl-a>:<up-arrow><ENTER>
    * or typing: <ctl-a>:<ctl-p><ENTER>
 
-Buildbot
-^^^^^^^^
+Travis CI
+^^^^^^^^^
 
-The Cython buildbot can be found at https://sage.math.washington.edu:8091/hudson/ .
+The Cython build status page on Travis-CI can be found at https://travis-ci.org/cython/cython.
