@@ -32,4 +32,5 @@ Projects using Cython
  * [[ODE|http://sourceforge.net/projects/opende/|ODE]] Python bindings for Open Dynamics Engine
  * [[pytaglib|https://pypi.python.org/pypi/pytaglib|pytaglib]] Python bindings for taglib (audio metadata library)
  * [[spaCy|http://spacy.io]] High-performance natural language processing library
- * others...
+ * [[Raysect|http://raysect.org]] Scientific Raytracing Framework
+ * [[Cherab|https://github.com/cherab]] Spectroscopy Modelling Framework
