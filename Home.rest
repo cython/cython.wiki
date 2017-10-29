@@ -20,8 +20,8 @@ Quick Links
  * [[ Release History|ReleaseHistory| Release History]] and older versions.
  * [[Documentation|http://docs.cython.org/|Documentation]]
  * [[Example|examples/mandelbrot|Example]] (Mandelbrot fractal)
- * [[Bug and Feature Tracker|http://trac.cython.org/cython_trac/|Bug and Feature Tracker]]
- * [[Mercurial Repository|http://hg.cython.org/|Mercurial Repository]] (and [[Change Log|http://hg.cython.org/cython|Change Log]])
+ * [[Bug and Feature Tracker|https://github.com/cython/cython/issues|Bug and Feature Tracker]]
+ * [[Git Repository|https://github.com/cython/cython|Git Repository]] (and [[Change Log|https://github.com/cython/cython/blob/master/CHANGES.rst|Change Log]])
  * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
  * [[Unsupported Python features|https://github.com/cython/cython/blob/master/docs/src/userguide/limitations.rst|Unsupported Python features]] (aka TODO list)
  * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
