@@ -1,3 +1,4 @@
+**Note**: this is an outdated proposal, not documentation.
 
 prange
 ^^^^^^
