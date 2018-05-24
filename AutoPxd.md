@@ -8,6 +8,8 @@ https://github.com/xdress/xdress
 
 ### cython-codegen
 
+#### Note: This tool isn't maintained anymore.
+
 This is a tool called *cython-codegen* or *xml2cython.py* written by David Cournapeau - download it with git (a version control tool, apt-get install git):
 
 git clone http://github.com/cournape/cython-codegen
