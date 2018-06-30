@@ -1,3 +1,7 @@
+This page a bit outdated. To see all the declarations, you can 
+see `the Include directory <https://github.com/cython/cython/tree/master/Cython/Includes>`_ in 
+the Cython repository.
+
 
 CEP 106 - Package pxds for common libraries with Cython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
