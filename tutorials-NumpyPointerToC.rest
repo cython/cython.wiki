@@ -1,12 +1,7 @@
-##master-page:HelpTemplate
-##master-date:Unknown-Date
-#format wiki
-#language en
-
 Passing a numpy pointer to C/C++
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A more up-to-date tutorial can be found `in the Cython documentation 
+**A more up-to-date tutorial can be found** `in the Cython documentation 
 <http://docs.cython.org/en/latest/src/userguide/memoryviews.html#pass-data-from-a-c-function-via-pointer>`_.
 
 One of the strengths of numpy arrays is that they are essentially wrappers around a regular C pointer (C array). This means that you can easily use Cython code to pass the data from a numpy array into C or C++ code, and manipulate it there, without any data copying.
