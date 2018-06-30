@@ -58,9 +58,8 @@ Tips and Tricks
  * [[List Subclass Example|ListExample|List Subclass Example]] Adding mathematical operations to subclassed built-in list.
  * Working with Numpy
 
-    * [[Tutorial for NumPy users|http://docs.cython.org/src/tutorial/numpy.html|Tutorial for NumPy users]]
-    * [[Accessing a Numpy pointer for passing to C|tutorials-NumpyPointerToC]]
-    * [[ Helpful notes for accessing numpy arrays from C|WrappingNumpy| Helpful notes for accessing numpy arrays from C]]
+    * [[Tutorial for NumPy users|http://docs.cython.org/en/latest/src/userguide/numpy_tutorial.html|Tutorial for NumPy users]]
+    * [[Accessing a Numpy pointer for passing to C|http://docs.cython.org/en/latest/src/userguide/memoryviews.html#pass-data-from-a-c-function-via-pointer]]
 
 People
 ^^^^^^
