@@ -1,4 +1,4 @@
-<<TableOfContents(3)>>
+A `similar page<http://cython.readthedocs.io/en/latest/src/userguide/pyrex_differences.html>`_ is present in the documentation and is probably more up to date.
 
 Differences between Cython and Pyrex
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
