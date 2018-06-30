@@ -1,4 +1,4 @@
-**Obsolete**: a much easier way of going about this is at http://docs.cython.org/src/tutorial/numpy.html.
+**Obsolete**: a much easier way of going about this is at http://docs.cython.org/en/latest/src/userguide/numpy_tutorial.html.
 
 Let's show it on an example, that takes Python numpy array of floats, converts it to C double array, sums the elements and modifies it in place and returns everything back to Python.
 
