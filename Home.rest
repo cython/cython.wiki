@@ -44,14 +44,14 @@ Tips and Tricks
 ---------------
 
  * [[Getting started|http://docs.cython.org/src/quickstart/index.html|Getting started]]
- * [[ Using early binding techniques to improve speed|EarlyBindingForSpeed| Using early binding techniques to improve speed]]
+ * [[ Using early binding techniques to improve speed|http://docs.cython.org/en/latest/src/userguide/early_binding_for_speed.html| Using early binding techniques to improve speed]]
  * [[ Writing Cython programs in pure Python|http://docs.cython.org/src/tutorial/pure.html| Writing Cython programs in pure Python]]
- * [[ Helpful notes for wrapping C++ APIs|WrappingCPlusPlus| Helpful notes for wrapping C++ APIs]]
+ * [[ Helpful notes for wrapping C++ APIs|http://docs.cython.org/en/latest/src/userguide/wrapping_CPlusPlus.html| Helpful notes for wrapping C++ APIs]]
  * [[ Discussion of all the options how to wrap C/C++ code to Python|WrappingCorCpp| Discussion of all the options how to wrap C/C++ code to Python]]
  * [[WritingFastPyrexCode|http://www.sagemath.org:9001/WritingFastPyrexCode|WritingFastPyrexCode]]
  * [[ Successful creation of a hierarchy of modules in a package|PackageHierarchy| Successful creation of a hierarchy of modules in a package]]
- * [[ One method for source-level debugging|DebuggingTechniques| One method for source-level debugging]]
- * [[ Dynamic Memory Allocation (malloc, realloc, free)| https://github.com/cython/cython/blob/master/docs/src/tutorial/memory_allocation.rst| Dynamic Memory Allocation (malloc, realloc, free)]]
+ * [[ One method for source-level debugging|http://docs.cython.org/en/latest/src/userguide/debugging.html| One method for source-level debugging]]
+ * [[ Dynamic Memory Allocation (malloc, realloc, free)|http://docs.cython.org/en/latest/src/tutorial/memory_allocation.html| Dynamic Memory Allocation (malloc, realloc, free)]]
  * [[Profiling]]
  * [[ Building a Windows Installer|BuildingWindowsInstaller| Building a Windows Installer]]
  * [[Embedding Python|EmbeddingCython|Embedding Python]] to create standalone Cython programs.
