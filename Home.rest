@@ -22,8 +22,8 @@ Quick Links
  * [[Example|examples/mandelbrot|Example]] (Mandelbrot fractal)
  * [[Bug and Feature Tracker|https://github.com/cython/cython/issues|Bug and Feature Tracker]]
  * [[Git Repository|https://github.com/cython/cython|Git Repository]] (and [[Change Log|https://github.com/cython/cython/blob/master/CHANGES.rst|Change Log]])
- * [[ Differences between Cython and Pyrex|DifferencesFromPyrex| Differences between Cython and Pyrex]]
- * [[Unsupported Python features|https://github.com/cython/cython/blob/master/docs/src/userguide/limitations.rst|Unsupported Python features]] (aka TODO list)
+ * [[ Differences between Cython and Pyrex|https://cython.readthedocs.io/en/latest/src/userguide/pyrex_differences.html| Differences between Cython and Pyrex]]
+ * [[Unsupported Python features|https://cython.readthedocs.io/en/latest/src/userguide/limitations.html|Unsupported Python features]] (aka TODO list)
  * [[ Hacker-Guide: How to work on the Cython compiler itself|HackerGuide| Hacker-Guide: How to work on the Cython compiler itself]]
  * [[ Enhancement proposals|enhancements| Enhancement proposals]] (CEPs)
  * [[ Projects using Cython|projects| Projects using Cython]]
