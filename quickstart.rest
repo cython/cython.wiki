@@ -1,3 +1,7 @@
+**For a recent and complete tutorial, 
+see** `the basic tutorial <http://cython.readthedocs.io/en/latest/src/tutorial/cython_tutorial.html>`_ 
+**in the documentation.**
+
 The easiest way to get started with Cython is to write your code in Python and then compile it with Cython. It also helps to look at examples, which are numerous (for example, over 100,000 lines in the [http://hg.sagemath.org/sage-main/file/59538ebc8f3b/sage/ Sage source code])
 
 Most Python code will compile, though there are currently a few [:Unsupported: exceptions] to watch out for.
