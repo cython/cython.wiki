@@ -66,7 +66,7 @@ Can Cython generate C code for classes?
 How do I pickle cdef classes?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: You have to implement the [[pickle protocol|http://docs.python.org/library/pickle.html#pickling-and-unpickling-extension-types|pickle protocol]]. Automatic pickle support (at least for attributes with Python compatible types) is still [[pending|https://github.com/cython/cython/wiki/enhancements-pickling|pending]].
+**Answer**: See [[the documentation|https://cython.readthedocs.io/en/latest/src/userguide/extension_types.html?highlight=pickle#controlling-pickling|the documentation]].
 
 ----------
 
