@@ -347,7 +347,7 @@ Also note that Cython 0.14 and later will consider large integer literals (>32 b
 How can I interface numpy arrays using Cython?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Answer**: Follow the example: http://wiki.cython.org/WrappingNumpy
+**Answer**: Follow the example: https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html
 
 ----------
 
