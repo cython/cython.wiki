@@ -34,3 +34,4 @@ Projects using Cython
  * [[spaCy|http://spacy.io]] High-performance natural language processing library
  * [[Raysect|http://raysect.org]] Scientific Raytracing Framework
  * [[Cherab|https://github.com/cherab]] Spectroscopy Modelling Framework
+ * [[Spyder|https://www.spyder-ide.org/]] The Scientific Python Development Environment (itself pure Python, but consoles offer full Cython support for running user code)
