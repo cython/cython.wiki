@@ -116,7 +116,7 @@ However, I couldn't get it to build under distutils. It took a bit of time sifti
             if os.path.isfile(path) and path.endswith(".pyx"):
                 files.append(path.replace(os.path.sep, ".")[:-4])
             elif os.path.isdir(path):
-                scandir(path, files) # I'm sorry, isn't a return supposed to be here? why call scandir() if not?
+                scandir(path, files) # NOTE. Possible missing return?
         return files
     
     
