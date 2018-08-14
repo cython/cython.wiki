@@ -910,7 +910,7 @@ How do I raise an exception in Cython code that will be visible to ancestor (in 
 
 If your cdef or cpdef function or method does not declare a return type (as is normal in CPython code), then you get exceptions without any extra effort.
 
-If your cdef or cpdef function or method declares a C-style return type, then look [[here|http://docs.cython.org/src/reference/language_basics.html#error-and-exception-handling|here]].
+If your cdef or cpdef function or method declares a C-style return type, then look [[here|http://docs.cython.org/src/reference/language_basics.html#error-and-exception-handling]].
 
 ----------
 
@@ -1006,7 +1006,7 @@ In short, one big module is clumsy to handle but allows broader optimisations by
 
 The compile time might actually decrease for multiple modules since the build can be parallelised. The "build_ext" command in distutils has a "-j" option since Py3.5. Also, smaller modules are usually faster to compile by the C compiler, because some optimisations may involve non-linear overhead.
 
-The distribution size, and the size per module, will probably increase when splitting a module because there are some things that Cython has to copy into each module. There is a [feature request](https://github.com/cython/cython/issues/2356) that would mitigate this.
+The distribution size, and the size per module, will probably increase when splitting a module because there are some things that Cython has to copy into each module. There is a [[feature request|https://github.com/cython/cython/issues/2356]] that would mitigate this.
 
 C calls between modules are slightly slower than C calls inside of a module, simply because the C compiler cannot optimise and/or inline them. You will have to use shared .pxd declarations for them, which will then call through a function pointer. If modules use a functional split, however, this should not hurt too much. It might still be a good idea to create a shared .pxd file (or .pxi) with inline functions for performance critical code that is used in multiple modules.
 
