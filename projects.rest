@@ -35,3 +35,4 @@ Projects using Cython
  * [[Raysect|http://raysect.org]] Scientific Raytracing Framework
  * [[Cherab|https://github.com/cherab]] Spectroscopy Modelling Framework
  * [[Spyder|https://www.spyder-ide.org/]] The Scientific Python Development Environment (itself pure Python, but consoles offer full Cython support for running user code)
+ * [[Falcon|https://falconframework.org/]] A bare-metal Python web API framework for building very fast app backends and microservices.
