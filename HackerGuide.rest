@@ -122,7 +122,7 @@ There are three different kinds of tests:
 
 These are distinguished by a ``mode`` tag comment at the top of the file, which defaults to run if not given.
 
-A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. Error tests additionally contain an error description, as in this example:
+A test consists of a .pyx file that Cython compiles, possibly accompanied by a couple of .pxd or header files in the same directory. More complicated cases use a .srctree file which is broken by the test runner into a set of files, and the commands at the top are run as the test. Error tests additionally contain an error description, as in this example:
 
 ::
 
