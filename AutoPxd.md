@@ -57,3 +57,4 @@ http://github.com/uweschmitt/autowrap
 Automatically generate pxd from C headers. It uses [pycparser](https://github.com/eliben/pycparser) to parse the definitions, so the only requirement beyond python dependencies is a C preprocessor on PATH.
 
 https://github.com/tarruda/python-autopxd 
+https://github.com/gabrieldemarmiesse/python-autopxd2 (A friendly fork of python-autopxd, with Python 3.6 support)
