@@ -3,7 +3,7 @@ Enhancement proposal: Support for parse tree transforms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
  * Author: DagSverreSeljebotn
- * Status: Visitor pattern was implemented in `Visitor.py <https://github.com/cython/cython/blob/master/Cython/Compiler/Visitor.py>`_
+ * Status: Visitor pattern was implemented in `Visitor.py <https://github.com/cython/cython/blob/master/Cython/Compiler/Visitor.py>`_ with most transforms in `ParseTreeTransforms.py <https://github.com/cython/cython/blob/master/Cython/Compiler/ParseTreeTransforms.py>`_
 
 Description
 ^^^^^^^^^^^
