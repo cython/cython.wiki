@@ -123,7 +123,7 @@ That is often important when it comes to execution order or semantic dependencie
 As mentioned before, the analysis of declarations and expressions do not follow the visitor pattern (at least inside of the main module code, classes and functions).
 They have their own traversal and tree modification mechanism, by explicitly calling the respective methods of their child nodes.
 This is done because they need a lot of control over a) the order in which child nodes are processed and b) the way in which their children are analysed, modified and replaced.
-The most evolved decisions in Cython are taking during expression/types analysis.
+The most complex decisions in Cython are taking during expression/types analysis.
 Thus, the ``.analyse_expressions()`` call chain (or its slightly simpler fallback ``.analyse_types()``) has a transform-like mechanism that returns the modified node, so that the caller can further process it and/or replace its original child with it.
 
 When adding a new child to a tree node, all three places need to be modified: the ``child_attrs`` list, the ``.analyse_declarations()`` method, and the ``.analyse_expressions()`` or ``.analyse_types()`` method of the parent node, so that the new child is correctly traversed and processed by all tree analysis and modification phases.
