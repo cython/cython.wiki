@@ -18,7 +18,7 @@ Then you are at the right place! These errors simply mean that you lack a C comp
 
 Below we describe the two currently available ways to install the platform compiler on Windows and set it up so that you can compile C extension for Python on Windows.
 
-Furthermore, "[a desperate physics student](https://stackoverflow.com/users/9994397/pdzx)" reports on stackoverflow how to install Cython with 64 bit Anaconda on 64 bit Windows 10:
+Furthermore, "[a desperate physics student](https://stackoverflow.com/users/9994397/pdzx)" reports on stackoverflow how to install Cython with 64 bit Anaconda on 64 bit Windows 10, however he uses MinGW-w64, which is recommended not to use (see ** footnotes at the end of this wiki):
 [https://stackoverflow.com/questions/52864588/how-to-install-cython-an-anaconda-64-bits-with-windows-10](https://stackoverflow.com/questions/52864588/how-to-install-cython-an-anaconda-64-bits-with-windows-10)
 
 Using Microsoft Visual C++ Compiler for Python (only for Python 2.7.x)
