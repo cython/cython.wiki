@@ -770,24 +770,24 @@ Why does a function with cdef'd parameters accept None?
 
 You have three choices for how to handle ``None`` in your code:
 
- 1. If you want to consider ``None`` invalid input, then you need to write code that checks for it, and raised an appropriate exception.
+1. If you want to consider ``None`` invalid input, then you need to write code that checks for it, and raised an appropriate exception.
 
- 2. If you want Cython to raise an exception if ``None`` is passed in for an extension type parameter, you can use the ``not None`` declaration:
+2. If you want Cython to raise an exception if ``None`` is passed in for an extension type parameter, you can use the ``not None`` declaration:
 
-::
+   ::
 
-    def foo(MyClass val not None): <...>
+       def foo(MyClass val not None): <...>
 
-which is a short-hand for
+   which is a short-hand for
 
-::
+   ::
 
-    def foo(MyClass val):
-         if val is None: raise <...>
-         <...>
+       def foo(MyClass val):
+           if val is None: raise <...>
+           <...>
 
- 3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
-will slow things down, as it is adding a check on every access, rather that once on function call.
+3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
+   will slow things down, as it is adding a check on every access, rather that once on function call.
 
 ----------
 
