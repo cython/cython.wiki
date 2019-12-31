@@ -1,5 +1,5 @@
 Compiling C extension modules on Windows
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 This page describes how to compile a Cython extension (works for CPython extensions also) for Windows.
 
 If you encounter one of the following errors:
@@ -22,7 +22,7 @@ Furthermore, "[a desperate physics student](https://stackoverflow.com/users/9994
 [https://stackoverflow.com/questions/52864588/how-to-install-cython-an-anaconda-64-bits-with-windows-10](https://stackoverflow.com/questions/52864588/how-to-install-cython-an-anaconda-64-bits-with-windows-10)
 
 Using Microsoft Visual C++ Compiler for Python (only for Python 2.7.x)
-""""""""""""""""""""""
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 NOTE: the following works only for Python 2.7 and 3.2, for Python 3.3 and 3.4 you should try the older method with the SDK.
 
@@ -145,7 +145,7 @@ Note3: to compile your Cython scripts, you need to either use pyximport, or make
 You can also try distcontrib <http://distcontrib.readthedocs.org/en/latest/> which seems to generate setup.py compatible with Cython.
 
 Using Windows SDK C/C++ compiler (works for all Python versions)
-""""""""""""""""""""""
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 The standard way to compile C extensions for CPython (including Cython extensions) is to install the compiler that was used to compile the CPython interpreter. CPython is always compiled using Visual Studio.
 
