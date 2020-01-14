@@ -36,3 +36,4 @@ Projects using Cython
  * [[Cherab|https://github.com/cherab]] Spectroscopy Modelling Framework
  * [[Spyder|https://www.spyder-ide.org/]] The Scientific Python Development Environment (itself pure Python, but consoles offer full Cython support for running user code)
  * [[Falcon|https://falconframework.org/]] A bare-metal Python web API framework for building very fast app backends and microservices.
+ * [[daal4py|https://github.com/IntelPython/daal4py/]] A convenient Python API to Intel(R) (oneAPI) Data Analytics Library (DAAL)
