@@ -12,10 +12,11 @@ Projects using Cython
  * [[GIPSY|http://www.astro.rug.nl/~gipsy|GIPSY]] Interactive package for the processing and display of astronomical data
  * [[Tuke|https://github.com/petertodd/tuke]] an electrical design automation library
  * [[WorldMill|https://github.com/sgillies/worldmill|WorldMill]] (now [[Fiona|https://github.com/Toblerity/Fiona|Fiona]]) GIS geospatial feature interface
- * [[mpi4py|http://mpi4py.googlecode.com/|mpi4py]] MPI for Python
- * [[petsc4py|http://petsc4py.googlecode.com/|petsc4py]] PETSc for Python
- * [[slepc4py|http://slepc4py.googlecode.com/|slepc4py]] SLEPc for Python
- * [[tao4py|http://tao4py.googlecode.com/|tao4py]] TAO for Python
+ * [[daal4py|https://intelpython.github.io/daal4py/|mpi4py]] Fast, Scalable and Easy Machine Learning
+ * [[mpi4py|https://github.com/mpi4py/mpi4py|mpi4py]] MPI for Python
+ * [[petsc4py|https://readthedocs.org/projects/petsc4py/|petsc4py]] PETSc for Python
+ * [[slepc4py|https://readthedocs.org/projects/slepc4py/|slepc4py]] SLEPc for Python
+ * [[tao4py|https://bitbucket.org/dalcinl/tao4py/src/default/|tao4py]] TAO for Python
  * [[Crux|http://www.canonware.com/Crux/|Crux]] Software toolkit for molecular phylogenetic inference
  * [[Kapteyn Package|http://www.astro.rug.nl/software/kapteyn/|Kapteyn Package]] Tools for astronomy (WCS, map plotting, and more)
  * [[Python::OpenCL|http://python-opencl.next-touch.com|Python::OpenCL]] A Pythonic wrapper for OpenCL.
@@ -36,4 +37,3 @@ Projects using Cython
  * [[Cherab|https://github.com/cherab]] Spectroscopy Modelling Framework
  * [[Spyder|https://www.spyder-ide.org/]] The Scientific Python Development Environment (itself pure Python, but consoles offer full Cython support for running user code)
  * [[Falcon|https://falconframework.org/]] A bare-metal Python web API framework for building very fast app backends and microservices.
- * [[daal4py|https://intelpython.github.io/daal4py/]] Fast, Scalable and Easy Machine Learning
