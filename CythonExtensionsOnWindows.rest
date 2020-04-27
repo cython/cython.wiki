@@ -3,8 +3,8 @@ Compiling C extension modules on Windows
 This page describes how to compile a Cython extension (works for CPython extensions also) for Windows.
 
 If you encounter one of the following errors:
-```
-C:\your\project>python setup.py build_ext --inplace --compiler=msvc
+```console
+C:\your\project> python setup.py build_ext --inplace --compiler=msvc
 running build_ext
 building 'helloworld' extension
 error: Unable to find vcvarsall.bat
