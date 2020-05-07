@@ -14,7 +14,7 @@ This should just work.
 Introduction
 ^^^^^^^^^^^^
 
-This page is based on my own experiences writing the [[DVEdit|http://www.freenet.org.nz/dvedit|DVEdit]] video editing framework, and discusses some of the practicalities of laying out a hierarchy of extension modules in a Cython project, where such modules are ``cimport``ing stuff from other modules.
+This page is based on my own experiences writing the [[DVEdit|https://web.archive.org/web/20080920014911/http://www.freenet.org.nz/dvedit|DVEdit]] video editing framework, and discusses some of the practicalities of laying out a hierarchy of extension modules in a Cython project, where such modules are ``cimport``ing stuff from other modules.
 
 It initially took me many hours to get it right, by reading docs, and trial and error. Hopefully this page will make it easier for you.
 
