@@ -128,6 +128,15 @@ Thus, the ``.analyse_expressions()`` call chain (or its slightly simpler fallbac
 
 When adding a new child to a tree node, all three places need to be modified: the ``child_attrs`` list, the ``.analyse_declarations()`` method, and the ``.analyse_expressions()`` or ``.analyse_types()`` method of the parent node, so that the new child is correctly traversed and processed by all tree analysis and modification phases.
 
+Naming conventions
+------------------
+* Modules use ``CamelCase`` naming for historical reasons (the code base predates PEP-8).
+* To avoid naming collisions in C space, global C names are "always" prefixed with ``__pyx_``,
+  internal function names and types with ``__Pyx_``, internal upper-case macros with ``__PYX_``.
+  Exceptions to this rule are exceptions to this rule.
+* User definable/overridable macros (e.g. feature switches) are prefixed with ``CYTHON_``.
+
+
 The test suite
 ^^^^^^^^^^^^^^
 
