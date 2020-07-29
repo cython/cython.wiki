@@ -89,6 +89,8 @@ Most often, when you are new to Cython development, you have an idea about the C
 
 Luckily, the Cython compiler has a couple of debug features that you can use to pin-point the relevant code sections. They can be enabled in the module [[Cython.Compiler.DebugFlags|https://github.com/cython/cython/blob/master/Cython/Compiler/DebugFlags.py|Cython.Compiler.DebugFlags]]. Read the comments in that file, enable the relevant debug features (usually ``debug_trace_code_generation`` to get started), and then read the C code that Cython generates to find out what is going on.
 
+One trick to identify the origin of *a specific line* of C code is to use the Python debugger to stop when that specific line is written by adding ``if s.find("your line of code") != -1: import pdb; pdb.set_trace()`` to [[the ``CCodeWriter.write`` function in Code.py|https://github.com/cython/cython/blob/b9cecd602878334173aa9f6ed635d48739bfa2b1/Cython/Compiler/Code.py#L1820]].
+
 It's usually best to write a test case for the code you want to debug. See the next section on how to do this.
 
 To get a general idea about the different [[code modules|https://github.com/cython/cython/tree/master/Cython/Compiler|code modules]] of the Cython compiler, you might want to skip through [[Josh Kantor's Cython notes|https://web.archive.org/web/20170511222231/https://wstein.org/wiki/attachments/2008(2f)sageseminar(2f)kantor/slides.pdf|Josh Kantor's Cython notes]].
@@ -107,6 +109,8 @@ A transform (see [[ParseTreeTransforms.py|https://github.com/cython/cython/blob/
 The node matching uses a method naming pattern ``.visit_SomeNode``, where ``SomeNode`` is a specific node class (or a node base class).
 When a node is found whose class type matches one of the visitor methods, the method is called with that node as argument, and whatever it returns (the original node or something else) is then injected into the tree to replace the original node.
 This makes it easy for a transform to apply tree modifications.
+
+The AST can be inspected at various stages of the pipeline by adding ``PrintTree()`` into [[the pipeline|https://github.com/cython/cython/blob/7f26ba41ced0a95e2aef6ed608302fe743d836dd/Cython/Compiler/Pipeline.py#L141]]. ``PrintTree()(some_node)`` can be a useful tool for debugging the state of a node anywhere in the code that handles nodes (it need not only be used from the pipeline).
 
 How to add a new attribute to an AST node
 -----------------------------------------
