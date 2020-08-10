@@ -2,7 +2,8 @@ Cython works in a two-step process: the first is to convert a .pyx (Cython) file
 
 So to get a fully working Cython install, you first need to install Cython so that .pyx files can be converted to .c files, and then you need to install a C compiler to be able to compile the .c files into .pyd.
 
-The first step, installing Cython, is described here. For the second step, please see the following wiki entry:
+The first step, **installing Cython, is described here**.
+For the second step, **compiling Cython extensions, please see the following wiki entry**:
 
 [[CythonExtensionsOnWindows]]
 
