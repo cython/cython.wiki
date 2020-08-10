@@ -1,4 +1,4 @@
-See [/InstallingOnWindows].
+Please see [[InstallingOnWindows]] for installing Cython and [[CythonExtensionsOnWindows]] for building Cython extensions on Windows.
 
 Currently a couple of tests are known to fail:
 
