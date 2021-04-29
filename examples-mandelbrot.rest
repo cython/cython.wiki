@@ -19,7 +19,7 @@ Not knowing quite how to do that with TK, I made a wx version, then set about ma
 First version I got working
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-::
+.. code-block:: python
 
     # mandelcy1.pyx
     # cython: profile=True
