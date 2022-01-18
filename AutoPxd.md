@@ -14,6 +14,10 @@ https://github.com/tarruda/python-autopxd
 
 https://github.com/gabrieldemarmiesse/python-autopxd2 (A friendly fork of python-autopxd, with Python 3.6 support)
 
+***
+Tools that appear unmaintained:
+***
+
 ### cwrap
 
 https://github.com/enthought/cwrap (original version; requires gcc_xml)
