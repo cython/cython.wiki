@@ -1,6 +1,10 @@
 Projects using Cython
 ^^^^^^^^^^^^^^^^^^^^^
 
+[[Numpy|https://numpy.org/|Numpy]]
+   Scientific computing in Python
+[[Pandas|https://pandas.pydata.org/|Pandas]]
+   Data manipulation and analysis in Python
 [[Sage|http://sagemath.org|Sage]]
    math software
 [[lxml|http://lxml.de/]]
