@@ -779,11 +779,13 @@ Why does a function with cdef'd parameters accept None?
 
 **Answer**: It is a fairly common idiom in Python to use ``None`` as a way to mean "no value" or "invalid". This doesn't play well with C, as ``None`` is not compatible with any C type. To accommodate for this, the default behavior is for functions with cdefed parameters to also accept None. This behavior was inherited from Pyrex, and while it has been proposed that it be changed, it will likely stay (at least for a while) for backwards capability.
 
-You have three choices for how to handle ``None`` in your code:
+You have four choices for how to handle ``None`` in your code:
 
-1. If you want to consider ``None`` invalid input, then you need to write code that checks for it, and raised an appropriate exception.
+1. In Cython 3.x, use Python type annotations instead of Cython syntax. Python type annotations distinguish between ``func(x: MyType)`` and ``func(x: Optional[MyType])``, where the first **disallows** ``None`` and the second explicitly allows it.  ``func(x: MyType = None)`` allows it as well because it is explicitly required by the provided default value.
 
-2. If you want Cython to raise an exception if ``None`` is passed in for an extension type parameter, you can use the ``not None`` declaration:
+2. If you want to consider ``None`` invalid input, then you need to write code that checks for it, and raised an appropriate exception.
+
+3. If you want Cython to raise an exception if ``None`` is passed in for an extension type parameter, you can use the ``not None`` declaration:
 
    ::
 
@@ -797,7 +799,7 @@ You have three choices for how to handle ``None`` in your code:
            if val is None: raise <...>
            <...>
 
-3. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
+4. You can also put ``#cython: nonecheck=True`` at the top of your file and all access will be checked for None, but it
    will slow things down, as it is adding a check on every access, rather that once on function call.
 
 ----------
