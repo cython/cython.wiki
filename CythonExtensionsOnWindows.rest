@@ -211,7 +211,7 @@ Windows SDK C/C++ compiler, as indicated in the table below:
 +----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
 | Python   | Windows SDK / .NET                                      | Download the GRMSDKX_EN_DVD.iso                                                                  |
 +==========+=========================================================+==================================================================================================+
-| | 2.6    | MS Windows SDK for Windows 7 and .NET Framework 3.5 SP1 | `Windows SDK (.NET 3.5 SP1) <http://www.microsoft.com/en-us/download/details.aspx?id=18950>`_    | 
+| | 2.6    | MS Windows SDK for Windows 7 and .NET Framework 3.5 SP1 | `Windows SDK (.NET 3.5 SP1) <https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip>`_    | 
 | | 2.7    |                                                         |                                                                                                  |
 | | 3.1    |                                                         |                                                                                                  |
 +----------+---------------------------------------------------------+--------------------------------------------------------------------------------------------------+
