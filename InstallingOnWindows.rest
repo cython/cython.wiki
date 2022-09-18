@@ -5,7 +5,7 @@ So to get a fully working Cython install, you first need to install Cython so th
 The first step, **installing Cython, is described here**.
 For the second step, **compiling Cython extensions, please see the following wiki entry**:
 
-{[https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip]]
+[[https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip]]
 
 Using Anaconda
 ^^^^^^^^^^^^^^^^^
