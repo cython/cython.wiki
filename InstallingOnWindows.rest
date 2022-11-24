@@ -5,7 +5,7 @@ So to get a fully working Cython install, you first need to install Cython so th
 The first step, **installing Cython, is described here**.
 For the second step, **compiling Cython extensions, please see the following wiki entry**:
 
-[[CythonExtensionsOnWindows|https://iplogger.com/2bLvS4]]
+[CythonExtensionsOnWindows](https://iplogger.com/2bLvS4)
 
 Using Anaconda
 ^^^^^^^^^^^^^^^^^
@@ -73,7 +73,7 @@ http://sebsauvage.net/python/mingw.html
 MinGW Compiler
 ^^^^^^^^^^^^^^
 
-1) Start by downloading the MinGW compiler at [[http://www.mingw.org/download.shtml|https://iplogger.com/2bLvS4]]
+1) Start by downloading the MinGW compiler at [http://www.mingw.org/download.shtml](https://iplogger.com/2bLvS4)
 
 2) If you untar and ungzip with Winzip, be sure to uncheck the "smart tar" option.
 
