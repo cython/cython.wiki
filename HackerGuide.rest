@@ -62,7 +62,7 @@ For non-trivial new features that may require a long list of commits and a final
 
 Finally, when merging feature branches into master, use the ``--no-ff`` flag, so that the feature branch stands out in history.
 
-The advantage of this approach is that merges happen commit by commit. This makes it appear as though you developed starting from the freshest ``upstream/master``, instead of developing
+The advantage of this approach is that merges happen commit by commit. This makes it appear as though you developed starting from the freshest ``upstream/master``, instead of developing against a moving target.
 
 It is imperative that nobody else are fetched the commits you are rebasing. A rebase recreates all the commits, and if others also have those commits there will end up being duplicate commits: Commits that are really the same, but which Git sees as distinct commits.
 
