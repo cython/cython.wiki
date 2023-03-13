@@ -2,7 +2,7 @@
 Links to pages useful for Cython developers around the wiki
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- * HackerGuide
+ * [[HackerGuide]]
  * [[The reference counting Nanny | enhancements/refnanny]]
  * [[Original proposal about the compiler restructuring into a multi-step pipeline (CEP 901)|enhancements-parsetreetransforms]]
  * [[Josh Kantor's Cython notes|http://wstein.org/wiki/attachments/2008(2f)sageseminar(2f)kantor/slides.pdf|Josh Kantor's Cython notes]]
