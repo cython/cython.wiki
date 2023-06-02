@@ -1,1 +1,1 @@
-The FAQ has been to the main documentation: https://cython.readthedocs.io/en/latest/src/userguide/faq.html
+The FAQ has been moved to the main documentation: https://cython.readthedocs.io/en/latest/src/userguide/faq.html
