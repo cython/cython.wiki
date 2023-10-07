@@ -1,4 +1,4 @@
-Hacker-Guide
+Hacker-Guide ($test)JK
 ============
 
 How to work on the Cython compiler.
